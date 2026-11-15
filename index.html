@@ -7235,7 +7235,17 @@ async function cleanPoop(k) {
 /* ================= 視窗 ================= */
 function openModal(title, html) { $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false; }
 function closeModal() { $('#modal').hidden = true; S.modal = null; }
-function rerenderModal() { if (!$('#modal').hidden && S.modal) { const y = $('#mb').scrollTop, keep = {}, fid = document.activeElement?.id; document.querySelectorAll('#mb input[id]').forEach(i => keep[i.id] = i.value); S.modal(); for (const [k, v] of Object.entries(keep)) { const el = document.getElementById(k); if (el && el.type !== 'checkbox') el.value = v; } if (fid && document.getElementById(fid)) document.getElementById(fid).focus(); $('#mb').scrollTop = y; } }
+function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入框、下拉選單、多行文字、簽名板），不會跳掉
+  if ($('#modal').hidden || !S.modal) return;
+  const y = $('#mb').scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
+  document.querySelectorAll('#mb input[id], #mb textarea[id], #mb select[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file') keep[i.id] = i.value; });
+  document.querySelectorAll('#mb canvas[id]').forEach(c => { try { pics[c.id] = c.toDataURL(); } catch {} });
+  S.modal();
+  for (const [k, v] of Object.entries(keep)) { const el = document.getElementById(k); if (!el) continue; if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v)) continue; el.value = v; }
+  for (const [k, u] of Object.entries(pics)) { const c = document.getElementById(k); if (!c) continue; const im = new Image(); im.onload = () => c.getContext('2d').drawImage(im, 0, 0); im.src = u; }
+  const el = fid && document.getElementById(fid); if (el) { el.focus({preventScroll:true}); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} }
+  $('#mb').scrollTop = y;
+}
 const catTabs = (cur, act) => `<div class="cat">${Object.entries(CAT_N).map(([k, n]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-c="${k}">${n}</button>`).join('')}</div>`;
 function seedRows(mode) {
   const f = S.my, Lv = levelOf(f.exp).L;
@@ -8593,7 +8603,9 @@ document.addEventListener('click', async e => {
   Music.kick();
   try { await fn(el.dataset, el); } catch (err) { console.error(err); toast('出錯了：' + err.message); }
 });
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+// 點視窗外面才關掉；手機選完下拉選單、收起鍵盤時的誤觸不會把視窗關掉
+let modalDown = null; $('#modal').addEventListener('pointerdown', e => { modalDown = e.target.id === 'modal' ? performance.now() : null; });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal' && modalDown && performance.now() - modalDown < 800 && !document.activeElement?.matches?.('input,textarea,select')) closeModal(); modalDown = null; });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'fName') addFriend();
   if (e.key === 'Enter' && e.target.id === 'sayIn') say(e.target.value);
