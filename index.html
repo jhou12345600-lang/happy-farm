@@ -206,6 +206,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .ov.need.trash{border-color:#1e88e5;color:#1565c0}
 @keyframes nb{50%{transform:translateY(-5px) scale(1.15)}}
 
+#netSpin{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translate(-50%,-160%);z-index:60;background:rgba(62,39,35,.88);color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;transition:transform .2s;pointer-events:none;display:flex;align-items:center;gap:6px}#netSpin.on{transform:translate(-50%,0)}#netSpin i{width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.busyBtn{opacity:.6;pointer-events:none;position:relative}.busyBtn::after{content:'';position:absolute;right:4px;top:4px;width:10px;height:10px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 #modal{position:fixed;inset:0;background:rgba(30,20,5,.5);display:flex;align-items:center;justify-content:center;padding:12px;z-index:10}
 .box{width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;background:#fffaf0;border:4px solid #8d5a2b;border-radius:20px;box-shadow:0 8px 0 #6b3f1d;overflow:hidden}
 .mh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(#ffcc80,#ffb74d);font-weight:900;font-size:18px;color:#5d3a12}
@@ -2143,9 +2145,9 @@ function makeLocal() {
     async sendGift(g) { db = load(); db.gifts['g' + Math.random().toString(36).slice(2, 10)] = g; save(); },
     async listGifts(uid) { db = load(); return Object.entries(db.gifts).filter(([, g]) => g.to === uid).map(([id, g]) => ({id, ...g})); },
     async takeGift(id) { db = load(); const g = db.gifts[id]; if (!g) return null; delete db.gifts[id]; save(); return g; },
-    async listCoops(uid) { db = load(); return Object.entries(db.coops).filter(([, c]) => c.members.includes(uid)).map(([id, c]) => ({id, ...clone(c)})); },
+    async listCoops(uid) { if (LAG) await sleep(LAG); db = load(); return Object.entries(db.coops).filter(([, c]) => c.members.includes(uid)).map(([id, c]) => ({id, ...clone(c)})); },
     async createCoop(c) { db = load(); const id = 'c' + Math.random().toString(36).slice(2, 10); db.coops[id] = clone(c); save(); return id; },
-    async txCoop(id, fn) { db = load(); const c = db.coops[id]; if (!c) throw new Error('合作訂單不見了'); const d = clone(c); const r = fn(d) || {}; if (r.abort) return r; db.coops[id] = d; save(); return r; },
+    async txCoop(id, fn) { if (LAG) await sleep(LAG); db = load(); const c = db.coops[id]; if (!c) throw new Error('合作訂單不見了'); const d = clone(c); const r = fn(d) || {}; if (r.abort) return r; db.coops[id] = d; save(); return r; },
     async delCoop(id) { db = load(); delete db.coops[id]; save(); },
   };
 }
@@ -2957,7 +2959,7 @@ function thumbURL(kind, id) {
   } catch (e) { console.warn(e); THUMB[key] = ''; }
   return THUMB[key];
 }
-if (QS.has('debug')) window.__hf = {clickPlot:i => clickPlot(i), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -6716,7 +6718,7 @@ function lvToast(up) { if (up) { toast(`🎉 升級了！現在是 Lv.${up}`); M
 /* ================= 畫面更新 ================= */
 function orderReady(f) { return (f.orders || []).filter(o => orderLeft(o).some(([id]) => (f.wh[id] || 0) > 0)).length; }
 function taskClaimable(f) { const d = dailyView(f); let n = 0; for (const k of todayTasks(S.uid)) if ((d.t[k] || 0) >= TASKS[k].need && !d.cl.includes(k)) n++; if (!d.spin) n++; if (d.cl.length >= 5 && !d.bonus) n++; return n; }
-function renderTop() {
+function renderTop() { if (uiDefer('top', renderTop)) return;
   const f = S.my; if (!f) return; const lv = levelOf(f.exp);
   $('#myAv').textContent = [...dn(f)][0]; $('#myAv').style.background = colorOf(f.username);
   $('#myName').innerHTML = esc(dn(f)) + (f.nick ? ` <small>@${esc(f.username)}</small>` : ' <small>✏️</small>');
@@ -6727,7 +6729,7 @@ function renderTop() {
   set('#bdM', unread); set('#bdF', S.reqs.length); set('#bdT', taskClaimable(f)); set('#bdO', orderReady(f)); set('#bdG', f.gacha || 0);
   set('#bdV', vilPending(f)); { const G = greenView(f); set('#bdH', (G.plots || []).slice(0, G.n || GH_START).filter(ghMature).length + (pumpMature(G.pump) ? 1 : 0) + (pumpClaimable(f) ? 1 : 0)); } set('#bdC', coopReady(f)); set('#bdS', horseBadge(f)); set('#bdP', dockBadge(f) + (typeof mkBadge === 'function' ? mkBadge(f) : 0)); set('#bdE', festReady(f)); set('#bdX', achClaimable(f) + petGiftReady(f) + (bingoRes(f) && !f.bingo.cl ? 1 : 0) + (psClaimable(f) ? 1 : 0));
 }
-function renderTools() {
+function renderTools() { if (uiDefer('tools', renderTools)) return;
   const own = isOwn(), f = S.my; let T;
   if (S.scene === 'factory') T = own ? [['hand','✋','手'], ['collectAll','📥','全部收取', 1], ['sellProc','💰','賣加工品', 1], ['machShop','🏗️','蓋機器', 1]] : [['hand','✋','幫加速']];
   else if (S.scene === 'fish') T = own ? [['hand','✋','手'], ['stock','🐟', S.fry ? SEA[S.fry].n : '放魚苗'], ['pondAll','🧺','一鍵收成', 1], ['sellSea','💰','賣海鮮', 1], ['buyPond','➕','擴建魚池', 1], ['aqShow','🐠','魚缸', 1]]
@@ -6804,7 +6806,7 @@ function renderScene() {
 }
 function hereList() { return S.here.filter(p => !p.off && p.t && now() - p.t < 75000).sort((a, b) => a.uid < b.uid ? -1 : 1); }
 function stealCount(farm) { return farm.plots.slice(0, farm.plotCount).filter(p => { const s = stealInfo(p, S.uid); return s && s.can; }).length + (farm.ranch?.animals || []).filter(a => ANIMALS[a.k] && aStealable(a, S.uid)).length + (farm.fish?.ponds || []).slice(0, farm.fish?.n || 0).filter(q => { const s = pondSteal(q, S.uid); return s && s.can; }).length; }
-function renderStrip() {
+function renderStrip() { if (uiDefer('strip', renderStrip)) return;
   if (!S.my) return;
   const list = [{uid:S.uid, farm:S.my, me:true}, ...[...S.friends].sort((a, b) => (isOnline(S.pres[b.uid]) - isOnline(S.pres[a.uid])) || b.farm.exp - a.farm.exp)];
   $('#friendStrip').innerHTML = list.map(x => {
@@ -7262,7 +7264,7 @@ async function cleanPoop(k) {
 function openModal(title, html) { $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false; }
 function closeModal() { $('#modal').hidden = true; S.modal = null; }
 function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入框、下拉選單、多行文字、簽名板），不會跳掉
-  if ($('#modal').hidden || !S.modal) return;
+  if ($('#modal').hidden || !S.modal) return; if (uiDefer('modal', rerenderModal)) return;
   const y = $('#mb').scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
   document.querySelectorAll('#mb input[id], #mb textarea[id], #mb select[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file') keep[i.id] = i.value; });
   document.querySelectorAll('#mb canvas[id]').forEach(c => { try { pics[c.id] = c.toDataURL(); } catch {} });
@@ -7637,7 +7639,7 @@ function openHelp() {
 
 /* ----- 天氣、時間小標籤 ----- */
 function renderWx() {
-  const el = $('#wx'); if (!el || !S.my) return;
+  const el = $('#wx'); if (!el || !S.my) return; if (uiDefer('wx', renderWx)) return;
   const d = twNow(), hh = String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
   const wx = weather(), [ic, nm] = WX_N[wx], night = isNight();
   const SN = {farm:'農場', ranch:'牧場', stable:'馬場', fish:'魚塭', factory:'工廠', green:'溫室', town:'小鎮', temple:'廟宇', home:'農舍', rest:'餐廳'}[S.scene], own = isOwn(), who = own ? myName() : dn(S.view || {});
@@ -8290,12 +8292,15 @@ async function coopNew(i) {
   await refreshCoops(); rerenderModal(); renderTop();
 }
 async function coopGive(id) {
-  await refreshCoops(); const c = (S.coops || []).find(x => x.id === id); if (!c) return toast('找不到這張合作訂單');
+  let c = (S.coops || []).find(x => x.id === id); if (!c) { await refreshCoops(); c = (S.coops || []).find(x => x.id === id); } if (!c) return toast('找不到這張合作訂單');
   if (!coopLive(c)) return toast(c.done ? '已經完成了' : '已經過期了');
   const plan = {}; for (const [k, n] of coopLeft(c)) { const g = Math.min(n, S.my.wh[k] || 0); if (g > 0) plan[k] = g; }
   if (!Object.keys(plan).length) return toast('倉庫裡沒有這張合作訂單需要的東西');
-  const r1 = await txMe(f => { const took = {}; for (const [k, n] of Object.entries(plan)) { const g = Math.min(n, f.wh[k] || 0); if (g > 0) { f.wh[k] -= g; took[k] = g; } } return Object.keys(took).length ? {took} : ab('倉庫裡的東西不夠了'); });
+  // 先在本機扣掉倉庫（畫面馬上更新），同時去交貨；不用等自己的存檔回來
+  const p1 = txMe(f => { const took = {}; for (const [k, n] of Object.entries(plan)) { const g = Math.min(n, f.wh[k] || 0); if (g > 0) { f.wh[k] -= g; took[k] = g; } } return Object.keys(took).length ? {took} : ab('倉庫裡的東西不夠了'); });
+  p1.catch(() => {}); const r1 = S.lastOpt && !S.lastOpt.abort ? S.lastOpt : await p1;
   if (r1.abort) return toast(r1.msg);
+  toast('📦 交貨中…');
   let r2;
   try {
     r2 = await B.txCoop(id, d => {
@@ -8311,22 +8316,23 @@ async function coopGive(id) {
   if (r2.abort) { await refreshCoops(); rerenderModal(); return toast(r2.msg); }
   if (r2.done) { const nm = myName(); for (const u of c.members) if (u !== S.uid) B.tx(u, f => { addLog(f, `🎉 合作訂單「${c.n}」由 ${nm} 交齊完成了！到「🤝 合作」領獎吧`); return {}; }).catch(() => {}); }
   toast(r2.done ? '🎉 合作訂單完成了！大家都可以領獎囉' : `📦 交了 ${r2.used} 份，謝謝你的幫忙！`); Music.sfx(r2.done ? 'coin' : 'pop');
-  await refreshCoops(); rerenderModal(); renderTop();
+  { const cc = (S.coops || []).find(x => x.id === id) || c; cc.got ??= {}; cc.by ??= {}; const mine = cc.by[S.uid] ??= {}; for (const [k, n] of Object.entries(r1.took)) { const u = n - ((r2.back || {})[k] || 0); if (u > 0) { cc.got[k] = (cc.got[k] || 0) + u; mine[k] = (mine[k] || 0) + u; } } if (r2.done) cc.done = true; }
+  rerenderModal(); renderTop(); refreshCoops().then(() => { rerenderModal(); renderTop(); });
 }
 async function coopClaim(id) {
   let r;
   try { r = await B.txCoop(id, d => { if (!d.done) return ab('還沒完成'); if ((d.claimed || []).includes(S.uid)) return ab('你已經領過了'); if (!coopMine(d, S.uid)) return ab('你沒有交貨，不能領獎喔'); d.claimed = [...(d.claimed || []), S.uid]; return {rw:coopReward(d, S.uid), n:d.n}; }); }
   catch (e) { return toast(e.message); }
   if (r.abort) return toast(r.msg);
-  const g = await txMe(f => { f.coins += r.rw.c; bump(f, 'coop'); addLog(f, `🤝 領到合作訂單「${r.n}」獎勵：💰${r.rw.c} + ${r.rw.e} 經驗（貢獻 ${Math.round(r.rw.sh * 100)}%）`); addTrade(f, `合作訂單「${r.n}」獎勵`, r.rw.c); return {up:gainExp(f, r.rw.e)}; });
+  const g0 = txMe(f => { f.coins += r.rw.c; bump(f, 'coop'); addLog(f, `🤝 領到合作訂單「${r.n}」獎勵：💰${r.rw.c} + ${r.rw.e} 經驗（貢獻 ${Math.round(r.rw.sh * 100)}%）`); addTrade(f, `合作訂單「${r.n}」獎勵`, r.rw.c); return {up:gainExp(f, r.rw.e)}; }), g = S.lastOpt && !S.lastOpt.abort ? S.lastOpt : await g0; g0.catch(() => {});
   toast(`🤝 「${r.n}」獎勵：💰${r.rw.c} + ${r.rw.e} 經驗（貢獻 ${Math.round(r.rw.sh * 100)}%）`); Music.sfx('coin'); lvToast(g.up);
-  await refreshCoops(); rerenderModal(); renderTop();
+  { const c = (S.coops || []).find(x => x.id === id); if (c) c.claimed = [...(c.claimed || []), S.uid]; } rerenderModal(); renderTop(); refreshCoops().then(() => { rerenderModal(); renderTop(); });
 }
 async function coopDel(id) {
   const c = (S.coops || []).find(x => x.id === id); if (!c || c.owner !== S.uid) return;
   const others = Object.keys(c.by || {}).some(u => u !== S.uid);
   if (!confirm(c.done ? (c.members.every(u => !coopMine(c, u) || (c.claimed || []).includes(u)) ? '清除這張已完成的合作訂單？' : '還有人沒領獎，確定要清除嗎？（沒領的人就領不到了）') : `確定要取消「${c.n}」嗎？${others ? '好友已經交的東西不會退回喔。' : ''}`)) return;
-  await B.delCoop(id); toast('已移除合作訂單'); await refreshCoops(); rerenderModal(); renderTop();
+  S.coops = (S.coops || []).filter(x => x.id !== id); rerenderModal(); renderTop(); toast('已移除合作訂單'); await B.delCoop(id).catch(e => toast(e.message)); refreshCoops().then(() => { rerenderModal(); renderTop(); });
 }
 
 /* ----- 加工廠 ----- */
@@ -8622,12 +8628,26 @@ const ACT = {
   async unfriend(d) { const x = S.friends.find(y => y.uid === d.uid); if (!confirm(`確定要刪除好友 ${x ? dn(x.farm) : ''}？`)) return; await txMe(f => { f.friends = (f.friends || []).filter(u => u !== d.uid); return {}; }); await B.tx(d.uid, f => { f.friends = (f.friends || []).filter(u => u !== S.uid); return {}; }).catch(() => {}); if (S.viewUid === d.uid) goHome(); toast('已刪除好友'); await refreshFriends(); },
   say(d) { return say(d.m); }, sayIn() { return say($('#sayIn')?.value); },
 };
+// 手指按著按鈕的時候先不要重畫畫面（不然按鈕被換掉，這一下就會「按了沒反應」），放開後再補畫
+S.ptrDown = 0; const UI_DEFER = new Map();
+function uiDefer(key, fn) { if (!S.ptrDown) return false; UI_DEFER.set(key, fn); return true; }
+function uiFlush() { clearTimeout(S.ptrT); S.ptrDown = 0; const L = [...UI_DEFER.values()]; UI_DEFER.clear(); L.forEach(f => { try { f(); } catch (e) { console.warn(e); } }); }
+document.addEventListener('pointerdown', e => { if (e.target.tagName === 'CANVAS' && !e.target.closest('#modal')) return; S.ptrDown = 1; clearTimeout(S.ptrT); S.ptrT = setTimeout(uiFlush, 2500); }, true);
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { if (S.ptrDown) { clearTimeout(S.ptrT); S.ptrT = setTimeout(uiFlush, 450); } }, true));
+// 要連線比較久的動作：按鈕顯示「處理中」，畫面上方出現連線中，讓人知道有按到
+let spinN = 0; function netSpin(d) { spinN = Math.max(0, spinN + d); let el = $('#netSpin'); if (!el) { el = document.createElement('div'); el.id = 'netSpin'; el.innerHTML = '<i></i>連線中…'; document.body.appendChild(el); } el.classList.toggle('on', spinN > 0); }
 document.addEventListener('click', async e => {
   Voice.unlock();
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const fn = ACT[el.dataset.act]; if (!fn || el.disabled) return;
+  const el = e.target.closest('[data-act]'); if (!el) { if (S.ptrDown) uiFlush(); return; }
+  const fn = ACT[el.dataset.act]; if (!fn || el.disabled || el.classList.contains('busyBtn')) { if (S.ptrDown) uiFlush(); return; }
   Music.kick();
-  try { await fn(el.dataset, el); } catch (err) { console.error(err); toast('出錯了：' + err.message); }
+  let p; try { p = fn(el.dataset, el); } catch (err) { console.error(err); toast('出錯了：' + err.message); }
+  uiFlush();
+  if (p && typeof p.then === 'function') {
+    let shown = false; const tm = setTimeout(() => { shown = true; el.classList.add('busyBtn'); netSpin(1); }, 280);
+    try { await p; } catch (err) { console.error(err); toast('出錯了：' + err.message); }
+    finally { clearTimeout(tm); el.classList.remove('busyBtn'); if (shown) netSpin(-1); }
+  }
 });
 // 點視窗外面才關掉；手機選完下拉選單、收起鍵盤時的誤觸不會把視窗關掉
 let modalDown = null; $('#modal').addEventListener('pointerdown', e => { modalDown = e.target.id === 'modal' ? performance.now() : null; });
