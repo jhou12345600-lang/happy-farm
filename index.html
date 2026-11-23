@@ -6731,10 +6731,10 @@ function renderTop() { if (uiDefer('top', renderTop)) return;
 }
 function renderTools() { if (uiDefer('tools', renderTools)) return;
   const own = isOwn(), f = S.my; let T;
-  if (S.scene === 'factory') T = own ? [['hand','✋','手'], ['collectAll','📥','全部收取', 1], ['sellProc','💰','賣加工品', 1], ['machShop','🏗️','蓋機器', 1]] : [['hand','✋','幫加速']];
-  else if (S.scene === 'fish') T = own ? [['hand','✋','手'], ['stock','🐟', S.fry ? SEA[S.fry].n : '放魚苗'], ['pondAll','🧺','一鍵收成', 1], ['sellSea','💰','賣海鮮', 1], ['buyPond','➕','擴建魚池', 1], ['aqShow','🐠','魚缸', 1]]
+  if (S.scene === 'factory') T = own ? [['hand','✋','手'], ['collectAll','📥','全部收取', 1], ['whProc','📦','加工品倉庫', 1], ['machShop','🏗️','蓋機器', 1]] : [['hand','✋','幫加速']];
+  else if (S.scene === 'fish') T = own ? [['hand','✋','手'], ['stock','🐟', S.fry ? SEA[S.fry].n : '放魚苗'], ['pondAll','🧺','一鍵收成', 1], ['whSea','📦','海鮮倉庫', 1], ['buyPond','➕','擴建魚池', 1], ['aqShow','🐠','魚缸', 1]]
                                   : [['hand','✋','偷撈'], ['cleanTip2','🧹','幫撈垃圾', 1]];
-  else if (S.scene === 'ranch') T = own ? [['hand','✋','收集'], ['aniAll','🧺','一鍵收成', 1], ['poopAll','🧹','清便便', 1], ['feedAll','🌾','餵食', 1], ['buyAni','🛒','買動物', 1], ['sellProducts','💰','賣產品', 1]]
+  else if (S.scene === 'ranch') T = own ? [['hand','✋','收集'], ['aniAll','🧺','一鍵收成', 1], ['poopAll','🧹','清便便', 1], ['feedAll','🌾','餵食', 1], ['buyAni','🛒','買動物', 1], ['whProd','📦','產品倉庫', 1]]
                                    : [['hand','✋','偷產品'], ['feedFriend','🌾','幫餵食', 1], ['cleanTip','🧹','幫清便便', 1]];
   else if (S.scene === 'green') T = own ? [['hand','✋','手'], ['pump', GIANT[giantOf()].em, '巨大大賽', 1], ['ghBuy','➕','擴建溫室', 1]] : [['hand','✋','參觀'], ['pump', GIANT[giantOf()].em, '巨大大賽', 1]];
   else if (S.scene === 'home') { const hl = homeLv(S.view || S.my), flT = hl ? [['homeFloor','🪜', HFL_N[homeFl()].split(' ')[0] + '↕', 1]] : [];
@@ -7323,12 +7323,13 @@ function openShop(tab = 'seed') {
   };
   S.modal();
 }
-function openWh() {
+const WH_CAT = {proc:['🏭 加工品', id => !!PROC[id]], sea:['🐟 海鮮', id => !!SEA[id]], prod:['🐮 動物產品', id => !!PROD[id]]};
+function openWh(cat) {
+  S.whCat = WH_CAT[cat] ? cat : null;   // 從工廠、魚塭、牧場打開時只列那一類，一個一個賣（已經沒有一鍵全部賣掉，避免按錯）
   S.modal = () => {
-    const f = S.my; const items = Object.entries(f.wh || {}).filter(([id, n]) => n > 0 && isItem(id));
-    let body = `<div class="sec">🧺 收成、動物產品、海鮮、加工品</div>`;
+    const f = S.my, C = WH_CAT[S.whCat]; const items = Object.entries(f.wh || {}).filter(([id, n]) => n > 0 && isItem(id) && (!C || C[1](id)));
+    let body = `<div class="sec">${C ? C[0] : '🧺 收成、動物產品、海鮮、加工品'}${C ? ' <button class="b g" style="padding:2px 8px;font-size:12px" data-act="wh">看全部</button>' : ''}</div>`;
     body += items.length ? items.map(([id, n]) => `<div class="item"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n} × ${n}</div><div class="d">每個 ${sellOf(id)}💰，全部 ${n * sellOf(id)}💰${id === 'grass' ? '<br>（留著可以餵動物）' : id === 'manure' ? '<br>（可以當化肥用）' : ''}</div></div><div class="acts" style="flex-direction:row;align-items:center;gap:4px"><input type="number" id="sq_${id}" class="sq" min="1" max="${n}" value="${n}" inputmode="numeric"><button class="b o" data-act="sell" data-id="${id}">賣出</button></div></div>`).join('')
-      + `<button class="b" style="width:100%;padding:10px;font-size:15px" data-act="sellAll">💰 一鍵全部賣出（牧草、有機肥除外）</button>`
       : `<div class="empty">倉庫是空的，快去收成或偷菜吧！</div>`;
     const seeds = Object.entries(f.seeds || {}).filter(([id, n]) => n > 0 && CROPS[id]);
     const fry = Object.entries(f.fry || {}).filter(([id, n]) => n > 0 && SEA[id]);
@@ -8558,7 +8559,7 @@ const ACT = {
   buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r)); }, collectMach(d) { return run(() => collectMach(d.k)); }, helpMach(d) { return run(() => helpMach(d.k)); },
   collectAll() { return run(collectAll); }, machShop() { openShop('mach'); },
   goMach(d) { closeModal(); if (!isOwn()) goHome(); S.scene = 'factory'; setCam('factory'); renderTools(); renderScene(); openMachine(+d.i); },
-  sellProc() { return sellGroup(Object.keys(PROC), '加工品', '倉庫裡沒有加工品'); },
+
   spin() { return run(doSpin); },
   gift(d) { openGift(d.uid); }, sendGift(d) { return run(() => sendGift(d.id, +d.n)); },
   async takeGift(d) { const g = await B.takeGift(d.id); if (!g) { toast('這份禮物已經收過了'); return refreshFriends(); } await txMe(f => { f.wh[g.item] = (f.wh[g.item] || 0) + g.n; dexAdd(f, g.item, g.n); return {}; }); S.gifts = S.gifts.filter(x => x.id !== d.id); toast(`🎁 收下了 ${g.n} 個${itemInfo(g.item).n}！`); Music.sfx('coin'); rerenderModal(); renderTop(); },
@@ -8581,12 +8582,12 @@ const ACT = {
     if (r.abort) toast(r.msg);
   },
   gacha: openGacha, drawGacha() { return run(drawGacha); },
-  stock(d) {}, sellSea() { return ACT.sellSeafood(); }, buyPond() { return run(buyPond); },
+  stock(d) {}, whSea() { openWh('sea'); }, whProc() { openWh('proc'); }, whProd() { openWh('prod'); }, buyPond() { return run(buyPond); },
   cleanTip2() { toast('點魚池水面上的垃圾就能幫好友撈掉，拿經驗！'); },
   seaCat(d) { S.seaCat = d.c; openShop('sea'); }, pickSeaCat(d) { S.seaCat = d.c; openFryPicker(S.pendingPond); },
   async pickFry(d) { const c = SEA[d.id]; if (!(S.my.fry[d.id] > 0) && S.my.coins < c.cost) return toast(`金幣不夠買${c.n}苗`); S.fry = d.id; S.tool = 'stock'; closeModal(); renderTools(); const i = S.pendingPond; S.pendingPond = -1; if (i >= 0 && isOwn()) run(() => stockPond(i)); else toast(`已選擇${c.n}苗，點空魚池放養`); },
   async buyFry(d) { const c = SEA[d.id], n = +d.n; const r = await txMe(f => { if (f.coins < c.cost * n) return ab('金幣不夠'); f.coins -= c.cost * n; f.fry[d.id] = (f.fry[d.id] || 0) + n; return {}; }); toast(r.abort ? r.msg : `買了 ${n} 份${c.n}苗`); },
-  sellSeafood() { return sellGroup(Object.keys(SEA), '海鮮', '倉庫裡沒有海鮮'); },
+
   async claim(d) { const T = TASKS[d.k]; const r = await txMe(f => { const dd = daily(f); if (dd.cl.includes(d.k)) return ab('已經領過了'); if ((dd.t[d.k] || 0) < T.need) return ab('還沒完成'); dd.cl.push(d.k); f.coins += T.c; return {up:gainExp(f, T.e)}; }); if (r.abort) return toast(r.msg); toast(`✅ 任務獎勵：${T.c} 金幣 + ${T.e} 經驗`); Music.sfx('coin'); lvToast(r.up); },
   async claimBonus() { const r = await txMe(f => { const dd = daily(f); if (dd.bonus) return ab('已經領過了'); if (dd.cl.length < 5) return ab('還有任務沒完成'); dd.bonus = true; f.coins += 100; f.fert = (f.fert || 0) + 2; f.feed = (f.feed || 0) + 10; return {}; }); toast(r.abort ? r.msg : '🎁 大獎到手：100 金幣、化肥×2、飼料×10！'); },
   async setGender(d) { const first = S.charFirst; await txMe(f => { if (f.gender !== d.g) f.look = null; f.gender = d.g; return {}; }); S.charFirst = false; beat(); if (W.scene) W.peopleKey = null; if (d.keep) { renderScene(); return S.modal && S.modal(); } closeModal(); toast(d.g === 'girl' ? '👧 換成女生主角了！' : '👦 換成男生主角了！'); setTimeout(() => greet(first), 600); if (first && typeof S.my.tut === 'number' && !TS.on) setTimeout(() => startTut(S.my.tut), 6200); else if (TS.on) $('#tutAv').src = thumbURL('char', d.g); },
@@ -8619,8 +8620,8 @@ const ACT = {
   buyPlot() { return run(buyPlot); },
   sell(d) { const want = Math.floor(+($('#sq_' + d.id)?.value || 0)); if (!(want > 0)) return toast('請輸入要賣的數量');
     return fast(f => { const have = f.wh[d.id] || 0; if (!have) return ab('沒有可以賣的'); const n = Math.min(want, have), g = n * sellOf(d.id); f.coins += g; f.wh[d.id] = have - n; bump(f, 'sell'); addTrade(f, `倉庫賣出 ${itemInfo(d.id).n} ×${n}`, g); return {n, g}; }, r => { toast(`賣出 ${r.n} 個${itemInfo(d.id).n}，賺了 ${r.g} 金幣 💰`); Music.sfx('coin'); }); },
-  sellAll() { return sellGroup(Object.keys(S.my.wh || {}).filter(id => id !== 'grass' && id !== 'manure' && isItem(id)), '', '沒有可以賣的'); },
-  sellProducts() { return sellGroup(Object.keys(PROD).filter(id => id !== 'manure'), '動物產品', '倉庫裡沒有動物產品'); },
+
+
   addFriend, async addUid(d) { await sendFriendReq(d.uid, d.n); },
   async accept(d) { const r = S.reqs.find(x => x.id === d.id); if (!r) return; S.reqs = S.reqs.filter(x => x.id !== d.id); showReqPop(); await acceptReq(r); },
   async reject(d) { S.reqLater.delete(d.id); S.reqs = S.reqs.filter(x => x.id !== d.id); showReqPop(); await B.delReq(d.id); toast('已拒絕'); await refreshFriends(); },
