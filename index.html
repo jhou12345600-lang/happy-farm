@@ -2104,7 +2104,7 @@ function tickOwn(f, msgs) {
   if (aqSim(f, msgs)) ch = true;
   if (giantSellOld(f, msgs)) ch = true;
   if (helperRefund(f, msgs)) ch = true;
-  if (hsSettle(f, msgs)) ch = true;
+  if (f.hs || f.seek) { delete f.hs; delete f.seek; ch = true; }   // 捉迷藏已取消，清掉舊紀錄
   if (restSim(f, msgs)) ch = true;
   return ch;
 }
@@ -2962,7 +2962,7 @@ function thumbURL(kind, id) {
   } catch (e) { console.warn(e); THUMB[key] = ''; }
   return THUMB[key];
 }
-if (QS.has('debug')) window.__hf = {mat:c => mat(c), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -4760,9 +4760,8 @@ function restTick(t, dt) {
 }
 
 
-/* ================= 🌾 農場上的新玩法：委託板＋村民回訪、限時訪客、夜間捉迷藏、農場派對 ================= */
+/* ================= 🌾 農場上的新玩法：委託板＋村民回訪、限時訪客、農場派對 ================= */
 const SYS_KINDS = new Set(['receipt', 'hide', 'found', 'partyJoin']);
-const nightId = () => twHour() < 12 ? addDays(twDay(), -1) : twDay();   // 晚上這一場捉迷藏是哪一天的晚上
 // ---------- 📌 委託板（用小鎮村民每天 3 個委託），完成後村民會走來農場道謝送小禮物 ----------
 const BOARD_XZ = [2.8, 8.3];
 function vilThanksGift(f, id) {   // 村民回訪的小禮物（用日期固定，不會因為重算而改變）
@@ -4803,6 +4802,7 @@ function vvTick(t, dt) {   // 完成委託的村民走過來道謝
 const VISITORS = {merchant:{n:'旅行商人', em:'🧳'}, tourist:{n:'外國觀光客', em:'📸'}, dog:{n:'流浪狗', em:'🐕'}, cat:{n:'流浪貓', em:'🐈'}};
 const TOURISTS = ['Tom（美國）', 'Yuki（日本）', 'Pierre（法國）', 'Anna（德國）', 'Min-ho（韓國）', 'Carlos（巴西）', 'Olivia（英國）', 'Arjun（印度）'];
 const VIS_XZ = [5.4, 9.7];
+const isStray = V => V && (V.k === 'dog' || V.k === 'cat');
 function visNow(f = S.my) {
   const SL = 4 * 3600e3, t = now() + 8 * 3600e3, slot = Math.floor(t / SL), R = seededR(strHash(S.uid + ':vis:' + slot)), FV = !USE_FB && VISITORS[QS.get('vis')] ? QS.get('vis') : '';   // ?vis= 只給本機測試用
   if (R() > .7 && !FV) return null;
@@ -4847,7 +4847,7 @@ async function visFeed() {
   const r = await txMe(f => { const V2 = visNow(f); if (!V2 || V2.done) return ab('已經餵過了'); if (f.petfood > 0) f.petfood--; else { if (f.coins < PETFOOD_PRICE) return ab('沒有寵物零食，金幣也不夠'); f.coins -= PETFOOD_PRICE; }
     let msg; if (x < .35) { const c = 100 + Math.floor(x * 1000); f.coins += c; msg = `叼來一個小錢包，裡面有 💰${c}`; } else if (x < .65) { f.seeds[seed] = (f.seeds[seed] || 0) + 3; msg = `從草叢裡叼來 ${CROPS[seed].n}種子 ×3`; } else if (x < .85) { f.fert = (f.fert || 0) + 1; msg = '刨出一包化肥 ×1'; } else { f.coins += 500; msg = '挖出一個埋起來的小寶箱，裡面有 💰500！'; }
     (f.visd ??= {})[V2.slot] = {...(f.visd[V2.slot] || {}), done:1}; visTrim(f); return {msg, up:gainExp(f, 10)}; });
-  if (r.abort) return toast(r.msg); Music.sfx('pop'); toast(`${VISITORS[V.k].em} 吃得好開心！牠${r.msg}`); fx3(VIS_XZ[0], 1.6, VIS_XZ[1], '💕', '#e91e63'); renderTop(); rerenderModal();
+  if (r.abort) return toast(r.msg); Music.sfx('pop'); toast(`${VISITORS[V.k].em} 吃得好開心！牠${r.msg}`); fx3(VIS_XZ[0], 1.6, VIS_XZ[1], '🦴💕', '#e91e63'); W.visHop = performance.now(); renderTop(); renderTools(); renderScene();
 }
 function visSync(own) {
   const V = own && S.scene === 'farm' ? visNow() : null, key = V ? V.slot + V.k : '';
@@ -4855,99 +4855,20 @@ function visSync(own) {
     if (V) { const g = new THREE.Group(); let m;
       if (V.k === 'merchant') { m = charModel('boy', 'merchant', {top:'#6d4c41', bot:'#3e2723', hat:'cowboy', hc:'#8d6e63', st:'tee', ac:'bag'}); g.add(grp(blk('#8d6e63', [1.8, .9, 1.1], [1.6, .75, 0]), ...[-.45, .45].map(z => rod('#3e2723', [.35, .12, .35], [1.6, .3, z], [Math.PI / 2, 0, 0])), rod('#5d4037', [.05, 1.8, .05], [1.6, 1.9, 0]), cone('#e53935', [1.4, .6, 1.4], [1.6, 2.9, 0]), ...[0, 1, 2].map(i => ball(['#ffcc80', '#a5d6a7', '#ce93d8'][i], U(.2), [1.1 + i * .5, 1.35, 0])))); }
       else if (V.k === 'tourist') m = charModel(strHash(V.who) % 2 ? 'girl' : 'boy', 'tour' + V.slot, {top:'#29b6f6', bot:'#455a64', hat:'straw', hc:'#d8b45a', st:'tee', ac:'bag'});
-      else { const k = Object.keys(PETS).find(id => PETS[id].kind === V.k) || Object.keys(PETS)[0]; m = petModel(k); m.scale.multiplyScalar(.8); }
+      else { const k = Object.keys(PETS).find(id => PETS[id].kind === V.k) || Object.keys(PETS)[0]; m = petModel(k); m.scale.multiplyScalar(1.05); }
       g.add(m); g.position.set(VIS_XZ[0], 0, VIS_XZ[1]); g.rotation.y = -.4; g.traverse(o => o.userData.hit = {type:'visitor'}); W.scene.add(g); W.visG = g; W.visM = m;
       if (!V.done && S.visToastS !== V.slot) { S.visToastS = V.slot; toast(`${VISITORS[V.k].em} ${VISITORS[V.k].n}來到你的農場了！只待一小時喔`); } }
   }
-  if (V) ov('visTag', `${VISITORS[V.k].em} <b>${VISITORS[V.k].n}</b>${V.done ? ' ✅' : ''}<br><small>還有 ${fmtDur(V.end - now())}・點我</small>`, v => v.set(VIS_XZ[0], 2.9, VIS_XZ[1]), 'tag');
+  if (V) ov('visTag', `${VISITORS[V.k].em} <b>${VISITORS[V.k].n}</b>${V.done ? ' ✅' : ''}<br><small>${isStray(V) ? (V.done ? '吃飽了' : '🦴 點牠餵零食') : '點我'}・還有 ${fmtDur(V.end - now())}</small>`, v => v.set(VIS_XZ[0], 2.9, VIS_XZ[1]), 'tag');
 }
-function visTick(t) { if (W.visG && W.visM) { W.visM.position.y = Math.abs(Math.sin(t * 2.2)) * .06; W.visG.rotation.y = -.4 + Math.sin(t * .7) * .25; } }
-// ---------- 🔦 夜間捉迷藏 ----------
-const HIDE_SP = [['農舍後面', -13.5, -10.6, ''], ['大樹後面', 12.6, -9.8, 'tree'], ['稻草堆裡', 13.8, 7.8, 'hay'], ['木箱堆後面', -5.4, 8.1, 'crate'], ['花叢裡', 8.4, 8.1, 'bush'], ['牧草捆後面', 18.6, 8.4, 'bale'], ['池塘邊的草叢', -22, 3, 'reed'], ['稻草人旁邊', -10.4, -8, 'scare']];
-const NPC_KIDS = ['dou', 'li', 'tu', 'yu'];
-function hideProps() {   // 可以躲的地方（農場上的小擺設，白天晚上都在）
-  const g = new THREE.Group();
-  HIDE_SP.forEach(([, x, z, p], i) => { const h = new THREE.Group(); h.position.set(x, 0, z);
-    if (p === 'tree') h.add(rod('#6d4c41', [.35, 2.4, .35], [0, 1.2, 0]), ball('#388e3c', [1.6, 1.4, 1.6], [0, 3, 0]), ball('#43a047', [1.1, 1, 1.1], [.6, 3.6, .3]));
-    if (p === 'hay') h.add(cone('#e6c35c', [1.3, 1.6, 1.3], [0, .8, 0]), ball('#d4b04a', [1.2, .5, 1.2], [0, .25, 0]));
-    if (p === 'crate') h.add(blk('#a1887f', [1, .9, .9], [0, .45, 0]), blk('#8d6e63', [.9, .8, .8], [.95, .4, .1]), blk('#a1887f', [.8, .7, .8], [.4, 1.25, 0]));
-    if (p === 'bush') h.add(ball('#43a047', [1.1, .8, .9], [0, .55, 0]), ball('#388e3c', [.8, .7, .7], [.8, .45, .1]), ...[0, 1, 2, 3].map(k => ball(['#f48fb1', '#fff176', '#ce93d8', '#ff8a65'][k], U(.13), [-.3 + k * .35, 1.05, .45])));
-    if (p === 'bale') h.add(rod('#e6c35c', [.7, 1.3, .7], [0, .7, 0], [0, 0, Math.PI / 2]), rod('#d4b04a', [.7, 1.3, .7], [0, .7, 1.4], [0, 0, Math.PI / 2]));
-    if (p === 'reed') h.add(...[0, 1, 2, 3, 4].map(k => rod('#7cb342', [.05, 1.3 + (k % 2) * .4, .05], [-.4 + k * .2, .7, (k % 2) * .2])));
-    h.traverse(o => o.userData.hit = {type:'hideSpot', i}); g.add(h); });
-  return g;
-}
-const hideGifts = () => (S.gifts || []).filter(g => g.kind === 'hide' && g.nid === nightId());
-function npcHiders(f = S.my) { const nid = nightId(), R = seededR(strHash(S.uid + ':kids:' + nid)), used = new Set(); return NPC_KIDS.slice(0, 2).map(id => { let s; do s = Math.floor(R() * HIDE_SP.length); while (used.has(s)); used.add(s); return {id, s}; }); }
-function seekState(f = S.my) { const nid = nightId(), Sx = f.seek?.nid === nid ? f.seek : {nid, n:0, found:[]}; return Sx; }
-const seekMax = () => Math.min(12, 3 + hideGifts().length + 2);
-function openSeek() {
-  if (!isNight()) return toast('🌙 捉迷藏晚上 7 點到早上 5 點半才能玩喔');
-  S.modal = () => {
-    const f = S.my, Sx = seekState(f), H = hideGifts(), kids = npcHiders(f), left = seekMax() - Sx.n, foundN = Sx.found.length, total = H.length + kids.length;
-    let body = `<div class="popbox">🔦 <b>夜間捉迷藏</b><br><small>今晚有 <b>${total}</b> 個人躲在你的農場（${H.length} 位好友、${kids.length} 個村裡的小朋友）！點農場上躲的地方（${HIDE_SP.length} 個）來找人，找到可以拿小獎勵。你還可以找 <b>${Math.max(0, left)}</b> 次。已經找到 ${foundN} 個。</small></div>`;
-    body += HIDE_SP.map(([n], i) => { const did = (Sx.tried || []).includes(i); return `<div class="item ${did ? 'dim' : ''}"><div class="pic" style="font-size:24px">${did ? '✔️' : '❓'}</div><div class="info"><div class="t">${n}</div></div><button class="b o" data-act="seekAt" data-i="${i}" ${did || left <= 0 ? 'disabled' : ''}>🔦 找這裡</button></div>`; }).join('');
-    openModal('🔦 夜間捉迷藏', body);
-  };
-  S.modal();
-}
-async function seekAt(i) {
-  if (!isNight()) return toast('天亮了，捉迷藏結束囉'); const nid = nightId(), H = hideGifts().filter(g => g.s === i), kids = npcHiders().filter(k => k.s === i);
-  const r = await txMe(f => { const Sx = f.seek?.nid === nid ? f.seek : (f.seek = {nid, n:0, found:[], tried:[]}); Sx.tried ??= []; Sx.found ??= []; if (Sx.n >= seekMax()) return ab('今晚找的次數用完了'); if (Sx.tried.includes(i)) return ab('這裡找過了');
-    Sx.n++; Sx.tried.push(i); const got = [...H.map(g => ({u:g.from, n:g.fromName, id:g.id})), ...kids.map(k => ({u:'npc:' + k.id, n:VIL[k.id].n, npc:1}))].filter(x => !Sx.found.includes(x.u));
-    let c = 0, e = 0; for (const x of got) { Sx.found.push(x.u); c += x.npc ? 40 : 80; e += x.npc ? 5 : 10; } if (c) { f.coins += c; addTrade(f, '捉迷藏找到人', c); } return {got, c, up:e ? gainExp(f, e) : 0}; });
-  if (r.abort) return toast(r.msg);
-  const [, x, z] = HIDE_SP[i];
-  if (!r.got.length) { fx3(x, 2.2, z, '😶 沒有人…', '#5d4037'); Music.sfx('pop'); rerenderModal(); return; }
-  Music.sfx('ding'); toast(`🎉 在${HIDE_SP[i][0]}找到了 ${r.got.map(g => g.n).join('、')}！+💰${r.c}`); lvToast(r.up);
-  r.got.forEach((g, k) => { seekPop(g, x + k * .9, z); if (!g.npc && g.id) { B.takeGift(g.id).catch(() => {}); S.gifts = S.gifts.filter(y => y.id !== g.id); B.sendGift({from:S.uid, fromName:myName(), to:g.u, kind:'found', item:'letter', n:1, nid, t:now()}).catch(() => {}); } });
-  renderTop(); rerenderModal();
-}
-function seekPop(g, x, z) {   // 被找到的人跳出來
-  const fr = S.friends.find(y => y.uid === g.u)?.farm, m = g.npc ? vilModel(g.u.slice(4)) : charModel(fr?.gender === 'girl' ? 'girl' : 'boy', g.u, fr?.look || null);
-  m.position.set(x, 0, z + .9); W.scene.add(m); const t0 = performance.now(), key = 'sp' + g.u;
-  const step = () => { const k = (performance.now() - t0) / 1000; if (k > 4.5 || S.scene !== 'farm') { W.scene.remove(m); return; } m.position.y = Math.max(0, Math.sin(Math.min(k, .6) / .6 * Math.PI) * 1.2) + (k > .6 ? Math.abs(Math.sin(k * 8)) * .1 : 0); m.rotation.y = k * 2;
-    ov(key, `😆 被${esc(myName())}找到了！<br><b>${esc(g.n)}</b>`, v => v.set(m.position.x, 2.6 + m.position.y, z + .9), 'bub'); requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-function openHide() {
-  const host = S.viewUid, nid = nightId(); if (!isNight()) return toast('🌙 捉迷藏晚上 7 點到早上 5 點半才能玩喔'); if (isOwn()) return openSeek();
-  const done = S.my.hs?.[nid]?.[host];
-  S.modal = () => openModal('🙈 躲起來', done ? `<div class="mgres">你今晚已經躲在 ${esc(dn(S.view))} 的<b>${HIDE_SP[done.s][0]}</b>了！${done.found ? '…可是已經被找到了 😆' : '看他找不找得到你 🤫'}<br><small>天亮前沒被找到的話，你會拿到 💰150 獎勵</small></div>` :
-    `<div class="popbox">🙈 <b>躲在 ${esc(dn(S.view))} 的農場</b><br><small>選一個地方躲起來！主人晚上會拿手電筒來找。天亮前<b>沒被找到</b>你拿 💰150；被找到的話主人拿獎勵，你也有 💰20 參加獎。</small></div>` +
-    HIDE_SP.map(([n], i) => `<div class="item"><div class="pic" style="font-size:24px">🌳</div><div class="info"><div class="t">${n}</div></div><button class="b o" data-act="hideAt" data-i="${i}">躲這裡</button></div>`).join(''));
-  S.modal();
-}
-async function hideAt(i) {
-  const host = S.viewUid, nid = nightId(), nm = dn(S.view); if (!host || isOwn() || !isNight()) return;
-  const t = now(); const r = await txMe(f => { f.hs ??= {}; const N = f.hs[nid] ??= {}; if (N[host]) return ab('你今晚已經躲在這裡了'); N[host] = {s:i, t, n:nm}; for (const k of Object.keys(f.hs).sort().slice(0, -3)) delete f.hs[k]; return {}; });
-  if (r.abort) return toast(r.msg);
-  try { await B.sendGift({from:S.uid, fromName:myName(), to:host, kind:'hide', item:'letter', n:1, s:i, nid, t}); } catch (e) { await txMe(f => { delete f.hs?.[nid]?.[host]; return {}; }).catch(() => {}); return toast('躲起來失敗了：' + e.message); }
-  closeModal(); Music.sfx('pop'); toast(`🤫 你躲在 ${nm} 的${HIDE_SP[i][0]}了！看他找不找得到你`); const [, x, z] = HIDE_SP[i]; fx3(x, 1.8, z, '🤫', '#5d4037');
-}
-async function handleSysGifts() {   // 被找到的通知、派對參加者
-  const L = (S.gifts || []).filter(g => g.kind === 'found' || g.kind === 'partyJoin'); if (!L.length) return; const done = [];
-  for (const g of L) { const x = await B.takeGift(g.id).catch(() => null); if (x) done.push(x); }
+function visTick(t) { if (W.visG && W.visM) { const hp = performance.now() - (W.visHop || 0); W.visM.position.y = hp < 1600 ? Math.abs(Math.sin(hp / 110)) * .45 : Math.abs(Math.sin(t * 2.2)) * .06; W.visG.rotation.y = -.4 + Math.sin(t * .7) * .25; } }
+async function handleSysGifts() {   // 派對參加者；舊的捉迷藏通知直接清掉（捉迷藏已取消）
+  const L = (S.gifts || []).filter(g => g.kind === 'partyJoin' || g.kind === 'hide' || g.kind === 'found'); if (!L.length) return; const done = [];
+  for (const g of L) { const x = await B.takeGift(g.id).catch(() => null); if (x && x.kind === 'partyJoin') done.push(x); }
   const ids = new Set(L.map(g => g.id)); S.gifts = S.gifts.filter(g => !ids.has(g.id)); if (!done.length) return;
-  await txMe(f => { for (const g of done) {
-      if (g.kind === 'found') { const e = f.hs?.[g.nid]?.[g.from]; if (e && !e.found) { e.found = 1; f.coins += 20; addTrade(f, '捉迷藏參加獎', 20); } }
-      if (g.kind === 'partyJoin' && f.party && f.party.t0 === g.pt && !f.party.done) { (f.party.guests ??= {})[g.from] = g.fromName; }
-    } return {}; }).catch(() => {});
-  for (const g of done) { if (g.kind === 'found') toast(`🔦 ${g.fromName} 找到你了！（參加獎 💰20）`); if (g.kind === 'partyJoin') toast(`🎉 ${g.fromName} 來參加你的派對了！`); }
+  await txMe(f => { for (const g of done) if (f.party && f.party.t0 === g.pt && !f.party.done) (f.party.guests ??= {})[g.from] = g.fromName; return {}; }).catch(() => {});
+  for (const g of done) toast(`🎉 ${g.fromName} 來參加你的派對了！`);
   renderScene();
-}
-function hsSettle(f, msgs) {   // 天亮了還沒被找到 → 拿獎勵；過期的躲藏紀錄（主人那邊）清掉
-  if (!S.giftsInit) return false;   // 要先收完「被找到了」的通知，才知道有沒有被找到
-  const cur = nightId(), day = !isNight(), pend = new Set((S.gifts || []).filter(g => g.kind === 'found').map(g => g.from + ':' + g.nid)); let ch = false;
-  for (const [nid, N] of Object.entries(f.hs || {})) { if (nid === cur && !day) continue; for (const [host, e] of Object.entries(N)) if (!e.found && !e.w && !pend.has(host + ':' + nid)) { e.w = 1; f.coins += 150; addTrade(f, '捉迷藏沒被找到', 150); msgs && msgs.push(`🙈 你躲在 ${e.n || '好友'} 農場的${HIDE_SP[e.s]?.[0] || ''}，一整晚都沒被找到！獎勵 💰150`); ch = true; } }
-  return ch;
-}
-function hideCleanup() { if (isNight()) return; for (const g of (S.gifts || []).filter(x => x.kind === 'hide' && x.nid !== nightId())) { B.takeGift(g.id).catch(() => {}); } S.gifts = (S.gifts || []).filter(x => !(x.kind === 'hide' && x.nid !== nightId())); }
-function seekSync(own) {
-  if (!W.hideG) { W.hideG = hideProps(); W.scene.add(W.hideG); }
-  W.hideG.visible = S.scene === 'farm';
-  if (S.scene !== 'farm' || !isNight()) return;
-  if (own) { const Sx = seekState(); HIDE_SP.forEach(([n, x, z], i) => { if (!(Sx.tried || []).includes(i)) ov('hs' + i, '❓', v => v.set(x, 2.4, z), 'tag'); }); }
 }
 // ---------- 🎉 農場派對 ----------
 const PARTY_FEE = 300, PARTY_XZ = [1.8, -10.2];   // 田後面的空地，預設視角看得到
@@ -5022,7 +4943,7 @@ function partyTick(t) {
   if (t - (W.partyFx || 0) > 2.2) { W.partyFx = t; fx3(PARTY_XZ[0] + (Math.random() - .5) * 6, 2.8, PARTY_XZ[1] + (Math.random() - .5) * 3, rnd(['🎵', '🎶', '🎉', '😋', '🥂']), '#e91e63'); }
 }
 // ---------- 每一格畫面都會呼叫 ----------
-function farmFunSync(f, own) { if (!S.my || !f) return; visSync(own); seekSync(own); partySync(f); if (!W.boardG) { const g = grp(rod('#6d4c41', [.1, 2, .1], [-.9, 1, 0]), rod('#6d4c41', [.1, 2, .1], [.9, 1, 0]), blk('#a1887f', [2.2, 1.3, .12], [0, 1.65, 0]), blk('#6d4c41', [2.4, .15, .3], [0, 2.38, 0]), ...[0, 1, 2].map(i => blk(['#fff9c4', '#ffe0b2', '#e1f5fe'][i], [.55, .7, .02], [-.65 + i * .65, 1.65, .07], [0, 0, (i - 1) * .08])));
+function farmFunSync(f, own) { if (!S.my || !f) return; visSync(own); partySync(f); if (!W.boardG) { const g = grp(rod('#6d4c41', [.1, 2, .1], [-.9, 1, 0]), rod('#6d4c41', [.1, 2, .1], [.9, 1, 0]), blk('#a1887f', [2.2, 1.3, .12], [0, 1.65, 0]), blk('#6d4c41', [2.4, .15, .3], [0, 2.38, 0]), ...[0, 1, 2].map(i => blk(['#fff9c4', '#ffe0b2', '#e1f5fe'][i], [.55, .7, .02], [-.65 + i * .65, 1.65, .07], [0, 0, (i - 1) * .08])));
     g.position.set(BOARD_XZ[0], 0, BOARD_XZ[1]); g.traverse(o => o.userData.hit = {type:'vboard'}); W.scene.add(g); W.boardG = g; }
   W.boardG.visible = S.scene === 'farm' && own; if (W.boardG.visible) { const n = vilPending(S.my); if (n) ov('vbTag', `📌 委託 ${n}`, v => v.set(BOARD_XZ[0], 2.9, BOARD_XZ[1]), 'tag'); } }
 function farmFunTick(t, dt) { vvTick(t, dt); visTick(t); partyTick(t); }
@@ -5034,7 +4955,7 @@ Object.assign(PLACES, {hill:{n:'後山', em:'⛰️'}, park:{n:'寵物公園', e
 Object.assign(SCENE_T, {hill:new THREE.Vector3(HILL_X, 0, -1), park:new THREE.Vector3(PARK_X, 0, -.5), village:new THREE.Vector3(VILL_X, 0, -1.5), golf:new THREE.Vector3(GOLF_X, 0, 1.2)});
 const PL_HI = {hill:['來後山探險囉 ⛰️', '空氣好新鮮！', '今天會遇到什麼呢？'], park:['帶寵物出來散步囉 🐾', '大家的狗狗好可愛！', '天氣真好～'], village:['大家的農場都在這裡耶 🏘️', '去隔壁串門子！', '鄰居們好～'], golf:['來打高爾夫囉 ⛳', '一桿進洞！', '今天手感不錯']};
 const plGround = (X, c, w = 150, d = 120) => { const g = new THREE.Mesh(geoOf('plg' + w + 'x' + d, () => new THREE.PlaneGeometry(w, d)), mat(c)); g.rotation.x = -Math.PI / 2; g.position.set(X, -.03, -12); g.receiveShadow = true; return g; };
-const plKeep = g => { (W.plKeep ??= []).push(g); return g; };
+const plKeep = g => { (W.plKeep ??= []).push(g); g.userData.hitRoot = 1; return g; };
 const meP = () => (W.people || []).find(P => P.uid === S.uid);
 const R01 = (k) => seededR(strHash(k));
 const rareSeedPick = (f, R) => { const L = levelOf(f.exp).L, ok = LOC_IDS.filter(id => CROPS[id].lv <= L); const pool = ok.length ? ok : LOC_IDS.slice().sort((a, b) => CROPS[a].lv - CROPS[b].lv).slice(0, 3); return pool[Math.floor(R() * pool.length)]; };
@@ -5542,7 +5463,7 @@ const POST_X = -150, POST_T = new THREE.Vector3(POST_X, 0, -1), POST_STAMP = 20,
 const PAPERS = {plain:{n:'白色信紙', em:'📄', c:'#fffdf5', b:'#d7ccc8', p:0}, flower:{n:'花朵信紙', em:'🌸', c:'#fce4ec', b:'#f48fb1', p:30}, star:{n:'星空信紙', em:'⭐', c:'#e8eaf6', b:'#7986cb', p:30},
   farm:{n:'農場信紙', em:'🌾', c:'#f1f8e9', b:'#9ccc65', p:30}, sea:{n:'海洋信紙', em:'🐳', c:'#e1f5fe', b:'#4fc3f7', p:40}, love:{n:'愛心信紙', em:'💕', c:'#ffebee', b:'#e57373', p:50}, gold:{n:'金箔信紙', em:'✨', c:'#fff8e1', b:'#ffca28', p:120}};
 const isMail = g => g && (g.kind === 'letter' || g.kind === 'card');
-const isRcpt = g => SYS_KINDS.has(g?.kind);   // 系統用的（回條、捉迷藏、派對），不算禮物
+const isRcpt = g => SYS_KINDS.has(g?.kind);   // 系統用的（回條、派對；hide/found 是已取消的捉迷藏舊資料），不算禮物
 const POST_DELAY = 90000 / SPEED;   // 郵差送信要一點時間
 const mailDue = g => (g.due || g.t || 0) <= now();
 const toSign = () => (S.gifts || []).filter(g => isMail(g) && mailDue(g));     // 郵差送到、等簽收的信
@@ -7064,12 +6985,20 @@ function setCam(scene, instant) {
   if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf'; }
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
 }
+// 場景裡其他可以點的東西（信箱、郵差、展覽品、漁船、旅遊攤位、委託板、訪客、派對、後山、鄰居村…）：找出底下有 hit 的最上層群組，快取起來
+function hitRoots() {
+  const ch = W.scene.children;
+  if (W.hrN !== ch.length || now() - (W.hrT || 0) > 2500) { W.hrN = ch.length; W.hrT = now(); const skip = new Set([W.peopleG, W.animalsG, W.petsG]);
+    W.hrC = ch.filter(c => { if (skip.has(c) || c.isInstancedMesh) return false; if (c.userData.hitRoot) return true; let f = false; c.traverse(o => { if (!f && o.userData.hit) f = true; }); return f; }); }
+  return W.hrC;
+}
 function pick(cx, cy) {
   const r = W.renderer.domElement.getBoundingClientRect(); W.ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
   W.ray.setFromCamera(W.ndc, W.camera);
   const roots = [...(W.templeG ? [W.templeG] : []), ...(W.stableG ? [W.stableG] : []), ...(W.aqHit ? [W.aqHit] : []), ...(W.mkHit ? [W.mkHit] : []), ...(W.homeRoom && S.scene === 'home' ? [W.homeRoom] : []), ...(W.houseHit && S.scene === 'farm' ? [W.houseHit] : []), ...(W.greenG ? [W.greenG] : []), ...(W.stallG ? [W.stallG] : []), ...(W.decoGrid ? [W.decoGrid] : []), ...(W.santaGift ? [W.santaGift.g] : []), ...(W.vilG ? [W.vilG] : []), ...(W.decoG ? [W.decoG] : []), ...W.people.map(p => p.m), ...W.plots.map(p => p.g), ...W.animals.map(a => a.g), ...W.poops.filter(p => p.visible), W.trough, ...W.ponds.map(p => p.g), ...W.machs.map(p => p.g), ...W.pets.map(p => p.m)];
+  roots.push(...hitRoots());
   const hits = W.ray.intersectObjects(roots, true);
-  for (const h of hits) { if (h.object.visible === false) continue; let o = h.object; while (o && !o.userData.hit) o = o.parent; if (o) return o.userData.hit.type === 'cell' ? {type:'cell', c:o.userData.cells[h.instanceId]} : o.userData.hit; }
+  for (const h of hits) { let vis = true; for (let p = h.object; p; p = p.parent) if (p.visible === false) { vis = false; break; } if (!vis) continue; let o = h.object; while (o && !o.userData.hit) o = o.parent; if (o) return o.userData.hit.type === 'cell' ? {type:'cell', c:o.userData.cells[h.instanceId]} : o.userData.hit; }
   return null;
 }
 let hoverT = 0;
@@ -7095,7 +7024,7 @@ function hoverAt(cx, cy) {
   else if (h.type === 'gplot') { const [x, z] = ghXZ(h.i); ring.position.set(x, .4, z); ring.scale.setScalar(1.4); }
   else if (h.type === 'gpump') { ring.position.set(PUMP_XZ[0], .4, PUMP_XZ[1]); ring.scale.setScalar(1.8); }
   else if (h.type === 'stall') { ring.position.set(TOWN_T.x - 3.4, .06, -.6); ring.scale.setScalar(1.6); }
-  else if (h.type === 'vboard' || h.type === 'visitor' || h.type === 'hideSpot' || h.type === 'party' || h.type === 'hillEv' || h.type === 'vlot') ring.visible = false;
+  else if (h.type === 'vboard' || h.type === 'visitor' || h.type === 'party' || h.type === 'hillEv' || h.type === 'vlot') ring.visible = false;
   else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbBoatOf') ring.visible = false;
   else if (h.type === 'vil') { const P = W.vils?.find(x => x.id === h.id); if (P) { ring.position.set(P.m.position.x, .06, P.m.position.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'deco') { const d = S.view?.deco?.at?.[h.i]; if (d) { ring.position.set(d.x, .06, d.z); ring.scale.setScalar(.6); } }
@@ -7554,8 +7483,8 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
   else if (S.scene === 'temple') T = [['hand','✋','手'], ['templeInfo','🏯','廟宇', 1], ['qianShow','📜','今日籤詩', 1], ['toTown','🏘️','回小鎮', 1]];
   else if (S.scene === 'town') T = own ? [['hand','✋','手'], ['vilList','📋','村民委託', 1], ['stall','🏪','我的攤位', 1], ['toTemple','🏯','去廟裡', 1], ['bingo','🎱','賓果', 1], ['petShow','🐶','寵物選美', 1]] : [['hand','✋','逛逛'], ['stall','🏪','逛攤位', 1], ['toTemple','🏯','去廟裡', 1]];
   else if (S.decoMode && own) T = [['decoDone','✅','完成', 1], ['decoTool','🪑','換裝飾', 1]];
-  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['vboard','📌','委託板', 1], ...(visNow() ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ...(isNight() ? [['seek','🔦','捉迷藏', 1]] : []), ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
-               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ...(partyOn(S.view) ? [['pjoin','🎉','參加派對', 1]] : []), ...(isNight() ? [['hide','🙈','躲起來', 1]] : []), ['goIn','🏠','進屋', 1]];
+  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['vboard','📌','委託板', 1], ...(visNow() && !isStray(visNow()) ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
+               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ...(partyOn(S.view) ? [['pjoin','🎉','參加派對', 1]] : []), ['goIn','🏠','進屋', 1]];
   if (!T.some(t => t[0] === S.tool && !t[3])) S.tool = 'hand';
   const html = T.map(([id, ic, tl, instant]) => {
     let em = '';
@@ -7567,7 +7496,6 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
     if (id === 'aniAll' && f) { const n = f.ranch.animals.filter(a => aView(a).s > 0).length; if (n) em = `<em class="r">${n}</em>`; }
     if (id === 'poopAll' && f && f.ranch.poop > 0) em = `<em class="r">${f.ranch.poop}</em>`;
     if (id === 'vboard' && f && vilPending(f)) em = `<em class="r">${vilPending(f)}</em>`;
-    if (id === 'seek' && f) { const n = hideGifts().length + npcHiders().length - (seekState().found || []).length; if (n > 0) em = `<em class="r">${n}</em>`; }
     if (id === 'party' && f && partyOf(f) && !partyOn(f)) em = '<em class="r">!</em>';
     if (id === 'visitor' && f && !visNow()?.done) em = '<em class="r">!</em>';
     if (id === 'stock' && S.fry && f) em = `<em>${f.fry[S.fry] || 0}</em>`;
@@ -7666,8 +7594,7 @@ function tipFor(h) {
   if (h.type === 'vboard') return '<b>📌 委託板</b><br>村民今天的委託';
   if (h.type === 'hillEv') { const k = hillEvents()[h.i]; return `<b>${HILL_EV[k].em} ${HILL_EV[k].n}</b>`; }
   if (h.type === 'vlot') { const L = vlList().find(x => x.uid === h.uid); return L ? `<b>🏠 ${esc(L.me ? myName() : dn(L.f))}的農場</b><br>${L.me ? '點一下回家' : '點一下去玩'}` : ''; }
-  if (h.type === 'visitor') { const V = visNow(); return V ? `<b>${VISITORS[V.k].em} ${VISITORS[V.k].n}</b><br>點我看看` : ''; }
-  if (h.type === 'hideSpot') return `<b>${HIDE_SP[h.i][0]}</b>${isNight() ? '<br>🔦 會不會有人躲在這裡？' : ''}`;
+  if (h.type === 'visitor') { const V = visNow(); return V ? `<b>${VISITORS[V.k].em} ${VISITORS[V.k].n}</b><br>${isStray(V) ? (V.done ? '吃飽了' : '點牠餵零食') : '點我看看'}` : ''; }
   if (h.type === 'party') return '<b>🎉 派對</b><br>點我參加／查看';
   if (h.type === 'mailbox') return `<b>📬 信箱</b><br>${isOwn() ? (toSign().length ? '郵差送信來了！點一下簽收' : mailUnread() ? '有新的信！點一下拆信' : '點一下看信') : ''}`;
   if (h.type === 'postBox') return '<b>📮 郵筒</b><br>點一下寫信給好友';
@@ -7727,8 +7654,7 @@ function clickHit(h) {
   if (h.type === 'vboard') return openVBoard();
   if (h.type === 'hillEv') return S.hillGo?.wait && S.hillGo.i === h.i ? openHillEv() : openHillLog();
   if (h.type === 'vlot') return h.uid === S.uid ? goHome() : visit(h.uid);
-  if (h.type === 'visitor') return openVisitor();
-  if (h.type === 'hideSpot') { if (!isNight()) return toast(`${HIDE_SP[h.i][0]}・晚上可以來這裡玩捉迷藏`); return isOwn() ? run(() => seekAt(h.i)) : openHide(); }
+  if (h.type === 'visitor') { const V = visNow(); if (!V) return; if (!isStray(V)) return openVisitor(); if (V.done) { fx3(VIS_XZ[0], 1.6, VIS_XZ[1], '😺 吃飽了，在曬太陽', '#8d6e63'); return; } return run(visFeed); }
   if (h.type === 'party') return isOwn() ? openParty() : partyOn(S.view) ? run(partyJoin) : null;
   if (h.type === 'mailbox') return isOwn() ? (toSign().length ? openSign() : openMailbox()) : toast(`📮 ${dn(S.view)}的信箱`);
   if (h.type === 'postBox') return openPostWrite();
@@ -8280,8 +8206,7 @@ async function refreshFriends() {
   try { const g = await B.listGifts(S.uid), old = new Set(S.gifts.map(x => x.id)), nw = g.filter(x => !old.has(x.id));
     if (S.giftsInit && nw.some(x => !isMail(x) && !isRcpt(x))) toast(`🎁 收到 ${nw.filter(x => !isMail(x) && !isRcpt(x)).length} 份禮物！到「消息」收下`);
     if (g.some(x => x.kind === 'receipt')) setTimeout(() => handleReceipts(S.gifts), 50);
-    if (g.some(x => x.kind === 'found' || x.kind === 'partyJoin')) setTimeout(() => handleSysGifts(), 80);
-    setTimeout(hideCleanup, 120);
+    if (g.some(x => x.kind === 'found' || x.kind === 'partyJoin' || x.kind === 'hide')) setTimeout(() => handleSysGifts(), 80);
     { const bs = boatState(boatOf(S.my)); if (bs === 'back' && S.boatNote !== S.my.boat.go?.t0) { S.boatNote = S.my.boat.go?.t0; toast('🚢 你的漁船滿載回港了！去⚓漁港卸貨'); renderTools(); } }
     S.gifts = g; S.giftsInit = true; } catch { S.gifts = []; }
   renderStrip(); renderTop(); rerenderModal();
@@ -9369,7 +9294,7 @@ const ACT = {
   async hRename(d) { const v = ($('#hnm')?.value || '').trim(); if (!v || [...v].length > 8) return toast('名字要 1～8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { const h = horseOf(f).list.find(x => x.id === +d.id); if (!h) return ab('找不到這匹馬'); h.n = v; return {}; }, () => { toast(`🐎 改名成「${v}」了！`); Music.sfx('pop'); }); },
   async petRename(d) { const v = ($('#pnm_' + d.k)?.value || '').trim(); if ([...v].length > 8) return toast('名字最多 8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { if (!f.pets.includes(d.k)) return ab('沒有這隻寵物'); const x = px(f, d.k); if (v) x.nm = v; else delete x.nm; return {}; }, () => { toast(v ? `🐾 ${PETS[d.k].n}改名叫「${v}」了！` : `🐾 改回「${PETS[d.k].n}」`); Music.voice(PETS[d.k].kind); }); },
   hEnter(d) { return run(() => hEnter(+d.id)); },
-  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, seek: openSeek, seekAt(d) { return run(() => seekAt(+d.i)); }, hide: openHide, hideAt(d) { return run(() => hideAt(+d.i)); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
+  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
   fishGo: fishStart, fishCast, fishHook, fishQuit() { fishStop(); renderTools(); }, fishKeep(d) { return run(() => fishKeep(d.m)); }, aqShow: openAquarium, aqSell(d) { return run(() => aqSell(+d.i)); }, fishDex: openFishDex, fishCup: openFishCup,
   fcEnter(d) { return run(() => fcEnter(+d.i)); },
   petShow() { S.psv = null; openPetShow(); }, petDress(d) { openPetDress(d.k); }, paccBuy(d) { return run(() => paccBuy(d.k, d.id)); }, paccOn(d) { return run(() => paccOn(d.k, d.id)); }, paccOff(d) { return run(() => paccOff(d.k, d.s)); }, petBath(d) { return run(() => petBath(d.k)); },
@@ -9615,10 +9540,10 @@ function travel(text, ms = 1500) {
   $('#tvText').textContent = text; el.classList.remove('out'); el.hidden = false; Music.sfx('pop');
   clearTimeout(_tvT); _tvT = setTimeout(() => { el.classList.add('out'); _tvT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 350); }, ms);
 }
-function goHome() { leavePlace(); S.homeEdit = null; S.myPos = null; S.pray = null; unZoom(); S.unsubView && S.unsubView(); S.unsubView = null; S.viewUid = S.uid; S.view = S.my; S.tool = 'hand'; renderAll(); beat(); watchHere(); }
+function goHome() { leavePlace(); S.homeEdit = null; if (PLACES[S.scene]) { S.scene = 'farm'; setCam('farm'); } S.myPos = null; S.pray = null; unZoom(); S.unsubView && S.unsubView(); S.unsubView = null; S.viewUid = S.uid; S.view = S.my; S.tool = 'hand'; renderAll(); beat(); watchHere(); }
 function visit(uid) {
   if (uid === S.uid) return goHome();
-  leavePlace(); S.homeEdit = null;
+  leavePlace(); S.homeEdit = null; if (PLACES[S.scene]) { S.scene = 'farm'; setCam('farm'); }
   { const fr0 = S.friends.find(x => x.uid === uid); travel(`拜訪 ${fr0 ? dn(fr0.farm) : '好友'} 的農場ING`); }
   S.myPos = null; S.pray = null;
   unZoom(); clearSanta(); S.decoMode = null; S.thief = null; S.unsubView && S.unsubView();
