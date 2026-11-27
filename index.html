@@ -4386,7 +4386,7 @@ function buildMuseum(S3) {
     for (const s of [-1, 1]) g.add(blk('#f5f0e6', [.5, 1.3, 12.6], [X + s * 14.1, Y + .65, -1.6]), blk('#d7ccc8', [.8, .22, 12.9], [X + s * 14.1, Y + 1.35, -1.6]), rod('#fafafa', [.35, MH, .35], [X + s * 14.1, Y + MH / 2, 5.2]));
     for (const x of [-10.4, -5.2, 0, 5.2, 10.4]) g.add(rod('#fafafa', [.32, MH - .4, .32], [X + x, Y + MH / 2, -7.4]));
     if (F) g.add(blk('#ffca28', [28.6, .12, .25], [X, Y + .08, 6.2]));
-    const t = textPlane(`${F + 1}F ${FL.em} ${FL.n}展覽`, '#4e342e', '#ffe082', 9, 1.2, 110); t.position.set(X, Y + MH - 1.05, -7.6); g.add(t);
+    const t = textPlane(`${F + 1}F ${FL.em} ${FL.n}展覽`, '#4e342e', '#ffe082', 9, 1.2, 110); t.position.set(X, Y + MH - 1.05, -6.9); g.add(t);   // 在柱子前面，不會被擋住
     const el = textPlane(`🛗 ${F + 1}F`, '#fff', '#5d4037', 1.6, .55, 70); el.position.set(X - 12.4, Y + 3, -7.6); g.add(el, blk('#90a4ae', [2, 2.6, .2], [X - 12.4, Y + 1.3, -7.6]), blk('#607d8b', [.06, 2.6, .22], [X - 12.4, Y + 1.3, -7.55]));
     for (const s of [-1, 1]) g.add(blk('#6d4c41', [2.6, .12, .6], [X + s * 10.6, Y + .55, 3.9]), blk('#4e342e', [.12, .5, .5], [X + s * 10.6 - 1.1, Y + .27, 3.9]), blk('#4e342e', [.12, .5, .5], [X + s * 10.6 + 1.1, Y + .27, 3.9]));
     mergeLocal(g); const eg = new THREE.Group(); g.add(eg); W.musEx.push(eg);
@@ -5226,15 +5226,25 @@ const golfRegCid = () => { const d = twDay(); return dowOf(d) === 1 ? null : gol
 const golfToday = () => dowOf(twDay()) === 1 ? twDay() : null;
 const golfV = f => f?.golf || {reg:{}, sc:{}, cl:{}, mus:[]};
 const golfWk = () => { const d = twDay(), w = dowOf(d) === 1 ? d : golfNextMon(d); return w; };
-function golfCourse(cid) {   // 每週的球場（三個洞）
-  const R = R01('golf:' + cid), holes = [];
+const GOLF_CS = {park:{n:'小綠地球場', df:0, fw:'#9ccc65', w:18}, garden:{n:'花園球場', df:0, fw:'#aed581', w:17}, lake:{n:'湖畔球場', df:1, fw:'#8bc34a', w:17, wet:1}, forest:{n:'森林球場', df:1, fw:'#7cb342', w:18, wood:1},
+  desert:{n:'魔鬼沙漠球場', df:2, fw:'#d9c58e', w:15, dry:1}, coast:{n:'颶風海岸球場', df:2, fw:'#80cbc4', w:15, wet:1}};
+const GOLF_DF = [['簡單', '⭐', '#43a047'], ['普通', '⭐⭐', '#f9a825'], ['困難', '⭐⭐⭐', '#e53935']];
+const golfCsTxt = ck => GOLF_CS[ck] ? `${GOLF_CS[ck].n}（${GOLF_DF[GOLF_CS[ck].df][0]} ${GOLF_DF[GOLF_CS[ck].df][1]}）` : '本週球場';
+function golfDrawCk(R) { const ks = Object.keys(GOLF_CS), tot = ks.reduce((a, k) => a + GOLF_CS[k].w, 0); let x = R() * tot; for (const k of ks) { x -= GOLF_CS[k].w; if (x < 0) return k; } return ks[0]; }
+const golfC = G => golfCourse(G.cid, G.ck);
+function golfCourse(cid, ck) {   // 三個洞的球場：平常練習是每週球場；比賽那天每個人抽一個球場（有簡單有難）
+  const CS = GOLF_CS[ck], df = CS ? CS.df : 1, R = R01('golf:' + cid + (ck ? ':' + ck : '')), holes = [];
+  if (CS) { const cached = (W.golfCache ??= {})[cid + ck]; if (cached) return cached; }
   for (let h = 0; h < GOLF_HOLES; h++) {
-    const tee = [(R() - .5) * 8, 6.6], cup = [(R() - .5) * 10, -10.6 + R() * 1.6], obs = [], far = (x, z, r) => Math.hypot(x - tee[0], z - tee[1]) > r + 2.2 && Math.hypot(x - cup[0], z - cup[1]) > r + 2;
+    const tee = [(R() - .5) * 8, 6.6], cup = df === 0 ? [(R() - .5) * 7, -6.4 + R() * 1.6] : df === 2 ? [(R() < .5 ? -1 : 1) * (3.5 + R() * 3), -11.6 + R() * 1.2] : [(R() - .5) * 10, -10.6 + R() * 1.6], obs = [], far = (x, z, r) => Math.hypot(x - tee[0], z - tee[1]) > r + 2.2 && Math.hypot(x - cup[0], z - cup[1]) > r + 2;
     const add = (k, r, n) => { for (let i = 0, g = 0; i < n && g < 40; g++) { const x = (R() - .5) * 14, z = -8 + R() * 13; if (!far(x, z, r) || obs.some(o => Math.hypot(o.x - x, o.z - z) < o.r + r + .6)) continue; obs.push({k, x, z, r}); i++; } };
-    add('sand', 1.4 + R() * .8, 1 + Math.floor(R() * 2)); if (h > 0 || R() < .5) add('water', 1.6 + R() * .7, 1); add('tree', .55, 2 + Math.floor(R() * 3)); for (const o of obs) if (o.z > 4.8 && o.k !== 'tree') o.z = 4.8 - o.r;
-    const walls = []; if (R() < .7) { const wz = -3 + R() * 4, wx = (R() - .5) * 6, w = 4 + R() * 3; if (Math.abs(wz - cup[1]) > 2 && Math.abs(wz - tee[1]) > 2) walls.push({x:wx, z:wz, w, d:.5}); }
-    const dist = Math.hypot(cup[0] - tee[0], cup[1] - tee[1]); holes.push({tee, cup, obs, walls, par:2 + (dist > 16 ? 1 : 0) + (walls.length && obs.some(o => o.k === 'water') ? 1 : 0)});
+    if (df === 0) { if (R() < .5) add('sand', 1.3, 1); add('tree', .55, 1 + Math.floor(R() * 2)); }
+    else if (df === 2) { add('sand', 1.6 + R() * .8, CS?.dry ? 3 + Math.floor(R() * 2) : 2); add('water', 1.8 + R() * .8, CS?.wet ? 2 : 1); add('tree', .55, 3 + Math.floor(R() * 3)); }
+    else { add('sand', 1.4 + R() * .8, 1 + Math.floor(R() * 2)); if (CS?.wet || h > 0 || R() < .5) add('water', 1.6 + R() * .7, 1); add('tree', .55, CS?.wood ? 4 + Math.floor(R() * 3) : 2 + Math.floor(R() * 3)); } for (const o of obs) if (o.z > 4.8 && o.k !== 'tree') o.z = 4.8 - o.r;
+    const walls = []; for (let i = 0, n = df === 0 ? 0 : df === 2 ? 1 + (R() < .6 ? 1 : 0) : (R() < .7 ? 1 : 0); i < n; i++) { const wz = (i ? 1.5 : -3) + R() * 3, wx = (R() - .5) * 6, w = 4 + R() * 3; if (Math.abs(wz - cup[1]) > 2 && Math.abs(wz - tee[1]) > 2) walls.push({x:wx, z:wz, w, d:.5}); }
+    const dist = Math.hypot(cup[0] - tee[0], cup[1] - tee[1]); holes.push({tee, cup, obs, walls, par:2 + (dist > 16 ? 1 : 0) + (walls.length && obs.some(o => o.k === 'water') ? 1 : 0) + (df === 2 && walls.length > 1 ? 1 : 0)});
   }
+  if (CS) W.golfCache[cid + ck] = holes;
   return holes;
 }
 function buildGolf(S3) {
@@ -5247,8 +5257,8 @@ function buildGolf(S3) {
   W.golfG = plKeep(new THREE.Group()); S3.add(W.golfG); W.golfBall = ball('#ffffff', U(.2), [0, .2, 0]); W.golfBall.castShadow = true; W.golfAim = new THREE.Group(); W.golfAim.add(blk('#ffeb3b', [.12, .04, 1], [0, .12, -.5])); W.golfAim.add(cone('#ffeb3b', [.25, .4, .25], [0, .12, -1.05], [-Math.PI / 2, 0, 0]));
   W.golfDyn = plKeep(new THREE.Group()); W.golfDyn.add(W.golfBall, W.golfAim); S3.add(W.golfDyn);
 }
-function golfHoleMesh(H) {
-  const g = new THREE.Group(), X = GOLF_X;
+function golfHoleMesh(H, ck) {
+  const g = new THREE.Group(), X = GOLF_X; if (GOLF_CS[ck]) g.add(blk(GOLF_CS[ck].fw, [GOLF_BX * 2 - .3, .05, GOLF_Z1 - GOLF_Z0 - .3], [X, .03, (GOLF_Z0 + GOLF_Z1) / 2]));
   g.add(blk('#9ccc65', [3.6, .06, 3.6], [X + H.cup[0], .04, H.cup[1]]), rod('#212121', [.34, .07, .34], [X + H.cup[0], .07, H.cup[1]]), rod('#eeeeee', [.04, 2.2, .04], [X + H.cup[0], 1.1, H.cup[1]]), blk('#e53935', [.7, .45, .03], [X + H.cup[0] + .36, 1.95, H.cup[1]]));
   g.add(blk('#558b2f', [1.6, .07, 1.1], [X + H.tee[0], .04, H.tee[1]]));
   for (const o of H.obs) { if (o.k === 'sand') g.add(rod('#ffe0b2', [o.r, .06, o.r], [X + o.x, .05, o.z])); if (o.k === 'water') g.add(rod('#29b6f6', [o.r, .07, o.r], [X + o.x, .05, o.z]), rod('#81d4fa', [o.r * .6, .08, o.r * .6], [X + o.x, .06, o.z])); if (o.k === 'tree') g.add(mkTree(X + o.x, o.z, .7, 1)); }
@@ -5257,30 +5267,46 @@ function golfHoleMesh(H) {
 }
 function golfSync() {
   if (!W.golfG) return; const on = S.scene === 'golf'; W.golfG.visible = W.golfDyn.visible = on; const ui = $('#golfUI'); if (ui) ui.hidden = !on || !S.golf;
-  if (!on) return; const cid = S.golf?.cid || golfWk(), C = golfCourse(cid), hi = S.golf?.h || 0, key = cid + ':' + hi;
-  if (W.golfKey !== key) { W.golfKey = key; W.golfG.clear(); W.golfG.add(golfHoleMesh(C[hi])); }
+  if (!on) return; const cid = S.golf?.cid || golfWk(), ck = S.golf?.ck, C = golfCourse(cid, ck), hi = S.golf?.h || 0, key = cid + ':' + ck + ':' + hi;
+  if (W.golfKey !== key) { W.golfKey = key; W.golfG.clear(); W.golfG.add(golfHoleMesh(C[hi], ck)); }
   const G = S.golf, H = C[hi], b = G ? G.b : H.tee; W.golfBall.position.set(GOLF_X + b[0], .2, b[1]); W.golfAim.visible = !!G && G.st === 'aim';
   if (G) { W.golfAim.position.set(GOLF_X + b[0], 0, b[1]); W.golfAim.rotation.y = -G.a - Math.PI / 2; W.golfAim.scale.set(1, 1, 1.2 + (G.pw ?? .5) * 3); }
-  ov('golfCup', `⛳ 第 ${hi + 1} 洞・標準桿 ${H.par}`, v => v.set(GOLF_X + H.cup[0], 2.6, H.cup[1]), 'tag');
+  ov('golfCup', `⛳ ${ck ? GOLF_CS[ck].n + '・' : ''}第 ${hi + 1} 洞・標準桿 ${H.par}`, v => v.set(GOLF_X + H.cup[0], 2.6, H.cup[1]), 'tag');
   golfUI();
 }
 function golfUI() {
   let ui = $('#golfUI'); if (!ui) { ui = document.createElement('div'); ui.id = 'golfUI'; ui.className = 'golfUI'; $('#fishUI').parentElement.appendChild(ui); }
   const G = S.golf; ui.hidden = S.scene !== 'golf' || !G; if (ui.hidden) return;
-  const C = golfCourse(G.cid), H = C[G.h], tot = G.hs.reduce((a, b) => a + b, 0) + G.k;
-  ui.innerHTML = `<div class="gT">${G.off ? '🏆 正式比賽' : '🏌️ 練習'}・第 ${G.h + 1}/${GOLF_HOLES} 洞・標準桿 ${H.par}・這洞第 <b>${G.k + (G.st === 'aim' ? 1 : 0)}</b> 桿・總共 ${tot} 桿</div>` +
+  const C = golfC(G), H = C[G.h], tot = G.hs.reduce((a, b) => a + b, 0) + G.k;
+  ui.innerHTML = `<div class="gT">${G.off ? `🏆 正式比賽・<span style="color:${GOLF_DF[GOLF_CS[G.ck]?.df ?? 1][2]}">${golfCsTxt(G.ck)}</span><br>` : '🏌️ 練習・'}第 ${G.h + 1}/${GOLF_HOLES} 洞・標準桿 ${H.par}・這洞第 <b>${G.k + (G.st === 'aim' ? 1 : 0)}</b> 桿・總共 ${tot} 桿</div>` +
     (G.st === 'aim' ? `<div class="gR"><button class="b" data-act="golfAim" data-d="-1">↺</button><div class="gBar"><i style="width:${Math.round((G.pw ?? .5) * 100)}%"></i></div><button class="b" data-act="golfAim" data-d="1">↻</button></div><div class="gR"><button class="b o gSw" data-act="golfSwing">${G.sw ? '⛳ 停！揮桿！' : '🏌️ 開始蓄力'}</button></div><div class="gH">點草地可以直接瞄準・↺↻ 微調方向${G.sw ? '・力量條在跑，抓好時機按「停」！' : ''}</div>`
       : `<div class="gH">${G.st === 'roll' ? '⛳ 球在滾…' : ''}</div>`);
 }
 function golfStart(official) {
   if (S.scene !== 'golf') { goPlace('golf'); setTimeout(() => golfStart(official), 600); return; }
-  let cid = golfWk(), hs = [], h = 0, k = 0, b = null;
+  let cid = golfWk(), hs = [], h = 0, k = 0, b = null, ck;
   if (official) { cid = golfToday(); const E = golfV(S.my).sc?.[cid]; if (!cid || !golfV(S.my).reg?.[cid]) return toast('今天沒有你的比賽喔'); if (E?.done) return toast('你今天已經打完比賽了');
-    if (E) { hs = E.h || []; h = hs.length; k = E.k || 0; b = E.b || null; } }
-  const C = golfCourse(cid); if (h >= GOLF_HOLES) return toast('你今天已經打完比賽了');
-  S.golf = {cid, off:!!official, h, hs, k, b:b || C[h].tee.slice(), v:[0, 0], st:'aim', a:Math.atan2(C[h].cup[1] - (b || C[h].tee)[1], C[h].cup[0] - (b || C[h].tee)[0]), pw:.5, sw:0};
+    if (!E?.ck) return openGolfDraw(); hs = E.h || []; h = hs.length; k = E.k || 0; b = E.b || null; ck = E.ck; }
+  const C = golfCourse(cid, ck); if (h >= GOLF_HOLES) return toast('你今天已經打完比賽了');
+  S.golf = {cid, ck, off:!!official, h, hs, k, b:b || C[h].tee.slice(), v:[0, 0], st:'aim', a:Math.atan2(C[h].cup[1] - (b || C[h].tee)[1], C[h].cup[0] - (b || C[h].tee)[0]), pw:.5, sw:0};
   S.myPos = {x:GOLF_X + S.golf.b[0] - 1.5, z:S.golf.b[1] + .1, sc:'golf'}; B.setPresence(S.uid, {pos:S.myPos, t:now()});
-  closeModal(); renderScene(); renderTools(); toast(official ? `🏆 正式比賽開始！${h ? `從第 ${h + 1} 洞繼續` : '三個洞，桿數越少越好'}` : '🏌️ 練習開始！點草地瞄準，再按「開始蓄力」');
+  closeModal(); renderScene(); renderTools(); toast(official ? `🏆 ${GOLF_CS[ck].n}，正式比賽開始！${h ? `從第 ${h + 1} 洞繼續` : '三個洞，桿數越少越好'}` : '🏌️ 練習開始！點草地瞄準，再按「開始蓄力」');
+}
+function openGolfDraw() {   // 比賽那天先抽球場：有簡單、普通、困難，看運氣
+  closeModal(); const ks = Object.keys(GOLF_CS);
+  S.modal = () => openModal('🎲 抽球場', `<div class="popbox">🎲 <b>比賽前先抽球場！</b><br><small>每個人抽到的球場都不一樣，有<b style="color:#43a047">簡單</b>、<b style="color:#f9a825">普通</b>、<b style="color:#e53935">困難</b>，看你的運氣！抽到就不能換喔。</small></div>
+    <div class="d" style="font-size:13px;line-height:1.7">${ks.map(k => `${GOLF_DF[GOLF_CS[k].df][1]} ${GOLF_CS[k].n}・${GOLF_DF[GOLF_CS[k].df][0]}`).join('<br>')}</div>
+    <div id="gdBox" class="mgres" style="font-size:20px;min-height:34px">❓</div><button class="b o" style="width:100%;font-size:18px" data-act="golfDraw">🎲 抽！</button>`);
+  S.modal();
+}
+async function golfDraw() {
+  const cid = golfToday(); if (!cid) return; const ck = golfDrawCk(Math.random), ks = Object.keys(GOLF_CS);
+  const r = await txMe(f => { const V = f.golf; if (!V?.reg?.[cid]) return ab('今天沒有你的比賽喔'); V.sc ??= {}; if (V.sc[cid]?.ck) return ab('已經抽過了'); V.sc[cid] = {h:[], k:0, b:null, t:now(), done:0, ck}; return {}; });
+  if (r.abort) { closeModal(); toast(r.msg); return golfV(S.my).sc?.[cid]?.ck ? golfStart(true) : null; }
+  S.modal = null; const box = $('#gdBox'), btn = document.querySelector('[data-act="golfDraw"]'); if (btn) btn.disabled = true; let i = 0;
+  const spin = setInterval(() => { if (box) box.textContent = GOLF_CS[ks[i++ % ks.length]].n; Music.sfx('pop'); }, 110);
+  setTimeout(() => { clearInterval(spin); const df = GOLF_CS[ck].df; if (box) box.innerHTML = `<b style="color:${GOLF_DF[df][2]}">${GOLF_DF[df][1]} ${GOLF_CS[ck].n}</b><br><small>${GOLF_DF[df][0]}${df === 0 ? '，運氣真好！' : df === 2 ? '，加油！' : ''}</small>`; Music.sfx('ding'); if (df === 0) Music.sparkle();
+    if (btn) { btn.disabled = false; btn.textContent = '🏌️ 開始比賽'; btn.dataset.act = 'golfOff'; } }, 1600);
 }
 function golfAimAt(x, z) { const G = S.golf; if (!G || G.st !== 'aim') return; G.a = Math.atan2(z - G.b[1], x - GOLF_X - G.b[0]); golfSync(); }
 function golfAimBy(d) { const G = S.golf; if (!G || G.st !== 'aim') return; G.a += d * .07; golfSync(); }
@@ -5292,7 +5318,7 @@ function golfSwing(p) {
   if (G.off) golfSave();
 }
 function golfSave(done) {   // 正式比賽每一桿都存起來（中途離開也不會重來）
-  const G = S.golf; if (!G?.off) return; const cid = G.cid, rec = {h:G.hs.slice(), k:G.k, b:G.st === 'aim' ? G.b.slice() : null, t:now(), done:done ? 1 : 0};
+  const G = S.golf; if (!G?.off) return; const cid = G.cid, rec = {h:G.hs.slice(), k:G.k, b:G.st === 'aim' ? G.b.slice() : null, t:now(), done:done ? 1 : 0, ck:G.ck};
   if (done) rec.s = G.hs.reduce((a, b) => a + b, 0);
   txMe(f => { f.golf ??= {reg:{}, sc:{}, cl:{}, mus:[]}; f.golf.sc ??= {}; const E = f.golf.sc[cid]; if (E?.done) return ab(''); f.golf.sc[cid] = rec; return {}; }).catch(() => {});
 }
@@ -5300,7 +5326,7 @@ function golfTick(t, dt) {
   const G = S.golf; if (!G || S.scene !== 'golf') return;
   if (G.st === 'aim' && G.sw) { const k = ((performance.now() - G.sw) / 1100) % 2; G.pw = k < 1 ? k : 2 - k; const bar = $('#golfUI .gBar i'); if (bar) bar.style.width = Math.round(G.pw * 100) + '%'; W.golfAim.scale.set(1, 1, 1.2 + G.pw * 3); }
   if (G.st !== 'roll') return;
-  const C = golfCourse(G.cid), H = C[G.h], n = 6, h = dt / n;
+  const C = golfC(G), H = C[G.h], n = 6, h = dt / n;
   for (let s = 0; s < n; s++) {
     let [x, z] = G.b, [vx, vz] = G.v; const sp = Math.hypot(vx, vz);
     const inSand = H.obs.some(o => o.k === 'sand' && Math.hypot(x - o.x, z - o.z) < o.r), mu = inSand ? 14 : Math.hypot(x - H.cup[0], z - H.cup[1]) < 1.8 ? 2.6 : 3.4;
@@ -5316,37 +5342,37 @@ function golfTick(t, dt) {
   W.golfBall.position.set(GOLF_X + G.b[0], .2, G.b[1]);
 }
 function golfStop() {
-  const G = S.golf; G.st = 'aim'; const C = golfCourse(G.cid), H = C[G.h];
+  const G = S.golf; G.st = 'aim'; const C = golfC(G), H = C[G.h];
   if (G.k >= GOLF_MAX) { fx3(GOLF_X + G.b[0], 1.4, G.b[1], `已經 ${GOLF_MAX} 桿了，這洞算 ${GOLF_MAX} 桿`, '#c62828'); return golfNext(GOLF_MAX); }
   G.a = Math.atan2(H.cup[1] - G.b[1], H.cup[0] - G.b[0]); S.myPos = {x:GOLF_X + G.b[0] - 1.5, z:G.b[1] + .1, sc:'golf'}; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); if (G.off) golfSave();
 }
 function golfHoled() {
-  const G = S.golf, H = golfCourse(G.cid)[G.h], d = G.k - H.par, nm = G.k === 1 ? '🎯 一桿進洞！！' : d <= -2 ? '🦅 老鷹！' : d === -1 ? '🐦 小鳥！' : d === 0 ? '👍 平標準桿' : d === 1 ? '柏忌' : `+${d}`;
+  const G = S.golf, H = golfC(G)[G.h], d = G.k - H.par, nm = G.k === 1 ? '🎯 一桿進洞！！' : d <= -2 ? '🦅 老鷹！' : d === -1 ? '🐦 小鳥！' : d === 0 ? '👍 平標準桿' : d === 1 ? '柏忌' : `+${d}`;
   fx3(GOLF_X + H.cup[0], 2.2, H.cup[1], `${nm}（${G.k} 桿）`, '#2e7d32'); Music.sfx('ding'); if (d < 0) Music.sparkle(); golfNext(G.k);
 }
 function golfNext(k) {
   const G = S.golf; G.hs.push(k); G.k = 0; G.st = 'wait'; G.v = [0, 0]; golfUI();
-  if (G.hs.length >= GOLF_HOLES) { const tot = G.hs.reduce((a, b) => a + b, 0), par = golfCourse(G.cid).reduce((a, b) => a + b.par, 0); if (G.off) golfSave(true);
-    setTimeout(() => { S.golf = null; renderScene(); renderTools(); S.modal = () => openModal('⛳ 打完了！', `<div class="mgres" style="font-size:16px">三洞總共 <b>${tot} 桿</b>（標準桿 ${par}）<br>${G.hs.map((x, i) => `第 ${i + 1} 洞：${x} 桿`).join('　')}</div>${G.off ? '<div class="popbox">🏆 正式比賽成績已經送出！明天（週二）公布名次，記得來領獎喔</div>' : `<button class="b o" style="width:100%" data-act="golfPlay">🏌️ 再練習一次</button>`}`); S.modal(); }, 1600); return; }
-  setTimeout(() => { if (S.golf !== G) return; const H = golfCourse(G.cid)[G.h + 1]; G.h++; G.b = H.tee.slice(); G.st = 'aim'; G.a = Math.atan2(H.cup[1] - H.tee[1], H.cup[0] - H.tee[0]); S.myPos = {x:GOLF_X + G.b[0] - 1.5, z:G.b[1] + .1, sc:'golf'}; if (G.off) golfSave(); renderScene(); toast(`⛳ 第 ${G.h + 1} 洞`); }, 1600);
+  if (G.hs.length >= GOLF_HOLES) { const tot = G.hs.reduce((a, b) => a + b, 0), par = golfC(G).reduce((a, b) => a + b.par, 0); if (G.off) golfSave(true);
+    setTimeout(() => { S.golf = null; renderScene(); renderTools(); S.modal = () => openModal('⛳ 打完了！', `<div class="mgres" style="font-size:16px">${G.off ? golfCsTxt(G.ck) + '<br>' : ''}三洞總共 <b>${tot} 桿</b>（標準桿 ${par}）<br>${G.hs.map((x, i) => `第 ${i + 1} 洞：${x} 桿`).join('　')}</div>${G.off ? '<div class="popbox">🏆 正式比賽成績已經送出！明天（週二）公布名次，記得來領獎喔</div>' : `<button class="b o" style="width:100%" data-act="golfPlay">🏌️ 再練習一次</button>`}`); S.modal(); }, 1600); return; }
+  setTimeout(() => { if (S.golf !== G) return; const H = golfC(G)[G.h + 1]; G.h++; G.b = H.tee.slice(); G.st = 'aim'; G.a = Math.atan2(H.cup[1] - H.tee[1], H.cup[0] - H.tee[0]); S.myPos = {x:GOLF_X + G.b[0] - 1.5, z:G.b[1] + .1, sc:'golf'}; if (G.off) golfSave(); renderScene(); toast(`⛳ 第 ${G.h + 1} 洞`); }, 1600);
 }
 function golfScore(E) { if (!E) return null; if (E.done) return E.s ?? E.h.reduce((a, b) => a + b, 0); return (E.h || []).reduce((a, b) => a + b, 0) + (GOLF_HOLES - (E.h || []).length) * GOLF_MAX; }
 function golfField(cid) {
   const ps = [{uid:S.uid, n:myName(), f:S.my, me:1}, ...S.friends.map(x => ({uid:x.uid, n:dn(x.farm), f:x.farm}))].filter(x => golfV(x.f).reg?.[cid]);
-  const out = ps.map(p => { const E = golfV(p.f).sc?.[cid]; return {uid:p.uid, n:p.n, me:p.me, s:E ? golfScore(E) : GOLF_HOLES * GOLF_MAX, t:E?.t || 9e15, done:!!E?.done}; });
-  const R = R01('golfnpc:' + cid), par = golfCourse(cid).reduce((a, b) => a + b.par, 0);
-  for (const n of ['阿德師', '里長伯', '阿海伯', '小豆']) if (out.length < 4) out.push({uid:'npc:' + n, n, s:par - 1 + Math.floor(R() * 5), t:dayN(cid) * 864e5 + R() * 4e7, npc:1, done:1});
+  const out = ps.map(p => { const E = golfV(p.f).sc?.[cid]; return {uid:p.uid, n:p.n, me:p.me, ck:E?.ck, s:E ? golfScore(E) : GOLF_HOLES * GOLF_MAX, t:E?.t || 9e15, done:!!E?.done}; });
+  const R = R01('golfnpc:' + cid);
+  for (const n of ['阿德師', '里長伯', '阿海伯', '小豆']) if (out.length < 4) { const ck = golfDrawCk(R), par = golfCourse(cid, ck).reduce((a, b) => a + b.par, 0); out.push({uid:'npc:' + n, n, ck, s:par - 1 + Math.floor(R() * 5), t:dayN(cid) * 864e5 + R() * 4e7, npc:1, done:1}); }
   return out.sort((a, b) => a.s - b.s || a.t - b.t);
 }
 function golfClaimable(f) { const V = golfV(f), d = twDay(); const cid = Object.keys(V.reg || {}).filter(c => c < d && !V.cl?.[c]).sort()[0]; if (!cid) return null; const fl = golfField(cid), k = fl.findIndex(x => x.me); return k < 0 ? null : {cid, k, rw:GOLF_RW[k] || GOLF_RW_REST, fl}; }
 function openGolfCup() {
   S.modal = () => {
     const f = S.my, V = golfV(f), reg = golfRegCid(), today = golfToday(), cl = golfClaimable(f), myE = today ? V.sc?.[today] : null;
-    let body = `<div class="popbox">🏆 <b>每週高爾夫球賽</b>（每週一比賽）<br><small>週二～週日報名（💰${GOLF_FEE}），<b>週一</b>來球場打三個洞的正式比賽，<b>桿數越少越好</b>（一樣桿數的話，先打完的贏）。週二公布名次！冠軍會被擺到<b>展覽館 5F 高爾夫球王樓</b>。<br>🥇 ${rwText(GOLF_RW[0])}　🥈 ${rwText(GOLF_RW[1])}　🥉 ${rwText(GOLF_RW[2])}　其他：${rwText(GOLF_RW_REST)}<br>球場每週換一次，平常可以免費練習！</small></div>`;
-    if (cl) body += `<div class="sec">🎉 ${hrDate(cl.cid)} 高爾夫球賽結果</div><div class="fcres">${cl.fl.map((x, i) => `<div class="${x.me ? 'me' : ''}">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${esc(x.n)}　<b>${x.s} 桿</b>${x.done ? '' : '（沒打完）'}</div>`).join('')}</div><div class="mgbtn"><button class="b o" data-act="golfClaim">🎁 領獎（第 ${cl.k + 1} 名：${rwText(cl.rw)}）</button></div>`;
+    let body = `<div class="popbox">🏆 <b>每週高爾夫球賽</b>（每週一比賽）<br><small>週二～週日報名（💰${GOLF_FEE}），<b>週一</b>來球場<b>先抽球場</b>（每個人抽到的不一樣，有簡單、普通、困難，看運氣！），再打三個洞的正式比賽，<b>桿數越少越好</b>（一樣桿數的話，先打完的贏）。週二公布名次！冠軍會被擺到<b>展覽館 5F 高爾夫球王樓</b>。<br>🥇 ${rwText(GOLF_RW[0])}　🥈 ${rwText(GOLF_RW[1])}　🥉 ${rwText(GOLF_RW[2])}　其他：${rwText(GOLF_RW_REST)}<br>球場每週換一次，平常可以免費練習！</small></div>`;
+    if (cl) body += `<div class="sec">🎉 ${hrDate(cl.cid)} 高爾夫球賽結果</div><div class="fcres">${cl.fl.map((x, i) => `<div class="${x.me ? 'me' : ''}">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${esc(x.n)}　<b>${x.s} 桿</b>${x.done ? '' : '（沒打完）'}<small style="color:${GOLF_DF[GOLF_CS[x.ck]?.df ?? 1][2]}">　${GOLF_CS[x.ck] ? golfCsTxt(x.ck) : ''}</small></div>`).join('')}</div><div class="mgbtn"><button class="b o" data-act="golfClaim">🎁 領獎（第 ${cl.k + 1} 名：${rwText(cl.rw)}）</button></div>`;
     if (today) { const reged = V.reg?.[today];
-      body += `<div class="sec">⛳ 今天（週一）是比賽日！</div>` + (!reged ? '<div class="mgres">你沒有報名今天的比賽…下週記得早點報名！</div>' : myE?.done ? `<div class="mgres">✅ 你打完了：<b>${golfScore(myE)} 桿</b>，明天公布名次</div>` : `<div class="mgres">${myE ? `打到第 ${(myE.h || []).length + 1} 洞，可以繼續` : '準備好了嗎？三個洞，一次打完！'}</div><button class="b o" style="width:100%;font-size:17px" data-act="golfOff">🏌️ ${myE ? '繼續比賽' : '開始正式比賽'}</button>`);
-      const fl = golfField(today); body += `<div class="sec">👥 今天的參賽者</div><div class="d" style="font-size:13px">${fl.map(x => `${esc(x.n)}${x.me ? '（我）' : ''}：${x.npc ? '？？' : x.done ? '已打完 ⛳' : '比賽中…'}`).join('<br>')}</div>`; }
+      body += `<div class="sec">⛳ 今天（週一）是比賽日！</div>` + (!reged ? '<div class="mgres">你沒有報名今天的比賽…下週記得早點報名！</div>' : myE?.done ? `<div class="mgres">✅ 你打完了：<b>${golfScore(myE)} 桿</b>（${golfCsTxt(myE.ck)}），明天公布名次</div>` : myE?.ck ? `<div class="mgres">你抽到 <b>${golfCsTxt(myE.ck)}</b>，打到第 ${(myE.h || []).length + 1} 洞，可以繼續</div><button class="b o" style="width:100%;font-size:17px" data-act="golfOff">🏌️ 繼續比賽</button>` : `<div class="mgres">準備好了嗎？先抽球場，三個洞一次打完！</div><button class="b o" style="width:100%;font-size:17px" data-act="golfOff">🎲 抽球場、開始比賽</button>`);
+      const fl = golfField(today); body += `<div class="sec">👥 今天的參賽者</div><div class="d" style="font-size:13px">${fl.map(x => `${esc(x.n)}${x.me ? '（我）' : ''}：${x.npc ? '？？' : x.done ? '已打完 ⛳' : '比賽中…'}${GOLF_CS[x.ck] && !x.npc ? `<small style="color:${GOLF_DF[GOLF_CS[x.ck].df][2]}">　${golfCsTxt(x.ck)}</small>` : ''}`).join('<br>')}</div>`; }
     if (reg) { const done = V.reg?.[reg]; body += `<div class="sec">📅 報名：${hrDate(reg)}（週一）的比賽</div>` + (done ? '<div class="mgres">✅ 已經報名了！週一來球場比賽</div>' : `<button class="b o" style="width:100%" data-act="golfReg">✍️ 報名（💰${GOLF_FEE}）</button>`);
       const fr = S.friends.filter(x => golfV(x.farm).reg?.[reg]); body += `<div class="d" style="font-size:13px;margin-top:4px">已報名的好友：${fr.length ? fr.map(x => esc(dn(x.farm))).join('、') : '還沒有'}${fr.length + (done ? 1 : 0) < 4 ? '<br><small style="color:#8d6e63">不到 4 人的話，村民也會來比（也算名次）</small>' : ''}</div>`; }
     const past = Object.keys(V.cl || {}).sort().slice(-3).reverse(); if (past.length) body += `<div class="sec">📜 我的戰績</div><div class="d" style="font-size:13px">${past.map(c => `${hrDate(c)}：第 ${V.cl[c]} 名（${golfScore(V.sc?.[c]) ?? '-'} 桿）`).join('<br>')}</div>`;
@@ -9294,7 +9320,7 @@ const ACT = {
   async hRename(d) { const v = ($('#hnm')?.value || '').trim(); if (!v || [...v].length > 8) return toast('名字要 1～8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { const h = horseOf(f).list.find(x => x.id === +d.id); if (!h) return ab('找不到這匹馬'); h.n = v; return {}; }, () => { toast(`🐎 改名成「${v}」了！`); Music.sfx('pop'); }); },
   async petRename(d) { const v = ($('#pnm_' + d.k)?.value || '').trim(); if ([...v].length > 8) return toast('名字最多 8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { if (!f.pets.includes(d.k)) return ab('沒有這隻寵物'); const x = px(f, d.k); if (v) x.nm = v; else delete x.nm; return {}; }, () => { toast(v ? `🐾 ${PETS[d.k].n}改名叫「${v}」了！` : `🐾 改回「${PETS[d.k].n}」`); Music.voice(PETS[d.k].kind); }); },
   hEnter(d) { return run(() => hEnter(+d.id)); },
-  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
+  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfDraw() { return run(golfDraw); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
   fishGo: fishStart, fishCast, fishHook, fishQuit() { fishStop(); renderTools(); }, fishKeep(d) { return run(() => fishKeep(d.m)); }, aqShow: openAquarium, aqSell(d) { return run(() => aqSell(+d.i)); }, fishDex: openFishDex, fishCup: openFishCup,
   fcEnter(d) { return run(() => fcEnter(+d.i)); },
   petShow() { S.psv = null; openPetShow(); }, petDress(d) { openPetDress(d.k); }, paccBuy(d) { return run(() => paccBuy(d.k, d.id)); }, paccOn(d) { return run(() => paccOn(d.k, d.id)); }, paccOff(d) { return run(() => paccOff(d.k, d.s)); }, petBath(d) { return run(() => petBath(d.k)); },
