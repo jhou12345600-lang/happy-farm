@@ -75,6 +75,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 #musCap{position:absolute;left:8px;right:84px;bottom:10px;z-index:2;pointer-events:none;font-size:12.5px;font-weight:700;color:#fff}#musCap>div{display:inline-block;background:rgba(62,39,35,.72);border-radius:10px;padding:3px 9px;margin-top:3px;max-width:100%}#musCap[hidden]{display:none}
 #stage.racing #ovl,#stage.racing #sceneTabs,#stage.racing #chatBtn,#stage.racing #wx,#stage.racing #visitBar,#stage.racing #hereBox,#stage.racing #hint{visibility:hidden}
 #fishUI{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;width:min(94%,420px);background:rgba(255,250,240,.96);border:3px solid #8d6e63;border-radius:18px;padding:10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25);text-align:center;user-select:none;-webkit-user-select:none;touch-action:none}#fishUI[hidden]{display:none}
+#golfUI{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;width:min(94%,420px);background:rgba(240,255,240,.96);border:3px solid #2e7d32;border-radius:18px;padding:8px 10px;box-shadow:0 6px 16px rgba(0,0,0,.25);text-align:center;user-select:none;-webkit-user-select:none}#golfUI[hidden]{display:none}@media (orientation:landscape) and (min-width:700px){#golfUI{left:auto;right:12px;transform:none;width:300px;bottom:70px}}#golfUI .gT{font-size:13px;font-weight:700;color:#1b5e20;margin-bottom:5px}#golfUI .gR{display:flex;gap:6px;align-items:center;justify-content:center;margin:4px 0}#golfUI .gBar{flex:1;height:16px;border-radius:9px;background:#c8e6c9;overflow:hidden;border:2px solid #2e7d32}#golfUI .gBar i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#fdd835,#e53935)}#golfUI .gSw{flex:1;font-size:17px;padding:8px}#golfUI .gH{font-size:11.5px;color:#558b2f}@media (orientation:portrait){#golfUI .gH{display:none}#golfUI{padding:6px 8px}#golfUI .gSw{padding:6px;font-size:16px}}
 #fishUI .ft{font-weight:800;color:#5d4037;font-size:14.5px;margin-bottom:8px}#fishUI .ft.bite{color:#d32f2f;font-size:17px;animation:cdpop .5s infinite alternate}#fishUI .fm{font-size:13.5px;color:#6d4c41;margin-bottom:8px;font-weight:700}
 #fishUI .fb{display:flex;gap:8px;justify-content:center}#fishUI .b.big{font-size:17px;padding:11px 18px;flex:1}#fishUI .b.pulse{animation:cdpop .45s infinite alternate}#fishUI .hold.on{transform:scale(.96);filter:brightness(.92)}
 #fishUI .fbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px;font-weight:800;color:#5d4037}#fishUI .fbar>div{flex:1;height:14px;background:#efebe9;border-radius:7px;position:relative;overflow:hidden}#fishUI .fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}#fishUI .fbar.ten s{position:absolute;left:85%;top:0;bottom:0;width:2px;background:#d32f2f}
@@ -2103,6 +2104,7 @@ function tickOwn(f, msgs) {
   if (aqSim(f, msgs)) ch = true;
   if (giantSellOld(f, msgs)) ch = true;
   if (helperRefund(f, msgs)) ch = true;
+  if (hsSettle(f, msgs)) ch = true;
   if (restSim(f, msgs)) ch = true;
   return ch;
 }
@@ -2960,7 +2962,7 @@ function thumbURL(kind, id) {
   } catch (e) { console.warn(e); THUMB[key] = ''; }
   return THUMB[key];
 }
-if (QS.has('debug')) window.__hf = {clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {mat:c => mat(c), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -4122,10 +4124,10 @@ function goPlace(pl) {
   if (!isOwn()) { S.unsubView && S.unsubView(); S.unsubView = null; S.viewUid = S.uid; S.view = S.my; }
   unZoom(); clearSanta(); S.place = pl; S.scene = pl; S.tool = 'hand'; S.myPos = null; S.pray = null; S.decoMode = null; S.thief = null; S.fishing = null;
   setCam(pl); renderAll(); beat(); watchHere();
-  setTimeout(() => { if (S.place !== pl) return; const t = now(), m = TRIPS[pl] ? rnd(TRIP_HI[pl]) : pl === 'harbor' ? rnd(['漁港好熱鬧 ⚓', '來看大家的漁船！', '今天要出海嗎？']) : pl === 'dock' ? rnd(['大家好～今天魚況怎麼樣？🎣', '我來釣魚囉！', '嗨～有人釣到大魚了嗎？']) : pl === 'museum' ? rnd(['哇～這些巨大蔬果好壯觀！🏛️', '來參觀展覽囉！', '這顆也太大了吧！']) : rnd(['夜市好熱鬧！🏮', '來玩遊戲囉～', '嗨～大家晚安！']); S.spokeT = t;
+  setTimeout(() => { if (S.place !== pl) return; const t = now(), m = TRIPS[pl] ? rnd(TRIP_HI[pl]) : pl === 'harbor' ? rnd(['漁港好熱鬧 ⚓', '來看大家的漁船！', '今天要出海嗎？']) : pl === 'dock' ? rnd(['大家好～今天魚況怎麼樣？🎣', '我來釣魚囉！', '嗨～有人釣到大魚了嗎？']) : pl === 'museum' ? rnd(['哇～這些巨大蔬果好壯觀！🏛️', '來參觀展覽囉！', '這顆也太大了吧！']) : PL_HI[pl] ? rnd(PL_HI[pl]) : rnd(['夜市好熱鬧！🏮', '來玩遊戲囉～', '嗨～大家晚安！']); S.spokeT = t;
     B.setPresence(S.uid, {n:myName(), lv:levelOf(S.my.exp).L, g:myGender(), lk:S.my.look || null, vh:rideOf(S.my), at:hereAt(), t, off:false, say:{m, t, d:3500}, wave:t, waveTo:'', back:false, arr:true}); Music.babble(myGender(), m); }, 2100);
 }
-function leavePlace() { if (!S.place) return false; S.place = null; fishStop(true); $('#fishUI').hidden = true; if (typeof mkStop === 'function') mkStop(); return true; }
+function leavePlace() { if (!S.place) return false; S.place = null; S.golf = null; S.hillGo = null; S.pstroll = null; S.pfind = null; const gu = $('#golfUI'); if (gu) gu.hidden = true; fishStop(true); $('#fishUI').hidden = true; if (typeof mkStop === 'function') mkStop(); return true; }
 function fishStart() {
   if (S.scene !== 'dock') return;
   if (S.fishing && S.fishing.ph !== 'idle' && S.fishing.ph !== 'walk') return;
@@ -4320,7 +4322,12 @@ function openMap() {
       <div class="item" data-act="goHarbor" style="cursor:pointer"><div class="pic" style="font-size:34px">⚓</div><div class="info"><div class="t">開心漁港（深海漁船）</div><div class="d">買漁船、加油、改裝引擎和貨艙，出海捕深海魚和寶箱！看得到每個好友的漁船</div></div></div>
       <div class="item" data-act="trip" style="cursor:pointer;background:#e1f5fe"><div class="pic" style="font-size:34px">✈️</div><div class="info"><div class="t">環島旅遊</div><div class="d">付旅費去台北101、九份、墾丁、日月潭、阿里山、澎湖、太魯閣、蘭嶼！買當地種子、紀念品，寄明信片給好友</div></div></div>
       <div class="item" data-act="goPost" style="cursor:pointer"><div class="pic" style="font-size:34px">🏤</div><div class="info"><div class="t">開心郵局</div><div class="d">寫信、寄倉庫的東西給好友，郵差會送到好友農場的信箱！</div></div></div>
-      <div class="item" data-act="goMuseum" style="cursor:pointer"><div class="pic" style="font-size:34px">🏛️</div><div class="info"><div class="t">展覽館</div><div class="d">四層樓的冠軍展覽：1F 賽馬、2F 巨大蔬果、3F 寵物選美、4F 釣魚大賽，和好友一起來參觀！</div></div></div>
+      <div class="item" data-act="goMuseum" style="cursor:pointer"><div class="pic" style="font-size:34px">🏛️</div><div class="info"><div class="t">展覽館</div><div class="d">六層樓的冠軍展覽：1F 賽馬、2F 巨大蔬果、3F 寵物選美、4F 釣魚大賽、5F 高爾夫球王、6F 米其林大廚，冠軍太多會輪流展覽！</div></div></div>
+      <div class="item" data-act="goHill" style="cursor:pointer;background:#f1f8e9"><div class="pic" style="font-size:34px">⛰️</div><div class="info"><div class="t">後山探險 ${hillToday()?.st >= 3 ? '✅' : '<span class="rare" style="background:#43a047">今天還沒去</span>'}</div><div class="d">每天可以去一次！沿著步道走 3 站，會遇到迷路的小貓、神秘寶箱、山上的老爺爺…還會撿到稀有種子</div></div></div>
+      <div class="item" data-act="goPark" style="cursor:pointer"><div class="pic" style="font-size:34px">🐾</div><div class="info"><div class="t">寵物公園</div><div class="d">帶寵物出門散步逛小鎮，遇到好友的寵物會一起玩，寵物偶爾會撿到小東西回來</div></div></div>
+      <div class="item" data-act="goVillage" style="cursor:pointer"><div class="pic" style="font-size:34px">🏘️</div><div class="info"><div class="t">好友鄰居村</div><div class="d">所有好友的農場連在一起！看得到隔壁的田、成熟的作物和走來走去的鄰居，點一下就能過去</div></div></div>
+      <div class="item" data-act="goGolf" style="cursor:pointer"><div class="pic" style="font-size:34px">⛳</div><div class="info"><div class="t">高爾夫球場 ${golfClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : golfToday() && golfV(S.my).reg?.[golfToday()] && !golfV(S.my).sc?.[golfToday()]?.done ? '<span class="rare" style="background:#e53935">今天比賽</span>' : ''}</div><div class="d">隨時可以練習！每週一高爾夫球賽，比誰桿數最少（週二～日報名）。冠軍上展覽館 5F</div></div></div>
+      <div class="item" data-act="food" style="cursor:pointer"><div class="pic" style="font-size:34px">🍳</div><div class="info"><div class="t">美食大賽 ${foodClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : ''}</div><div class="d">用自己的產品做一道料理，給 20 位村民評審投票！每週二公布，冠軍上展覽館 6F 米其林大廚樓</div></div></div>
       <div class="item" data-act="mapGo" data-s="town" style="cursor:pointer"><div class="pic" style="font-size:34px">🏘️</div><div class="info"><div class="t">小鎮</div><div class="d">村民委託、市集攤位、賓果。</div></div></div>
       <div class="item" data-act="mapGo" data-s="temple" style="cursor:pointer"><div class="pic" style="font-size:34px">🏯</div><div class="info"><div class="t">廟宇</div><div class="d">參拜抽籤、和好友一起蓋廟。</div></div></div>`);
   };
@@ -4330,7 +4337,7 @@ function openMap() {
 /* ================= 🏛️ 展覽館（大家共用，四層樓的冠軍展覽） ================= */
 // 1F 賽馬冠軍、2F 巨大蔬果冠軍、3F 寵物選美冠軍、4F 釣魚大賽冠軍。看哪一層，上面的樓層就隱藏，從正面看不會被擋住
 const MU_X = 160, MH = 5.4, MU_SX = [-7.8, -2.6, 2.6, 7.8], MU_Z = -3.3, MU_PH = 1.1;
-const MU_FL = [{n:'賽馬冠軍', em:'🐎', c:'#c62828'}, {n:'巨大蔬果冠軍', em:'🎃', c:'#2e7d32'}, {n:'寵物選美冠軍', em:'🐶', c:'#ad1457'}, {n:'釣魚大賽冠軍', em:'🎣', c:'#1565c0'}];
+const MU_FL = [{n:'賽馬冠軍', em:'🐎', c:'#c62828'}, {n:'巨大蔬果冠軍', em:'🎃', c:'#2e7d32'}, {n:'寵物選美冠軍', em:'🐶', c:'#ad1457'}, {n:'釣魚大賽冠軍', em:'🎣', c:'#1565c0'}, {n:'高爾夫球王', em:'⛳', c:'#00897b'}, {n:'米其林大廚', em:'👨‍🍳', c:'#6d4c41'}];
 const MU_NPC = {pumpkin:['阿土伯', 96.5], watermelon:['阿德師', 71.4], wintermelon:['阿海伯', 108.6], luffa:['小豆', 248]};
 const MU_HNPC = [['阿土伯', '阿福', 2], ['里長伯', '黑旋風', 1], ['茉莉', '小白', 3], ['美玉姨', '月光', 0]];
 const MU_PNPC = [['阿土伯', '大黃', 'dog', {top:'straw', neck:'scarf'}], ['美玉姨', '咪咪', 'tabby', {top:'crown', neck:'pearl'}], ['小豆', '豆豆', 'pom', {top:'hat', face:'mustache'}], ['茉莉', '雪球', 'corgi', {top:'bunny', back:'wings'}]];
@@ -4342,14 +4349,26 @@ function musHorses() { const L = []; for (const [f, uid, o] of musFriends()) for
 function musPets() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.pshow?.mus || [])) if (PETS[x.k]) L.push({...x, pn:esc(f.petx?.[x.k]?.nm || x.pn || PETS[x.k].n), uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1)); }
 function musFish() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.dock?.mus || [])) if (DFISH[x.k]) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.cm - a.cm); }
 // 每層樓的四件展品：{who（冠軍名字）, what（產品）, date, npc, mk()（3D 模型）}
+const MU_ROT = 15000;   // 冠軍太多：每 15 秒輪流換一組展覽
+function musPage(L) { if (L.length <= 4) return L; const n = Math.ceil(L.length / 4), k = Math.floor(now() / MU_ROT) % n; return L.slice(k * 4, k * 4 + 4); }
+const MU_GNPC = [['阿德師', 10], ['里長伯', 11], ['阿海伯', 12], ['小豆', 13]];
+const MU_DNPC = [['阿德師', '招牌麵包布丁', ['wheat', 'egg', 'milk'], 1, 3], ['美玉姨', '古早味番茄蛋', ['tomato', 'egg', 'garlic'], 0, 0], ['阿海伯', '鮮魚湯', ['tomato', 'garlic', 'radish'], 1, 2], ['小豆', '草莓蛋糕', ['strawberry', 'egg', 'milk'], 2, 4]];
+function musGolf() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.golf?.mus || [])) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || a.s - b.s); }
+function musFood() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.food?.mus || [])) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.sc - a.sc); }
+const musCount = F => F === 0 ? musHorses().filter(x => x.r === 1).length : F === 1 ? musAll().filter(x => x.r === 1).length : F === 2 ? musPets().length : F === 3 ? musFish().length : F === 4 ? musGolf().length : musFood().length;
+function golfStatue(npc) { const c = npc ? '#9e9e9e' : '#ffca28', g = grp(rod(c, [.5, .12, .5], [0, .06, 0]), rod('#eeeeee', [.03, 1.6, .03], [-.3, .9, 0], [0, 0, .25]), blk(c, [.28, .1, .12], [-.08, .1, 0]), ball('#ffffff', U(.14), [.3, .2, .2]), rod('#eeeeee', [.03, 1.8, .03], [.45, .9, -.3]), blk('#e53935', [.5, .32, .03], [.7, 1.6, -.3])); return g; }
 function musFloor(F) {
-  if (F === 0) { const L = musHorses().filter(x => x.r === 1).slice(0, 4); while (L.length < 4) { const [o, n, col] = MU_HNPC[L.length]; L.push({o, n, col, npc:1}); }
+  if (F === 4) { const L = musPage(musGolf()); while (L.length < 4) { const [o, s] = MU_GNPC[L.length]; L.push({o, s, npc:1}); }
+    return L.map(x => ({who:x.o, what:`⛳ 三洞 ${x.s} 桿`, date:x.npc ? '村民紀錄' : `${hrDate(x.cid)} 高爾夫球王`, npc:x.npc, me:x.uid === S.uid, key:'gf' + x.o + x.s + x.cid, mk:() => golfStatue(x.npc), fit:[2.2, 2]})); }
+  if (F === 5) { const L = musPage(musFood()); while (L.length < 4) { const [o, n, ing, st, pl] = MU_DNPC[L.length]; L.push({o, n, ing, st, pl, npc:1}); }
+    return L.map(x => ({who:x.o, what:`${FOOD_ST[x.st]?.[1] || '🍽️'}「${esc(x.n)}」${x.sc ? ` ${x.sc} 分` : ''}`, date:x.npc ? '村民的拿手菜' : `${hrDate(x.cid)} 美食大賽冠軍`, npc:x.npc, me:x.uid === S.uid, key:'fd' + x.o + x.n + x.cid, mk:() => dishModel(x), fit:[2.2, 1.4], glass:1})); }
+  if (F === 0) { const L = musPage(musHorses().filter(x => x.r === 1)); while (L.length < 4) { const [o, n, col] = MU_HNPC[L.length]; L.push({o, n, col, npc:1}); }
     return L.map(x => ({who:x.o, what:`🐎「${x.n}」`, date:x.npc ? '村民的馬' : `${hrDate(x.rid)} 賽馬冠軍`, npc:x.npc, me:x.uid === S.uid, key:'h' + x.n + x.col + x.rid, mk:() => horseStatue(x.col, 1, x.npc), fit:[2.4, 2.2]})); }
-  if (F === 1) { const all = musAll(); return GIANT_ORDER.map(k => { const x = all.find(y => y.k === k && y.r === 1) || {k, n:MU_NPC[k][0], v:MU_NPC[k][1], npc:1};
+  if (F === 1) { const all = musAll(); return GIANT_ORDER.map(k => { const ch = all.filter(y => y.k === k && y.r === 1), x = ch.length ? ch[Math.floor(now() / MU_ROT) % ch.length] : {k, n:MU_NPC[k][0], v:MU_NPC[k][1], npc:1};
     return {who:x.n, what:`${GIANT[k].em}${gNm(k)} ${x.v}${gU(k)}`, date:x.npc ? '村民紀錄' : `${wkRange(x.w).split('～')[0]} 那週冠軍`, npc:x.npc, me:x.uid === S.uid, key:'g' + k + x.v + x.n, mk:() => giantVeg(k, x.v), fit:[1.9, 1.7], glass:1}; }); }
-  if (F === 2) { const L = musPets().slice(0, 4); while (L.length < 4) { const [o, pn, k, on] = MU_PNPC[L.length]; L.push({o, pn, k:PETS[k] ? k : Object.keys(PETS)[L.length], on, npc:1}); }
+  if (F === 2) { const L = musPage(musPets()); while (L.length < 4) { const [o, pn, k, on] = MU_PNPC[L.length]; L.push({o, pn, k:PETS[k] ? k : Object.keys(PETS)[L.length], on, npc:1}); }
     return L.map(x => ({who:x.o, what:`🐾 ${x.pn} ${Object.values(x.on || {}).map(id => PACC[id]?.em || '').join('')}`, date:x.npc ? '村民的寵物' : `${hrDate(x.cid)} 選美冠軍${x.th ? '・' + x.th : ''}`, npc:x.npc, me:x.uid === S.uid, key:'p' + x.k + JSON.stringify(x.on) + x.pn, mk:() => { const m = petModel(x.k); petAccMesh(m, x.on); return m; }, fit:[2.1, 1.9]})); }
-  const L = musFish().slice(0, 4); while (L.length < 4) { const [o, k, cm] = MU_FNPC[L.length]; L.push({o, k, cm, npc:1}); }
+  const L = musPage(musFish()); while (L.length < 4) { const [o, k, cm] = MU_FNPC[L.length]; L.push({o, k, cm, npc:1}); }
   return L.map(x => ({who:x.o, what:`${DFISH[x.k].em}${DFISH[x.k].n} ${x.cm}cm`, date:x.npc ? '村民紀錄' : `${hrDate(x.cid)} 釣魚冠軍`, npc:x.npc, me:x.uid === S.uid, key:'f' + x.k + x.cm + x.o, mk:() => { const m = seaModel(null, DFISH[x.k].m); m.rotation.z = .25; return m; }, fit:[2.4, 1.5], glass:1}));
 }
 function horseStatue(col, r, npc) {
@@ -4358,7 +4377,7 @@ function horseStatue(col, r, npc) {
 }
 function buildMuseum(S3) {
   const X = MU_X; W.musRoot = new THREE.Group(); S3.add(W.musRoot); W.musFl = []; W.musEx = [];
-  for (let F = 0; F < 4; F++) {
+  for (let F = 0; F < MU_FL.length; F++) {
     const Y = F * MH, g = new THREE.Group(), FL = MU_FL[F]; W.musRoot.add(g); W.musFl.push(g);
     g.add(blk(F ? '#e8e2d6' : '#eceff1', [28.6, .3, 14.6], [X, Y - .1, -1]));
     for (let i = 0; i < 14; i++) for (let j = 0; j < 7; j++) if ((i + j) % 2) g.add(blk(F % 2 ? '#d7ccc8' : '#cfd8dc', [1.95, .06, 1.95], [X - 13 + i * 2, Y + .07, -7 + j * 2]));
@@ -4381,7 +4400,7 @@ function syncMuseum() {
   W.musFl.forEach((g, F) => g.visible = !here || F <= cur);
   if (W.musSign) W.musSign.visible = !here || cur === 0;
   if (!here) return;
-  for (let F = 0; F < 4; F++) {
+  for (let F = 0; F < MU_FL.length; F++) {
     const ex = musFloor(F), key = ex.map(e => e.key).join('|'), eg = W.musEx[F], Y = F * MH;
     if (eg.userData.key !== key) { eg.userData.key = key; eg.clear();
       ex.forEach((e, i) => { const g = new THREE.Group(); g.position.set(MU_X + MU_SX[i], Y, MU_Z);
@@ -4398,11 +4417,11 @@ function syncMuseum() {
 // 參觀的村民：每層樓一群，會走來走去看展品、聊天（聊天內容用字幕顯示在畫面下方，不會擋到展品名字）
 const MU_SAY = [['哇～這個好厲害！', '冠軍果然不一樣', '這是誰的呀？', '好想帶回家喔', '明年我也要參加！', '拍照拍照 📸', '好壯觀啊～', '下次換我拿冠軍'],
   ['這匹馬好帥！', '金色雕像好閃', '跑最快的就是牠喔', '我也想養一匹'], ['這顆也太大了吧！', '要種多久才這麼大？', '絲瓜比我還長', '冬瓜好重的樣子'],
-  ['好可愛的打扮！', '這頂帽子好適合', '我家的狗狗也要這樣穿', '翅膀好夢幻'], ['這條魚好大！', '要怎麼釣到的啊？', '比我還長耶', '好想去碼頭釣魚']];
+  ['好可愛的打扮！', '這頂帽子好適合', '我家的狗狗也要這樣穿', '翅膀好夢幻'], ['這條魚好大！', '要怎麼釣到的啊？', '比我還長耶', '好想去碼頭釣魚'], ['桿數這麼少！', '好想學打高爾夫', '一桿進洞好帥', '球王耶～'], ['看起來好好吃！', '這道菜怎麼做的？', '米其林等級！', '口水要流下來了']];
 function musSpots() { const L = []; for (const x of MU_SX) L.push([x - 1, -1.2], [x + 1, -1.2]); for (let i = 0; i < 6; i++) L.push([-11 + i * 4.4, 2.4 + (i % 2) * 1.8]); return L; }
 function buildMuseumPeople(S3) {
   W.musCrowd = []; const ids = VILS.map(v => v.id), sp = musSpots();
-  for (let F = 0; F < 4; F++) for (let i = 0; i < 9; i++) { const id = ids[(i * 3 + F * 5) % ids.length], m = vilModel(id); m.scale.setScalar(1.05); const [x, z] = sp[(i * 5 + F * 3) % sp.length];
+  for (let F = 0; F < MU_FL.length; F++) for (let i = 0; i < 9; i++) { const id = ids[(i * 3 + F * 5) % ids.length], m = vilModel(id); m.scale.setScalar(1.05); const [x, z] = sp[(i * 5 + F * 3) % sp.length];
     m.position.set(MU_X + x, F * MH, z); W.musFl[F].add(m); W.musCrowd.push({m, F, id, x, z, tx:x, tz:z, ph:i + F, stop:1 + (i % 4)}); }
   W.musTalk = [];
 }
@@ -4422,15 +4441,15 @@ function musTick(t, dt) {
     const sw = Math.sin(t * 7 + C.ph) * .55; if (u.legL) { u.legL.rotation.z = sw; u.legR.rotation.z = -sw; } }
 }
 function musGo(F) {
-  S.musF = Math.max(0, Math.min(3, F)); SCENE_T.museum.y = musY(); W.musTalk = []; const cap = $('#musCap'); if (cap) cap.innerHTML = `<div>🛗 ${S.musF + 1}F ${MU_FL[S.musF].em} ${MU_FL[S.musF].n}展覽</div>`;
+  S.musF = Math.max(0, Math.min(MU_FL.length - 1, F)); SCENE_T.museum.y = musY(); W.musTalk = []; const cap = $('#musCap'); if (cap) cap.innerHTML = `<div>🛗 ${S.musF + 1}F ${MU_FL[S.musF].em} ${MU_FL[S.musF].n}展覽</div>`;
   setCam('museum'); renderScene(); renderTools(); Music.sfx('pop');
 }
 function openMuseum(F0) {
   S.modal = () => {
     const ck = giantOf();
-    let body = `<div class="popbox">🏛️ <b>歡樂展覽館</b>（四層樓，大家共用）<br><small>每一場比賽的<b>冠軍</b>都會被村民搬來這裡展覽，上面寫著冠軍的名字。冠軍換人時會自動更新，好友也可以一起來參觀！<br>本週巨大蔬果大賽比的是 ${GIANT[ck].em} <b>${gNm(ck)}</b>。</small></div>`;
+    let body = `<div class="popbox">🏛️ <b>歡樂展覽館</b>（六層樓，大家共用）<br><small>每一場比賽的<b>冠軍</b>都會被村民搬來這裡展覽，上面寫著冠軍的名字。冠軍換人時會自動更新，冠軍太多的話會<b>輪流展覽</b>（每 15 秒換一組），好友也可以一起來參觀！<br>本週巨大蔬果大賽比的是 ${GIANT[ck].em} <b>${gNm(ck)}</b>。</small></div>`;
     body += `<div class="mgbtn" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${MU_FL.map((x, F) => `<button class="b ${F === (S.musF || 0) ? 'o' : ''}" data-act="musF" data-f="${F}">${F + 1}F ${x.em} ${x.n}</button>`).join('')}</div>`;
-    MU_FL.forEach((x, F) => { body += `<div class="sec">${F + 1}F ${x.em} ${x.n}</div>` + musFloor(F).map(e => `<div class="log"><span style="width:28px">${e.npc ? '🏅' : '🏆'}</span><span style="flex:1"><b>${esc(e.who)}</b>${e.me ? '（我）' : ''} ${e.what}</span><small style="color:#8d6e63">${e.date}</small></div>`).join(''); });
+    MU_FL.forEach((x, F) => { const n = musCount(F); body += `<div class="sec">${F + 1}F ${x.em} ${x.n}${n > 4 ? `<small>（${n} 位冠軍輪流展覽）</small>` : ''}</div>` + musFloor(F).map(e => `<div class="log"><span style="width:28px">${e.npc ? '🏅' : '🏆'}</span><span style="flex:1"><b>${esc(e.who)}</b>${e.me ? '（我）' : ''} ${e.what}</span><small style="color:#8d6e63">${e.date}</small></div>`).join(''); });
     openModal('🏛️ 展覽館', body);
     if (F0 != null) setTimeout(() => { const el = [...document.querySelectorAll('#modal .sec')][F0]; el?.scrollIntoView({block:'start'}); }, 50);
   };
@@ -4740,12 +4759,790 @@ function restTick(t, dt) {
   }
 }
 
+
+/* ================= 🌾 農場上的新玩法：委託板＋村民回訪、限時訪客、夜間捉迷藏、農場派對 ================= */
+const SYS_KINDS = new Set(['receipt', 'hide', 'found', 'partyJoin']);
+const nightId = () => twHour() < 12 ? addDays(twDay(), -1) : twDay();   // 晚上這一場捉迷藏是哪一天的晚上
+// ---------- 📌 委託板（用小鎮村民每天 3 個委託），完成後村民會走來農場道謝送小禮物 ----------
+const BOARD_XZ = [2.8, 8.3];
+function vilThanksGift(f, id) {   // 村民回訪的小禮物（用日期固定，不會因為重算而改變）
+  const R = seededR(strHash(S.uid + ':thx:' + twDay() + id)), L = levelOf(f.exp).L, v = VIL[id], x = R();
+  const seed = (v.likes || []).filter(k => CROPS[k] && CROPS[k].lv <= L && !CROPS[k].vil)[0];
+  if (x < .3 && seed) { const n = 2 + Math.floor(R() * 3); f.seeds[seed] = (f.seeds[seed] || 0) + n; return `${CROPS[seed].n}種子 ×${n}`; }
+  if (x < .5) { f.fert = (f.fert || 0) + 1; return '化肥 ×1'; }
+  if (x < .7) { f.petfood = (f.petfood || 0) + 2; return '寵物零食 ×2'; }
+  const c = 80 + Math.floor(R() * 5) * 40; f.coins += c; addTrade(f, `${v.n}的謝禮`, c); return `💰${c}`;
+}
+function openVBoard() {
+  S.modal = () => {
+    const f = S.my, reqs = vilToday(f, S.uid);
+    let body = `<div class="popbox">📌 <b>農場委託板</b><br><small>村民每天貼 ${VIL_REQ} 張委託。完成後，村民會<b>親自走到你的農場來道謝</b>，還會送你一點小禮物！</small></div>`;
+    body += reqs.map(q => { const v = VIL[q.v], ok = Object.entries(q.need).every(([k, n]) => (f.wh[k] || 0) >= n);
+      return `<div class="item ${q.done ? 'dim' : ''}"><div class="pic">${icon('vil', q.v)}</div><div class="info"><div class="t">${v.n} ${q.done ? '✅ 完成了' : ''}</div><div class="d">「${esc(vilAsk(q))}」<br>${Object.entries(q.need).map(([k, n]) => `${itemInfo(k).n} ${Math.min(f.wh[k] || 0, n)}/${n}`).join('、')}・💰${q.c} + ${q.e} 經驗</div></div>${q.done ? '' : `<button class="b o" data-act="vilDo" data-id="${q.v}" ${ok ? '' : 'disabled'}>交給${v.n}</button>`}</div>`; }).join('');
+    openModal('📌 委託板', body);
+  };
+  S.modal();
+}
+function vilAsk(q) { const k = Object.keys(q.need)[0], v = VIL[q.v], n = q.need[k];
+  return [`可以給我 ${n} 個${itemInfo(k).n}嗎？今天想煮點好吃的`, `我需要 ${n} 個${itemInfo(k).n}，拜託你了！`, `家裡的${itemInfo(k).n}用完了，幫我帶 ${n} 個好嗎？`][strHash(q.v + twDay()) % 3]; }
+function vvSeen(v) { return localStorage.getItem(`hf_vv_${S.uid}_${twDay()}_${v}`) === '1'; }
+function vvTick(t, dt) {   // 完成委託的村民走過來道謝
+  const own = S.my && S.scene === 'farm' && isOwn(); if (!own) { if (W.vv) { W.scene.remove(W.vv.m); W.vv = null; } return; }
+  if (!W.vv) { const vis = (S.my.vil?.d === twDay() ? S.my.vil.vis || [] : []).find(x => !vvSeen(x.v)); if (!vis || t - (W.vvT || 0) < 2) return; W.vvT = t;
+    const m = vilModel(vis.v); m.position.set(-24, 0, 10.4); W.scene.add(m); W.vv = {m, v:vis.v, g:vis.g, ph:0, x:-24, z:10.4, wait:0}; toast(`🙏 ${VIL[vis.v].n}來你的農場道謝了！`); return; }
+  const P = W.vv, u = P.m.userData, path = [[BOARD_XZ[0] - 2, 10.4], [BOARD_XZ[0] - 1.6, BOARD_XZ[1] + 1.1], 'thx', [BOARD_XZ[0] - 2, 10.4], [-26, 10.4]], st = path[P.ph];
+  if (st === undefined) { W.scene.remove(P.m); W.vv = null; return; }
+  if (st === 'thx') { if (!P.wait) { P.wait = 4.5; localStorage.setItem(`hf_vv_${S.uid}_${twDay()}_${P.v}`, '1'); Music.babble(VIL[P.v].g, '謝謝'); fx3(P.x, 2.9, P.z, `🙏 謝謝你！送你 ${P.g}`, '#2e7d32'); }
+    P.wait -= dt; P.m.rotation.y = -Math.PI / 2; P.m.position.y = Math.abs(Math.sin(t * 6)) * .1; if (u.armR) u.armR.rotation.z = -2 + Math.sin(t * 8) * .4;
+    ov('vvSay', `<b>${VIL[P.v].n}</b>：謝謝你幫忙！<br>🎁 ${esc(P.g)}`, v => v.set(P.x, 3, P.z), 'bub'); if (P.wait <= 0) { P.wait = 0; P.ph++; if (u.armR) u.armR.rotation.z = 0; } return; }
+  const [tx, tz] = st, dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz); if (d < .1) { P.ph++; return; }
+  const s = Math.min(d, dt * 2.6); P.x += dx / d * s; P.z += dz / d * s; P.m.position.set(P.x, Math.abs(Math.sin(t * 9)) * .04, P.z); P.m.rotation.y = Math.atan2(-dz, dx);
+  if (u.legL) { const sw = Math.sin(t * 9) * .6; u.legL.rotation.z = sw; u.legR.rotation.z = -sw; }
+}
+// ---------- 🧳 限時隨機訪客：每 4 小時可能來一位，只待 1 小時 ----------
+const VISITORS = {merchant:{n:'旅行商人', em:'🧳'}, tourist:{n:'外國觀光客', em:'📸'}, dog:{n:'流浪狗', em:'🐕'}, cat:{n:'流浪貓', em:'🐈'}};
+const TOURISTS = ['Tom（美國）', 'Yuki（日本）', 'Pierre（法國）', 'Anna（德國）', 'Min-ho（韓國）', 'Carlos（巴西）', 'Olivia（英國）', 'Arjun（印度）'];
+const VIS_XZ = [5.4, 9.7];
+function visNow(f = S.my) {
+  const SL = 4 * 3600e3, t = now() + 8 * 3600e3, slot = Math.floor(t / SL), R = seededR(strHash(S.uid + ':vis:' + slot)), FV = !USE_FB && VISITORS[QS.get('vis')] ? QS.get('vis') : '';   // ?vis= 只給本機測試用
+  if (R() > .7 && !FV) return null;
+  const st = FV ? slot * SL - 8 * 3600e3 : slot * SL - 8 * 3600e3 + Math.floor(R() * 3 * 3600e3), end = FV ? st + SL : st + 3600e3; if (now() < st || now() >= end) return null;
+  const k = FV || ['merchant', 'tourist', 'dog', 'cat'][Math.floor(R() * 4)], L = levelOf(f.exp).L, V = {slot, k, st, end, done:!!f.visd?.[slot]?.done, b:f.visd?.[slot]?.b || {}};
+  if (k === 'merchant') { const loc = LOC_IDS.filter(id => CROPS[id].lv <= L).sort((a, b) => strHash(slot + a) - strHash(slot + b)).slice(0, 2);
+    V.goods = [...loc.map(id => ({id, kind:'seed', n:CROPS[id].n + '種子', p:Math.round(CROPS[id].cost * 2.2), max:5})), {id:'fert', kind:'fert', n:'化肥', p:150, max:3}, {id:'petfood', kind:'petfood', n:'寵物零食', p:18, max:10}]; }
+  if (k === 'tourist') { const pool = Object.keys(CROPS).filter(id => CROPS[id].lv <= Math.max(2, Math.floor(L * .6)) && !CROPS[id].vil && !CROPS[id].gh && CROPS[id].cat !== 'flower' && id !== 'grass');
+    V.who = TOURISTS[Math.floor(R() * TOURISTS.length)]; V.want = pool[Math.floor(R() * pool.length)] || 'radish'; V.n = 2 + Math.floor(R() * 3); }
+  return V;
+}
+function openVisitor() {
+  const V = visNow(); if (!V) return toast('訪客已經離開了…下次早點來看喔');
+  S.modal = () => {
+    const f = S.my, V2 = visNow(); if (!V2) return closeModal(); const left = fmtDur(V2.end - now()), T = VISITORS[V2.k];
+    let body = `<div class="popbox">${T.em} <b>${T.n}${V2.who ? '・' + esc(V2.who) : ''}</b>　<small style="color:#e65100">⏳ 再 ${left} 就要離開了</small></div>`;
+    if (V2.k === 'merchant') body += `<div class="d" style="margin-bottom:6px">「我從很遠的地方來，帶了一些平常買不到的好東西喔！」</div>` + V2.goods.map(g => { const got = V2.b[g.id] || 0;
+      return `<div class="item"><div class="pic">${g.kind === 'seed' ? icon('crop', g.id) : g.kind === 'fert' ? '🧪' : '🦴'}</div><div class="info"><div class="t">${g.n}</div><div class="d">每個 💰${g.p}・還可以買 ${g.max - got} 個${g.kind === 'seed' ? `<br><small>平常要去${TRIPS[CROPS[g.id].loc]?.n || '外地'}才買得到</small>` : ''}</div></div><button class="b o" data-act="visBuy" data-id="${g.id}" ${got >= g.max ? 'disabled' : ''}>買 1 個</button></div>`; }).join('');
+    else if (V2.k === 'tourist') body += V2.done ? '<div class="mgres">✅ 觀光客已經吃到了，開心地四處拍照中 📸</div>' : `<div class="d">「Hello！我想嚐嚐台灣農場的<b>${itemInfo(V2.want).n}</b>，可以給我 ${V2.n} 個嗎？我會付錢的！」</div><div class="mgres">你有 ${f.wh[V2.want] || 0} 個 → 他會付 💰${itemInfo(V2.want).sell * V2.n * 3} + 20 經驗</div><button class="b o" style="width:100%" data-act="visGive" ${(f.wh[V2.want] || 0) >= V2.n ? '' : 'disabled'}>送給他</button>`;
+    else body += V2.done ? `<div class="mgres">✅ ${T.n}吃飽了，在你的農場曬太陽 ☀️</div>` : `<div class="d">一隻肚子餓的${T.n}跑來你的農場，用水汪汪的眼睛看著你…</div><div class="mgres">餵牠 1 個寵物零食（你有 ${f.petfood || 0} 個${f.petfood ? '' : '，沒有的話會花 💰' + PETFOOD_PRICE + ' 買一個'}），說不定會帶東西回報你喔！</div><button class="b o" style="width:100%" data-act="visFeed">🦴 餵牠</button>`;
+    openModal(`${T.em} 限時訪客`, body);
+  };
+  S.modal();
+}
+async function visBuy(id) {
+  const V = visNow(); if (!V || V.k !== 'merchant') return toast('商人已經離開了'); const g = V.goods.find(x => x.id === id); if (!g) return;
+  const r = await txMe(f => { const V2 = visNow(f); if (!V2) return ab('商人已經離開了'); f.visd ??= {}; const D = f.visd[V2.slot] ??= {b:{}}; D.b ??= {}; if ((D.b[id] || 0) >= g.max) return ab('這個賣完了'); if (f.coins < g.p) return ab('金幣不夠');
+    f.coins -= g.p; D.b[id] = (D.b[id] || 0) + 1; if (g.kind === 'seed') f.seeds[id] = (f.seeds[id] || 0) + 1; else if (g.kind === 'fert') f.fert = (f.fert || 0) + 1; else f.petfood = (f.petfood || 0) + 1; addTrade(f, `向旅行商人買${g.n}`, -g.p); visTrim(f); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🧳 買了 ${g.n}！`); renderTop(); rerenderModal();
+}
+function visTrim(f) { const ks = Object.keys(f.visd || {}).sort((a, b) => b - a); for (const k of ks.slice(8)) delete f.visd[k]; }
+async function visGive() {
+  const V = visNow(); if (!V || V.k !== 'tourist') return toast('觀光客已經離開了');
+  const r = await txMe(f => { const V2 = visNow(f); if (!V2 || V2.done) return ab('已經送過了'); if ((f.wh[V2.want] || 0) < V2.n) return ab('東西不夠'); const c = itemInfo(V2.want).sell * V2.n * 3;
+    f.wh[V2.want] -= V2.n; f.coins += c; addTrade(f, `外國觀光客 ${V2.who}`, c); (f.visd ??= {})[V2.slot] = {...(f.visd[V2.slot] || {}), done:1}; visTrim(f); return {c, up:gainExp(f, 20)}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`📸 ${V.who}：「Delicious！謝謝你！」付了 💰${r.c} + 20 經驗`); lvToast(r.up); fx3(VIS_XZ[0], 2.8, VIS_XZ[1], '😋 Thank you!', '#1565c0'); renderTop(); rerenderModal();
+}
+async function visFeed() {
+  const V = visNow(); if (!V || (V.k !== 'dog' && V.k !== 'cat')) return toast('牠已經離開了');
+  const R = seededR(strHash(S.uid + ':feed:' + V.slot)), x = R(), L = levelOf(S.my.exp).L;
+  const seed = Object.keys(CROPS).filter(id => CROPS[id].lv <= L && CROPS[id].lv >= Math.max(1, L - 8) && !CROPS[id].vil && !CROPS[id].gh && id !== 'grass').sort((a, b) => strHash(V.slot + a) - strHash(V.slot + b))[0] || 'radish';
+  const r = await txMe(f => { const V2 = visNow(f); if (!V2 || V2.done) return ab('已經餵過了'); if (f.petfood > 0) f.petfood--; else { if (f.coins < PETFOOD_PRICE) return ab('沒有寵物零食，金幣也不夠'); f.coins -= PETFOOD_PRICE; }
+    let msg; if (x < .35) { const c = 100 + Math.floor(x * 1000); f.coins += c; msg = `叼來一個小錢包，裡面有 💰${c}`; } else if (x < .65) { f.seeds[seed] = (f.seeds[seed] || 0) + 3; msg = `從草叢裡叼來 ${CROPS[seed].n}種子 ×3`; } else if (x < .85) { f.fert = (f.fert || 0) + 1; msg = '刨出一包化肥 ×1'; } else { f.coins += 500; msg = '挖出一個埋起來的小寶箱，裡面有 💰500！'; }
+    (f.visd ??= {})[V2.slot] = {...(f.visd[V2.slot] || {}), done:1}; visTrim(f); return {msg, up:gainExp(f, 10)}; });
+  if (r.abort) return toast(r.msg); Music.sfx('pop'); toast(`${VISITORS[V.k].em} 吃得好開心！牠${r.msg}`); fx3(VIS_XZ[0], 1.6, VIS_XZ[1], '💕', '#e91e63'); renderTop(); rerenderModal();
+}
+function visSync(own) {
+  const V = own && S.scene === 'farm' ? visNow() : null, key = V ? V.slot + V.k : '';
+  if (W.visKey !== key) { W.visKey = key; if (W.visG) { W.scene.remove(W.visG); W.visG = null; }
+    if (V) { const g = new THREE.Group(); let m;
+      if (V.k === 'merchant') { m = charModel('boy', 'merchant', {top:'#6d4c41', bot:'#3e2723', hat:'cowboy', hc:'#8d6e63', st:'tee', ac:'bag'}); g.add(grp(blk('#8d6e63', [1.8, .9, 1.1], [1.6, .75, 0]), ...[-.45, .45].map(z => rod('#3e2723', [.35, .12, .35], [1.6, .3, z], [Math.PI / 2, 0, 0])), rod('#5d4037', [.05, 1.8, .05], [1.6, 1.9, 0]), cone('#e53935', [1.4, .6, 1.4], [1.6, 2.9, 0]), ...[0, 1, 2].map(i => ball(['#ffcc80', '#a5d6a7', '#ce93d8'][i], U(.2), [1.1 + i * .5, 1.35, 0])))); }
+      else if (V.k === 'tourist') m = charModel(strHash(V.who) % 2 ? 'girl' : 'boy', 'tour' + V.slot, {top:'#29b6f6', bot:'#455a64', hat:'straw', hc:'#d8b45a', st:'tee', ac:'bag'});
+      else { const k = Object.keys(PETS).find(id => PETS[id].kind === V.k) || Object.keys(PETS)[0]; m = petModel(k); m.scale.multiplyScalar(.8); }
+      g.add(m); g.position.set(VIS_XZ[0], 0, VIS_XZ[1]); g.rotation.y = -.4; g.traverse(o => o.userData.hit = {type:'visitor'}); W.scene.add(g); W.visG = g; W.visM = m;
+      if (!V.done && S.visToastS !== V.slot) { S.visToastS = V.slot; toast(`${VISITORS[V.k].em} ${VISITORS[V.k].n}來到你的農場了！只待一小時喔`); } }
+  }
+  if (V) ov('visTag', `${VISITORS[V.k].em} <b>${VISITORS[V.k].n}</b>${V.done ? ' ✅' : ''}<br><small>還有 ${fmtDur(V.end - now())}・點我</small>`, v => v.set(VIS_XZ[0], 2.9, VIS_XZ[1]), 'tag');
+}
+function visTick(t) { if (W.visG && W.visM) { W.visM.position.y = Math.abs(Math.sin(t * 2.2)) * .06; W.visG.rotation.y = -.4 + Math.sin(t * .7) * .25; } }
+// ---------- 🔦 夜間捉迷藏 ----------
+const HIDE_SP = [['農舍後面', -13.5, -10.6, ''], ['大樹後面', 12.6, -9.8, 'tree'], ['稻草堆裡', 13.8, 7.8, 'hay'], ['木箱堆後面', -5.4, 8.1, 'crate'], ['花叢裡', 8.4, 8.1, 'bush'], ['牧草捆後面', 18.6, 8.4, 'bale'], ['池塘邊的草叢', -22, 3, 'reed'], ['稻草人旁邊', -10.4, -8, 'scare']];
+const NPC_KIDS = ['dou', 'li', 'tu', 'yu'];
+function hideProps() {   // 可以躲的地方（農場上的小擺設，白天晚上都在）
+  const g = new THREE.Group();
+  HIDE_SP.forEach(([, x, z, p], i) => { const h = new THREE.Group(); h.position.set(x, 0, z);
+    if (p === 'tree') h.add(rod('#6d4c41', [.35, 2.4, .35], [0, 1.2, 0]), ball('#388e3c', [1.6, 1.4, 1.6], [0, 3, 0]), ball('#43a047', [1.1, 1, 1.1], [.6, 3.6, .3]));
+    if (p === 'hay') h.add(cone('#e6c35c', [1.3, 1.6, 1.3], [0, .8, 0]), ball('#d4b04a', [1.2, .5, 1.2], [0, .25, 0]));
+    if (p === 'crate') h.add(blk('#a1887f', [1, .9, .9], [0, .45, 0]), blk('#8d6e63', [.9, .8, .8], [.95, .4, .1]), blk('#a1887f', [.8, .7, .8], [.4, 1.25, 0]));
+    if (p === 'bush') h.add(ball('#43a047', [1.1, .8, .9], [0, .55, 0]), ball('#388e3c', [.8, .7, .7], [.8, .45, .1]), ...[0, 1, 2, 3].map(k => ball(['#f48fb1', '#fff176', '#ce93d8', '#ff8a65'][k], U(.13), [-.3 + k * .35, 1.05, .45])));
+    if (p === 'bale') h.add(rod('#e6c35c', [.7, 1.3, .7], [0, .7, 0], [0, 0, Math.PI / 2]), rod('#d4b04a', [.7, 1.3, .7], [0, .7, 1.4], [0, 0, Math.PI / 2]));
+    if (p === 'reed') h.add(...[0, 1, 2, 3, 4].map(k => rod('#7cb342', [.05, 1.3 + (k % 2) * .4, .05], [-.4 + k * .2, .7, (k % 2) * .2])));
+    h.traverse(o => o.userData.hit = {type:'hideSpot', i}); g.add(h); });
+  return g;
+}
+const hideGifts = () => (S.gifts || []).filter(g => g.kind === 'hide' && g.nid === nightId());
+function npcHiders(f = S.my) { const nid = nightId(), R = seededR(strHash(S.uid + ':kids:' + nid)), used = new Set(); return NPC_KIDS.slice(0, 2).map(id => { let s; do s = Math.floor(R() * HIDE_SP.length); while (used.has(s)); used.add(s); return {id, s}; }); }
+function seekState(f = S.my) { const nid = nightId(), Sx = f.seek?.nid === nid ? f.seek : {nid, n:0, found:[]}; return Sx; }
+const seekMax = () => Math.min(12, 3 + hideGifts().length + 2);
+function openSeek() {
+  if (!isNight()) return toast('🌙 捉迷藏晚上 7 點到早上 5 點半才能玩喔');
+  S.modal = () => {
+    const f = S.my, Sx = seekState(f), H = hideGifts(), kids = npcHiders(f), left = seekMax() - Sx.n, foundN = Sx.found.length, total = H.length + kids.length;
+    let body = `<div class="popbox">🔦 <b>夜間捉迷藏</b><br><small>今晚有 <b>${total}</b> 個人躲在你的農場（${H.length} 位好友、${kids.length} 個村裡的小朋友）！點農場上躲的地方（${HIDE_SP.length} 個）來找人，找到可以拿小獎勵。你還可以找 <b>${Math.max(0, left)}</b> 次。已經找到 ${foundN} 個。</small></div>`;
+    body += HIDE_SP.map(([n], i) => { const did = (Sx.tried || []).includes(i); return `<div class="item ${did ? 'dim' : ''}"><div class="pic" style="font-size:24px">${did ? '✔️' : '❓'}</div><div class="info"><div class="t">${n}</div></div><button class="b o" data-act="seekAt" data-i="${i}" ${did || left <= 0 ? 'disabled' : ''}>🔦 找這裡</button></div>`; }).join('');
+    openModal('🔦 夜間捉迷藏', body);
+  };
+  S.modal();
+}
+async function seekAt(i) {
+  if (!isNight()) return toast('天亮了，捉迷藏結束囉'); const nid = nightId(), H = hideGifts().filter(g => g.s === i), kids = npcHiders().filter(k => k.s === i);
+  const r = await txMe(f => { const Sx = f.seek?.nid === nid ? f.seek : (f.seek = {nid, n:0, found:[], tried:[]}); Sx.tried ??= []; Sx.found ??= []; if (Sx.n >= seekMax()) return ab('今晚找的次數用完了'); if (Sx.tried.includes(i)) return ab('這裡找過了');
+    Sx.n++; Sx.tried.push(i); const got = [...H.map(g => ({u:g.from, n:g.fromName, id:g.id})), ...kids.map(k => ({u:'npc:' + k.id, n:VIL[k.id].n, npc:1}))].filter(x => !Sx.found.includes(x.u));
+    let c = 0, e = 0; for (const x of got) { Sx.found.push(x.u); c += x.npc ? 40 : 80; e += x.npc ? 5 : 10; } if (c) { f.coins += c; addTrade(f, '捉迷藏找到人', c); } return {got, c, up:e ? gainExp(f, e) : 0}; });
+  if (r.abort) return toast(r.msg);
+  const [, x, z] = HIDE_SP[i];
+  if (!r.got.length) { fx3(x, 2.2, z, '😶 沒有人…', '#5d4037'); Music.sfx('pop'); rerenderModal(); return; }
+  Music.sfx('ding'); toast(`🎉 在${HIDE_SP[i][0]}找到了 ${r.got.map(g => g.n).join('、')}！+💰${r.c}`); lvToast(r.up);
+  r.got.forEach((g, k) => { seekPop(g, x + k * .9, z); if (!g.npc && g.id) { B.takeGift(g.id).catch(() => {}); S.gifts = S.gifts.filter(y => y.id !== g.id); B.sendGift({from:S.uid, fromName:myName(), to:g.u, kind:'found', item:'letter', n:1, nid, t:now()}).catch(() => {}); } });
+  renderTop(); rerenderModal();
+}
+function seekPop(g, x, z) {   // 被找到的人跳出來
+  const fr = S.friends.find(y => y.uid === g.u)?.farm, m = g.npc ? vilModel(g.u.slice(4)) : charModel(fr?.gender === 'girl' ? 'girl' : 'boy', g.u, fr?.look || null);
+  m.position.set(x, 0, z + .9); W.scene.add(m); const t0 = performance.now(), key = 'sp' + g.u;
+  const step = () => { const k = (performance.now() - t0) / 1000; if (k > 4.5 || S.scene !== 'farm') { W.scene.remove(m); return; } m.position.y = Math.max(0, Math.sin(Math.min(k, .6) / .6 * Math.PI) * 1.2) + (k > .6 ? Math.abs(Math.sin(k * 8)) * .1 : 0); m.rotation.y = k * 2;
+    ov(key, `😆 被${esc(myName())}找到了！<br><b>${esc(g.n)}</b>`, v => v.set(m.position.x, 2.6 + m.position.y, z + .9), 'bub'); requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function openHide() {
+  const host = S.viewUid, nid = nightId(); if (!isNight()) return toast('🌙 捉迷藏晚上 7 點到早上 5 點半才能玩喔'); if (isOwn()) return openSeek();
+  const done = S.my.hs?.[nid]?.[host];
+  S.modal = () => openModal('🙈 躲起來', done ? `<div class="mgres">你今晚已經躲在 ${esc(dn(S.view))} 的<b>${HIDE_SP[done.s][0]}</b>了！${done.found ? '…可是已經被找到了 😆' : '看他找不找得到你 🤫'}<br><small>天亮前沒被找到的話，你會拿到 💰150 獎勵</small></div>` :
+    `<div class="popbox">🙈 <b>躲在 ${esc(dn(S.view))} 的農場</b><br><small>選一個地方躲起來！主人晚上會拿手電筒來找。天亮前<b>沒被找到</b>你拿 💰150；被找到的話主人拿獎勵，你也有 💰20 參加獎。</small></div>` +
+    HIDE_SP.map(([n], i) => `<div class="item"><div class="pic" style="font-size:24px">🌳</div><div class="info"><div class="t">${n}</div></div><button class="b o" data-act="hideAt" data-i="${i}">躲這裡</button></div>`).join(''));
+  S.modal();
+}
+async function hideAt(i) {
+  const host = S.viewUid, nid = nightId(), nm = dn(S.view); if (!host || isOwn() || !isNight()) return;
+  const t = now(); const r = await txMe(f => { f.hs ??= {}; const N = f.hs[nid] ??= {}; if (N[host]) return ab('你今晚已經躲在這裡了'); N[host] = {s:i, t, n:nm}; for (const k of Object.keys(f.hs).sort().slice(0, -3)) delete f.hs[k]; return {}; });
+  if (r.abort) return toast(r.msg);
+  try { await B.sendGift({from:S.uid, fromName:myName(), to:host, kind:'hide', item:'letter', n:1, s:i, nid, t}); } catch (e) { await txMe(f => { delete f.hs?.[nid]?.[host]; return {}; }).catch(() => {}); return toast('躲起來失敗了：' + e.message); }
+  closeModal(); Music.sfx('pop'); toast(`🤫 你躲在 ${nm} 的${HIDE_SP[i][0]}了！看他找不找得到你`); const [, x, z] = HIDE_SP[i]; fx3(x, 1.8, z, '🤫', '#5d4037');
+}
+async function handleSysGifts() {   // 被找到的通知、派對參加者
+  const L = (S.gifts || []).filter(g => g.kind === 'found' || g.kind === 'partyJoin'); if (!L.length) return; const done = [];
+  for (const g of L) { const x = await B.takeGift(g.id).catch(() => null); if (x) done.push(x); }
+  const ids = new Set(L.map(g => g.id)); S.gifts = S.gifts.filter(g => !ids.has(g.id)); if (!done.length) return;
+  await txMe(f => { for (const g of done) {
+      if (g.kind === 'found') { const e = f.hs?.[g.nid]?.[g.from]; if (e && !e.found) { e.found = 1; f.coins += 20; addTrade(f, '捉迷藏參加獎', 20); } }
+      if (g.kind === 'partyJoin' && f.party && f.party.t0 === g.pt && !f.party.done) { (f.party.guests ??= {})[g.from] = g.fromName; }
+    } return {}; }).catch(() => {});
+  for (const g of done) { if (g.kind === 'found') toast(`🔦 ${g.fromName} 找到你了！（參加獎 💰20）`); if (g.kind === 'partyJoin') toast(`🎉 ${g.fromName} 來參加你的派對了！`); }
+  renderScene();
+}
+function hsSettle(f, msgs) {   // 天亮了還沒被找到 → 拿獎勵；過期的躲藏紀錄（主人那邊）清掉
+  if (!S.giftsInit) return false;   // 要先收完「被找到了」的通知，才知道有沒有被找到
+  const cur = nightId(), day = !isNight(), pend = new Set((S.gifts || []).filter(g => g.kind === 'found').map(g => g.from + ':' + g.nid)); let ch = false;
+  for (const [nid, N] of Object.entries(f.hs || {})) { if (nid === cur && !day) continue; for (const [host, e] of Object.entries(N)) if (!e.found && !e.w && !pend.has(host + ':' + nid)) { e.w = 1; f.coins += 150; addTrade(f, '捉迷藏沒被找到', 150); msgs && msgs.push(`🙈 你躲在 ${e.n || '好友'} 農場的${HIDE_SP[e.s]?.[0] || ''}，一整晚都沒被找到！獎勵 💰150`); ch = true; } }
+  return ch;
+}
+function hideCleanup() { if (isNight()) return; for (const g of (S.gifts || []).filter(x => x.kind === 'hide' && x.nid !== nightId())) { B.takeGift(g.id).catch(() => {}); } S.gifts = (S.gifts || []).filter(x => !(x.kind === 'hide' && x.nid !== nightId())); }
+function seekSync(own) {
+  if (!W.hideG) { W.hideG = hideProps(); W.scene.add(W.hideG); }
+  W.hideG.visible = S.scene === 'farm';
+  if (S.scene !== 'farm' || !isNight()) return;
+  if (own) { const Sx = seekState(); HIDE_SP.forEach(([n, x, z], i) => { if (!(Sx.tried || []).includes(i)) ov('hs' + i, '❓', v => v.set(x, 2.4, z), 'tag'); }); }
+}
+// ---------- 🎉 農場派對 ----------
+const PARTY_FEE = 300, PARTY_XZ = [1.8, -10.2];   // 田後面的空地，預設視角看得到
+const partyOf = f => f?.party && !f.party.done ? f.party : null;
+const partyOn = f => { const P = partyOf(f); return P && now() < P.end ? P : null; };
+function openParty() {
+  S.modal = () => {
+    const f = S.my, P = partyOf(f), L = levelOf(f.exp).L;
+    if (P && now() < P.end) { const g = Object.values(P.guests || {});
+      return openModal('🎉 我的派對', `<div class="popbox">🎉 <b>派對進行中！</b>　還有 ${fmtDur(P.end - now())}<br><small>好友來你的農場按「🎉 參加派對」就能加入。結束後打開派對好禮，看看運氣怎麼樣！</small></div>
+        <div class="sec">🍽️ 派對美食</div><div class="d">${P.dishes.map(r => `${RECIPES[r]?.em || '🍽️'} ${RECIPES[r]?.n || ''}`).join('、')}</div>
+        <div class="sec">👥 來參加的好友（${g.length}）</div><div class="d">${g.length ? g.map(esc).join('、') : '還沒有好友來…快去邀請大家！'}</div><div class="d" style="margin-top:4px">🧑‍🌾 還有 ${6 + P.dishes.length * 2} 位村民來參加</div>`); }
+    if (P) return openModal('🎉 派對結束了', `<div class="popbox">🎊 派對圓滿結束！一共來了 <b>${Object.keys(P.guests || {}).length}</b> 位好友和 ${6 + P.dishes.length * 2} 位村民。</div><button class="b o" style="width:100%;font-size:17px" data-act="partyEnd">🎁 打開派對好禮</button><div class="d" style="margin-top:6px"><small>每位來參加的好友也會收到一份隨機小禮物喔！</small></div>`);
+    const list = restDishes(L), sel = S.pSel ||= [];
+    let body = `<div class="popbox">🎉 <b>在農場辦派對</b>（一天）<br><small>用<b>自己倉庫的產品</b>做 1～4 道料理當派對美食（每道用掉一份食材），布置費 💰${PARTY_FEE}。村民會來參加，好友來你農場也能加入！派對結束後有<b>隨機好禮</b>，看大家的運氣！</small></div><div class="sec">🍳 選派對料理（${sel.length}/4）</div>`;
+    body += list.map(r => { const R = RECIPES[r], ok = Object.entries(R.need).every(([k, n]) => (f.wh[k] || 0) >= n), on = sel.includes(r);
+      return `<div class="item ${ok ? '' : 'dim'}"><div class="pic" style="font-size:28px">${R.em}</div><div class="info"><div class="t">${R.n}</div><div class="d">${Object.entries(R.need).map(([k, n]) => `${itemInfo(k).n}${n}${(f.wh[k] || 0) < n ? `<b style="color:#e53935">（${f.wh[k] || 0}）</b>` : ''}`).join('、')}</div></div><button class="b ${on ? 'o' : ''}" data-act="pSel" data-r="${r}" ${ok || on ? '' : 'disabled'}>${on ? '✅ 已選' : '選這道'}</button></div>`; }).join('');
+    body += `<button class="b o" style="width:100%;font-size:17px;margin-top:8px" data-act="partyGo" ${sel.length ? '' : 'disabled'}>🎉 開派對！（💰${PARTY_FEE}）</button>`;
+    openModal('🎉 辦派對', body);
+  };
+  S.modal();
+}
+function pSel(r) { const s = S.pSel ||= []; const i = s.indexOf(r); if (i >= 0) s.splice(i, 1); else if (s.length < 4) s.push(r); else toast('最多 4 道料理'); rerenderModal(); }
+async function partyGo() {
+  const sel = [...(S.pSel || [])]; if (!sel.length) return toast('先選派對料理');
+  const r = await txMe(f => { if (partyOf(f)) return ab('派對已經在進行了'); if (f.coins < PARTY_FEE) return ab(`布置費要 ${PARTY_FEE} 金幣`);
+    const need = {}; for (const rk of sel) for (const [k, n] of Object.entries(RECIPES[rk].need)) need[k] = (need[k] || 0) + n;
+    for (const [k, n] of Object.entries(need)) if ((f.wh[k] || 0) < n) return ab(`${itemInfo(k).n}不夠`);
+    for (const [k, n] of Object.entries(need)) f.wh[k] -= n; f.coins -= PARTY_FEE; addTrade(f, '派對布置費', -PARTY_FEE);
+    const t0 = now(); f.party = {t0, end:t0 + 864e5 / SPEED, dishes:sel, guests:{}}; addLog(f, '🎉 在農場辦了一場派對！'); return {}; });
+  if (r.abort) return toast(r.msg); S.pSel = []; closeModal(); Music.sfx('ding'); Music.sparkle(); toast('🎉 派對開始了！村民陸續來囉，快邀請好友來你的農場'); renderAll();
+}
+async function partyEnd() {
+  const P = partyOf(S.my); if (!P || now() < P.end) return; const guests = Object.entries(P.guests || {}), R = seededR(strHash(S.uid + ':party:' + P.t0)), L = levelOf(S.my.exp).L;
+  const luck = R(), base = 300 + guests.length * 200 + P.dishes.length * 150, c = Math.round(base * (luck < .1 ? 4 : luck < .35 ? 2 : 1) / 10) * 10;
+  const pool = Object.keys(CROPS).filter(id => CROPS[id].lv <= L && !CROPS[id].vil && !CROPS[id].gh && id !== 'grass').concat(Object.keys(PROD).filter(id => id !== 'manure' && itemLv(id) <= L));
+  const extra = R() < .5 ? {fert:1 + Math.floor(R() * 3)} : {petfood:2 + Math.floor(R() * 4)};
+  const r = await txMe(f => { const Q = partyOf(f); if (!Q || Q.t0 !== P.t0) return ab('已經打開過了'); Q.done = 1; f.coins += c; addTrade(f, '派對好禮', c); if (extra.fert) f.fert = (f.fert || 0) + extra.fert; if (extra.petfood) f.petfood = (f.petfood || 0) + extra.petfood;
+    f.partyLog = {t0:Q.t0, g:Object.keys(Q.guests || {}).length, c}; f.party = null; return {up:gainExp(f, 30 + guests.length * 10)}; });
+  if (r.abort) return toast(r.msg);
+  for (const [uid, nm] of guests) { const it = pool[Math.floor(R() * pool.length)] || 'radish', n = [1, 2, 3, 5][Math.floor(R() * 4)]; B.sendGift({from:S.uid, fromName:`${myName()}的派對`, to:uid, item:it, n, t:now()}).catch(() => {}); }
+  closeModal(); Music.sfx('coin'); Music.sparkle(); toast(`🎊 派對好禮：💰${c}${luck < .1 ? '（超級幸運！×4）' : luck < .35 ? '（幸運！×2）' : ''} + ${extra.fert ? `化肥 ×${extra.fert}` : `寵物零食 ×${extra.petfood}`}${guests.length ? `，也送了 ${guests.length} 位好友小禮物` : ''}`); lvToast(r.up); renderAll();
+}
+async function partyJoin() {
+  const host = S.viewUid, P = partyOn(S.view); if (!P || isOwn()) return toast('現在沒有派對'); const key = host + ':' + P.t0, dish = RECIPES[rnd(P.dishes)];
+  const r = await txMe(f => { f.pj ??= {}; if (f.pj[key]) return ab('你已經參加過這場派對了'); f.pj[key] = 1; for (const k of Object.keys(f.pj).slice(0, -20)) delete f.pj[k]; f.coins += 50; addTrade(f, '參加派對', 50); return {up:gainExp(f, 20)}; });
+  if (r.abort) return toast(r.msg);
+  B.sendGift({from:S.uid, fromName:myName(), to:host, kind:'partyJoin', item:'letter', n:1, pt:P.t0, t:now()}).catch(() => {});
+  Music.sfx('ding'); toast(`🎉 你參加了 ${dn(S.view)} 的派對，吃了${dish?.em || ''}${dish?.n || '好吃的料理'}！+💰50 +20 經驗（結束後主人會送你小禮物）`); lvToast(r.up);
+  fx3(PARTY_XZ[0], 3, PARTY_XZ[1], '🎉 乾杯！', '#e91e63');
+}
+function partySync(f) {
+  const P = S.scene === 'farm' ? partyOn(f) : null, key = P ? (S.viewUid || S.uid) + P.t0 + P.dishes.join() + Object.keys(P.guests || {}).join() : '';
+  if (W.partyKey !== key) { W.partyKey = key; if (W.partyG) { W.scene.remove(W.partyG); W.partyG = null; } W.partyNpc = [];
+    if (P) { const g = new THREE.Group(), [X, Z] = PARTY_XZ; g.position.set(X, 0, Z);
+      g.add(blk('#fafafa', [5.2, .1, 1.4], [0, .95, 0]), blk('#e57373', [5.3, .05, 1.5], [0, .99, 0]), ...[[-2.4, -.6], [2.4, -.6], [-2.4, .6], [2.4, .6]].map(([a, b]) => rod('#8d6e63', [.07, .95, .07], [a, .47, b])));
+      P.dishes.forEach((r, i) => { const d = textPlane(RECIPES[r]?.em || '🍽️', 'transparent', '#000', .9, .9, 90); d.position.set(-1.8 + i * 1.2, 1.45, .1); g.add(d, rod('#fafafa', [.45, .04, .45], [-1.8 + i * 1.2, 1.02, .1])); });
+      const ban = textPlane(`🎉 ${dn(f)}的派對`, '#ffffff', '#e91e63', 5, .8, 100); ban.position.set(0, 3.6, -2.9); g.add(ban, rod('#8d6e63', [.07, 3.6, .07], [-2.6, 1.8, -2.9]), rod('#8d6e63', [.07, 3.6, .07], [2.6, 1.8, -2.9]));
+      for (let i = 0; i < 12; i++) g.add(ball(['#ffeb3b', '#ff80ab', '#80d8ff', '#b9f6ca'][i % 4], U(.1), [-2.6 + i * .47, 3.05 - Math.sin(i / 11 * Math.PI) * .4, -2.9]));
+      W.partyBal = []; for (let i = 0; i < 6; i++) { const b = grp(rod('#bdbdbd', [.01, 1.4, .01], [0, -.7, 0]), ball(['#e53935', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#ff7043'][i], [.32, .4, .32], [0, 0, 0])); b.position.set(-4.4 + (i % 2) * 8.8, 2.6 + (i % 3) * .3, -2.2 + Math.floor(i / 2) * 1.2); g.add(b); W.partyBal.push(b); }
+      const ids = VILS.map(v => v.id).sort((a, b) => strHash(a + P.t0) - strHash(b + P.t0)).slice(0, Math.min(10, 6 + P.dishes.length));
+      ids.forEach((id, i) => { const a = Math.PI * (.08 + .84 * i / Math.max(1, ids.length - 1)), m = vilModel(id); m.position.set(Math.cos(a) * 3.9, 0, -Math.sin(a) * 1.9 - .4); m.rotation.y = Math.atan2(m.position.x, -m.position.z) + Math.PI / 2; g.add(m); W.partyNpc.push({m, ph:i, a}); });
+      Object.keys(P.guests || {}).slice(0, 6).forEach((uid, i) => { const fr = S.friends.find(x => x.uid === uid)?.farm || (uid === S.uid ? S.my : null); const m = charModel(fr?.gender === 'girl' ? 'girl' : 'boy', uid, fr?.look || null); m.position.set(-2.4 + i * 1, 0, 1.3); m.rotation.y = Math.PI / 2; g.add(m); W.partyNpc.push({m, ph:i + 3, a:0, guest:1}); });
+      g.traverse(o => o.userData.hit = {type:'party'}); W.scene.add(g); W.partyG = g; }
+  }
+  if (P) ov('partyTag', `🎉 還有 ${fmtDur(P.end - now())}・${Object.keys(P.guests || {}).length} 位好友`, v => v.set(PARTY_XZ[0], .2, PARTY_XZ[1] + 2.2), 'tag');
+}
+function partyTick(t) {
+  if (!W.partyG) return;
+  for (const N of W.partyNpc || []) { N.m.position.y = Math.abs(Math.sin(t * 5 + N.ph)) * .25; N.m.rotation.y += Math.sin(t * 2 + N.ph) * .02; const u = N.m.userData; if (u.armR) { u.armR.rotation.z = -2.4 + Math.sin(t * 6 + N.ph) * .5; u.armL && (u.armL.rotation.z = 2.4 + Math.sin(t * 6 + N.ph + 1) * .5); } }
+  for (const [i, b] of (W.partyBal || []).entries()) b.position.y = 2.6 + (i % 3) * .3 + Math.sin(t * 1.5 + i) * .15;
+  if (t - (W.partyFx || 0) > 2.2) { W.partyFx = t; fx3(PARTY_XZ[0] + (Math.random() - .5) * 6, 2.8, PARTY_XZ[1] + (Math.random() - .5) * 3, rnd(['🎵', '🎶', '🎉', '😋', '🥂']), '#e91e63'); }
+}
+// ---------- 每一格畫面都會呼叫 ----------
+function farmFunSync(f, own) { if (!S.my || !f) return; visSync(own); seekSync(own); partySync(f); if (!W.boardG) { const g = grp(rod('#6d4c41', [.1, 2, .1], [-.9, 1, 0]), rod('#6d4c41', [.1, 2, .1], [.9, 1, 0]), blk('#a1887f', [2.2, 1.3, .12], [0, 1.65, 0]), blk('#6d4c41', [2.4, .15, .3], [0, 2.38, 0]), ...[0, 1, 2].map(i => blk(['#fff9c4', '#ffe0b2', '#e1f5fe'][i], [.55, .7, .02], [-.65 + i * .65, 1.65, .07], [0, 0, (i - 1) * .08])));
+    g.position.set(BOARD_XZ[0], 0, BOARD_XZ[1]); g.traverse(o => o.userData.hit = {type:'vboard'}); W.scene.add(g); W.boardG = g; }
+  W.boardG.visible = S.scene === 'farm' && own; if (W.boardG.visible) { const n = vilPending(S.my); if (n) ov('vbTag', `📌 委託 ${n}`, v => v.set(BOARD_XZ[0], 2.9, BOARD_XZ[1]), 'tag'); } }
+function farmFunTick(t, dt) { vvTick(t, dt); visTick(t); partyTick(t); }
+
+
+/* ================= 🗺️ 新地方：後山探險、寵物公園、好友鄰居村、高爾夫球場、美食大賽 ================= */
+const HILL_X = -640, PARK_X = -800, VILL_X = -960, GOLF_X = -1120;
+Object.assign(PLACES, {hill:{n:'後山', em:'⛰️'}, park:{n:'寵物公園', em:'🐾'}, village:{n:'好友鄰居村', em:'🏘️'}, golf:{n:'高爾夫球場', em:'⛳'}});
+Object.assign(SCENE_T, {hill:new THREE.Vector3(HILL_X, 0, -1), park:new THREE.Vector3(PARK_X, 0, -.5), village:new THREE.Vector3(VILL_X, 0, -1.5), golf:new THREE.Vector3(GOLF_X, 0, 1.2)});
+const PL_HI = {hill:['來後山探險囉 ⛰️', '空氣好新鮮！', '今天會遇到什麼呢？'], park:['帶寵物出來散步囉 🐾', '大家的狗狗好可愛！', '天氣真好～'], village:['大家的農場都在這裡耶 🏘️', '去隔壁串門子！', '鄰居們好～'], golf:['來打高爾夫囉 ⛳', '一桿進洞！', '今天手感不錯']};
+const plGround = (X, c, w = 150, d = 120) => { const g = new THREE.Mesh(geoOf('plg' + w + 'x' + d, () => new THREE.PlaneGeometry(w, d)), mat(c)); g.rotation.x = -Math.PI / 2; g.position.set(X, -.03, -12); g.receiveShadow = true; return g; };
+const plKeep = g => { (W.plKeep ??= []).push(g); return g; };
+const meP = () => (W.people || []).find(P => P.uid === S.uid);
+const R01 = (k) => seededR(strHash(k));
+const rareSeedPick = (f, R) => { const L = levelOf(f.exp).L, ok = LOC_IDS.filter(id => CROPS[id].lv <= L); const pool = ok.length ? ok : LOC_IDS.slice().sort((a, b) => CROPS[a].lv - CROPS[b].lv).slice(0, 3); return pool[Math.floor(R() * pool.length)]; };
+const anySeedPick = (f, R, cat) => { const L = levelOf(f.exp).L, ok = Object.keys(CROPS).filter(id => CROPS[id].lv <= L && !CROPS[id].vil && !CROPS[id].gh && id !== 'grass' && (!cat || CROPS[id].cat === cat)); return ok[Math.floor(R() * ok.length)] || 'radish'; };
+// 一個獎勵：{c, e, seed:{id:n}, fert, petfood, wh:{id:n}} → 寫進 f 並回傳文字
+function plGive(f, rw, why) {
+  const out = [];
+  if (rw.c) { f.coins += rw.c; addTrade(f, why, rw.c); out.push(`💰${rw.c}`); }
+  for (const [id, n] of Object.entries(rw.seed || {})) { f.seeds[id] = (f.seeds[id] || 0) + n; out.push(`${LOC_IDS.includes(id) ? '✨稀有' : ''}${CROPS[id].n}種子 ×${n}`); }
+  for (const [id, n] of Object.entries(rw.wh || {})) { f.wh[id] = (f.wh[id] || 0) + n; out.push(`${itemInfo(id).n} ×${n}`); }
+  if (rw.fert) { f.fert = (f.fert || 0) + rw.fert; out.push(`🧪化肥 ×${rw.fert}`); }
+  if (rw.petfood) { f.petfood = (f.petfood || 0) + rw.petfood; out.push(`🦴寵物零食 ×${rw.petfood}`); }
+  const up = rw.e ? gainExp(f, rw.e) : 0; if (rw.e) out.push(`⭐${rw.e} 經驗`);
+  return {txt:out.join('、') || '（什麼都沒有）', up};
+}
+
+/* ----- ⛰️ 後山探險：每天一次，走三個地方，每個地方遇到一件小事 ----- */
+const HILL_STOPS = [[-6.5, 5.2], [5.5, -.4], [-2.5, -6.6]];
+const HILL_EV = {
+  kitten:{n:'迷路的小貓', em:'🐱', d:'草叢裡傳來「喵～喵～」的聲音，一隻小花貓好像迷路了，抖個不停。', ch:[
+    ['抱牠下山找主人', (f, R) => ({c:180 + Math.floor(R() * 5) * 20, e:25, why:'小貓的主人謝禮', say:'山腳下的阿嬤找小貓找了一整天，好感動！送你謝禮'})],
+    ['分牠一點零食', (f, R) => (f.petfood > 0 ? {petfoodUse:1, seed:{[rareSeedPick(f, R)]:2}, e:15, why:'小貓', say:'小貓吃飽了，叼來一包奇怪的種子送你！'} : {e:20, why:'小貓', say:'你沒有零食，摸摸牠的頭，小貓開心地呼嚕呼嚕'})]]},
+  chest:{n:'神秘寶箱', em:'🎁', d:'大樹根下露出一個生鏽的老寶箱，上面刻著看不懂的字…', ch:[
+    ['打開看看！', (f, R) => { const x = R(); return x < .5 ? {c:300 + Math.floor(R() * 11) * 50, why:'神秘寶箱', say:'寶箱裡有好多金幣！'} : x < .8 ? {seed:{[rareSeedPick(f, R)]:3}, why:'神秘寶箱', say:'寶箱裡是一包發亮的稀有種子！'} : {e:10, why:'神秘寶箱', say:'打開一看…是一顆石頭 😂'}; }],
+    ['不要亂碰', (f, R) => ({fert:1, e:10, why:'寶箱旁', say:'你決定不打開。旁邊的草叢裡倒是撿到一包化肥'})]]},
+  grandpa:{n:'山上的老爺爺', em:'👴', d:'一位白鬍子老爺爺坐在石頭上泡茶：「年輕人，坐下來喝杯茶吧。」', ch:[
+    ['陪他聊天喝茶', (f, R) => ({seed:{[rareSeedPick(f, R)]:3}, e:20, why:'老爺爺', say:'老爺爺說了好多以前種田的故事，送你他珍藏的稀有種子'})],
+    ['幫他搬柴', (f, R) => ({c:260, e:35, why:'幫老爺爺搬柴', say:'老爺爺笑呵呵地塞了紅包給你'})]]},
+  mushroom:{n:'野生香菇', em:'🍄', d:'潮濕的木頭上長了一排胖胖的香菇。', ch:[
+    ['採回去煮湯', (f, R) => ({c:150, e:15, why:'賣野生香菇', say:'香菇拿去給美玉姨，她用好價錢收購了'})],
+    ['留給小動物', (f, R) => ({e:30, why:'香菇', say:'一隻松鼠跑過來吃香菇，還對你點點頭 🐿️'})]]},
+  spring:{n:'清涼山泉', em:'💧', d:'岩石縫裡流出清涼的山泉水，聽說用來澆田作物會長得特別好。', ch:[
+    ['喝一口', (f, R) => ({e:40, why:'山泉', say:'好清涼！精神都來了'})],
+    ['裝一瓶回去', (f, R) => ({fert:2, why:'山泉', say:'山泉水做成了 2 包天然肥料'})]]},
+  hiker:{n:'迷路的登山客', em:'🧗', d:'一位背著大背包的登山客拿著地圖：「請問往山頂要走哪條路？」', ch:[
+    ['幫他指路', (f, R) => ({c:150, e:20, why:'登山客的謝禮', say:'登山客感謝你，送了一點旅費'})],
+    ['一起合照', (f, R) => ({e:30, why:'合照', say:'喀嚓！拍了一張好看的合照 📸'})]]},
+  flowers:{n:'野花田', em:'🌼', d:'山坡上開滿了五顏六色的野花，蝴蝶飛來飛去。', ch:[
+    ['收集花種子', (f, R) => ({seed:{[anySeedPick(f, R, 'flower')]:4}, why:'野花', say:'收集到一把花種子'})],
+    ['躺下來休息', (f, R) => ({e:35, why:'休息', say:'聞著花香睡了一下，好舒服'})]]},
+  fossil:{n:'奇怪的化石', em:'🦴', d:'山壁上露出一塊像骨頭的石頭…是化石嗎？', ch:[
+    ['挖出來', (f, R) => R() < .35 ? {c:1000, e:30, why:'恐龍化石', say:'是真的恐龍化石！博物館用 💰1000 收購了'} : {c:80, e:10, why:'化石', say:'只是普通的貝殼化石，換了一點零錢'}],
+    ['拍照留念', (f, R) => ({e:25, why:'化石', say:'拍了照片傳給大家看'})]]},
+  cave:{n:'神秘山洞', em:'🕳️', d:'樹叢後面有一個黑漆漆的山洞，裡面好像有東西在發光…', ch:[
+    ['進去看看', (f, R) => { const x = R(); return x < .4 ? {c:600, why:'山洞寶藏', say:'發光的是一堆古老金幣！'} : x < .7 ? {seed:{[rareSeedPick(f, R)]:2}, e:10, why:'山洞', say:'洞裡長著發光的稀有植物，採到種子'} : {e:15, why:'山洞', say:'一群蝙蝠飛出來，嚇死你了！趕快逃出來 🦇'}; }],
+    ['在洞口看看就好', (f, R) => ({fert:1, e:10, why:'山洞口', say:'在洞口撿到一包化肥'})]]},
+  stream:{n:'清澈小溪', em:'🏞️', d:'小溪裡的水好清澈，可以看到小魚游來游去。', ch:[
+    ['抓小魚', (f, R) => ({c:120, e:15, why:'溪魚', say:'抓到幾條溪哥，拿去賣了'})],
+    ['玩水', (f, R) => ({e:35, why:'玩水', say:'踩踩水好涼快！'})]]},
+  monkey:{n:'台灣獼猴', em:'🐒', d:'一隻台灣獼猴蹲在路邊，盯著你的背包看…', ch:[
+    ['給牠一根香蕉', (f, R) => (f.wh?.banana > 0 ? {whUse:{banana:1}, seed:{[rareSeedPick(f, R)]:2}, e:15, why:'獼猴', say:'獼猴吃完香蕉，丟給你一包從山上撿來的稀有種子！'} : {e:10, why:'獼猴', say:'你沒有香蕉，獼猴很失望地走掉了'})],
+    ['慢慢走開', (f, R) => ({e:15, why:'獼猴', say:'你很冷靜，沒有被搶東西 👍'})]]},
+  rainbow:{n:'山谷彩虹', em:'🌈', d:'剛下完一場小雨，山谷出現一道大彩虹！', ch:[
+    ['對彩虹許願', (f, R) => ({c:[66, 168, 288, 520, 888][Math.floor(R() * 5)], why:'彩虹的祝福', say:'願望好像實現了！口袋裡多了一些錢'})],
+    ['拍彩虹照片', (f, R) => ({e:30, why:'彩虹', say:'好美的照片！'})]]},
+  bamboo:{n:'竹林竹筍', em:'🎋', d:'竹林裡冒出好多新鮮的竹筍。', ch:[
+    ['挖竹筍', (f, R) => ({c:200, e:10, why:'賣竹筍', say:'新鮮竹筍賣了好價錢'})],
+    ['坐著聽竹林的聲音', (f, R) => ({e:35, why:'竹林', say:'風吹過竹林沙沙響，心情好平靜'})]]},
+};
+const HILL_K = Object.keys(HILL_EV);
+const hillToday = (f = S.my) => f.hill?.d === twDay() ? f.hill : null;
+function hillEvents() { const R = R01(S.uid + ':hill:' + twDay()), ks = HILL_K.slice(); for (let i = ks.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [ks[i], ks[j]] = [ks[j], ks[i]]; } return ks.slice(0, 3); }
+function hillProp(k) {
+  const m = {kitten:() => { const c = Object.keys(PETS).find(id => PETS[id].kind === 'cat'); const p = c ? petModel(c) : ball('#ffcc80', U(.4), [0, .4, 0]); p.scale.multiplyScalar(.7); return p; },
+    chest:() => grp(blk('#8d6e63', [1, .6, .7], [0, .3, 0]), blk('#6d4c41', [1.05, .3, .75], [0, .72, 0]), blk('#ffca28', [.2, .25, .05], [0, .55, .38]), blk('#424242', [1.06, .06, .76], [0, .45, 0])),
+    grandpa:() => { const g = vilModel('tu'); g.add(blk('#9e9e9e', [1.2, .5, .9], [1.1, .25, 0]), rod('#fafafa', [.12, .12, .12], [1.1, .56, 0])); return g; },
+    mushroom:() => grp(rod('#8d6e63', [.2, 1.4, .2], [0, .2, 0], [0, 0, Math.PI / 2]), ...[0, 1, 2, 3].map(i => grp(rod('#fff3e0', [.06, .3, .06], [0, .15, 0]), ball('#8d4b2b', [.28, .14, .28], [0, .33, 0])).translateX(-.5 + i * .33).translateY(.3))),
+    spring:() => grp(rod('#4fc3f7', [.9, .05, .9], [0, .03, 0]), ...[0, 1, 2, 3, 4].map(i => ball('#9e9e9e', [.35, .3, .35], [Math.cos(i * 1.3) * .9, .15, Math.sin(i * 1.3) * .9])), blk('#81d4fa', [.15, 1, .05], [0, .6, -.8])),
+    hiker:() => { const g = charModel('boy', 'hiker', {top:'#f57c00', bot:'#455a64', hat:'cap', hc:'#2e7d32', st:'tee', ac:'bag'}); g.add(blk('#5d4037', [.5, .7, .3], [-.25, 1.1, 0])); return g; },
+    flowers:() => grp(...Array.from({length:14}, (_, i) => ball(['#f48fb1', '#fff176', '#ce93d8', '#ffffff', '#ff8a65'][i % 5], U(.14), [Math.cos(i * 2.4) * (.3 + i * .06), .25, Math.sin(i * 2.4) * (.3 + i * .06)]))),
+    fossil:() => grp(blk('#a1887f', [1.4, 1, .6], [0, .5, 0]), ...[0, 1, 2].map(i => rod('#fafafa', [.07, .6, .07], [-.3 + i * .3, .6, .32], [0, 0, Math.PI / 2]))),
+    cave:() => grp(ball('#6d6d6d', [1.8, 1.4, 1.2], [0, .3, 0]), ball('#212121', [.8, .8, .3], [0, .45, .85]), ball('#ffd54f', U(.08), [.1, .5, .7])),
+    stream:() => grp(blk('#4fc3f7', [2.6, .04, .9], [0, .03, 0]), ...[0, 1, 2].map(i => ball('#90a4ae', [.3, .2, .3], [-1 + i, .1, (i % 2 ? .6 : -.6)]))),
+    monkey:() => grp(ball('#8d6e63', [.4, .45, .35], [0, .45, 0]), ball('#a1887f', [.3, .28, .28], [0, .9, 0]), ball('#f8bbd0', [.18, .14, .06], [0, .88, .15]), rod('#8d6e63', [.05, .5, .05], [0, .35, -.3], [.8, 0, 0])),
+    rainbow:() => grp(...['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'].map((c, i) => { const t = new THREE.Mesh(new THREE.TorusGeometry(2.4 - i * .14, .07, 6, 24, Math.PI), mat(c)); t.position.y = .1; return t; })),
+    bamboo:() => grp(...[0, 1, 2, 3].map(i => cone('#c5a46d', [.18, .45, .18], [-.6 + i * .4, .22, (i % 2) * .2])), ...[0, 1, 2].map(i => rod('#7cb342', [.08, 3, .08], [-.8 + i * .8, 1.5, -.6])))};
+  return (m[k] || m.chest)();
+}
+function buildHill(S3) {
+  const X = HILL_X; S3.add(plGround(X, '#8bc06a'));
+  // 遠山、瀑布、步道
+  for (const [x, z, r, h, c] of [[-26, -38, 22, 26, '#558b2f'], [4, -46, 26, 34, '#4e7d32'], [32, -36, 20, 22, '#689f38'], [-48, -30, 18, 18, '#7cb342'], [52, -30, 16, 16, '#7cb342']]) S3.add(cone(c, [r, h, r], [X + x, h / 2 - .5, z]), cone('#fafafa', [r * .22, h * .2, r * .22], [X + x, h * .92, z]));
+  S3.add(blk('#90a4ae', [6, 14, 3], [X + 14, 6, -20]), blk('#81d4fa', [2, 13, .2], [X + 14, 6.5, -18.4]), rod('#4fc3f7', [3, .1, 2], [X + 14, .06, -16.5]));
+  const path = [[0, 11], [-3, 8], [-6.5, 5.2], [-2, 2.4], [5.5, -.4], [3.5, -3.8], [-2.5, -6.6], [-1, -10], [2, -14]];
+  for (let i = 0; i < path.length - 1; i++) { const [x1, z1] = path[i], [x2, z2] = path[i + 1], L = Math.hypot(x2 - x1, z2 - z1); S3.add(blk('#c9a77c', [1.7, .05, L + 1.2], [X + (x1 + x2) / 2, .02, (z1 + z2) / 2], [0, Math.atan2(x2 - x1, z2 - z1), 0])); }
+  const R = R01('hilltrees'); for (let i = 0; i < 70; i++) { const x = (R() - .5) * 70, z = -30 + R() * 40; if (path.some(([a, b]) => Math.hypot(x - a, z - b) < 3.2) || (Math.abs(x - 14) < 5 && z < -14)) continue; S3.add(mkTree(X + x, z, .9 + R() * .7, Math.floor(R() * 6))); }
+  for (let i = 0; i < 18; i++) S3.add(ball('#9e9e9e', [.6 + R() * .8, .4 + R() * .5, .6 + R() * .6], [X + (R() - .5) * 40, .2, -12 + R() * 22]));
+  const sg = textPlane('⛰️ 後山步道', '#5d4037', '#fff8e1', 4.4, .9, 100); sg.position.set(X + 4.6, 2.3, 9.1); S3.add(sg, rod('#5d4037', [.12, 2.4, .12], [X + 2.6, 1.2, 9]), rod('#5d4037', [.12, 2.4, .12], [X + 6.6, 1.2, 9]));
+  W.hillEvG = plKeep(new THREE.Group()); S3.add(W.hillEvG);
+}
+function hillSync() {
+  if (!W.hillEvG) return; const on = S.scene === 'hill'; W.hillEvG.visible = on; if (!on) return;
+  const H = hillToday(), ks = hillEvents(), st = H?.st || 0, show = S.hillGo ? Math.min(3, S.hillGo.i + 1) : st, key = ks.slice(0, show).join() + st + (S.hillGo?.i ?? '');
+  if (W.hillKey !== key) { W.hillKey = key; W.hillEvG.clear();
+    ks.slice(0, show).forEach((k, i) => { const p = hillProp(k), [x, z] = HILL_STOPS[i]; p.position.set(HILL_X + x + 1.5, 0, z - .6); p.rotation.y = -.4; p.traverse(o => o.userData.hit = {type:'hillEv', i}); W.hillEvG.add(p); }); }
+  ks.slice(0, show).forEach((k, i) => { const [x, z] = HILL_STOPS[i]; ov('hill' + i, `${HILL_EV[k].em} ${HILL_EV[k].n}${i < st ? ' ✅' : ''}`, v => v.set(HILL_X + x + 1.5, 2.2, z - .6), 'tag'); });
+  if (!H || st < 3) HILL_STOPS.slice(show).forEach(([x, z], j) => ov('hillq' + j, '❓', v => v.set(HILL_X + x, 1.4, z), 'tag'));
+}
+function hillGo() {
+  if (S.scene !== 'hill') return goPlace('hill'); const H = hillToday(), st = H?.st || 0;
+  if (st >= 3) return openHillLog();
+  if (S.hillGo && S.hillGo.wait) return openHillEv();
+  const [x, z] = HILL_STOPS[st]; S.hillGo = {i:st, t0:performance.now()}; S.myPos = {x:HILL_X + x, z, sc:'hill'}; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); renderTools();
+  toast(st === 0 ? '🥾 出發去後山探險！' : '🥾 繼續往山上走…');
+}
+function hillTick() {
+  const G = S.hillGo; if (!G || S.scene !== 'hill' || G.wait) return; const P = meP(); if (!P) return; const [x, z] = HILL_STOPS[G.i];
+  if (Math.hypot(P.m.position.x - HILL_X - x, P.m.position.z - z) < .35 || performance.now() - G.t0 > 15000) { G.wait = 1; renderScene(); Music.sfx('ding'); fx3(HILL_X + x + 1.5, 2.6, z - .6, '❗', '#e65100'); setTimeout(openHillEv, 500); }
+}
+function openHillEv() {
+  const G = S.hillGo; if (!G || S.scene !== 'hill') return; const k = hillEvents()[G.i], E = HILL_EV[k];
+  S.modal = () => openModal(`${E.em} ${E.n}`, `<div class="popbox" style="font-size:15px">${E.d}</div><div class="d" style="margin:6px 0">要怎麼做呢？</div>` + E.ch.map(([t], j) => `<button class="b o" style="width:100%;margin:4px 0;font-size:16px" data-act="hillCh" data-j="${j}">${t}</button>`).join('') + `<div class="d" style="text-align:right"><small>第 ${G.i + 1} / 3 站</small></div>`);
+  S.modal();
+}
+async function hillChoose(j) {
+  const G = S.hillGo; if (!G || !G.wait) return; const i = G.i, k = hillEvents()[i], E = HILL_EV[k], day = twDay();
+  const pre = E.ch[j][1](S.my, R01(S.uid + ':hillR:' + day + i + j));
+  const r = await txMe(f => { const H = f.hill?.d === day ? f.hill : (f.hill = {d:day, st:0, log:[]}); if (H.st !== i) return ab('這一站已經完成了');
+    if (pre.petfoodUse) { if (!(f.petfood > 0)) return ab('寵物零食不夠'); f.petfood--; }
+    if (pre.whUse) for (const [id, n] of Object.entries(pre.whUse)) { if ((f.wh[id] || 0) < n) return ab(`${itemInfo(id).n}不夠`); f.wh[id] -= n; }
+    const g = plGive(f, pre, pre.why || '後山探險'); H.st = i + 1; H.log.push(`${E.em} ${E.n}：${E.ch[j][0]} → ${pre.say}（${g.txt}）`); if (H.st === 3) { bump(f, 'hill'); addLog(f, '⛰️ 完成了今天的後山探險！'); } return {g}; });
+  if (r.abort) { S.hillGo = null; closeModal(); renderScene(); renderTools(); return toast(r.msg); }
+  Music.sfx('coin'); lvToast(r.g.up); S.hillGo = null;
+  const [x, z] = HILL_STOPS[i]; fx3(HILL_X + x + 1.5, 2.6, z - .6, '✨', '#f9a825');
+  S.modal = () => openModal(`${E.em} ${E.n}`, `<div class="mgres" style="font-size:15px">${esc(pre.say)}<br><b>獲得：${r.g.txt}</b></div>` + (i < 2 ? `<button class="b o" style="width:100%;font-size:16px" data-act="hillGo">🥾 繼續往山上走（第 ${i + 2} 站）</button>` : `<div class="mgres">🎉 今天的探險完成了！明天再來，會遇到不一樣的事喔</div><button class="b" style="width:100%" data-act="leaveP">🏠 回農場</button>`));
+  S.modal(); renderScene(); renderTools(); renderTop();
+}
+function openHillLog() {
+  const H = hillToday(); S.modal = () => openModal('📜 探險日記', `<div class="popbox">⛰️ <b>後山探險</b>：每天可以去一次，沿著步道走 3 站，每站會遇到一件小事（迷路的小貓、神秘寶箱、山上的老爺爺…），還有機會撿到<b>稀有種子</b>！</div>` +
+    (H?.log?.length ? H.log.map(s => `<div class="log">${esc(s)}</div>`).join('') : '<div class="d">今天還沒去探險喔</div>') + (H?.st >= 3 ? '<div class="mgres">今天的探險完成了，明天再來吧！</div>' : `<button class="b o" style="width:100%;margin-top:6px" data-act="hillGo">🥾 ${H?.st ? '繼續探險' : '開始探險'}</button>`));
+  S.modal();
+}
+
+/* ----- 🐾 寵物公園：帶寵物散步，遇到好友的寵物會一起玩，偶爾撿到小東西 ----- */
+const PARK_WP = Array.from({length:14}, (_, i) => { const a = i / 14 * Math.PI * 2; return [Math.cos(a) * 9.5, Math.sin(a) * 5.6 + .5]; });
+const PWALK_FIND = 3, PWALK_PLAY = 5;
+const pwalkToday = (f = S.my) => f.pwalk?.d === twDay() ? f.pwalk : {d:twDay(), n:0, pl:[], w:0};
+function buildPark(S3) {
+  const X = PARK_X; S3.add(plGround(X, '#9ccc65'));
+  for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, b = (i + 1) / 28 * Math.PI * 2, x1 = Math.cos(a) * 9.5, z1 = Math.sin(a) * 5.6 + .5, x2 = Math.cos(b) * 9.5, z2 = Math.sin(b) * 5.6 + .5; S3.add(blk('#e0c9a0', [1.6, .05, Math.hypot(x2 - x1, z2 - z1) + .3], [X + (x1 + x2) / 2, .02, (z1 + z2) / 2], [0, Math.atan2(x2 - x1, z2 - z1), 0])); }
+  S3.add(rod('#b0bec5', [2.2, .5, 2.2], [X, .25, .5]), rod('#4fc3f7', [1.9, .1, 1.9], [X, .52, .5]), rod('#b0bec5', [.3, 1.4, .3], [X, 1, .5]), rod('#81d4fa', [.6, .3, .6], [X, 1.8, .5]));
+  for (const [x, z, r] of [[-4, 0, 0], [4, 1, Math.PI], [0, -5.6, Math.PI / 2], [0, 7.5, -Math.PI / 2]]) S3.add(grp(blk('#8d6e63', [2.2, .12, .6], [0, .5, 0]), blk('#6d4c41', [2.2, .5, .1], [0, .8, -.28]), blk('#5d4037', [.1, .5, .5], [-1, .25, 0]), blk('#5d4037', [.1, .5, .5], [1, .25, 0])).translateX(X + x).translateZ(z).rotateY(r));
+  for (const [x, z] of [[-6, 1.5], [6, -.6], [-2, 3.4], [2.5, -2.6]]) S3.add(rod('#795548', [1.2, .3, 1.2], [X + x, .15, z]), ...[0, 1, 2, 3, 4].map(i => ball(['#f48fb1', '#fff176', '#ce93d8', '#ff8a65', '#ffffff'][i], U(.18), [X + x + Math.cos(i * 1.25) * .4, .4, z + Math.sin(i * 1.25) * .4])));
+  const R = R01('parktrees'); for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, r = 13 + R() * 14, x = Math.cos(a) * r * 1.2, z = Math.sin(a) * r * .8 - 2; if (z > 10 || (z > 4 && Math.abs(x) < 20) || (z > -17 && z < -9)) continue; S3.add(mkTree(X + x, z, .9 + R() * .6, Math.floor(R() * 6))); }
+  // 公園後面的小鎮街道
+  for (const [x, n, c, rc] of [[-13, '🥐 麵包店', '#ffe0b2', '#e65100'], [-4.5, '🐾 寵物店', '#e1f5fe', '#0277bd'], [4.5, '🍦 冰店', '#f8bbd0', '#ad1457'], [13, '🏪 雜貨店', '#fff9c4', '#558b2f']]) {
+    S3.add(blk(c, [7, 4, 4], [X + x, 2, -13]), blk(rc, [7.6, .4, 4.6], [X + x, 4.2, -13]), blk('#5d4037', [1.4, 2.2, .1], [X + x, 1.1, -10.95]), ...[-2, 2].map(s => blk('#bbdefb', [1.6, 1.2, .1], [X + x + s, 2.2, -10.95])), blk(rc, [7.2, .25, 1.2], [X + x, 3.3, -10.5], [.4, 0, 0]));
+    const t = textPlane(n, '#ffffff', rc, 4, .7, 90); t.position.set(X + x, 3.75, -10.9); S3.add(t); }
+  S3.add(blk('#bdbdbd', [60, .04, 3], [X, .01, -9.6]));
+  const sg = textPlane('🐾 寵物公園', '#2e7d32', '#ffffff', 4.4, .9, 100); sg.position.set(X - 8, 2.3, 9.4); S3.add(sg, rod('#5d4037', [.12, 2.4, .12], [X - 10, 1.2, 9.3]), rod('#5d4037', [.12, 2.4, .12], [X - 6, 1.2, 9.3]));
+  W.parkG = plKeep(new THREE.Group()); S3.add(W.parkG); W.parkPets = []; W.parkNpc = [];
+}
+function parkPetModel(k, s = .8) { const m = petModel(k); m.scale.multiplyScalar(s); return m; }
+function parkSync() {
+  if (!W.parkG) return; const on = S.scene === 'park'; W.parkG.visible = on; if (!on) return;
+  const peo = (W.people || []).filter(P => P.uid === S.uid || S.friends.some(x => x.uid === P.uid)), owners = peo.map(P => [P.uid, P.uid === S.uid ? petOf(S.my) : petOf(S.friends.find(x => x.uid === P.uid)?.farm)]).filter(x => x[1]);
+  const key = owners.map(x => x.join(':')).join();
+  if (W.parkKey !== key) { W.parkKey = key; for (const p of W.parkPets) W.parkG.remove(p.m); W.parkPets = [];
+    for (const [uid, k] of owners) { const m = parkPetModel(k), P = peo.find(x => x.uid === uid); m.position.copy(P.m.position).add(new THREE.Vector3(1, 0, .6)); W.parkG.add(m); W.parkPets.push({uid, k, m, ph:Math.random() * 6}); } }
+  if (!W.parkNpc.length) { const dogs = Object.keys(PETS).filter(k => PETS[k].kind === 'dog'), cats = Object.keys(PETS).filter(k => PETS[k].kind === 'cat');
+    [['yu', dogs[0], 0], ['dou', dogs[1] || dogs[0], 5], ['li', cats[0] || dogs[0], 10]].forEach(([id, k, w]) => { if (!k) return; const v = vilModel(id), p = parkPetModel(k, .72); v.position.set(PARK_X + PARK_WP[w][0], 0, PARK_WP[w][1]); p.position.copy(v.position).add(new THREE.Vector3(.9, 0, .5)); W.parkG.add(v, p); W.parkNpc.push({id, k, v, p, w, s:0, x:PARK_WP[w][0], z:PARK_WP[w][1]}); }); }
+  for (const P of W.parkPets) ov('pp' + P.uid, `🐾 ${P.uid === S.uid ? petNm(P.k, S.my) : esc(S.friends.find(x => x.uid === P.uid)?.farm?.petx?.[P.k]?.nm || PETS[P.k].n)}`, v => v.copy(P.m.position).setY(1.3), 'tag');
+  W.parkNpc.forEach(N => ov('pn' + N.id, `${VIL[N.id].n}的${PETS[N.k].n}`, v => v.copy(N.p.position).setY(1.2), 'tag'));
+}
+function parkTick(t, dt) {
+  if (S.scene !== 'park' || !W.parkG) return;
+  const walk = (m, tx, tz, sp, ph) => { const dx = tx - m.position.x, dz = tz - m.position.z, d = Math.hypot(dx, dz); if (d > 25) { m.position.set(tx, 0, tz); return 0; } if (d > .05) { const s = Math.min(d, dt * sp); m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = Math.atan2(dx, dz) - Math.PI / 2; m.position.y = Math.abs(Math.sin(t * 10 + ph)) * .06; } return d; };
+  for (const N of W.parkNpc) { const [tx, tz] = PARK_WP[N.w]; if (walk(N.v, PARK_X + tx, tz, 1.4, 0) < .1) N.w = (N.w + PARK_WP.length - 1) % PARK_WP.length; const u = N.v.userData; if (u.legL) { const sw = Math.sin(t * 8 + N.s) * .5; u.legL.rotation.z = sw; u.legR.rotation.z = -sw; }
+    const b = N.v.position; walk(N.p, b.x + .9, b.z + .5, 2.4, 1); }
+  const pts = [];
+  for (const P of W.parkPets) { const O = (W.people || []).find(x => x.uid === P.uid); if (!O) continue; const o = O.m.position, side = P.uid === S.uid && S.pfind ? null : [o.x + 1, o.z + .6];
+    if (side) walk(P.m, side[0], side[1], 3.2, P.ph); pts.push({uid:P.uid, m:P.m}); }
+  for (const N of W.parkNpc) pts.push({uid:'npc:' + N.id, m:N.p});
+  // 寵物靠近就一起玩
+  const mine = W.parkPets.find(P => P.uid === S.uid);
+  if (mine && t - (W.parkPlayT || 0) > 4) for (const o of pts) { if (o.uid === S.uid || mine.m.position.distanceTo(o.m.position) > 2.2) continue; W.parkPlayT = t;
+    const hop = performance.now(); for (const m of [mine.m, o.m]) { m.userData.hop = hop; } fx3(mine.m.position.x, 1.6, mine.m.position.z, '💕 一起玩！', '#e91e63'); Music.sfx('pop'); parkPlay(o.uid); break; }
+  for (const o of [...pts]) { const h = o.m.userData.hop; if (h && performance.now() - h < 1500) o.m.position.y = Math.abs(Math.sin((performance.now() - h) / 90)) * .4; }
+  // 自動散步
+  if (S.pstroll) { const P = meP(); if (P && S.myPos && Math.hypot(P.m.position.x - S.myPos.x, P.m.position.z - S.myPos.z) < .3) { S.pstroll.k = (S.pstroll.k + 1) % PARK_WP.length; const [x, z] = PARK_WP[S.pstroll.k]; S.myPos = {x:PARK_X + x, z, sc:'park'}; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); if (++S.pstroll.n % 3 === 0) parkSniff(); } }
+  const F = S.pfind; if (F && mine) { const d = walk(mine.m, F.x, F.z, 3.6, 0); if (d < .2 && !F.got) { F.got = 1; parkFound(); } }
+}
+async function parkPlay(uid) {
+  const k = petOf(S.my), W2 = pwalkToday(); if (!k || W2.pl.includes(uid) || W2.pl.length >= PWALK_PLAY) return;
+  const nm = uid.startsWith('npc:') ? `${VIL[uid.slice(4)].n}的寵物` : `${dn(S.friends.find(x => x.uid === uid)?.farm)}的${PETS[petOf(S.friends.find(x => x.uid === uid)?.farm)]?.n || '寵物'}`, day = twDay();
+  const r = await txMe(f => { const P = f.pwalk?.d === day ? f.pwalk : (f.pwalk = {d:day, n:0, pl:[], w:0}); if (P.pl.includes(uid) || P.pl.length >= PWALK_PLAY) return ab(''); P.pl.push(uid); px(f, k).a = (px(f, k).a || 0) + 4; return {up:gainExp(f, 5)}; });
+  if (!r.abort) { toast(`💕 ${petNm(k, S.my)} 和 ${nm} 一起玩得好開心！（寵物好感 +4）`); lvToast(r.up); }
+}
+function parkSniff() {
+  const k = petOf(S.my); if (!k || S.pfind || pwalkToday().n >= PWALK_FIND) return; const P = W.parkPets.find(x => x.uid === S.uid); if (!P || Math.random() > .55) return;
+  const a = Math.random() * 6.28, x = P.m.position.x + Math.cos(a) * 2.2, z = Math.max(-8, Math.min(9, P.m.position.z + Math.sin(a) * 2.2));
+  S.pfind = {x, z}; fx3(P.m.position.x, 1.5, P.m.position.z, '👃 聞到什麼了？', '#6d4c41');
+}
+async function parkFound() {
+  const F = S.pfind, k = petOf(S.my), day = twDay(); if (!F || !k) { S.pfind = null; return; } const n = pwalkToday().n, R = R01(S.uid + ':pwalk:' + day + n), x = R();
+  const rw = x < .3 ? {c:40 + Math.floor(R() * 8) * 15} : x < .55 ? {seed:{[anySeedPick(S.my, R)]:2}} : x < .75 ? {petfood:1} : x < .92 ? {fert:1} : {seed:{[rareSeedPick(S.my, R)]:1}};
+  const r = await txMe(f => { const P = f.pwalk?.d === day ? f.pwalk : (f.pwalk = {d:day, n:0, pl:[], w:0}); if (P.n >= PWALK_FIND) return ab('今天撿夠多了'); P.n++; px(f, k).a = (px(f, k).a || 0) + 2; return {g:plGive(f, rw, '寵物撿到的')}; });
+  S.pfind = null; if (r.abort) return; Music.sfx('coin'); fx3(F.x, 1.4, F.z, '🎁', '#f9a825'); toast(`🐾 ${petNm(k, S.my)} 從草叢裡叼回來：${r.g.txt}！（今天 ${pwalkToday().n}/${PWALK_FIND}）`); lvToast(r.g.up); renderTop();
+}
+async function parkStroll() {
+  if (S.scene !== 'park') return goPlace('park'); const k = petOf(S.my); if (!k) return toast('🐾 你還沒有寵物，先去寵物店領養一隻吧！');
+  if (S.pstroll) { S.pstroll = null; renderTools(); return toast('停下來休息一下'); }
+  const P = meP(), p = P ? P.m.position : {x:PARK_X, z:7}; let bi = 0, bd = 1e9; PARK_WP.forEach(([x, z], i) => { const d = Math.hypot(PARK_X + x - p.x, z - p.z); if (d < bd) { bd = d; bi = i; } });
+  S.pstroll = {k:bi, n:0}; S.myPos = {x:PARK_X + PARK_WP[bi][0], z:PARK_WP[bi][1], sc:'park'}; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); renderTools();
+  toast(`🐾 帶 ${petNm(k, S.my)} 去散步！遇到別的狗狗貓貓會一起玩，說不定會撿到東西喔`);
+  const day = twDay(); if (!pwalkToday().w) { const r = await txMe(f => { const Q = f.pwalk?.d === day ? f.pwalk : (f.pwalk = {d:day, n:0, pl:[], w:0}); if (Q.w) return ab(''); Q.w = 1; px(f, k).a = (px(f, k).a || 0) + 6; return {up:gainExp(f, 10)}; }); if (!r.abort) { toast(`💕 每天散步：${petNm(k, S.my)} 好感 +6`); lvToast(r.up); } }
+}
+function openPwalk() {
+  const P = pwalkToday(), k = petOf(S.my);
+  S.modal = () => openModal('🐾 寵物散步', `<div class="popbox">🐾 <b>寵物公園</b><br><small>按「散步」帶你的寵物繞公園走一圈。遇到<b>好友的寵物</b>或村民的狗狗貓貓，會一起玩（好感↑）；寵物偶爾會從草叢裡<b>撿到小東西</b>回來！好友也來公園的話，就能看到大家的寵物。</small></div>
+    <div class="log">🐕 我的寵物：${k ? `${PETS[k].n}「${petNm(k, S.my)}」Lv${petLv(S.my, k)}` : '還沒有寵物'}</div><div class="log">🎁 今天撿到：${P.n} / ${PWALK_FIND} 次</div><div class="log">💕 今天一起玩過：${P.pl.length} / ${PWALK_PLAY} 位朋友</div><div class="log">🚶 今天散步：${P.w ? '✅ 已經散過步（好感 +6）' : '還沒'}</div>`);
+  S.modal();
+}
+
+/* ----- 🏘️ 好友鄰居村：大家的農場連在一起 ----- */
+const VL_COL = [-9.5, 0, 9.5], VL_ROW = [3.4, -6.4], VL_PG = 6;
+const vlList = () => [{uid:S.uid, f:S.my, me:1}, ...(S.friends || []).filter(x => x.farm).map(x => ({uid:x.uid, f:x.farm}))];
+function buildVillage(S3) {
+  const X = VILL_X; S3.add(plGround(X, '#a5d6a7'));
+  S3.add(blk('#bdbdbd', [44, .04, 2.2], [X, .01, 8.6]), blk('#bdbdbd', [44, .04, 1.6], [X, .01, -1.5]), ...[-14.25, -4.75, 4.75, 14.25].map(x => blk('#bdbdbd', [1.2, .04, 20], [X + x, .01, -1.5])));
+  for (const x of [-14.25, -4.75, 4.75, 14.25]) S3.add(grp(rod('#455a64', [.08, 3, .08], [0, 1.5, 0]), ball('#fff59d', U(.22), [0, 3.1, 0])).translateX(X + x).translateZ(8.6 - 1.4));
+  const R = R01('vtrees'); for (let i = 0; i < 46; i++) { const x = (R() - .5) * 80, z = -30 + R() * 46; if (Math.abs(x) < 21 && z > -13) continue; S3.add(mkTree(X + x, z, .9 + R() * .6, Math.floor(R() * 6))); }
+  const sg = textPlane('🏘️ 好友鄰居村', '#6d4c41', '#fff8e1', 4.6, .9, 100); sg.position.set(X, 2.4, 10.4); S3.add(sg, rod('#5d4037', [.12, 2.4, .12], [X - 2.1, 1.2, 10.3]), rod('#5d4037', [.12, 2.4, .12], [X + 2.1, 1.2, 10.3]));
+  W.vlG = plKeep(new THREE.Group()); S3.add(W.vlG); W.vlLots = [];
+}
+const vlPages = () => Math.max(1, Math.ceil(vlList().length / VL_PG));
+function vlLot(L, x, z) {
+  const f = L.f, h = Math.abs(strHash(L.uid)), g = new THREE.Group(); g.position.set(x, 0, z);
+  const wc = ['#fff3e0', '#e3f2fd', '#fce4ec', '#f1f8e9', '#fffde7', '#ede7f6'][h % 6], rc = ['#c62828', '#1565c0', '#2e7d32', '#6d4c41', '#ef6c00', '#6a1b9a'][(h >>> 3) % 6];
+  g.add(blk(L.me ? '#c5e1a5' : '#aed581', [8.6, .06, 8.2], [0, .03, 0]));
+  fence(g, -4.3, -4.1, 4.3, -4.1); fence(g, -4.3, -4.1, -4.3, 4.1); fence(g, 4.3, -4.1, 4.3, 4.1); fence(g, -4.3, 4.1, -1, 4.1); fence(g, 1, 4.1, 4.3, 4.1);
+  g.add(grp(blk(wc, [3, 2, 2.4], [0, 1, 0]), ...gableRoof(3, 2.4, 2, .5, rc, wc, {t:.15}), blk('#6d4c41', [.7, 1.2, .06], [0, .6, 1.22]), blk('#bbdefb', [.6, .5, .06], [-.95, 1.25, 1.22]), blk('#bbdefb', [.6, .5, .06], [.95, 1.25, 1.22])).translateX(-2.2).translateZ(-2.2));
+  const n = Math.min(8, f.plotCount || 6);
+  for (let i = 0; i < 8; i++) { const px2 = .4 + (i % 4) * 1.05, pz = -2.6 + Math.floor(i / 4) * 1.15; g.add(blk(i < n ? '#8d6e63' : '#a1887f', [.9, .1, .9], [px2, .05, pz]));
+    if (i >= n) continue; const p = f.plots?.[i]; if (!p || !CROPS[p.c]) continue; if (p.s === 'dead') { g.add(rod('#8d6e63', [.04, .4, .04], [px2, .3, pz])); continue; }
+    const st = stageOf(p), c = CROPS[p.c].m?.c || '#e53935'; if (st >= 3) g.add(rod('#43a047', [.06, .5, .06], [px2, .3, pz]), ball(c, U(.26), [px2, .6, pz])); else g.add(cone('#66bb6a', [.18 + st * .1, .25 + st * .2, .18 + st * .1], [px2, .2 + st * .1, pz])); }
+  const pk = petOf(f); if (pk) { const pm = petModel(pk); pm.scale.multiplyScalar(.5); pm.position.set(-.8, 0, 1.6); pm.rotation.y = -.6; g.add(pm); }
+  for (let i = 0; i < 3; i++) g.add(ball(['#f48fb1', '#fff176', '#ce93d8'][(h + i) % 3], U(.17), [2.4 + i * .5, .2, 3.4]));
+  g.traverse(o => o.userData.hit = {type:'vlot', uid:L.uid});
+  const m = charModel(f.gender === 'girl' ? 'girl' : f.gender === 'boy' ? 'boy' : genderOf({uid:L.uid}), L.uid, f.look || null); m.position.set(x + 1, 0, z + 2.4); m.traverse(o => o.userData.hit = {type:'vlot', uid:L.uid});
+  return {g, m, uid:L.uid, x, z, tx:x + 1, tz:z + 2.4, wait:Math.random() * 3};
+}
+function vlSync() {
+  if (!W.vlG) return; const on = S.scene === 'village'; W.vlG.visible = on; if (!on) return;
+  const pg = Math.min(S.vpg || 0, vlPages() - 1), L = vlList().slice(pg * VL_PG, pg * VL_PG + VL_PG);
+  const key = pg + '|' + L.map(x => x.uid + (x.f.look ? lookKey(x.f.look) : '') + petOf(x.f) + (x.f.plots || []).slice(0, 8).map(p => p.s + (p.c || '') + (CROPS[p.c] && p.s === 'grow' ? stageOf(p) : '')).join('')).join(',');
+  if (W.vlKey !== key) { W.vlKey = key; W.vlG.clear(); W.vlLots = [];
+    L.forEach((x, i) => { const lot = vlLot(x, VILL_X + VL_COL[i % 3], VL_ROW[Math.floor(i / 3)]); W.vlG.add(lot.g, lot.m); W.vlLots.push(lot); }); }
+  W.vlLots.forEach((lot, i) => { const x = L[i]; if (!x) return; ov('vl' + i, `🏠 <b>${esc(x.me ? myName() : dn(x.f))}</b>${x.me ? '（我）' : ''} Lv${levelOf(x.f.exp).L}<br><small>${(x.f.plots || []).slice(0, x.f.plotCount || 6).filter(p => p.s === 'grow' && CROPS[p.c] && stageOf(p) >= 3).length} 塊成熟・點我${x.me ? '回家' : '去玩'}</small>`, v => v.set(lot.x, 3.3, lot.z - 1), 'tag'); });
+  if (vlPages() > 1) ov('vlpg', `第 ${pg + 1} / ${vlPages()} 排鄰居`, v => v.set(VILL_X, .3, 8.6), 'tag');
+}
+function vlTick(t, dt) {
+  if (S.scene !== 'village' || !W.vlLots) return;
+  for (const L of W.vlLots) { const m = L.m, u = m.userData; if (L.wait > 0) { L.wait -= dt; if (u.legL) u.legL.rotation.z = u.legR.rotation.z = 0; if (L.wait <= 0) { L.tx = L.x - 1 + Math.random() * 4.6; L.tz = L.z - .6 + Math.random() * 3.6; } continue; }
+    const dx = L.tx - m.position.x, dz = L.tz - m.position.z, d = Math.hypot(dx, dz); if (d < .08) { L.wait = 2 + Math.random() * 4; continue; }
+    const s = Math.min(d, dt * 1.2); m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = Math.atan2(-dz, dx); if (u.legL) { const sw = Math.sin(t * 8) * .5; u.legL.rotation.z = sw; u.legR.rotation.z = -sw; } }
+}
+function openVlList() {
+  S.modal = () => openModal('🏘️ 鄰居名單', `<div class="popbox"><small>好友鄰居村裡，<b>所有好友的農場</b>都排在一起，看得到大家田裡種了什麼、誰的作物成熟了！點農場就能過去玩。</small></div>` + vlList().map((x, i) => `<div class="item"><div class="pic" style="font-size:26px">🏠</div><div class="info"><div class="t">${esc(x.me ? myName() : dn(x.f))}${x.me ? '（我）' : ''}</div><div class="d">Lv${levelOf(x.f.exp).L}・第 ${Math.floor(i / VL_PG) + 1} 排・${(x.f.plots || []).slice(0, x.f.plotCount || 6).filter(p => p.s === 'grow' && CROPS[p.c] && stageOf(p) >= 3).length} 塊成熟</div></div><button class="b o" data-act="vlGo" data-uid="${x.uid}">${x.me ? '回家' : '去玩'}</button></div>`).join(''));
+  S.modal();
+}
+
+/* ----- ⛳ 高爾夫球場：練習隨時打，比賽每週一（週二到週日報名） ----- */
+const GOLF_FEE = 100, GOLF_HOLES = 3, GOLF_MAX = 8, GOLF_BX = 8.4, GOLF_Z0 = -13.4, GOLF_Z1 = 8.8;
+const GOLF_RW = [{c:5000, tr:1, ev:'golf'}, {c:3000, tr:2, ev:'golf'}, {c:1000, tr:3, ev:'golf'}], GOLF_RW_REST = {fert:2};
+const golfNextMon = d => { let x = addDays(d, 1); for (let i = 0; i < 7 && dowOf(x) !== 1; i++) x = addDays(x, 1); return x; };
+const golfRegCid = () => { const d = twDay(); return dowOf(d) === 1 ? null : golfNextMon(d); };   // 週二～週日報名下週一
+const golfToday = () => dowOf(twDay()) === 1 ? twDay() : null;
+const golfV = f => f?.golf || {reg:{}, sc:{}, cl:{}, mus:[]};
+const golfWk = () => { const d = twDay(), w = dowOf(d) === 1 ? d : golfNextMon(d); return w; };
+function golfCourse(cid) {   // 每週的球場（三個洞）
+  const R = R01('golf:' + cid), holes = [];
+  for (let h = 0; h < GOLF_HOLES; h++) {
+    const tee = [(R() - .5) * 8, 6.6], cup = [(R() - .5) * 10, -10.6 + R() * 1.6], obs = [], far = (x, z, r) => Math.hypot(x - tee[0], z - tee[1]) > r + 2.2 && Math.hypot(x - cup[0], z - cup[1]) > r + 2;
+    const add = (k, r, n) => { for (let i = 0, g = 0; i < n && g < 40; g++) { const x = (R() - .5) * 14, z = -8 + R() * 13; if (!far(x, z, r) || obs.some(o => Math.hypot(o.x - x, o.z - z) < o.r + r + .6)) continue; obs.push({k, x, z, r}); i++; } };
+    add('sand', 1.4 + R() * .8, 1 + Math.floor(R() * 2)); if (h > 0 || R() < .5) add('water', 1.6 + R() * .7, 1); add('tree', .55, 2 + Math.floor(R() * 3)); for (const o of obs) if (o.z > 4.8 && o.k !== 'tree') o.z = 4.8 - o.r;
+    const walls = []; if (R() < .7) { const wz = -3 + R() * 4, wx = (R() - .5) * 6, w = 4 + R() * 3; if (Math.abs(wz - cup[1]) > 2 && Math.abs(wz - tee[1]) > 2) walls.push({x:wx, z:wz, w, d:.5}); }
+    const dist = Math.hypot(cup[0] - tee[0], cup[1] - tee[1]); holes.push({tee, cup, obs, walls, par:2 + (dist > 16 ? 1 : 0) + (walls.length && obs.some(o => o.k === 'water') ? 1 : 0)});
+  }
+  return holes;
+}
+function buildGolf(S3) {
+  const X = GOLF_X; S3.add(plGround(X, '#7cb342'));
+  S3.add(blk('#8bc34a', [GOLF_BX * 2 + .4, .05, GOLF_Z1 - GOLF_Z0 + .4], [X, .02, (GOLF_Z0 + GOLF_Z1) / 2]));
+  for (const [x1, z1, x2, z2] of [[-GOLF_BX, GOLF_Z0, GOLF_BX, GOLF_Z0], [-GOLF_BX, GOLF_Z1, GOLF_BX, GOLF_Z1], [-GOLF_BX, GOLF_Z0, -GOLF_BX, GOLF_Z1], [GOLF_BX, GOLF_Z0, GOLF_BX, GOLF_Z1]]) { const L = Math.hypot(x2 - x1, z2 - z1); S3.add(blk('#fafafa', [x1 === x2 ? .3 : L + .3, .35, x1 === x2 ? L + .3 : .3], [X + (x1 + x2) / 2, .17, (z1 + z2) / 2])); }
+  S3.add(grp(blk('#fafafa', [10, 3.4, 4], [0, 1.7, 0]), ...gableRoof(10, 4, 3.4, .45, '#00695c', '#fafafa', {t:.2}), blk('#5d4037', [1.4, 2.2, .1], [0, 1.1, 2.02]), ...[-3, 3].map(x => blk('#bbdefb', [1.8, 1.2, .1], [x, 1.8, 2.02]))).translateX(X + 16).translateZ(-6));
+  const t = textPlane('⛳ 歡樂高爾夫俱樂部', '#00695c', '#ffffff', 6, .9, 100); t.position.set(X + 16, 4.3, -3.9); S3.add(t);
+  const R = R01('golftrees'); for (let i = 0; i < 50; i++) { const x = (R() - .5) * 80, z = -32 + R() * 46; if (Math.abs(x) < GOLF_BX + 2 && z > GOLF_Z0 - 2 && z < GOLF_Z1 + 2) continue; if (x > 10 && x < 22 && z > -10 && z < -2) continue; S3.add(mkTree(X + x, z, .9 + R() * .6, Math.floor(R() * 6))); }
+  W.golfG = plKeep(new THREE.Group()); S3.add(W.golfG); W.golfBall = ball('#ffffff', U(.2), [0, .2, 0]); W.golfBall.castShadow = true; W.golfAim = new THREE.Group(); W.golfAim.add(blk('#ffeb3b', [.12, .04, 1], [0, .12, -.5])); W.golfAim.add(cone('#ffeb3b', [.25, .4, .25], [0, .12, -1.05], [-Math.PI / 2, 0, 0]));
+  W.golfDyn = plKeep(new THREE.Group()); W.golfDyn.add(W.golfBall, W.golfAim); S3.add(W.golfDyn);
+}
+function golfHoleMesh(H) {
+  const g = new THREE.Group(), X = GOLF_X;
+  g.add(blk('#9ccc65', [3.6, .06, 3.6], [X + H.cup[0], .04, H.cup[1]]), rod('#212121', [.34, .07, .34], [X + H.cup[0], .07, H.cup[1]]), rod('#eeeeee', [.04, 2.2, .04], [X + H.cup[0], 1.1, H.cup[1]]), blk('#e53935', [.7, .45, .03], [X + H.cup[0] + .36, 1.95, H.cup[1]]));
+  g.add(blk('#558b2f', [1.6, .07, 1.1], [X + H.tee[0], .04, H.tee[1]]));
+  for (const o of H.obs) { if (o.k === 'sand') g.add(rod('#ffe0b2', [o.r, .06, o.r], [X + o.x, .05, o.z])); if (o.k === 'water') g.add(rod('#29b6f6', [o.r, .07, o.r], [X + o.x, .05, o.z]), rod('#81d4fa', [o.r * .6, .08, o.r * .6], [X + o.x, .06, o.z])); if (o.k === 'tree') g.add(mkTree(X + o.x, o.z, .7, 1)); }
+  for (const w of H.walls) g.add(blk('#8d6e63', [w.w, .45, w.d], [X + w.x, .22, w.z]));
+  return g;
+}
+function golfSync() {
+  if (!W.golfG) return; const on = S.scene === 'golf'; W.golfG.visible = W.golfDyn.visible = on; const ui = $('#golfUI'); if (ui) ui.hidden = !on || !S.golf;
+  if (!on) return; const cid = S.golf?.cid || golfWk(), C = golfCourse(cid), hi = S.golf?.h || 0, key = cid + ':' + hi;
+  if (W.golfKey !== key) { W.golfKey = key; W.golfG.clear(); W.golfG.add(golfHoleMesh(C[hi])); }
+  const G = S.golf, H = C[hi], b = G ? G.b : H.tee; W.golfBall.position.set(GOLF_X + b[0], .2, b[1]); W.golfAim.visible = !!G && G.st === 'aim';
+  if (G) { W.golfAim.position.set(GOLF_X + b[0], 0, b[1]); W.golfAim.rotation.y = -G.a - Math.PI / 2; W.golfAim.scale.set(1, 1, 1.2 + (G.pw ?? .5) * 3); }
+  ov('golfCup', `⛳ 第 ${hi + 1} 洞・標準桿 ${H.par}`, v => v.set(GOLF_X + H.cup[0], 2.6, H.cup[1]), 'tag');
+  golfUI();
+}
+function golfUI() {
+  let ui = $('#golfUI'); if (!ui) { ui = document.createElement('div'); ui.id = 'golfUI'; ui.className = 'golfUI'; $('#fishUI').parentElement.appendChild(ui); }
+  const G = S.golf; ui.hidden = S.scene !== 'golf' || !G; if (ui.hidden) return;
+  const C = golfCourse(G.cid), H = C[G.h], tot = G.hs.reduce((a, b) => a + b, 0) + G.k;
+  ui.innerHTML = `<div class="gT">${G.off ? '🏆 正式比賽' : '🏌️ 練習'}・第 ${G.h + 1}/${GOLF_HOLES} 洞・標準桿 ${H.par}・這洞第 <b>${G.k + (G.st === 'aim' ? 1 : 0)}</b> 桿・總共 ${tot} 桿</div>` +
+    (G.st === 'aim' ? `<div class="gR"><button class="b" data-act="golfAim" data-d="-1">↺</button><div class="gBar"><i style="width:${Math.round((G.pw ?? .5) * 100)}%"></i></div><button class="b" data-act="golfAim" data-d="1">↻</button></div><div class="gR"><button class="b o gSw" data-act="golfSwing">${G.sw ? '⛳ 停！揮桿！' : '🏌️ 開始蓄力'}</button></div><div class="gH">點草地可以直接瞄準・↺↻ 微調方向${G.sw ? '・力量條在跑，抓好時機按「停」！' : ''}</div>`
+      : `<div class="gH">${G.st === 'roll' ? '⛳ 球在滾…' : ''}</div>`);
+}
+function golfStart(official) {
+  if (S.scene !== 'golf') { goPlace('golf'); setTimeout(() => golfStart(official), 600); return; }
+  let cid = golfWk(), hs = [], h = 0, k = 0, b = null;
+  if (official) { cid = golfToday(); const E = golfV(S.my).sc?.[cid]; if (!cid || !golfV(S.my).reg?.[cid]) return toast('今天沒有你的比賽喔'); if (E?.done) return toast('你今天已經打完比賽了');
+    if (E) { hs = E.h || []; h = hs.length; k = E.k || 0; b = E.b || null; } }
+  const C = golfCourse(cid); if (h >= GOLF_HOLES) return toast('你今天已經打完比賽了');
+  S.golf = {cid, off:!!official, h, hs, k, b:b || C[h].tee.slice(), v:[0, 0], st:'aim', a:Math.atan2(C[h].cup[1] - (b || C[h].tee)[1], C[h].cup[0] - (b || C[h].tee)[0]), pw:.5, sw:0};
+  S.myPos = {x:GOLF_X + S.golf.b[0] - 1.5, z:S.golf.b[1] + .1, sc:'golf'}; B.setPresence(S.uid, {pos:S.myPos, t:now()});
+  closeModal(); renderScene(); renderTools(); toast(official ? `🏆 正式比賽開始！${h ? `從第 ${h + 1} 洞繼續` : '三個洞，桿數越少越好'}` : '🏌️ 練習開始！點草地瞄準，再按「開始蓄力」');
+}
+function golfAimAt(x, z) { const G = S.golf; if (!G || G.st !== 'aim') return; G.a = Math.atan2(z - G.b[1], x - GOLF_X - G.b[0]); golfSync(); }
+function golfAimBy(d) { const G = S.golf; if (!G || G.st !== 'aim') return; G.a += d * .07; golfSync(); }
+function golfSwing(p) {
+  const G = S.golf; if (!G || G.st !== 'aim') return;
+  if (p == null && !G.sw) { G.sw = performance.now(); golfUI(); return; }
+  const pw = p != null ? Math.max(.05, Math.min(1, p)) : G.pw; G.sw = 0; G.pw = pw;
+  const sp = 1.6 + pw * 12.4; G.v = [Math.cos(G.a) * sp, Math.sin(G.a) * sp]; G.st = 'roll'; G.k++; G.last = G.b.slice(); Music.sfx('pop'); golfUI();
+  if (G.off) golfSave();
+}
+function golfSave(done) {   // 正式比賽每一桿都存起來（中途離開也不會重來）
+  const G = S.golf; if (!G?.off) return; const cid = G.cid, rec = {h:G.hs.slice(), k:G.k, b:G.st === 'aim' ? G.b.slice() : null, t:now(), done:done ? 1 : 0};
+  if (done) rec.s = G.hs.reduce((a, b) => a + b, 0);
+  txMe(f => { f.golf ??= {reg:{}, sc:{}, cl:{}, mus:[]}; f.golf.sc ??= {}; const E = f.golf.sc[cid]; if (E?.done) return ab(''); f.golf.sc[cid] = rec; return {}; }).catch(() => {});
+}
+function golfTick(t, dt) {
+  const G = S.golf; if (!G || S.scene !== 'golf') return;
+  if (G.st === 'aim' && G.sw) { const k = ((performance.now() - G.sw) / 1100) % 2; G.pw = k < 1 ? k : 2 - k; const bar = $('#golfUI .gBar i'); if (bar) bar.style.width = Math.round(G.pw * 100) + '%'; W.golfAim.scale.set(1, 1, 1.2 + G.pw * 3); }
+  if (G.st !== 'roll') return;
+  const C = golfCourse(G.cid), H = C[G.h], n = 6, h = dt / n;
+  for (let s = 0; s < n; s++) {
+    let [x, z] = G.b, [vx, vz] = G.v; const sp = Math.hypot(vx, vz);
+    const inSand = H.obs.some(o => o.k === 'sand' && Math.hypot(x - o.x, z - o.z) < o.r), mu = inSand ? 14 : Math.hypot(x - H.cup[0], z - H.cup[1]) < 1.8 ? 2.6 : 3.4;
+    const ns = Math.max(0, sp - mu * h); if (ns < .06) { G.v = [0, 0]; return golfStop(); } vx *= ns / sp; vz *= ns / sp; x += vx * h; z += vz * h;
+    if (x < -GOLF_BX + .2) { x = -GOLF_BX + .2; vx = Math.abs(vx) * .7; } if (x > GOLF_BX - .2) { x = GOLF_BX - .2; vx = -Math.abs(vx) * .7; }
+    if (z < GOLF_Z0 + .2) { z = GOLF_Z0 + .2; vz = Math.abs(vz) * .7; } if (z > GOLF_Z1 - .2) { z = GOLF_Z1 - .2; vz = -Math.abs(vz) * .7; }
+    for (const o of H.obs) if (o.k === 'tree') { const dx = x - o.x, dz = z - o.z, d = Math.hypot(dx, dz), r = o.r + .2; if (d < r) { const nx = dx / d, nz = dz / d, dot = vx * nx + vz * nz; if (dot < 0) { vx -= 1.6 * dot * nx; vz -= 1.6 * dot * nz; } x = o.x + nx * r; z = o.z + nz * r; } }
+    for (const w of H.walls) { const hx = w.w / 2 + .2, hz = w.d / 2 + .2; if (Math.abs(x - w.x) < hx && Math.abs(z - w.z) < hz) { const px2 = hx - Math.abs(x - w.x), pz = hz - Math.abs(z - w.z); if (px2 < pz) { x = w.x + Math.sign(x - w.x) * hx; vx = -vx * .7; } else { z = w.z + Math.sign(z - w.z) * hz; vz = -vz * .7; } } }
+    G.b = [x, z]; G.v = [vx, vz];
+    const dc = Math.hypot(x - H.cup[0], z - H.cup[1]); if (dc < .3 && ns < 7.5) { G.b = H.cup.slice(); return golfHoled(); }
+    if (H.obs.some(o => o.k === 'water' && Math.hypot(x - o.x, z - o.z) < o.r - .1)) { G.k++; G.b = G.last; G.v = [0, 0]; fx3(GOLF_X + x, 1.2, z, '💦 掉進水裡！罰一桿', '#0277bd'); Music.sfx('splash'); return golfStop(); }
+  }
+  W.golfBall.position.set(GOLF_X + G.b[0], .2, G.b[1]);
+}
+function golfStop() {
+  const G = S.golf; G.st = 'aim'; const C = golfCourse(G.cid), H = C[G.h];
+  if (G.k >= GOLF_MAX) { fx3(GOLF_X + G.b[0], 1.4, G.b[1], `已經 ${GOLF_MAX} 桿了，這洞算 ${GOLF_MAX} 桿`, '#c62828'); return golfNext(GOLF_MAX); }
+  G.a = Math.atan2(H.cup[1] - G.b[1], H.cup[0] - G.b[0]); S.myPos = {x:GOLF_X + G.b[0] - 1.5, z:G.b[1] + .1, sc:'golf'}; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); if (G.off) golfSave();
+}
+function golfHoled() {
+  const G = S.golf, H = golfCourse(G.cid)[G.h], d = G.k - H.par, nm = G.k === 1 ? '🎯 一桿進洞！！' : d <= -2 ? '🦅 老鷹！' : d === -1 ? '🐦 小鳥！' : d === 0 ? '👍 平標準桿' : d === 1 ? '柏忌' : `+${d}`;
+  fx3(GOLF_X + H.cup[0], 2.2, H.cup[1], `${nm}（${G.k} 桿）`, '#2e7d32'); Music.sfx('ding'); if (d < 0) Music.sparkle(); golfNext(G.k);
+}
+function golfNext(k) {
+  const G = S.golf; G.hs.push(k); G.k = 0; G.st = 'wait'; G.v = [0, 0]; golfUI();
+  if (G.hs.length >= GOLF_HOLES) { const tot = G.hs.reduce((a, b) => a + b, 0), par = golfCourse(G.cid).reduce((a, b) => a + b.par, 0); if (G.off) golfSave(true);
+    setTimeout(() => { S.golf = null; renderScene(); renderTools(); S.modal = () => openModal('⛳ 打完了！', `<div class="mgres" style="font-size:16px">三洞總共 <b>${tot} 桿</b>（標準桿 ${par}）<br>${G.hs.map((x, i) => `第 ${i + 1} 洞：${x} 桿`).join('　')}</div>${G.off ? '<div class="popbox">🏆 正式比賽成績已經送出！明天（週二）公布名次，記得來領獎喔</div>' : `<button class="b o" style="width:100%" data-act="golfPlay">🏌️ 再練習一次</button>`}`); S.modal(); }, 1600); return; }
+  setTimeout(() => { if (S.golf !== G) return; const H = golfCourse(G.cid)[G.h + 1]; G.h++; G.b = H.tee.slice(); G.st = 'aim'; G.a = Math.atan2(H.cup[1] - H.tee[1], H.cup[0] - H.tee[0]); S.myPos = {x:GOLF_X + G.b[0] - 1.5, z:G.b[1] + .1, sc:'golf'}; if (G.off) golfSave(); renderScene(); toast(`⛳ 第 ${G.h + 1} 洞`); }, 1600);
+}
+function golfScore(E) { if (!E) return null; if (E.done) return E.s ?? E.h.reduce((a, b) => a + b, 0); return (E.h || []).reduce((a, b) => a + b, 0) + (GOLF_HOLES - (E.h || []).length) * GOLF_MAX; }
+function golfField(cid) {
+  const ps = [{uid:S.uid, n:myName(), f:S.my, me:1}, ...S.friends.map(x => ({uid:x.uid, n:dn(x.farm), f:x.farm}))].filter(x => golfV(x.f).reg?.[cid]);
+  const out = ps.map(p => { const E = golfV(p.f).sc?.[cid]; return {uid:p.uid, n:p.n, me:p.me, s:E ? golfScore(E) : GOLF_HOLES * GOLF_MAX, t:E?.t || 9e15, done:!!E?.done}; });
+  const R = R01('golfnpc:' + cid), par = golfCourse(cid).reduce((a, b) => a + b.par, 0);
+  for (const n of ['阿德師', '里長伯', '阿海伯', '小豆']) if (out.length < 4) out.push({uid:'npc:' + n, n, s:par - 1 + Math.floor(R() * 5), t:dayN(cid) * 864e5 + R() * 4e7, npc:1, done:1});
+  return out.sort((a, b) => a.s - b.s || a.t - b.t);
+}
+function golfClaimable(f) { const V = golfV(f), d = twDay(); const cid = Object.keys(V.reg || {}).filter(c => c < d && !V.cl?.[c]).sort()[0]; if (!cid) return null; const fl = golfField(cid), k = fl.findIndex(x => x.me); return k < 0 ? null : {cid, k, rw:GOLF_RW[k] || GOLF_RW_REST, fl}; }
+function openGolfCup() {
+  S.modal = () => {
+    const f = S.my, V = golfV(f), reg = golfRegCid(), today = golfToday(), cl = golfClaimable(f), myE = today ? V.sc?.[today] : null;
+    let body = `<div class="popbox">🏆 <b>每週高爾夫球賽</b>（每週一比賽）<br><small>週二～週日報名（💰${GOLF_FEE}），<b>週一</b>來球場打三個洞的正式比賽，<b>桿數越少越好</b>（一樣桿數的話，先打完的贏）。週二公布名次！冠軍會被擺到<b>展覽館 5F 高爾夫球王樓</b>。<br>🥇 ${rwText(GOLF_RW[0])}　🥈 ${rwText(GOLF_RW[1])}　🥉 ${rwText(GOLF_RW[2])}　其他：${rwText(GOLF_RW_REST)}<br>球場每週換一次，平常可以免費練習！</small></div>`;
+    if (cl) body += `<div class="sec">🎉 ${hrDate(cl.cid)} 高爾夫球賽結果</div><div class="fcres">${cl.fl.map((x, i) => `<div class="${x.me ? 'me' : ''}">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${esc(x.n)}　<b>${x.s} 桿</b>${x.done ? '' : '（沒打完）'}</div>`).join('')}</div><div class="mgbtn"><button class="b o" data-act="golfClaim">🎁 領獎（第 ${cl.k + 1} 名：${rwText(cl.rw)}）</button></div>`;
+    if (today) { const reged = V.reg?.[today];
+      body += `<div class="sec">⛳ 今天（週一）是比賽日！</div>` + (!reged ? '<div class="mgres">你沒有報名今天的比賽…下週記得早點報名！</div>' : myE?.done ? `<div class="mgres">✅ 你打完了：<b>${golfScore(myE)} 桿</b>，明天公布名次</div>` : `<div class="mgres">${myE ? `打到第 ${(myE.h || []).length + 1} 洞，可以繼續` : '準備好了嗎？三個洞，一次打完！'}</div><button class="b o" style="width:100%;font-size:17px" data-act="golfOff">🏌️ ${myE ? '繼續比賽' : '開始正式比賽'}</button>`);
+      const fl = golfField(today); body += `<div class="sec">👥 今天的參賽者</div><div class="d" style="font-size:13px">${fl.map(x => `${esc(x.n)}${x.me ? '（我）' : ''}：${x.npc ? '？？' : x.done ? '已打完 ⛳' : '比賽中…'}`).join('<br>')}</div>`; }
+    if (reg) { const done = V.reg?.[reg]; body += `<div class="sec">📅 報名：${hrDate(reg)}（週一）的比賽</div>` + (done ? '<div class="mgres">✅ 已經報名了！週一來球場比賽</div>' : `<button class="b o" style="width:100%" data-act="golfReg">✍️ 報名（💰${GOLF_FEE}）</button>`);
+      const fr = S.friends.filter(x => golfV(x.farm).reg?.[reg]); body += `<div class="d" style="font-size:13px;margin-top:4px">已報名的好友：${fr.length ? fr.map(x => esc(dn(x.farm))).join('、') : '還沒有'}${fr.length + (done ? 1 : 0) < 4 ? '<br><small style="color:#8d6e63">不到 4 人的話，村民也會來比（也算名次）</small>' : ''}</div>`; }
+    const past = Object.keys(V.cl || {}).sort().slice(-3).reverse(); if (past.length) body += `<div class="sec">📜 我的戰績</div><div class="d" style="font-size:13px">${past.map(c => `${hrDate(c)}：第 ${V.cl[c]} 名（${golfScore(V.sc?.[c]) ?? '-'} 桿）`).join('<br>')}</div>`;
+    body += `<button class="b" style="width:100%;margin-top:8px" data-act="golfPlay">🏌️ 去練習（免費）</button>`;
+    openModal('⛳ 高爾夫球賽', body);
+  };
+  S.modal();
+}
+async function golfReg() {
+  const cid = golfRegCid(); if (!cid) return toast('週一是比賽日，週二開始報名下一場');
+  const r = await txMe(f => { f.golf ??= {reg:{}, sc:{}, cl:{}, mus:[]}; const V = f.golf; V.reg ??= {}; if (V.reg[cid]) return ab('已經報名了'); if (f.coins < GOLF_FEE) return ab('金幣不夠'); f.coins -= GOLF_FEE; addTrade(f, '高爾夫球賽報名費', -GOLF_FEE); V.reg[cid] = 1;
+    const ks = Object.keys(V.reg).sort(); while (ks.length > 6) { const k = ks.shift(); delete V.reg[k]; delete V.sc?.[k]; delete V.cl?.[k]; } return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('ding'); toast(`⛳ 報名成功！${hrDate(cid)}（週一）來球場比賽`); renderTop(); rerenderModal();
+}
+async function golfClaim() {
+  const c = golfClaimable(S.my); if (!c) return;
+  const r = await txMe(f => { const V = f.golf; if (!V || V.cl?.[c.cid]) return ab('已經領過了'); (V.cl ??= {})[c.cid] = c.k + 1; giveRw(f, c.rw, 'golf', `${hrDate(c.cid)}・${c.fl[c.k].s} 桿`); if (c.k === 0) { (V.mus ??= []).push({cid:c.cid, s:c.fl[0].s}); if (V.mus.length > 12) V.mus = V.mus.slice(-12); } addLog(f, `⛳ ${hrDate(c.cid)} 高爾夫球賽：第 ${c.k + 1} 名，獲得 ${rwText(c.rw)}`); return {}; });
+  if (r.abort) return toast(r.msg); toast(`🎉 第 ${c.k + 1} 名！獲得 ${rwText(c.rw)}${c.k === 0 ? '，你會被擺到展覽館 5F 高爾夫球王樓！' : ''}`); if (c.k < 3) { Music.sfx('coin'); Music.sparkle(); } else Music.sfx('pop'); renderTop(); rerenderModal();
+}
+
+/* ----- 🍳 美食大賽：每週二公布，用自己的產品做一道料理給村民評審投票 ----- */
+const FOOD_FEE = 100, FOOD_RW = [{c:3000, tr:1, ev:'food'}, {c:1000, tr:2, ev:'food'}, {tr:3, ev:'food', prod:1}], FOOD_RW_REST = {c:50};
+const FOOD_ST = [['炒', '🔥', '大火快炒'], ['燉', '🍲', '小火慢燉'], ['烤', '🍢', '香噴噴烤'], ['蒸', '♨️', '清蒸原味'], ['炸', '🍤', '酥脆油炸'], ['涼拌', '🥗', '清爽涼拌']];
+const FOOD_PL = [['簡單擺盤', '🍽️'], ['精緻擺盤', '✨'], ['花朵裝飾', '🌸'], ['大盤豪華', '👑'], ['可愛造型', '🐻']];
+const FOOD_TH = [{n:'蔬菜料理週', c:['veg']}, {n:'海鮮料理週', c:['sea']}, {n:'水果甜點週', c:['fruit']}, {n:'牧場風味週', c:['ani']}, {n:'五穀雜糧週', c:['grain']}, {n:'職人加工週', c:['proc']}];
+const FOOD_JUDGES = 20;
+const ingCat = id => SEA[id] ? 'sea' : PROD[id] ? 'ani' : PROC[id] ? 'proc' : CROPS[id] ? ({veg:'veg', fruit:'fruit', tree:'fruit', flower:'flower', grass:'grain'}[CROPS[id].cat] || 'veg') : 'other';
+const ING_CN = {veg:'蔬菜', sea:'海鮮', ani:'牧場', proc:'加工品', fruit:'水果', grain:'五穀', flower:'花', other:'其他'};
+const foodNext = d => { let x = d; for (let i = 0; i < 8 && dowOf(x) !== 2; i++) x = addDays(x, 1); return x; };
+const foodRegCid = () => { const d = twDay(); return dowOf(d) === 2 ? addDays(d, 7) : foodNext(d); };   // 週二公布；週三～下週一報名
+const foodTheme = cid => FOOD_TH[strHash('fth' + cid) % FOOD_TH.length];
+const foodV = f => f?.food || {ent:{}, cl:{}, mus:[]};
+function foodJudges(cid) { const R = R01('fj:' + cid), ids = VILS.map(v => v.id); return Array.from({length:FOOD_JUDGES}, (_, i) => ({v:ids[i % ids.length], st:Math.floor(R() * FOOD_ST.length), cat:['veg', 'sea', 'ani', 'proc', 'fruit', 'grain'][Math.floor(R() * 6)], pl:Math.floor(R() * FOOD_PL.length)})); }
+function foodScore(uid, cid, E) {   // 20 位村民評審，各給 1～10 分（運氣佔很大）
+  const J = foodJudges(cid), R = R01('fs:' + uid + cid), th = foodTheme(cid), cats = E.ing.map(ingCat), q = Math.min(2.5, E.ing.reduce((a, id) => a + Math.log2(1 + (itemInfo(id).sell || 1)), 0) / 6);
+  let tot = 0; const per = [];
+  for (const j of J) { let s = 3 + q + (j.st === E.st ? 1.5 : 0) + (cats.includes(j.cat) ? 1 : 0) + (j.pl === E.pl ? .8 : 0) + (cats.some(c => th.c.includes(c)) ? 1 : 0) + (new Set(cats).size === 3 ? .5 : 0) + R() * 4 - 1;
+    s = Math.max(1, Math.min(10, Math.round(s))); per.push(s); tot += s; }
+  return {tot, per};
+}
+const FOOD_NPC = [['阿德師', '阿德師的招牌麵包布丁', ['flour', 'egg', 'milk'], 1], ['美玉姨', '美玉姨的古早味滷肉', ['egg', 'garlic', 'onion'], 1], ['阿海伯', '阿海伯的鮮魚湯', ['milkfish', 'ginger', 'garlic'], 3], ['小豆', '小豆的草莓蛋糕', ['strawberry', 'egg', 'milk'], 4]];
+function foodField(cid) {
+  const ps = [{uid:S.uid, n:myName(), f:S.my, me:1}, ...S.friends.map(x => ({uid:x.uid, n:dn(x.farm), f:x.farm}))].map(p => ({...p, e:foodV(p.f).ent?.[cid]})).filter(x => x.e);
+  const out = ps.map(p => ({uid:p.uid, n:p.n, me:p.me, d:p.e.n, e:p.e, sc:p.e.sc ?? foodScore(p.uid, cid, p.e).tot, t:p.e.t || 0})), R = R01('fnpc:' + cid);
+  for (const [n, d, ing, st] of FOOD_NPC) if (out.length < 5) out.push({uid:'npc:' + n, n, d, e:{n:d, ing, st, pl:Math.floor(R() * FOOD_PL.length)}, sc:92 + Math.floor(R() * 52), t:0, npc:1});
+  return out.sort((a, b) => b.sc - a.sc || a.t - b.t);
+}
+function foodClaimable(f) { const V = foodV(f), d = twDay(); const cid = Object.keys(V.ent || {}).filter(c => c <= d && !V.cl?.[c]).sort()[0]; if (!cid) return null; const fl = foodField(cid), k = fl.findIndex(x => x.me); return k < 0 ? null : {cid, k, rw:FOOD_RW[k] || FOOD_RW_REST, fl}; }
+const foodItems = f => Object.entries(f.wh || {}).filter(([id, n]) => n > 0 && isItem(id) && id !== 'manure' && id !== 'grass').sort((a, b) => itemInfo(b[0]).sell - itemInfo(a[0]).sell);
+function openFood() {
+  S.modal = () => {
+    const f = S.my, V = foodV(f), reg = foodRegCid(), mine = V.ent?.[reg], cl = foodClaimable(f), th = foodTheme(reg), left = dayN(reg) - dayN(twDay());
+    let body = `<div class="popbox">🍳 <b>每週美食大賽</b>（每週二公布）<br><small>用<b>自己倉庫的產品</b>選 3 樣食材、決定料理方式和擺盤，做一道料理報名（💰${FOOD_FEE}，食材會用掉）。<b>${FOOD_JUDGES} 位村民評審</b>每人給 1～10 分，每個評審口味都不一樣，<b>運氣也很重要</b>，每個人都有機會得獎！冠軍料理會擺到<b>展覽館 6F 米其林大廚樓</b>。<br>🥇 ${rwText(FOOD_RW[0])}　🥈 ${rwText(FOOD_RW[1])}　🥉 🏆${trName('food', 3)}＋隨機產品 1～10 個　其他：💰${FOOD_RW_REST.c}</small></div>`;
+    if (cl) { const me = cl.fl[cl.k], sc = me.e ? foodScore(S.uid, cl.cid, me.e) : null;
+      body += `<div class="sec">🎉 ${hrDate(cl.cid)} 美食大賽結果</div><div class="fcres">${cl.fl.map((x, i) => `<div class="${x.me ? 'me' : ''}">${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${esc(x.n)}「${esc(x.d)}」 <b>${x.sc} 分</b></div>`).join('')}</div>${sc ? `<div class="d" style="font-size:12px">評審給你的分數：${sc.per.join('、')}</div>` : ''}<div class="mgbtn"><button class="b o" data-act="foodClaim">🎁 領獎（第 ${cl.k + 1} 名）</button></div>`; }
+    body += `<div class="sec">📅 下一場：${hrDate(reg)}（週二）${left <= 1 ? '・明天公布' : `・還有 ${left} 天`}　本週主題：<b>${th.n}</b></div>`;
+    if (mine) body += `<div class="mgres">✅ 已經報名：<b>「${esc(mine.n)}」</b><br>${mine.ing.map(id => itemInfo(id).n).join('＋')}・${FOOD_ST[mine.st][1]}${FOOD_ST[mine.st][0]}・${FOOD_PL[mine.pl][1]}${FOOD_PL[mine.pl][0]}<br><small>週二公布，祝你好運 🤞</small></div>`;
+    else { const its = foodItems(f), opt = sel => `<option value="">（選一樣）</option>` + its.map(([id, n]) => `<option value="${id}" ${sel === id ? 'selected' : ''}>${itemInfo(id).n}（${ING_CN[ingCat(id)]}・有 ${n}）</option>`).join('');
+      body += its.length < 1 ? '<div class="mgres">倉庫裡沒有東西可以做料理…先去收成吧！</div>' : `<div class="d">🥕 選 3 樣食材（可以重複，每樣用掉 1 個）：</div>${[0, 1, 2].map(i => `<select id="fdI${i}" style="width:100%;margin:3px 0;font-size:15px;padding:4px">${opt(S.fdI?.[i])}</select>`).join('')}
+        <div class="d" style="margin-top:6px">🔥 料理方式：</div><div class="mgbtn" style="display:flex;flex-wrap:wrap;gap:4px">${FOOD_ST.map(([n, em], i) => `<button class="b ${(S.fdSt ?? 0) === i ? 'o' : ''}" data-act="fdSt" data-i="${i}">${em}${n}</button>`).join('')}</div>
+        <div class="d" style="margin-top:6px">🍽️ 擺盤：</div><div class="mgbtn" style="display:flex;flex-wrap:wrap;gap:4px">${FOOD_PL.map(([n, em], i) => `<button class="b ${(S.fdPl ?? 0) === i ? 'o' : ''}" data-act="fdPl" data-i="${i}">${em}${n}</button>`).join('')}</div>
+        <div class="d" style="margin-top:6px">📝 料理名字（最多 12 字）：</div><input id="fdName" maxlength="12" placeholder="例如：阿嬤的番茄蛋花湯" style="width:100%;font-size:15px;padding:5px;box-sizing:border-box">
+        <button class="b o" style="width:100%;font-size:17px;margin-top:8px" data-act="foodGo">🍳 做好了！報名（💰${FOOD_FEE}）</button>`; }
+    const fr = S.friends.filter(x => foodV(x.farm).ent?.[reg]);
+    body += `<div class="sec">👥 已報名的好友（${fr.length}）</div><div class="d" style="font-size:13px">${fr.length ? fr.map(x => `${esc(dn(x.farm))}「${esc(foodV(x.farm).ent[reg].n)}」`).join('、') : '還沒有好友報名'}<br><small style="color:#8d6e63">村裡的大廚們也會來比賽喔</small></div>`;
+    const past = Object.keys(V.cl || {}).sort().slice(-3).reverse(); if (past.length) body += `<div class="sec">📜 我的戰績</div><div class="d" style="font-size:13px">${past.map(c => `${hrDate(c)}：第 ${V.cl[c]} 名「${esc(V.ent?.[c]?.n || '')}」`).join('<br>')}</div>`;
+    openModal('🍳 美食大賽', body);
+  };
+  S.modal();
+}
+async function foodGo() {
+  const ing = [0, 1, 2].map(i => $('#fdI' + i)?.value || ''), nm = ($('#fdName')?.value || '').trim().slice(0, 12), st = S.fdSt ?? 0, pl = S.fdPl ?? 0, cid = foodRegCid();
+  S.fdI = ing; if (ing.some(x => !x)) return toast('要選 3 樣食材喔'); if (!nm) return toast('幫你的料理取個名字吧'); if (!nameOK(nm)) return toast('名字不能有特殊符號');
+  const need = {}; for (const id of ing) need[id] = (need[id] || 0) + 1; const E = {n:nm, ing, st, pl, t:now()}; E.sc = foodScore(S.uid, cid, E).tot;
+  const r = await txMe(f => { f.food ??= {ent:{}, cl:{}, mus:[]}; const V = f.food; V.ent ??= {}; if (V.ent[cid]) return ab('這週已經報名了'); if (f.coins < FOOD_FEE) return ab('金幣不夠');
+    for (const [id, n] of Object.entries(need)) if ((f.wh[id] || 0) < n) return ab(`${itemInfo(id).n}不夠`);
+    for (const [id, n] of Object.entries(need)) f.wh[id] -= n; f.coins -= FOOD_FEE; addTrade(f, '美食大賽報名費', -FOOD_FEE); V.ent[cid] = E;
+    const ks = Object.keys(V.ent).sort(); while (ks.length > 6) { const k = ks.shift(); delete V.ent[k]; delete V.cl?.[k]; } return {}; });
+  if (r.abort) return toast(r.msg); S.fdI = null; Music.sfx('ding'); Music.sparkle(); toast(`🍳「${nm}」報名 ${hrDate(cid)} 美食大賽！`); renderTop(); rerenderModal();
+}
+async function foodClaim() {
+  const c = foodClaimable(S.my); if (!c) return; const R = R01(S.uid + ':foodrw:' + c.cid), L = levelOf(S.my.exp).L;
+  let extra = null; if (c.rw.prod) { const pool = Object.keys(CROPS).filter(id => CROPS[id].lv <= L && !CROPS[id].vil && id !== 'grass').concat(Object.keys(PROD).filter(id => id !== 'manure' && itemLv(id) <= L)); extra = {id:pool[Math.floor(R() * pool.length)] || 'radish', n:[1, 3, 5, 7, 9, 10][Math.floor(R() * 6)]}; }
+  const me = c.fl[c.k];
+  const r = await txMe(f => { const V = f.food; if (!V || V.cl?.[c.cid]) return ab('已經領過了'); (V.cl ??= {})[c.cid] = c.k + 1; giveRw(f, c.rw, 'food', `${hrDate(c.cid)}・${me.d}`); if (c.rw.c && !c.rw.tr) addTrade(f, '美食大賽參加獎', c.rw.c);
+    if (extra) f.wh[extra.id] = (f.wh[extra.id] || 0) + extra.n;
+    if (c.k === 0) { (V.mus ??= []).push({cid:c.cid, n:me.d, ing:me.e.ing, st:me.e.st, pl:me.e.pl, sc:me.sc}); if (V.mus.length > 12) V.mus = V.mus.slice(-12); } addLog(f, `🍳 ${hrDate(c.cid)} 美食大賽：第 ${c.k + 1} 名「${me.d}」`); return {}; });
+  if (r.abort) return toast(r.msg); toast(`🎉 第 ${c.k + 1} 名！${rwText(c.rw)}${extra ? `＋${itemInfo(extra.id).n} ×${extra.n}（運氣${extra.n >= 9 ? '超好' : extra.n >= 5 ? '不錯' : '普通'}！）` : ''}${c.k === 0 ? '，你的料理會擺到展覽館 6F 米其林大廚樓！' : ''}`); if (c.k < 3) { Music.sfx('coin'); Music.sparkle(); } else Music.sfx('pop'); renderTop(); rerenderModal();
+}
+function dishModel(E) {   // 展覽用的料理模型
+  const g = grp(rod('#fafafa', [1.1, .08, 1.1], [0, .04, 0]), rod('#e0e0e0', [.8, .1, .8], [0, .05, 0]));
+  (E.ing || []).forEach((id, i) => { const c = CROPS[id]?.m?.c || (SEA[id] ? '#ff8a65' : PROD[id] ? '#fff3e0' : '#d7a86e'), a = i / 3 * Math.PI * 2; g.add(ball(c, [.36, .24, .36], [Math.cos(a) * .32, .2, Math.sin(a) * .32])); });
+  g.add(ball('#8bc34a', U(.1), [0, .32, 0]));
+  if (E.pl === 2) for (let i = 0; i < 6; i++) g.add(ball('#f48fb1', U(.08), [Math.cos(i) * .9, .1, Math.sin(i) * .9]));
+  if (E.pl === 3) g.add(ring('#ffd54f', [1.15, 1.15, .1], [0, .08, 0], [Math.PI / 2, 0, 0]));
+  const hat = grp(rod('#ffffff', [.25, .35, .25], [0, .18, 0]), ball('#ffffff', [.38, .25, .38], [0, .45, 0])); hat.position.set(.85, 0, -.6); g.add(hat);
+  return g;
+}
+
+/* ----- 共用：同步、每幀、工具列 ----- */
+function placesSync() { hillSync(); parkSync(); vlSync(); golfSync(); }
+function placesTick(t, dt) { hillTick(); parkTick(t, dt); vlTick(t, dt); golfTick(t, dt); }
+function placesTools() {
+  if (S.scene === 'hill') { const st = hillToday()?.st || 0; return [['hand','✋','走走'], ['hillGo','🥾', st >= 3 ? '今天完成' : S.hillGo?.wait ? '看看發生什麼' : st ? `繼續（${st}/3）` : '開始探險', 1], ['hillLog','📜','探險日記', 1], ['leaveP','🏠','回農場', 1]]; }
+  if (S.scene === 'park') return [['hand','✋','走走'], ['pstroll','🐾', S.pstroll ? '停下來' : '帶寵物散步', 1], ['pwalkInfo','📜','散步紀錄', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'village') return [['hand','✋','走走'], ...(vlPages() > 1 ? [['vlPrev','◀️','前一排', 1], ['vlNext','▶️','後一排', 1]] : []), ['vlList','📋','鄰居名單', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'golf') return [['golfPlay','🏌️', S.golf ? (S.golf.off ? '比賽中' : '重新練習') : '練習', 1], ['golfCup','🏆','球賽', 1], ['food','🍳','美食大賽', 1], ['leaveP','🏠','回農場', 1]];
+  return null;
+}
+const placesBadge = f => (golfClaimable(f) ? 1 : 0) + (foodClaimable(f) ? 1 : 0);
+
 /* ================= 🏤 開心郵局（大家共用）：寫信給好友、寄倉庫的東西，郵差送到好友農場 ================= */
 const POST_X = -150, POST_T = new THREE.Vector3(POST_X, 0, -1), POST_STAMP = 20, POST_PARCEL = 10, MAILBOX_XZ = [-10.2, 8.7];
 const PAPERS = {plain:{n:'白色信紙', em:'📄', c:'#fffdf5', b:'#d7ccc8', p:0}, flower:{n:'花朵信紙', em:'🌸', c:'#fce4ec', b:'#f48fb1', p:30}, star:{n:'星空信紙', em:'⭐', c:'#e8eaf6', b:'#7986cb', p:30},
   farm:{n:'農場信紙', em:'🌾', c:'#f1f8e9', b:'#9ccc65', p:30}, sea:{n:'海洋信紙', em:'🐳', c:'#e1f5fe', b:'#4fc3f7', p:40}, love:{n:'愛心信紙', em:'💕', c:'#ffebee', b:'#e57373', p:50}, gold:{n:'金箔信紙', em:'✨', c:'#fff8e1', b:'#ffca28', p:120}};
 const isMail = g => g && (g.kind === 'letter' || g.kind === 'card');
-const isRcpt = g => g?.kind === 'receipt';
+const isRcpt = g => SYS_KINDS.has(g?.kind);   // 系統用的（回條、捉迷藏、派對），不算禮物
 const POST_DELAY = 90000 / SPEED;   // 郵差送信要一點時間
 const mailDue = g => (g.due || g.t || 0) <= now();
 const toSign = () => (S.gifts || []).filter(g => isMail(g) && mailDue(g));     // 郵差送到、等簽收的信
@@ -4886,9 +5683,9 @@ async function signMail() {
   renderScene(); renderTop(); renderTools(); openMailbox();
 }
 async function handleReceipts(list) {   // 寄件人收到回條：更新「寄出的信」狀態
-  const R = list.filter(isRcpt); if (!R.length) return; const done = [];
+  const R = list.filter(g => g.kind === 'receipt'); if (!R.length) return; const done = [], ids = new Set(R.map(g => g.id));
   for (const g of R) { const x = await B.takeGift(g.id).catch(() => null); if (x) done.push(x); }
-  S.gifts = S.gifts.filter(g => !isRcpt(g)); if (!done.length) return;
+  S.gifts = S.gifts.filter(g => !ids.has(g.id)); if (!done.length) return;
   await txMe(f => { for (const g of done) { const m = (f.sent || []).find(x => x.to === g.from && x.t === g.ref); if (m) m.sg = g.t; } return {}; }).catch(() => {});
   for (const g of done) toast(`✍️ ${g.fromName} 簽收了你的信！`);
 }
@@ -5726,9 +6523,9 @@ const giantPrice = it => Math.round(it.kg * GIANT[gK(it)].sell);
 const itemW = it => it.w ?? wkOf(new Date(it.t + 8 * 3600000).toISOString().slice(0, 10));
 
 // ----- 比賽獎勵＆獎盃 -----
-const EVENTS = {pumpkin:{n:'巨大南瓜大賽', em:'🎃'}, watermelon:{n:'巨大西瓜大賽', em:'🍉'}, wintermelon:{n:'巨大冬瓜大賽', em:'🍈'}, luffa:{n:'巨大絲瓜大賽', em:'🥒'}, horse:{n:'賽馬大賽', em:'🐎'}, fishing:{n:'釣魚大賽', em:'🎣'}, market:{n:'夜市高手', em:'🏮'}, petshow:{n:'寵物選美', em:'🐶'}, bingo:{n:'賓果', em:'🎱'}};
+const EVENTS = {pumpkin:{n:'巨大南瓜大賽', em:'🎃'}, watermelon:{n:'巨大西瓜大賽', em:'🍉'}, wintermelon:{n:'巨大冬瓜大賽', em:'🍈'}, luffa:{n:'巨大絲瓜大賽', em:'🥒'}, horse:{n:'賽馬大賽', em:'🐎'}, fishing:{n:'釣魚大賽', em:'🎣'}, market:{n:'夜市高手', em:'🏮'}, petshow:{n:'寵物選美', em:'🐶'}, bingo:{n:'賓果', em:'🎱'}, golf:{n:'高爾夫球賽', em:'⛳'}, food:{n:'美食大賽', em:'🍳'}};
 const TROPHY_N = {1:'冠軍獎盃', 2:'第二名獎盃', 3:'第三名獎盃'};
-const TR_PRE = {pumpkin:'南瓜', watermelon:'西瓜', wintermelon:'冬瓜', luffa:'絲瓜', horse:'賽馬', fishing:'釣魚'};
+const TR_PRE = {pumpkin:'南瓜', watermelon:'西瓜', wintermelon:'冬瓜', luffa:'絲瓜', horse:'賽馬', fishing:'釣魚', golf:'高爾夫', food:'美食'};
 const trName = (ev, r) => TR_PRE[ev] ? `${TR_PRE[ev]}獎盃（${['', '冠軍', '第二名', '第三名'][r]}）` : TROPHY_N[r];
 const rwText = rw => [rw.c ? `💰${rw.c}` : '', rw.fert ? `🧪化肥×${rw.fert}` : '', rw.tr ? `🏆${trName(rw.ev, rw.tr)}` : ''].filter(Boolean).join('＋');
 function giveRw(f, rw, ev, label) { if (rw.c) f.coins += rw.c; if (rw.fert) f.fert = (f.fert || 0) + rw.fert; if (rw.tr) { (f.trophy ??= []).push({e:ev, r:rw.tr, t:now(), w:label || ''}); if (f.trophy.length > 80) f.trophy = f.trophy.slice(-80); } if (rw.c) addTrade(f, `${EVENTS[ev]?.n || ''}獎金`, rw.c); }
@@ -5896,12 +6693,15 @@ async function qianDraw(h) { S.anim = Date.now() + 3500;
   if (lv <= 1) { Music.sfx('coin'); Music.sparkle(); } else if (lv >= 3) Music.sfx('bad'); renderAll();
 }
 // 點地面走過去
-const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], dock:[-15, 15], market:[-12, 12], museum:[-13, 13], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8]};
+const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], dock:[-15, 15], market:[-12, 12], museum:[-13, 13], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], hill:[-14, 14], park:[-14, 14], village:[-20, 20], golf:[-9, 9]};
 function walkTap(cx, cy) {
   if (!W.scene || W.race || S.decoMode || !S.my) return;
   const r = W.renderer.domElement.getBoundingClientRect(); W.ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); W.ray.setFromCamera(W.ndc, W.camera);
   const o = W.ray.ray.origin, d = W.ray.ray.direction; if (d.y > -.01) return; const py = S.scene === 'home' ? HOME_T.y : S.scene === 'museum' ? musY() : 0, k = (py - o.y) / d.y, x = o.x + d.x * k, z = o.z + d.z * k;
   if (S.scene === 'home' && S.homeEdit) { run(() => homePlace(x, z)); return; }
+  if (S.scene === 'golf' && S.golf) { golfAimAt(x, z); return; }
+  if (S.scene === 'park' && S.pstroll) { S.pstroll = null; renderTools(); }
+  if (S.scene === 'hill' && S.hillGo && !S.hillGo.wait) { S.hillGo = null; renderTools(); }
   if (S.scene === 'home') { S.myPos = {x:+Math.max(HOME_T.x - HW + .6, Math.min(HOME_T.x + HW - .6, x)).toFixed(2), z:+Math.max(-HD + .8, Math.min(HD - .3, z)).toFixed(2), sc:'home'}; S.pray = null; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); return; }
   const base = (SCENE_T[S.scene] || FARM_T).x, bx = WALK_BOX[S.scene] || [-12, 12];
   let tx = Math.max(base + bx[0], Math.min(base + bx[1], x)), tz = Math.max(S.scene === 'dock' ? -11.2 : -6, Math.min(11, z));
@@ -6078,7 +6878,7 @@ const isMobileDev = () => matchMedia('(pointer:coarse)').matches || innerWidth <
 const perfMode = () => { try { const v = localStorage.hf_perf; if (['save', 'std', 'high'].includes(v)) return v; } catch {} return 'std'; };
 const PERF_N = {save:'🔋 省電', std:'⚖️ 標準', high:'✨ 高畫質'};
 function mergeStatic(S3) {
-  const keep = new Set([W.houseG, W.aqHit, W.mkHit, W.musRoot, W.hbKeepG, W.hbSea, W.restDecoG, W.restCustG, ...(W.tripKeep || []), W.dockWater, W.dockSpkG, W.stableG, W.sky, W.sunBall, W.blades, W.trough, W.animalsG, W.petsG, W.peopleG, W.hoverRing, W.farmSign, W.ranchSign, W.fishSign, W.facSign, W.festSign, W.festG, W.stars, W.moon, W.rain, W.snow, W.pond,
+  const keep = new Set([W.houseG, W.aqHit, W.mkHit, W.musRoot, W.hbKeepG, W.hbSea, W.restDecoG, W.restCustG, ...(W.tripKeep || []), ...(W.plKeep || []), W.dockWater, W.dockSpkG, W.stableG, W.sky, W.sunBall, W.blades, W.trough, W.animalsG, W.petsG, W.peopleG, W.hoverRing, W.farmSign, W.ranchSign, W.fishSign, W.facSign, W.festSign, W.festG, W.stars, W.moon, W.rain, W.snow, W.pond,
     ...W.ripples, ...W.ponds.map(p => p.g), ...W.plots.map(p => p.g), ...W.poops, ...W.birds.map(b => b.b), ...W.clouds, ...W.flies.map(f => f.b), ...W.machs.map(m => m.g), ...W.ffly.map(f => f.m), ...(W.hens || []).map(h => h.m)].filter(Boolean));
   S3.updateMatrixWorld(true);
   const list = [];
@@ -6218,7 +7018,7 @@ function buildWorld() {
   // 窗戶晚上會亮
   W.winMat = new THREE.MeshLambertMaterial({color:'#bbdefb', emissive:'#000000'});
   const glass = mat('#bbdefb'); S3.traverse(o => { if (o.isMesh && o.material === glass) o.material = W.winMat; });
-  buildScenery(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildDock(S3); buildAquarium(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildEnv(S3);
+  buildScenery(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildDock(S3); buildAquarium(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildHill(S3); buildPark(S3); buildVillage(S3); buildGolf(S3); buildEnv(S3);
   mergeStatic(S3); prepSeason(S3); buildWalkers(S3); buildMuseumPeople(S3); buildHome(S3);
   W.vilG = new THREE.Group(); W.decoG = new THREE.Group(); W.greenG = new THREE.Group(); W.templeG = new THREE.Group(); S3.add(W.vilG, W.decoG, W.greenG, W.templeG);
   W.stallG = stallModel(); W.stallGoods = new THREE.Group(); W.stallG.add(W.stallGoods); W.stallG.position.set(TOWN_T.x - 3.4, 0, -.6); W.stallG.traverse(o => o.userData.hit = {type:'stall'}); S3.add(W.stallG);
@@ -6255,12 +7055,13 @@ function init3D() {
   requestAnimationFrame(loop);
 }
 function setCam(scene, instant) {
-  const tgt = SCENE_T[scene] || FARM_T, st = $('#stage'), portrait = st.clientWidth / Math.max(1, st.clientHeight) < 1;
+  const st = $('#stage'), portrait = st.clientWidth / Math.max(1, st.clientHeight) < 1; if (scene === 'golf') SCENE_T.golf.z = portrait ? 1.2 : -2.4;
+  const tgt = SCENE_T[scene] || FARM_T;
   const off = W.camera.position.clone().sub(W.controls.target);
   if (instant || off.length() < 1) { off.set(0, portrait ? 24 : 12, portrait ? 28 : 16.2); }
   W.camAnim = {from:W.controls.target.clone(), to:tgt.clone(), t0:performance.now(), dur:instant ? 0 : 900, off};
   // 旅遊景點：鏡頭放低一點，看得到遠方的地標；離開時恢復
-  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest'; }
+  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf'; }
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
 }
 function pick(cx, cy) {
@@ -6294,6 +7095,7 @@ function hoverAt(cx, cy) {
   else if (h.type === 'gplot') { const [x, z] = ghXZ(h.i); ring.position.set(x, .4, z); ring.scale.setScalar(1.4); }
   else if (h.type === 'gpump') { ring.position.set(PUMP_XZ[0], .4, PUMP_XZ[1]); ring.scale.setScalar(1.8); }
   else if (h.type === 'stall') { ring.position.set(TOWN_T.x - 3.4, .06, -.6); ring.scale.setScalar(1.6); }
+  else if (h.type === 'vboard' || h.type === 'visitor' || h.type === 'hideSpot' || h.type === 'party' || h.type === 'hillEv' || h.type === 'vlot') ring.visible = false;
   else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbBoatOf') ring.visible = false;
   else if (h.type === 'vil') { const P = W.vils?.find(x => x.id === h.id); if (P) { ring.position.set(P.m.position.x, .06, P.m.position.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'deco') { const d = S.view?.deco?.at?.[h.i]; if (d) { ring.position.set(d.x, .06, d.z); ring.scale.setScalar(.6); } }
@@ -6589,7 +7391,7 @@ function loop() {
     if (waving) { const T2 = P.waveTo && W.people.find(q => q.uid === P.waveTo); if (T2) { const a2 = Math.atan2(-(T2.m.position.z - P.m.position.z), T2.m.position.x - P.m.position.x), ac = -Math.PI / 2; let dd = a2 - ac; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); P.m.rotation.y = ac + dd * .6; } else P.m.rotation.y = -Math.PI / 2; if (u.head) u.head.rotation.z = Math.sin(t * 5) * .15; if (wa < 1400) P.m.position.y = Math.abs(Math.sin(wa / 1400 * Math.PI * 2)) * .45; const pop = wa < 300 ? wa / 300 : wa > 3400 ? (3800 - wa) / 400 : 1; P.m.scale.setScalar(1.25 * (1 + .22 * pop)); if (!P.hiFx || now() - P.hiFx > 1300) { P.hiFx = now(); fx3(P.m.position.x, 3.3, P.m.position.z, rnd(['👋', '👋✨', '💕']), '#e91e63'); } }
     else if (P.m.scale.x !== 1.25) P.m.scale.setScalar(1.25);
   }
-  fishTick(t, dt); mkTick(t, dt); musTick(t, dt); postTick(t, dt); tripTick(t, dt); harborTick(t, dt); restTick(t, dt); walkTick(t, dt); helperTick(t, dt); homeTick(t);
+  fishTick(t, dt); mkTick(t, dt); musTick(t, dt); postTick(t, dt); farmFunTick(t, dt); placesTick(t, dt); tripTick(t, dt); harborTick(t, dt); restTick(t, dt); walkTick(t, dt); helperTick(t, dt); homeTick(t);
   { const py = S.scene === 'home' ? HOME_T.y : S.scene === 'museum' ? musY() : 0; for (const P of W.people || []) P.m.position.y = py; if (S.scene === 'home') { W.rain.visible = W.snow.visible = false; if (W.bub) W.bub.visible = false; } }
   if (W.hoverRing.visible) W.hoverRing.material.opacity = .55 + Math.sin(t * 6) * .3;
   W.renderer.render(W.scene, W.camera);
@@ -6744,6 +7546,7 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
   else if (S.scene === 'rest') T = isOwn() ? [['hand','✋','走走'], ['rest','🍜','餐廳'], ['restMenu','📋','菜單', 1], ['restDecoM','🎨','裝潢', 1], ['restChef','👨‍🍳','廚師', 1], ['restCash','💰', restOf(S.my)?.cash ? `收錢 ${restOf(S.my).cash}` : '收銀', 1], ['restRev','⭐','評價', 1], ['restRank','🏆','好友餐廳', 1]] : [['hand','✋','走走'], ['restRev','⭐','評價', 1], ['restRank','🏆','好友餐廳', 1]];
   else if (S.scene === 'harbor') T = [['hand','✋','走走'], ['boat','🚢', boatState(boatOf(S.my)) === 'back' ? '卸貨！' : '我的漁船', 1], ['offo','📋','外海訂單', 1], ['leaveP','🏠','回農場', 1]];
   else if (TRIPS[S.scene]) T = [['hand','✋','走走'], ['tripSeed','🌱','當地種子', 1], ['tripSouv','🎁','紀念品', 1], ['tripCard','🖼️','明信片', 1], ['tripBook','📔','手冊', 1], ['leaveP','🏠','回家', 1]];
+  else if (placesTools()) T = placesTools();
   else if (S.scene === 'post') T = [['hand','✋','走走'], ['postWrite','✉️','寫信', 1], ['mailbox','📬', `信箱${toSign().length + mailUnread() ? '×' + (toSign().length + mailUnread()) : ''}`, 1], ['leaveP','🏠','回農場', 1]];
   else if (S.scene === 'museum') T = [...MU_FL.map((x, F) => [`musF${F}`, x.em, `${F + 1}F${(S.musF || 0) === F ? '・在這' : ''}`, 1]), ['musList','📜','冠軍名單', 1], ['leaveP','🏠','回農場', 1]];
   else if (S.scene === 'dock') T = [['hand','✋','走走'], ['fishGo','🎣','釣魚', 1], ['aqShow','🐠','我的魚缸', 1], ['fishCup','🏆','釣魚大賽', 1], ['fishDex','📖','魚種圖鑑', 1], ['leaveP','🏠','回農場', 1]];
@@ -6751,8 +7554,8 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
   else if (S.scene === 'temple') T = [['hand','✋','手'], ['templeInfo','🏯','廟宇', 1], ['qianShow','📜','今日籤詩', 1], ['toTown','🏘️','回小鎮', 1]];
   else if (S.scene === 'town') T = own ? [['hand','✋','手'], ['vilList','📋','村民委託', 1], ['stall','🏪','我的攤位', 1], ['toTemple','🏯','去廟裡', 1], ['bingo','🎱','賓果', 1], ['petShow','🐶','寵物選美', 1]] : [['hand','✋','逛逛'], ['stall','🏪','逛攤位', 1], ['toTemple','🏯','去廟裡', 1]];
   else if (S.decoMode && own) T = [['decoDone','✅','完成', 1], ['decoTool','🪑','換裝飾', 1]];
-  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
-               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ['goIn','🏠','進屋', 1]];
+  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['vboard','📌','委託板', 1], ...(visNow() ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ...(isNight() ? [['seek','🔦','捉迷藏', 1]] : []), ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
+               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ...(partyOn(S.view) ? [['pjoin','🎉','參加派對', 1]] : []), ...(isNight() ? [['hide','🙈','躲起來', 1]] : []), ['goIn','🏠','進屋', 1]];
   if (!T.some(t => t[0] === S.tool && !t[3])) S.tool = 'hand';
   const html = T.map(([id, ic, tl, instant]) => {
     let em = '';
@@ -6763,6 +7566,10 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
     if (id === 'pondAll' && f) { const n = f.fish.ponds.slice(0, f.fish.n).filter(pondMature).length; if (n) em = `<em class="r">${n}</em>`; }
     if (id === 'aniAll' && f) { const n = f.ranch.animals.filter(a => aView(a).s > 0).length; if (n) em = `<em class="r">${n}</em>`; }
     if (id === 'poopAll' && f && f.ranch.poop > 0) em = `<em class="r">${f.ranch.poop}</em>`;
+    if (id === 'vboard' && f && vilPending(f)) em = `<em class="r">${vilPending(f)}</em>`;
+    if (id === 'seek' && f) { const n = hideGifts().length + npcHiders().length - (seekState().found || []).length; if (n > 0) em = `<em class="r">${n}</em>`; }
+    if (id === 'party' && f && partyOf(f) && !partyOn(f)) em = '<em class="r">!</em>';
+    if (id === 'visitor' && f && !visNow()?.done) em = '<em class="r">!</em>';
     if (id === 'stock' && S.fry && f) em = `<em>${f.fry[S.fry] || 0}</em>`;
     if ((id === 'feedAll' || id === 'feedFriend') && f) em = `<em>${(f.wh.grass || 0) + (f.feed || 0)}</em>`;
     if ((id === 'pbug' || id === 'pweed') && f) em = `<em>${DAILY_PRANK - dailyView(f).prank}</em>`;
@@ -6776,7 +7583,7 @@ function renderScene() {
   if (f) {
     BUD = performance.now() + 10; BUILT = 0; W.syncPending = false;
     const order = {farm:[syncField, syncDeco, syncPets, syncRanch, syncFish, syncFactory, syncTown], ranch:[syncRanch, syncPets, syncField, syncDeco, syncFish, syncFactory, syncTown], fish:[syncFish, syncPets, syncField, syncDeco, syncRanch, syncFactory, syncTown], factory:[syncFactory, syncPets, syncField, syncDeco, syncRanch, syncFish, syncTown], green:[syncGreen, syncPets, syncField, syncDeco, syncRanch, syncFish, syncFactory, syncTown], town:[syncTown, syncStall, syncPets, syncField, syncDeco, syncRanch, syncFish, syncFactory]}[S.scene] || [syncField, syncDeco, syncRanch, syncFish, syncPets, syncFactory, syncTown];
-    for (const fn of order) fn(f, own); if (S.scene !== 'green') syncGreen(f, own); syncTemple(f, own); syncStable(f, own); syncAquarium(f, own); syncWalkers(); syncHelper(f); syncHouse(f); syncMailbox(f, own); syncHarbor(); syncRest(); syncHome(f); syncFest(); syncMuseum();
+    for (const fn of order) fn(f, own); if (S.scene !== 'green') syncGreen(f, own); syncTemple(f, own); syncStable(f, own); syncAquarium(f, own); syncWalkers(); syncHelper(f); syncHouse(f); syncMailbox(f, own); farmFunSync(f, own); placesSync(); syncHarbor(); syncRest(); syncHome(f); syncFest(); syncMuseum();
     { const T = templeView(f); setSign(W.templeSign, `${dn(f)}的廟宇`, T.lv >= HALLS.length ? '三座殿都蓋好了 🙏' : `${HALLS[T.lv].n} 建造中 ${Math.floor(tpProg(T) * 100)}%`); }
     if (S.place === 'market') setSign(W.mkSign, '🏮 歡樂夜市', `${marketOpen() ? '營業中～12 點收攤' : '收攤囉'} · 現在 ${hereList().length} 人`);
     if (S.place === 'post') setSign(W.postSign, '🏤 開心郵局', `寫信、寄東西給好友 · 現在 ${hereList().length} 人`);
@@ -6856,6 +7663,12 @@ function tipFor(h) {
   if (h.type === 'house') return `<b>🏠 ${isOwn() ? '我的' : esc(dn(S.view)) + '的'}農舍</b><br>點一下進屋${isOwn() ? '裝潢' : '參觀'}`;
   if (h.type === 'tcab') return `<b>🏆 獎盃櫃</b>（${(S.view?.trophy || []).length} 座）<br>點一下看全部`;
   if (h.type === 'hitem') { const a = homeAtOf(homeView(S.view))[h.i]; return a ? `<b>${HOME_ITEMS[a.id]?.em || ''} ${HOME_ITEMS[a.id]?.n || ''}</b>${isOwn() && S.homeEdit ? '<br>點一下移動、轉方向' : ''}` : ''; }
+  if (h.type === 'vboard') return '<b>📌 委託板</b><br>村民今天的委託';
+  if (h.type === 'hillEv') { const k = hillEvents()[h.i]; return `<b>${HILL_EV[k].em} ${HILL_EV[k].n}</b>`; }
+  if (h.type === 'vlot') { const L = vlList().find(x => x.uid === h.uid); return L ? `<b>🏠 ${esc(L.me ? myName() : dn(L.f))}的農場</b><br>${L.me ? '點一下回家' : '點一下去玩'}` : ''; }
+  if (h.type === 'visitor') { const V = visNow(); return V ? `<b>${VISITORS[V.k].em} ${VISITORS[V.k].n}</b><br>點我看看` : ''; }
+  if (h.type === 'hideSpot') return `<b>${HIDE_SP[h.i][0]}</b>${isNight() ? '<br>🔦 會不會有人躲在這裡？' : ''}`;
+  if (h.type === 'party') return '<b>🎉 派對</b><br>點我參加／查看';
   if (h.type === 'mailbox') return `<b>📬 信箱</b><br>${isOwn() ? (toSign().length ? '郵差送信來了！點一下簽收' : mailUnread() ? '有新的信！點一下拆信' : '點一下看信') : ''}`;
   if (h.type === 'postBox') return '<b>📮 郵筒</b><br>點一下寫信給好友';
   if (h.type === 'tripSeed') return '<b>🌱 當地種子攤</b><br>這裡限定的種子';
@@ -6911,6 +7724,12 @@ function clickHit(h) {
   if (h.type === 'aq') return openAquarium();
   if (h.type === 'mk') return openMkGames();
   if (h.type === 'mus') return openMuseum(h.k);
+  if (h.type === 'vboard') return openVBoard();
+  if (h.type === 'hillEv') return S.hillGo?.wait && S.hillGo.i === h.i ? openHillEv() : openHillLog();
+  if (h.type === 'vlot') return h.uid === S.uid ? goHome() : visit(h.uid);
+  if (h.type === 'visitor') return openVisitor();
+  if (h.type === 'hideSpot') { if (!isNight()) return toast(`${HIDE_SP[h.i][0]}・晚上可以來這裡玩捉迷藏`); return isOwn() ? run(() => seekAt(h.i)) : openHide(); }
+  if (h.type === 'party') return isOwn() ? openParty() : partyOn(S.view) ? run(partyJoin) : null;
   if (h.type === 'mailbox') return isOwn() ? (toSign().length ? openSign() : openMailbox()) : toast(`📮 ${dn(S.view)}的信箱`);
   if (h.type === 'postBox') return openPostWrite();
   if (h.type === 'tripSeed') return openTripSeeds();
@@ -7460,7 +8279,9 @@ async function refreshFriends() {
   await refreshCoops();
   try { const g = await B.listGifts(S.uid), old = new Set(S.gifts.map(x => x.id)), nw = g.filter(x => !old.has(x.id));
     if (S.giftsInit && nw.some(x => !isMail(x) && !isRcpt(x))) toast(`🎁 收到 ${nw.filter(x => !isMail(x) && !isRcpt(x)).length} 份禮物！到「消息」收下`);
-    if (g.some(isRcpt)) setTimeout(() => handleReceipts(S.gifts), 50);
+    if (g.some(x => x.kind === 'receipt')) setTimeout(() => handleReceipts(S.gifts), 50);
+    if (g.some(x => x.kind === 'found' || x.kind === 'partyJoin')) setTimeout(() => handleSysGifts(), 80);
+    setTimeout(hideCleanup, 120);
     { const bs = boatState(boatOf(S.my)); if (bs === 'back' && S.boatNote !== S.my.boat.go?.t0) { S.boatNote = S.my.boat.go?.t0; toast('🚢 你的漁船滿載回港了！去⚓漁港卸貨'); renderTools(); } }
     S.gifts = g; S.giftsInit = true; } catch { S.gifts = []; }
   renderStrip(); renderTop(); rerenderModal();
@@ -8030,10 +8851,10 @@ async function vilDo(id) {
     const V = vilEnsure(f, S.uid), q = V.req.find(r => r.v === id && !r.done); if (!q) return ab('今天的委託已經完成了');
     for (const [k, n] of Object.entries(q.need)) if ((f.wh[k] || 0) < n) return ab(`${itemInfo(k).n}不夠`);
     for (const [k, n] of Object.entries(q.need)) f.wh[k] -= n;
-    q.done = 1; f.coins += q.c; const up = gainExp(f, q.e); bump(f, 'vil');
+    q.done = 1; f.coins += q.c; const up = gainExp(f, q.e); bump(f, 'vil'); const thx = vilThanksGift(f, id); (V.vis ??= []).push({v:id, g:thx});
     addLog(f, `🏘️ 完成${VIL[id].n}的委託：💰${q.c} + ${q.e} 經驗`); addTrade(f, `${VIL[id].n}的委託`, q.c);
     return {q, up, msgs:vilAddPts(f, id, 30)};
-  }, r => { toast(`🙏 ${VIL[id].n}：「謝謝你！」 💰${r.q.c} + ${r.q.e} 經驗 + 💕30`); Music.sfx('coin'); Music.babble(VIL[id].g, '謝謝'); lvToast(r.up); r.msgs.forEach((m, k) => setTimeout(() => toast(m), 900 * (k + 1))); if (r.msgs.length) Music.sparkle(); });
+  }, r => { toast(`🙏 ${VIL[id].n}：「謝謝你！」 💰${r.q.c} + ${r.q.e} 經驗 + 💕30（等一下會去你的農場道謝）`); rerenderModal(); Music.sfx('coin'); Music.babble(VIL[id].g, '謝謝'); lvToast(r.up); r.msgs.forEach((m, k) => setTimeout(() => toast(m), 900 * (k + 1))); if (r.msgs.length) Music.sparkle(); });
 }
 async function vilChat(id) {
   const v = VIL[id], line = v.chat[Math.floor(Math.random() * v.chat.length)];
@@ -8548,7 +9369,7 @@ const ACT = {
   async hRename(d) { const v = ($('#hnm')?.value || '').trim(); if (!v || [...v].length > 8) return toast('名字要 1～8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { const h = horseOf(f).list.find(x => x.id === +d.id); if (!h) return ab('找不到這匹馬'); h.n = v; return {}; }, () => { toast(`🐎 改名成「${v}」了！`); Music.sfx('pop'); }); },
   async petRename(d) { const v = ($('#pnm_' + d.k)?.value || '').trim(); if ([...v].length > 8) return toast('名字最多 8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { if (!f.pets.includes(d.k)) return ab('沒有這隻寵物'); const x = px(f, d.k); if (v) x.nm = v; else delete x.nm; return {}; }, () => { toast(v ? `🐾 ${PETS[d.k].n}改名叫「${v}」了！` : `🐾 改回「${PETS[d.k].n}」`); Music.voice(PETS[d.k].kind); }); },
   hEnter(d) { return run(() => hEnter(+d.id)); },
-  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
+  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, seek: openSeek, seekAt(d) { return run(() => seekAt(+d.i)); }, hide: openHide, hideAt(d) { return run(() => hideAt(+d.i)); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
   fishGo: fishStart, fishCast, fishHook, fishQuit() { fishStop(); renderTools(); }, fishKeep(d) { return run(() => fishKeep(d.m)); }, aqShow: openAquarium, aqSell(d) { return run(() => aqSell(+d.i)); }, fishDex: openFishDex, fishCup: openFishCup,
   fcEnter(d) { return run(() => fcEnter(+d.i)); },
   petShow() { S.psv = null; openPetShow(); }, petDress(d) { openPetDress(d.k); }, paccBuy(d) { return run(() => paccBuy(d.k, d.id)); }, paccOn(d) { return run(() => paccOn(d.k, d.id)); }, paccOff(d) { return run(() => paccOff(d.k, d.s)); }, petBath(d) { return run(() => petBath(d.k)); },
