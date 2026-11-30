@@ -515,7 +515,7 @@ for (const [id, n, cat, lv, min0, m] of CROP_LIST) {
 }
 for (const c of Object.values(CROPS)) { if (c.m.vil) { c.vil = c.m.vil; c.sell = Math.round(c.sell * 1.4); } if (c.m.gh) { c.gh = 1; c.sell = Math.round(c.sell * 1.6); } }
 
-/* ================= ✈️ 環島旅遊：付旅費搭車／飛機到台灣各地，買當地種子、紀念品、寄明信片 ================= */
+/* ================= ✈️ 環島旅遊：付旅費搭車／飛機到台灣各地，買當地種子、紀念品、明信片 ================= */
 const TRIP_X = i => 330 + i * 160, TRIP_SEED_MAX = 20, TRIP_CARD = 50;
 const TRIPS = {
   taipei:{i:0, n:'台北101', em:'🏙️', lv:1, fare:500, by:'🚄', byN:'高鐵', map:[66, 15], d:'登上台北 101，逛街喝一杯珍珠奶茶！', g:'#9e9e9e'},
@@ -669,7 +669,7 @@ function tripFx(k, cb) {
 function openTrip() {
   S.modal = () => {
     const f = S.my, L = levelOf(f.exp).L, vis = f.tripN || {};
-    let body = `<div class="popbox">✈️ <b>環島旅遊</b><br><small>付旅費就能出發！每個地方都有<b>當地限定種子</b>、可以帶回家擺的<b>紀念品</b>，還能寄<b>明信片</b>給好友（郵差會送到好友的信箱）。好友也去同一個地方的話會遇到彼此！</small></div>${tripMapSvg('')}`;
+    let body = `<div class="popbox">✈️ <b>環島旅遊</b><br><small>付旅費就能出發！每個地方都有<b>當地限定種子</b>、可以帶回家擺的<b>紀念品</b>，還能買當地的<b>明信片</b>收藏。好友也去同一個地方的話會遇到彼此！</small></div>${tripMapSvg('')}`;
     body += Object.entries(TRIPS).sort((a, b) => a[1].lv - b[1].lv).map(([k, T]) => { const lock = L < T.lv;
       return `<div class="item ${lock ? 'dim' : ''}"><div class="pic" style="font-size:32px">${lock ? '🔒' : T.em}</div><div class="info"><div class="t">${T.n} <small style="color:#0277bd">${T.by} ${T.byN}</small>${vis[k] ? ` <small style="color:#8d6e63">去過 ${vis[k]} 次</small>` : ' <small style="color:#e65100">✨ 第一次去有獎勵</small>'}</div><div class="d">${T.d}<br>🌱 ${LOC_IDS.filter(id => CROPS[id].loc === k).map(id => CROPS[id].n).join('、')}</div></div>
         <div class="acts">${lock ? `<button class="b g" disabled>Lv.${T.lv} 解鎖</button>` : `<button class="b o" data-act="tripGo" data-k="${k}">出發 💰${T.fare}</button>`}</div></div>`; }).join('');
@@ -720,24 +720,18 @@ function openTripCard(to) {
   const k = tripOf(); if (!k) return; S.cardTo = to ?? S.cardTo ?? S.uid;
   const ids = Object.keys(CARDS).filter(id => id.startsWith(k)); if (!ids.includes(S.cardSel)) S.cardSel = ids[0];
   S.modal = () => {
-    let body = `<div class="popbox">🖼️ <b>從${TRIPS[k].n}寄明信片</b>（💰${TRIP_CARD}，含郵票）<br><small>郵差會把明信片送到對方農場的信箱！也可以寄給自己當紀念。</small></div>`;
+    let body = `<div class="popbox">🖼️ <b>${TRIPS[k].n}的明信片</b>（每張 💰${TRIP_CARD}）<br><small>買了會收進「📔 旅遊手冊」的明信片收藏！</small></div>`;
     body += `<div class="pcpick">${ids.map(id => `<button class="${S.cardSel === id ? 'on' : ''}" data-act="cardSel" data-id="${id}">${cardImg(id)}</button>`).join('')}</div>`;
-    body += `<div class="field"><label>寄給</label><select id="pcTo"><option value="${S.uid}">📮 自己（收藏）</option>${S.friends.map(x => `<option value="${x.uid}" ${x.uid === S.cardTo ? 'selected' : ''}>${esc(dn(x.farm))}</option>`).join('')}</select></div>`;
-    body += `<div class="field"><label>寫幾句話（最多 80 字）</label><textarea id="pcMsg" maxlength="80" rows="3" placeholder="例如：我在${TRIPS[k].n}玩得好開心！下次一起來 😄" style="width:100%;border-radius:10px;border:2px solid #90caf9;padding:8px;font-size:15px">${esc(S.cardDraft || '')}</textarea></div>`;
-    body += `<button class="b o" style="width:100%;font-size:16px" data-act="cardSend">📮 寄出明信片</button>`;
-    openModal('🖼️ 寄明信片', body);
+    body += `<button class="b o" style="width:100%;font-size:16px" data-act="cardSend">🖼️ 買這張明信片（💰${TRIP_CARD}）</button>`;
+    openModal('🖼️ 明信片', body);
   };
   S.modal();
 }
-async function cardSend() {
-  const k = tripOf(), id = S.cardSel, to = $('#pcTo')?.value || S.uid, msg = ($('#pcMsg')?.value || '').trim().slice(0, 80); if (!k || !CARDS[id]) return;
-  const nm = to === S.uid ? '自己' : dn(S.friends.find(x => x.uid === to)?.farm || {}); if (to !== S.uid && !S.friends.some(x => x.uid === to)) return toast('選一位好友');
-  const t0 = now(); const r = await txMe(f => { if (f.coins < TRIP_CARD) return ab(`明信片要 ${TRIP_CARD} 金幣`); f.coins -= TRIP_CARD; addTrade(f, `寄明信片給${nm}`, -TRIP_CARD); (f.sent ??= []).push({to, toName:nm, msg, item:'', n:0, card:id, t:t0, due:t0 + POST_DELAY}); if (f.sent.length > 20) f.sent = f.sent.slice(-20); return {}; });
-  if (r.abort) return toast(r.msg);
-  try { await B.sendGift({from:S.uid, fromName:myName(), to, kind:'card', card:id, msg, paper:'plain', item:'letter', n:1, t:t0, due:t0 + POST_DELAY}); }
-  catch (e) { await txMe(f => { f.coins += TRIP_CARD; return {}; }).catch(() => {}); return toast('寄送失敗，錢已經退回：' + e.message); }
-  S.cardDraft = ''; closeModal(); Music.sfx('coin'); if (to === S.uid) setTimeout(() => refreshFriends().catch(() => {}), 600); toast(`📮 明信片寄出了！郵差大約 ${fmtDur(POST_DELAY)} 後送到${nm === '自己' ? '你' : nm}的農場，${nm === '自己' ? '記得簽收' : '對方簽收後會通知你'}`); renderTop();
-  const box = W.trip?.[k]?.box; if (box) fx3(box.x, 2.4, box.z, '✉️ 寄出！', '#c62828');
+async function cardSend() {   // 郵局取消了：明信片直接收進自己的收藏
+  const k = tripOf(), id = S.cardSel; if (!k || !CARDS[id]) return;
+  const r = await txMe(f => { if (f.coins < TRIP_CARD) return ab(`明信片要 ${TRIP_CARD} 金幣`); f.coins -= TRIP_CARD; addTrade(f, '買明信片', -TRIP_CARD); (f.cards ??= {})[id] = (f.cards[id] || 0) + 1; return {}; });
+  if (r.abort) return toast(r.msg); closeModal(); Music.sfx('coin'); toast('🖼️ 買了明信片！收進「📔 旅遊手冊」了'); renderTop();
+  const box = W.trip?.[k]?.box; if (box) fx3(box.x, 2.4, box.z, '🖼️ 收藏！', '#c62828');
 }
 function openTripBook() {
   S.modal = () => {
@@ -1102,7 +1096,10 @@ const HB_X = -300, BOAT_PRICE = 15000, BOAT_LV = 10, FUEL_P = 20;
 const ENG = [{n:'小柴油引擎', sp:1, c:0}, {n:'渦輪柴油引擎', sp:1.2, c:8000}, {n:'雙引擎', sp:1.45, c:20000}, {n:'高速船外機', sp:1.75, c:45000}, {n:'遠洋巨型引擎', sp:2.1, c:90000}];
 const HOLD = [{n:'小貨艙', cap:6, c:0}, {n:'冷藏貨艙', cap:9, c:6000}, {n:'大冷凍艙', cap:12, c:15000}, {n:'雙層冷凍艙', cap:16, c:35000}, {n:'超大遠洋艙', cap:22, c:70000}];
 const HULL = [{n:'小漁船', em:'🚤', c:0, lv:10, cap:1, eMax:2, hMax:2}, {n:'中型漁船', em:'🛥️', c:60000, lv:15, cap:1.35, eMax:3, hMax:3}, {n:'大型遠洋漁船', em:'🚢', c:200000, lv:22, cap:1.7, eMax:4, hMax:4}];
-const hullOf = b => HULL[b?.hull || 0];
+const WHULL = [{n:'小型國際漁船', em:'🚤', c:0, lv:16, cap:1, eMax:2, hMax:2}, {n:'中型國際漁船', em:'🛥️', c:90000, lv:20, cap:1.35, eMax:3, hMax:3}, {n:'大型國際遠洋船', em:'🚢', c:260000, lv:25, cap:1.7, eMax:4, hMax:4}];
+const WBOAT_PRICE = 40000, WBOAT_LV = 16;
+const hullOf = b => (b?.w ? WHULL : HULL)[b?.hull || 0];
+const BK = k => k === 'wboat' ? 'wboat' : 'boat';   // 漁船：boat＝台灣近海／深海；wboat＝國際漁船（世界各國海鮮）
 const TANK = (e, h = 0) => 60 + e * 25 + h * 40;
 const ZONES = {
   near:{n:'近海', em:'🌊', fuel:6, h:1, lv:10, eng:0, tier:[1], w:[1], chest:.1, d:'離港 20 公里，安全好上手'},
@@ -1111,7 +1108,17 @@ const ZONES = {
   reef:{n:'珊瑚礁海域', em:'🪸', fuel:20, h:2.5, lv:15, eng:0, hull:1, tier:[1, 2, 3], w:[.3, .45, .25], chest:.3, k:['c'], d:'蝦、蟹、貝類的天堂（要中型漁船）'},
   far:{n:'遠洋漁場', em:'🐋', fuel:50, h:6, lv:20, eng:3, tier:[2, 3, 4], w:[.25, .4, .35], chest:.55, k:['f'], d:'太平洋正中央，傳說中的大魚（要高速船外機）'},
   arctic:{n:'北方冰洋', em:'🧊', fuel:70, h:8, lv:24, eng:3, hull:2, tier:[2, 3, 4], w:[.15, .4, .45], chest:.65, d:'冰冷的海裡有巨大的帝王蟹和藍龍蝦（要大型遠洋漁船）'},
+  // 🌏 國際漁船才能去的世界漁場（wz:1）
+  jp:{wz:1, c:'jp', n:'日本・北海道', em:'🍣', fuel:24, h:4, lv:16, eng:0, tier:[1, 2, 3, 4], w:[.38, .37, .2, .05], chest:.3, d:'秋刀魚、鰤魚、毛蟹，運氣好有黑鮪魚'},
+  kr:{wz:1, c:'kr', n:'韓國・濟州島', em:'🍲', fuel:20, h:3.5, lv:17, eng:1, tier:[1, 2, 3], w:[.45, .4, .15], chest:.28, d:'黃魚、紅蟹、海鞘和濟州鮑魚（要渦輪柴油引擎）'},
+  no:{wz:1, c:'no', n:'挪威・峽灣', em:'🏔️', fuel:70, h:8, lv:20, eng:2, hull:1, tier:[1, 2, 3, 4], w:[.2, .38, .28, .14], chest:.4, d:'冰冷峽灣的鮭魚、鱈魚、海螯蝦（要中型國際漁船）'},
+  es:{wz:1, c:'es', n:'西班牙・地中海', em:'💃', fuel:75, h:9, lv:21, eng:2, hull:1, tier:[1, 2, 3, 4], w:[.25, .35, .27, .13], chest:.42, d:'淡菜、紅蝦、章魚，還有珍貴的鵝頸藤壺（要中型國際漁船）'},
+  au:{wz:1, c:'au', n:'澳洲・大堡礁', em:'🦘', fuel:80, h:8.5, lv:22, eng:3, hull:1, tier:[2, 3, 4], w:[.42, .38, .2], chest:.45, d:'尖吻鱸、澳洲扇蝦、岩龍蝦（要中型國際漁船＋高速船外機）'},
+  us:{wz:1, c:'us', n:'美國・阿拉斯加', em:'🐻', fuel:110, h:12, lv:25, eng:3, hull:2, tier:[2, 3, 4], w:[.32, .4, .28], chest:.55, d:'紅鮭、大比目魚、珍寶蟹和阿拉斯加帝王蟹（要大型國際遠洋船）'},
+  ca:{wz:1, c:'ca', n:'加拿大・大西洋', em:'🍁', fuel:120, h:12, lv:26, eng:4, hull:2, tier:[2, 3, 4], w:[.3, .4, .3], chest:.58, d:'北極貝、加拿大龍蝦、象拔蚌（要大型國際遠洋船＋遠洋巨型引擎）'},
+  cl:{wz:1, c:'cl', n:'智利・南極海', em:'🐧', fuel:140, h:14, lv:28, eng:4, hull:2, tier:[3, 4], w:[.55, .45], chest:.7, d:'地球最南邊的海：智利海鱸、智利帝王蟹（要大型國際遠洋船＋遠洋巨型引擎）'},
 };
+const zonesOf = k => Object.entries(ZONES).filter(([, Z]) => !!Z.wz === (k === 'wboat'));
 const DEEP_LIST = [
   ['ds_filefish','剝皮魚',1,45,'fish',{t:'fish',c:'#8d8f6a',c2:'#d9d3b0',len:.5,h:.3}],
   ['ds_redbream','赤鯮',1,55,'fish',{t:'fish',c:'#ef5350',c2:'#ffcdd2',fin:'#e57373',len:.48,h:.28}],
@@ -1144,51 +1151,92 @@ const DEEP_LIST = [
   ['ds_pearl','黑珍珠',0,1500,'shell',{t:'clam',c:'#37474f',c2:'#9e9e9e'}],
 ];
 const DEEP_IDS = DEEP_LIST.map(r => r[0]);
+// 🌏 世界各國海鮮（國際漁船才抓得到）：[id, 名字, 稀有度, 賣價, 分類, 模型, 國家]
+const WORLD_LIST = [
+  ['w_sanma','秋刀魚',1,70,'fish',{t:'fish',c:'#455a64',c2:'#eceff1',fin:'#fdd835',len:.75,h:.14},'jp'],
+  ['w_buri','鰤魚',2,200,'fish',{t:'fish',c:'#37474f',c2:'#f5f5f5',stripe:'#fdd835',len:.8,h:.26},'jp'],
+  ['w_hairy','北海道毛蟹',3,480,'crab',{t:'crab',c:'#a1887f',c2:'#ffccbc'},'jp'],
+  ['w_bluefin','黑鮪魚（本鮪）',4,1600,'fish',{t:'fish',c:'#0d1b2a',c2:'#cfd8dc',fin:'#fdd835',len:1,h:.38},'jp'],
+  ['w_croaker','黃魚',1,65,'fish',{t:'fish',c:'#f9a825',c2:'#fff59d',len:.5,h:.24},'kr'],
+  ['w_krcrab','韓國紅蟹',2,190,'crab',{t:'crab',c:'#e53935',c2:'#ffcdd2'},'kr'],
+  ['w_squirt','海鞘',2,160,'shell',{t:'urchin',c:'#ff7043'},'kr'],
+  ['w_jjabalone','濟州鮑魚',3,450,'shell',{t:'abalone',c:'#5d4037'},'kr'],
+  ['w_herring','鯡魚',1,60,'fish',{t:'fish',c:'#546e7a',c2:'#eceff1',len:.45,h:.18},'no'],
+  ['w_cod','大西洋鱈魚',2,170,'fish',{t:'fish',c:'#8d8f6a',c2:'#f5f5f5',len:.75,h:.28},'no'],
+  ['w_salmon','挪威鮭魚',2,230,'fish',{t:'fish',c:'#78909c',c2:'#ffab91',fin:'#ff8a65',len:.8,h:.28},'no'],
+  ['w_langou','挪威海螯蝦',3,460,'shrimp',{t:'claw',c:'#ff8a65'},'no'],
+  ['w_nokcrab','挪威帝王蟹',4,1500,'crab',{t:'crab',c:'#c62828',c2:'#ffab91',king:true},'no'],
+  ['w_anchovy','鯷魚',1,55,'fish',{t:'fish',c:'#607d8b',c2:'#e0e0e0',len:.35,h:.12},'es'],
+  ['w_mussel','西班牙淡菜',1,70,'shell',{t:'mussel',c:'#263238'},'es'],
+  ['w_esocto','地中海章魚',2,210,'squid',{t:'octopus',c:'#8e24aa'},'es'],
+  ['w_redprawn','西班牙紅蝦',3,520,'shrimp',{t:'shrimp',c:'#d50000'},'es'],
+  ['w_percebes','鵝頸藤壺',4,1400,'shell',{t:'mussel',c:'#6d4c41'},'es'],
+  ['w_barra','尖吻鱸',2,220,'fish',{t:'fish',c:'#90a4ae',c2:'#fafafa',len:.75,h:.3},'au'],
+  ['w_bug','澳洲扇蝦',3,480,'shrimp',{t:'shrimp',c:'#bf8a4f'},'au'],
+  ['w_auabalone','澳洲青邊鮑',3,520,'shell',{t:'abalone',c:'#2e7d32'},'au'],
+  ['w_rocklob','澳洲岩龍蝦',4,1500,'shrimp',{t:'claw',c:'#e65100'},'au'],
+  ['w_halibut','大比目魚',2,240,'fish',{t:'fish',c:'#6d4c41',c2:'#f5f5f5',len:.8,h:.42},'us'],
+  ['w_sockeye','阿拉斯加紅鮭',2,230,'fish',{t:'fish',c:'#c62828',c2:'#ffcdd2',fin:'#2e7d32',len:.75,h:.28},'us'],
+  ['w_dungeness','珍寶蟹',3,500,'crab',{t:'crab',c:'#8d6e63',c2:'#ffe0b2'},'us'],
+  ['w_akking','阿拉斯加帝王蟹',4,1700,'crab',{t:'crab',c:'#b71c1c',c2:'#ffcdd2',king:true},'us'],
+  ['w_surfclam','北極貝',2,210,'shell',{t:'clam',c:'#ef6c00',c2:'#ffe0b2'},'ca'],
+  ['w_snowcrab','加拿大雪蟹',3,500,'crab',{t:'crab',c:'#ff8a65',c2:'#fff3e0'},'ca'],
+  ['w_atlob','加拿大龍蝦',3,540,'shrimp',{t:'claw',c:'#880e4f'},'ca'],
+  ['w_geoduck','象拔蚌',4,1550,'shell',{t:'clam',c:'#d7ccc8',c2:'#a1887f'},'ca'],
+  ['w_loco','智利鮑螺',3,560,'shell',{t:'abalone',c:'#795548'},'cl'],
+  ['w_centolla','智利帝王蟹',4,1650,'crab',{t:'crab',c:'#d84315',c2:'#ffccbc',king:true},'cl'],
+  ['w_toothfish','智利海鱸',4,1800,'fish',{t:'fish',c:'#263238',c2:'#b0bec5',len:.95,h:.36},'cl'],
+];
+for (const [id, n, tier, sell, cat, m, c] of WORLD_LIST) Object.defineProperty(SEA, id, {value:{n, cat, lv:10, t:0, cost:0, y:1, sell, exp:Math.round(sell / 30) + 2, m, deep:tier, kd:'w', ctry:c}, enumerable:false, writable:true, configurable:true});
+const CTRY = {jp:'日本', kr:'韓國', no:'挪威', es:'西班牙', au:'澳洲', us:'美國', ca:'加拿大', cl:'智利'};
 // 深海魚加進海鮮表，但不列舉（魚塭商店、訂單、隨機獎勵都不會出現），只有漁船抓得到
 for (const [id, n, tier, sell, cat, m, kd] of DEEP_LIST) Object.defineProperty(SEA, id, {value:{n, cat, lv:10, t:0, cost:0, y:1, sell, exp:Math.round(sell / 30) + 2, m, deep:tier || 5, kd:kd || 'f'}, enumerable:false, writable:true, configurable:true});
-const boatOf = f => f?.boat?.own ? f.boat : null;
+const boatOf = (f, k = 'boat') => f?.[BK(k)]?.own ? f[BK(k)] : null;
 const boatEnd = b => b?.go ? b.go.t0 + b.go.dur : 0;
 const boatState = b => !b ? 'none' : !b.go ? 'dock' : now() < boatEnd(b) ? 'sea' : 'back';
 function boatRoll(zk, b) {   // 出發前先決定漁獲（交易裡不能用亂數）
   const Z = ZONES[zk], cap = Math.round(HOLD[b.hold || 0].cap * hullOf(b).cap), n = Math.max(2, Math.round(cap * (.7 + Math.random() * .3))), cargo = {};
   for (let i = 0; i < n; i++) { let r = Math.random(), tier = Z.tier[Z.tier.length - 1]; for (let j = 0; j < Z.tier.length; j++) { if (r < Z.w[j]) { tier = Z.tier[j]; break; } r -= Z.w[j]; }
-    const L = DEEP_LIST.filter(x => x[2] === tier && (!Z.k || Z.k.includes(x[6] || 'f'))), id = rnd(L.length ? L : DEEP_LIST.filter(x => x[2] === tier))[0]; cargo[id] = (cargo[id] || 0) + 1; }
+    let L; if (Z.wz) { const C = WORLD_LIST.filter(x => x[6] === Z.c); L = C.filter(x => x[2] === tier); if (!L.length) L = C; }
+    else L = DEEP_LIST.filter(x => x[2] === tier && (!Z.k || Z.k.includes(x[6] || 'f')));
+    const id = rnd(L.length ? L : DEEP_LIST.filter(x => x[2] === tier))[0]; cargo[id] = (cargo[id] || 0) + 1; }
   let chest = null;
-  if (Math.random() < Z.chest) { const lv = Math.min(4, Object.keys(ZONES).indexOf(zk)); chest = {c:500 + Math.floor(Math.random() * 1500) * (lv + 1), pearl:Math.random() < .15 + lv * .1 ? 1 : 0, fert:Math.random() < .5 ? 2 + lv : 0, gold:Math.random() < .08 * (lv + 1) ? 1 : 0}; }
+  if (Math.random() < Z.chest) { const lv = Math.min(4, Z.wz ? 2 + (Z.hull || 0) : Object.keys(ZONES).indexOf(zk)); chest = {c:500 + Math.floor(Math.random() * 1500) * (lv + 1), pearl:Math.random() < .15 + lv * .1 ? 1 : 0, fert:Math.random() < .5 ? 2 + lv : 0, gold:Math.random() < .08 * (lv + 1) ? 1 : 0}; }
   return {cargo, chest};
 }
-async function boatBuy() {
-  const r = await txMe(f => { if (boatOf(f)) return ab('已經有漁船了'); if (levelOf(f.exp).L < BOAT_LV) return ab(`Lv.${BOAT_LV} 才能買漁船`); if (f.coins < BOAT_PRICE) return ab(`漁船要 ${BOAT_PRICE} 金幣`);
-    f.coins -= BOAT_PRICE; f.boat = {own:1, eng:0, hold:0, fuel:30, trips:0, col:['#1565c0', '#c62828', '#2e7d32', '#ef6c00', '#6a1b9a'][hashStr(S.uid) % 5]}; addTrade(f, '買漁船', -BOAT_PRICE); addLog(f, '🚢 買了一艘深海漁船'); return {}; });
-  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast('🚢 恭喜！你有自己的漁船了，送你 30 公升燃料'); renderTop(); renderScene(); rerenderModal();
+async function boatBuy(k = 'boat') {
+  const w = BK(k) === 'wboat', price = w ? WBOAT_PRICE : BOAT_PRICE, lv = w ? WBOAT_LV : BOAT_LV, nm = w ? '國際漁船' : '漁船';
+  const r = await txMe(f => { if (boatOf(f, k)) return ab(`已經有${nm}了`); if (levelOf(f.exp).L < lv) return ab(`Lv.${lv} 才能買${nm}`); if (f.coins < price) return ab(`${nm}要 ${price} 金幣`);
+    f.coins -= price; f[BK(k)] = {own:1, eng:0, hold:0, fuel:30, trips:0, ...(w ? {w:1} : {}), col:(w ? ['#fafafa', '#0277bd', '#00897b', '#5d4037', '#283593'] : ['#1565c0', '#c62828', '#2e7d32', '#ef6c00', '#6a1b9a'])[hashStr(S.uid) % 5]}; addTrade(f, `買${nm}`, -price); addLog(f, w ? '🌏 買了一艘國際漁船，可以去世界各國捕海鮮了' : '🚢 買了一艘深海漁船'); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(w ? '🌏 恭喜！你有國際漁船了，可以去世界各國捕海鮮，送你 30 公升燃料' : '🚢 恭喜！你有自己的漁船了，送你 30 公升燃料'); renderTop(); renderScene(); rerenderModal();
 }
-async function boatUp(k) {
-  const L = k === 'eng' ? ENG : HOLD, r = await txMe(f => { const b = boatOf(f); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船出海中，回港才能改裝'); const nx = (b[k] || 0) + 1; if (!L[nx]) return ab('已經是最高級了'); if (nx > hullOf(b)[k === 'eng' ? 'eMax' : 'hMax']) return ab(`${hullOf(b).n}裝不下，先把船升級成更大的船`); if (f.coins < L[nx].c) return ab(`升級要 ${L[nx].c} 金幣`);
+async function boatUp(k, bk = 'boat') {
+  const L = k === 'eng' ? ENG : HOLD, r = await txMe(f => { const b = boatOf(f, bk); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船出海中，回港才能改裝'); const nx = (b[k] || 0) + 1; if (!L[nx]) return ab('已經是最高級了'); if (nx > hullOf(b)[k === 'eng' ? 'eMax' : 'hMax']) return ab(`${hullOf(b).n}裝不下，先把船升級成更大的船`); if (f.coins < L[nx].c) return ab(`升級要 ${L[nx].c} 金幣`);
     f.coins -= L[nx].c; b[k] = nx; addTrade(f, `漁船升級${L[nx].n}`, -L[nx].c); return {}; });
-  if (r.abort) return toast(r.msg); Music.sfx('ding'); toast(`🔧 換上了${L[boatOf(S.my)[k]].n}！`); renderTop(); renderScene(); rerenderModal();
+  if (r.abort) return toast(r.msg); Music.sfx('ding'); toast(`🔧 換上了${L[boatOf(S.my, bk)[k]].n}！`); renderTop(); renderScene(); rerenderModal();
 }
-async function boatHull() {
-  const nx = HULL[(boatOf(S.my)?.hull || 0) + 1]; if (!nx) return toast('已經是最大的船了');
-  const r = await txMe(f => { const b = boatOf(f); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船出海中，回港才能換船'); if (levelOf(f.exp).L < nx.lv) return ab(`Lv.${nx.lv} 才能換${nx.n}`); if (f.coins < nx.c) return ab(`換船要 ${nx.c} 金幣`);
+async function boatHull(bk = 'boat') {
+  const b0 = boatOf(S.my, bk), nx = (b0?.w ? WHULL : HULL)[(b0?.hull || 0) + 1]; if (!nx) return toast('已經是最大的船了');
+  const r = await txMe(f => { const b = boatOf(f, bk); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船出海中，回港才能換船'); if (levelOf(f.exp).L < nx.lv) return ab(`Lv.${nx.lv} 才能換${nx.n}`); if (f.coins < nx.c) return ab(`換船要 ${nx.c} 金幣`);
     f.coins -= nx.c; b.hull = (b.hull || 0) + 1; addTrade(f, `漁船升級：${nx.n}`, -nx.c); addLog(f, `🚢 漁船升級成${nx.n}`); return {}; });
   if (r.abort) return toast(r.msg); Music.sfx('ding'); toast(`${nx.em} 換成${nx.n}了！貨艙更大、能裝更好的引擎，還能去新的漁場`); renderTop(); renderScene(); rerenderModal();
 }
-async function boatFuel(n) {
-  const r = await txMe(f => { const b = boatOf(f); if (!b) return ab('先買漁船'); const room = TANK(b.eng || 0, b.hull || 0) - (b.fuel || 0), m = Math.min(room, n === 'max' ? room : +n); if (m <= 0) return ab('油箱已經滿了');
+async function boatFuel(n, bk = 'boat') {
+  const r = await txMe(f => { const b = boatOf(f, bk); if (!b) return ab('先買漁船'); const room = TANK(b.eng || 0, b.hull || 0) - (b.fuel || 0), m = Math.min(room, n === 'max' ? room : +n); if (m <= 0) return ab('油箱已經滿了');
     if (f.coins < m * FUEL_P) return ab(`加 ${m} 公升要 ${m * FUEL_P} 金幣`); f.coins -= m * FUEL_P; b.fuel = (b.fuel || 0) + m; addTrade(f, `漁船加油 ${m} 公升`, -m * FUEL_P); return {}; });
   if (r.abort) return toast(r.msg); Music.sfx('pop'); toast('⛽ 加好油了！'); renderTop(); rerenderModal();
 }
-async function boatGo(zk) {
-  const Z = ZONES[zk], b0 = boatOf(S.my); if (!Z || !b0) return; const roll = boatRoll(zk, b0), dur = Math.round(Z.h * 3600000 / ENG[b0.eng || 0].sp / SPEED);
-  const r = await txMe(f => { const b = boatOf(f); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船已經出海了'); if (levelOf(f.exp).L < Z.lv) return ab(`Lv.${Z.lv} 才能去${Z.n}`); if ((b.eng || 0) < Z.eng) return ab(`要先把引擎升級成「${ENG[Z.eng].n}」`); if ((b.hull || 0) < (Z.hull || 0)) return ab(`要先把漁船升級成「${HULL[Z.hull].n}」`);
+async function boatGo(zk, bk = 'boat') {
+  const Z = ZONES[zk], b0 = boatOf(S.my, bk); if (!Z || !b0) return; if (!!Z.wz !== !!b0.w) return toast(Z.wz ? '要用國際漁船才能去' : '這是國內漁場'); const roll = boatRoll(zk, b0), dur = Math.round(Z.h * 3600000 / ENG[b0.eng || 0].sp / SPEED);
+  const r = await txMe(f => { const b = boatOf(f, bk); if (!b) return ab('先買漁船'); if (b.go) return ab('漁船已經出海了'); if (levelOf(f.exp).L < Z.lv) return ab(`Lv.${Z.lv} 才能去${Z.n}`); if ((b.eng || 0) < Z.eng) return ab(`要先把引擎升級成「${ENG[Z.eng].n}」`); if ((b.hull || 0) < (Z.hull || 0)) return ab(`要先把漁船升級成「${hullOf({w:b.w, hull:Z.hull}).n}」`);
     if ((b.fuel || 0) < Z.fuel) return ab(`燃料不夠，要 ${Z.fuel} 公升（加油站可以加油）`); b.fuel -= Z.fuel; b.go = {z:zk, t0:now(), dur, cargo:roll.cargo, chest:roll.chest}; addLog(f, `🚢 漁船出海去${Z.n}`); return {}; });
-  if (r.abort) return toast(r.msg); closeModal(); Music.sfx('ding'); toast(`🚢 出航！漁船開往${Z.n}，大約 ${fmtDur(dur)} 後回港`);
-  W.hbLeave = {uid:S.uid, t0:performance.now()}; renderScene(); renderTop();
+  if (r.abort) return toast(r.msg); closeModal(); Music.sfx('ding'); toast(`${Z.wz ? '🌏' : '🚢'} 出航！${Z.wz ? '國際漁船' : '漁船'}開往${Z.n}，大約 ${fmtDur(dur)} 後回港`);
+  W.hbLeave = {uid:S.uid + ':' + BK(bk), t0:performance.now()}; renderScene(); renderTop();
 }
-async function boatUnload() {
-  const b0 = boatOf(S.my); if (boatState(b0) !== 'back') return toast('漁船還沒回港');
+async function boatUnload(bk = 'boat') {
+  const b0 = boatOf(S.my, bk); if (boatState(b0) !== 'back') return toast('漁船還沒回港');
   const go = b0.go; let res = null;
-  const r = await txMe(f => { const b = boatOf(f); if (!b?.go || now() < boatEnd(b)) return ab('漁船還沒回港'); const g = b.go; let ex = 0;
+  const r = await txMe(f => { const b = boatOf(f, bk); if (!b?.go || now() < boatEnd(b)) return ab('漁船還沒回港'); const g = b.go; let ex = 0;
     for (const [id, n] of Object.entries(g.cargo || {})) { f.wh[id] = (f.wh[id] || 0) + n; dexAdd(f, id, n); ex += SEA[id].exp * n; }
     const C = g.chest; if (C) { f.coins += C.c; if (C.pearl) { f.wh.ds_pearl = (f.wh.ds_pearl || 0) + C.pearl; dexAdd(f, 'ds_pearl', C.pearl); } if (C.fert) f.fert = (f.fert || 0) + C.fert; if (C.gold) f.gacha = (f.gacha || 0) + 1; }
     const up = gainExp(f, ex); b.go = null; b.trips = (b.trips || 0) + 1; (b.log ??= []).push({z:g.z, t:now(), n:Object.values(g.cargo || {}).reduce((a, c) => a + c, 0), ch:!!C}); if (b.log.length > 10) b.log = b.log.slice(-10);
@@ -1197,14 +1245,14 @@ async function boatUnload() {
   const C = go.chest;
   S.modal = () => openModal('📦 卸貨囉！', `<div class="popbox">🚢 從 <b>${ZONES[go.z].em} ${ZONES[go.z].n}</b> 回來的漁獲，已經放進倉庫（+${res?.ex || 0} 經驗）</div><div class="hbcatch">${Object.entries(go.cargo || {}).map(([id, n]) => `<div class="hbf ${SEA[id].deep >= 4 ? 'rare' : ''}">${itemIcon(id)}<b>${SEA[id].n}</b><small>×${n}・${SEA[id].sell}💰</small></div>`).join('')}</div>
     ${C ? `<div class="hbchest"><div class="chestIco">🧰</div><b>撈到一個寶箱！</b><br>💰 ${C.c}${C.pearl ? '　🖤 黑珍珠 ×1' : ''}${C.fert ? `　🧪 化肥 ×${C.fert}` : ''}${C.gold ? '　🎰 扭蛋券 ×1' : ''}</div>` : ''}
-    <div class="mgbtn" style="display:flex;gap:6px;justify-content:center"><button class="b o" data-act="offo">📋 去交外海訂單</button><button class="b" data-act="boat">🚢 再出海</button></div>`);
+    <div class="mgbtn" style="display:flex;gap:6px;justify-content:center">${ZONES[go.z].wz ? '<button class="b o" data-act="wofo">🌏 去交各國訂單</button><button class="b" data-act="wboat">🌏 再出海</button>' : '<button class="b o" data-act="offo">📋 去交外海訂單</button><button class="b" data-act="boat">🚢 再出海</button>'}</div>`);
   S.modal();
 }
 // ----- 外海訂單（每天換） -----
 function offoList(f) {
   const d = twDay(); if (f.offo?.d === d) return f.offo.list;
   let s = hashStr(d + S.uid); const R2 = () => ((s = Math.imul(s ^ s >>> 15, 2246822507) + 1013904223 >>> 0) % 10000) / 10000;
-  const best = Math.max(1, ...Object.values(ZONES).filter(Z => levelOf(f.exp).L >= Z.lv && (boatOf(f)?.eng || 0) >= Z.eng).map(Z => Math.max(...Z.tier)));
+  const best = Math.max(1, ...Object.values(ZONES).filter(Z => !Z.wz && levelOf(f.exp).L >= Z.lv && (boatOf(f)?.eng || 0) >= Z.eng).map(Z => Math.max(...Z.tier)));
   const list = [];
   for (let i = 0; i < 3; i++) { const need = {}, k = 1 + Math.floor(R2() * 2); for (let j = 0; j < k; j++) { const pool = DEEP_LIST.filter(x => x[2] >= 1 && x[2] <= Math.max(1, best - (i === 0 ? 1 : 0))), it = pool[Math.floor(R2() * pool.length)]; need[it[0]] = (need[it[0]] || 0) + 1 + Math.floor(R2() * (it[2] >= 3 ? 2 : 4)); }
     const val = Object.entries(need).reduce((a, [id, n]) => a + SEA[id].sell * n, 0); list.push({need, c:Math.round(val * (1.5 + R2() * .4) / 10) * 10, e:Math.round(val / 12) + 10, who:['日本料理店', '遠洋水產公司', '五星飯店', '海鮮餐廳', '外銷冷凍廠', '壽司師傅'][Math.floor(R2() * 6)], done:0}); }
@@ -1222,30 +1270,60 @@ async function offoGive(i) {
     for (const [id, n] of Object.entries(o.need)) f.wh[id] -= n; o.done = 1; f.offo = {d:twDay(), list:L}; f.coins += o.c; up = gainExp(f, o.e); addTrade(f, `外海訂單：${o.who}`, o.c); bump(f, 'order'); return {}; });
   if (r.abort) return toast(r.msg); Music.sfx('coin'); toast('📋 交貨成功！'); if (up) lvToast(up); renderTop(); rerenderModal();
 }
-function openBoat() {
+function openBoat(bk = 'boat') {
+  const w = BK(bk) === 'wboat', A = w ? ' data-b="wboat"' : '', NM = w ? '國際漁船' : '漁船';
   S.modal = () => {
-    const f = S.my, b = boatOf(f), L = levelOf(f.exp).L;
-    if (!b) return openModal('🚢 深海漁船', `<div class="popbox">🚢 <b>深海漁船</b><br><small>有了漁船就能出海捕撈<b>碼頭釣不到的深海魚</b>，還有機會撈到<b>寶箱</b>！出海要花燃料、要等好幾個小時；開得越遠花越多，魚也越稀有。抓回來的魚可以交「外海訂單」賺大錢。好友在⚓漁港都看得到你的船！</small></div>
+    const f = S.my, b = boatOf(f, bk), L = levelOf(f.exp).L, HL = w ? WHULL : HULL, ZS = zonesOf(bk);
+    if (!b) return openModal(w ? '🌏 國際漁船' : '🚢 深海漁船', (w ? `<div class="popbox">🌏 <b>國際漁船</b><br><small>第二艘船，專門開去<b>世界各國</b>捕海鮮：日本、韓國、挪威、西班牙、澳洲、阿拉斯加、加拿大、智利！一樣從<b>小船</b>開始，可以升級成中型、大型遠洋船，去更遠的國家。抓回來的海鮮可以交「🌏 各國海鮮訂單」賺大錢。</small></div>
+      <div class="hbcatch">${WORLD_LIST.map(x => `<div class="hbf ${x[2] >= 4 ? 'rare' : ''}">${itemIcon(x[0])}<b>${x[1]}</b><small>${CTRY[x[6]]}</small></div>`).join('')}</div>
+      <button class="b o" style="width:100%;font-size:16px" data-act="boatBuy" data-b="wboat" ${L < WBOAT_LV ? 'disabled' : ''}>${L < WBOAT_LV ? `Lv.${WBOAT_LV} 解鎖` : `買國際漁船 💰${WBOAT_PRICE}`}</button>`
+      : `<div class="popbox">🚢 <b>深海漁船</b><br><small>有了漁船就能出海捕撈<b>碼頭釣不到的深海魚</b>，還有機會撈到<b>寶箱</b>！出海要花燃料、要等好幾個小時；開得越遠花越多，魚也越稀有。抓回來的魚可以交「外海訂單」賺大錢。好友在⚓漁港都看得到你的船！</small></div>
       <div class="hbcatch">${DEEP_LIST.filter(x => x[2]).map(x => `<div class="hbf ${x[2] >= 4 ? 'rare' : ''}">${itemIcon(x[0])}<b>${x[1]}</b></div>`).join('')}</div>
-      <button class="b o" style="width:100%;font-size:16px" data-act="boatBuy" ${L < BOAT_LV ? 'disabled' : ''}>${L < BOAT_LV ? `Lv.${BOAT_LV} 解鎖` : `買漁船 💰${BOAT_PRICE}`}</button>`);
+      <button class="b o" style="width:100%;font-size:16px" data-act="boatBuy" ${L < BOAT_LV ? 'disabled' : ''}>${L < BOAT_LV ? `Lv.${BOAT_LV} 解鎖` : `買漁船 💰${BOAT_PRICE}`}</button>`));
     const st = boatState(b), E = ENG[b.eng || 0], H = HOLD[b.hold || 0], HU = hullOf(b), tank = TANK(b.eng || 0, b.hull || 0), capN = Math.round(H.cap * HU.cap);
     let body = `<div class="popbox">${HU.em} <b>${esc(myName())}的${HU.n}</b>　出海 ${b.trips || 0} 次<br>🔧 ${E.n}（速度 ×${E.sp}）　📦 ${H.n}（${capN} 條）<br>⛽ 燃料 <b>${b.fuel || 0}</b>/${tank} 公升 <div class="hpbar" style="margin-top:4px"><i style="width:${Math.round((b.fuel || 0) / tank * 100)}%;background:#ffb300"></i></div></div>`;
     if (st === 'sea') { const Z = ZONES[b.go.z], k = (now() - b.go.t0) / b.go.dur;
-      body += `<div class="popbox" style="background:#e3f2fd">🌊 漁船正在 <b>${Z.em} ${Z.n}</b> 捕魚中…<div class="hpbar" style="margin:6px 0"><i style="width:${Math.round(k * 100)}%;background:#1e88e5"></i></div>還要 <b>${fmtDur(boatEnd(b) - now())}</b> 才會回港</div>`; }
-    else if (st === 'back') body += `<div class="popbox" style="background:#e8f5e9">⚓ 漁船從 <b>${ZONES[b.go.z].n}</b> 回來了！<button class="b o" style="width:100%;margin-top:6px;font-size:16px" data-act="boatUnload">📦 卸貨</button></div>`;
-    else body += `<div class="sec">🧭 要去哪裡捕魚？</div>` + Object.entries(ZONES).map(([k, Z]) => { const lock = L < Z.lv ? `Lv.${Z.lv}` : (b.hull || 0) < (Z.hull || 0) ? `要${HULL[Z.hull].n}` : (b.eng || 0) < Z.eng ? `要${ENG[Z.eng].n}` : '';
+      body += `<div class="popbox" style="background:#e3f2fd">🌊 ${NM}正在 <b>${Z.em} ${Z.n}</b> 捕${w ? '海鮮' : '魚'}中…<div class="hpbar" style="margin:6px 0"><i style="width:${Math.round(k * 100)}%;background:#1e88e5"></i></div>還要 <b>${fmtDur(boatEnd(b) - now())}</b> 才會回港</div>`; }
+    else if (st === 'back') body += `<div class="popbox" style="background:#e8f5e9">⚓ ${NM}從 <b>${ZONES[b.go.z].n}</b> 回來了！<button class="b o" style="width:100%;margin-top:6px;font-size:16px" data-act="boatUnload"${A}>📦 卸貨</button></div>`;
+    else body += `<div class="sec">${w ? '🌏 要去哪一國捕海鮮？' : '🧭 要去哪裡捕魚？'}</div>` + ZS.map(([k, Z]) => { const lock = L < Z.lv ? `Lv.${Z.lv}` : (b.hull || 0) < (Z.hull || 0) ? `要${HL[Z.hull].n}` : (b.eng || 0) < Z.eng ? `要${ENG[Z.eng].n}` : '';
       return `<div class="item ${lock ? 'dim' : ''}"><div class="pic" style="font-size:30px">${lock ? '🔒' : Z.em}</div><div class="info"><div class="t">${Z.n} <small style="color:#0277bd">⛽${Z.fuel} 公升 · ⏱️${fmtDur(Z.h * 3600000 / E.sp / SPEED)}</small></div><div class="d">${Z.d}<br>${Z.tier.map(t => ['', '⭐', '⭐⭐', '⭐⭐⭐', '🌟傳說'][t]).join(' ')}　🧰 寶箱機率 ${Math.round(Z.chest * 100)}%</div></div>
-        ${lock ? `<button class="b g" disabled>${lock}</button>` : `<button class="b o" data-act="boatGo" data-k="${k}" ${(b.fuel || 0) < Z.fuel ? 'disabled' : ''}>出海</button>`}</div>`; }).join('');
-    body += `<div class="sec">⛽ 加油站（1 公升 💰${FUEL_P}）</div><div class="mgbtn" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="b" data-act="boatFuel" data-n="10">+10 公升</button><button class="b" data-act="boatFuel" data-n="30">+30 公升</button><button class="b o" data-act="boatFuel" data-n="max">加滿（💰${Math.max(0, tank - (b.fuel || 0)) * FUEL_P}）</button></div>`;
-    const nE = ENG[(b.eng || 0) + 1], nH = HOLD[(b.hold || 0) + 1], nU = HULL[(b.hull || 0) + 1], eCap = nE && (b.eng || 0) + 1 > HU.eMax, hCap = nH && (b.hold || 0) + 1 > HU.hMax;
+        ${lock ? `<button class="b g" disabled>${lock}</button>` : `<button class="b o" data-act="boatGo" data-k="${k}"${A} ${(b.fuel || 0) < Z.fuel ? 'disabled' : ''}>出海</button>`}</div>`; }).join('');
+    body += `<div class="sec">⛽ 加油站（1 公升 💰${FUEL_P}）</div><div class="mgbtn" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="b" data-act="boatFuel" data-n="10"${A}>+10 公升</button><button class="b" data-act="boatFuel" data-n="30"${A}>+30 公升</button><button class="b o" data-act="boatFuel" data-n="max"${A}>加滿（💰${Math.max(0, tank - (b.fuel || 0)) * FUEL_P}）</button></div>`;
+    const nE = ENG[(b.eng || 0) + 1], nH = HOLD[(b.hold || 0) + 1], nU = HL[(b.hull || 0) + 1], eCap = nE && (b.eng || 0) + 1 > HU.eMax, hCap = nH && (b.hold || 0) + 1 > HU.hMax, unl = ZS.find(([, Z]) => Z.hull === (b.hull || 0) + 1);
     body += `<div class="sec">🔧 改裝</div>
-      <div class="item"><div class="pic" style="font-size:28px">${nU ? nU.em : HU.em}</div><div class="info"><div class="t">船身：${HU.n}</div><div class="d">${nU ? `換成 ${nU.n}：貨艙 ×${nU.cap}、油箱更大、可以裝更好的引擎和貨艙${Object.values(ZONES).some(Z => Z.hull === (b.hull || 0) + 1) ? `，解鎖「${Object.values(ZONES).find(Z => Z.hull === (b.hull || 0) + 1).n}」` : ''}（Lv.${nU.lv}）` : '已經是最大的船了'}</div></div>${nU ? `<button class="b o" data-act="boatHull" ${L < nU.lv ? 'disabled' : ''}>升級 💰${nU.c}</button>` : ''}</div>
-      <div class="item"><div class="pic" style="font-size:28px">⚙️</div><div class="info"><div class="t">引擎：${E.n}</div><div class="d">${nE ? `下一級 ${nE.n}：速度 ×${nE.sp}，油箱 ${TANK((b.eng || 0) + 1, b.hull || 0)} 公升` : '已經是最強的引擎了'}</div></div>${nE ? (eCap ? '<button class="b g" disabled>先換大船</button>' : `<button class="b o" data-act="boatUp" data-k="eng">升級 💰${nE.c}</button>`) : ''}</div>
-      <div class="item"><div class="pic" style="font-size:28px">📦</div><div class="info"><div class="t">貨艙：${H.n}</div><div class="d">${nH ? `下一級 ${nH.n}：一次可以載 ${Math.round(nH.cap * HU.cap)} 條` : '已經是最大的貨艙了'}</div></div>${nH ? (hCap ? '<button class="b g" disabled>先換大船</button>' : `<button class="b o" data-act="boatUp" data-k="hold">升級 💰${nH.c}</button>`) : ''}</div>`;
-    body += `<div class="mgbtn" style="display:flex;gap:6px;justify-content:center"><button class="b" data-act="offo">📋 外海訂單</button>${S.place !== 'harbor' ? '<button class="b" data-act="goHarbor">⚓ 去漁港看船</button>' : ''}</div>`;
-    openModal('🚢 我的深海漁船', body);
+      <div class="item"><div class="pic" style="font-size:28px">${nU ? nU.em : HU.em}</div><div class="info"><div class="t">船身：${HU.n}</div><div class="d">${nU ? `換成 ${nU.n}：貨艙 ×${nU.cap}、油箱更大、可以裝更好的引擎和貨艙${unl ? `，解鎖「${unl[1].n}」` : ''}（Lv.${nU.lv}）` : '已經是最大的船了'}</div></div>${nU ? `<button class="b o" data-act="boatHull"${A} ${L < nU.lv ? 'disabled' : ''}>升級 💰${nU.c}</button>` : ''}</div>
+      <div class="item"><div class="pic" style="font-size:28px">⚙️</div><div class="info"><div class="t">引擎：${E.n}</div><div class="d">${nE ? `下一級 ${nE.n}：速度 ×${nE.sp}，油箱 ${TANK((b.eng || 0) + 1, b.hull || 0)} 公升` : '已經是最強的引擎了'}</div></div>${nE ? (eCap ? '<button class="b g" disabled>先換大船</button>' : `<button class="b o" data-act="boatUp" data-k="eng"${A}>升級 💰${nE.c}</button>`) : ''}</div>
+      <div class="item"><div class="pic" style="font-size:28px">📦</div><div class="info"><div class="t">貨艙：${H.n}</div><div class="d">${nH ? `下一級 ${nH.n}：一次可以載 ${Math.round(nH.cap * HU.cap)} 條` : '已經是最大的貨艙了'}</div></div>${nH ? (hCap ? '<button class="b g" disabled>先換大船</button>' : `<button class="b o" data-act="boatUp" data-k="hold"${A}>升級 💰${nH.c}</button>`) : ''}</div>`;
+    body += `<div class="mgbtn" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${w ? '<button class="b" data-act="wofo">🌏 各國訂單</button><button class="b" data-act="boat">🚢 深海漁船</button>' : '<button class="b" data-act="offo">📋 外海訂單</button><button class="b" data-act="wboat">🌏 國際漁船</button>'}${S.place !== 'harbor' ? '<button class="b" data-act="goHarbor">⚓ 去漁港看船</button>' : ''}</div>`;
+    openModal(w ? '🌏 我的國際漁船' : '🚢 我的深海漁船', body);
   };
   S.modal();
+}
+// ----- 🌏 各國海鮮訂單（每天換） -----
+const WO_WHO = {jp:['東京壽司名店', '大阪黑門市場', '札幌螃蟹料理', '京都料亭'], kr:['首爾鷺梁津市場', '釜山生魚片店', '濟州海女餐廳'], no:['奧斯陸海鮮餐廳', '卑爾根魚市場'], es:['巴塞隆納海鮮飯餐廳', '馬德里小酒館', '瓦倫西亞市場'],
+  au:['雪梨魚市場', '墨爾本海鮮餐廳', '黃金海岸飯店'], us:['西雅圖派克市場', '紐約龍蝦餐廳', '舊金山漁人碼頭'], ca:['溫哥華海鮮市場', '多倫多法式餐廳', '蒙特婁生蠔吧'], cl:['聖地牙哥海鮮餐廳', '智利水產出口商', '巴塔哥尼亞酒店']};
+function wofoList(f) {
+  const d = twDay(); if (f.wofo?.d === d) return f.wofo.list;
+  let s2 = hashStr('wo' + d + S.uid); const R2 = () => ((s2 = Math.imul(s2 ^ s2 >>> 15, 2246822507) + 1013904223 >>> 0) % 10000) / 10000, L = levelOf(f.exp).L;
+  const zs = zonesOf('wboat').map(([, Z]) => Z), wb = boatOf(f, 'wboat'), can = zs.filter(Z => L >= Z.lv && (wb?.hull || 0) >= (Z.hull || 0) && (wb?.eng || 0) >= Z.eng), list = [];
+  const near = can.length ? can : zs.slice(0, 1), next = zs.filter(Z => !can.includes(Z))[0];   // 大部分是現在去得到的國家，最後一張是下一個目標
+  for (let i = 0; i < 4; i++) { const pool = i === 3 && next ? [next] : near, Z = pool[Math.floor(R2() * pool.length)], items = WORLD_LIST.filter(x => x[6] === Z.c && Z.tier.includes(x[2])), need = {}, k = 1 + Math.floor(R2() * 2);
+    for (let j = 0; j < k; j++) { const lowOnly = i < 2, its = items.filter(x => !lowOnly || x[2] <= Math.max(2, Z.tier[0] + 1)), it = (its.length ? its : items)[Math.floor(R2() * (its.length || items.length))]; need[it[0]] = (need[it[0]] || 0) + 1 + Math.floor(R2() * (it[2] >= 3 ? 2 : 4)); }
+    const val = Object.entries(need).reduce((a, [id, n]) => a + SEA[id].sell * n, 0);
+    list.push({c:Z.c, need, coin:Math.round(val * (1.8 + R2() * .4) / 10) * 10, e:Math.round(val / 10) + 15, who:WO_WHO[Z.c][Math.floor(R2() * WO_WHO[Z.c].length)], done:0}); }
+  return list;
+}
+function openWofo() {
+  S.modal = () => { const f = S.my, L = wofoList(f), b = boatOf(f, 'wboat');
+    openModal('🌏 各國海鮮訂單', `<div class="popbox"><small>世界各國的餐廳和市場，想要<b>當地的海鮮</b>！用 🌏 國際漁船去那個國家捕回來交貨，價錢比直接賣好很多（大約 2 倍）。每天早上換新的訂單。${b ? '' : '<br>👉 還沒有國際漁船？到漁港的「🌏 國際漁船中心」買一艘！'}</small></div>` + L.map((o, i) => { const ok = Object.entries(o.need).every(([id, n]) => (f.wh[id] || 0) >= n), Z = ZONES[o.c];
+      return `<div class="item ${o.done ? 'dim' : ''}"><div class="pic" style="font-size:28px">${o.done ? '✅' : Z.em}</div><div class="info"><div class="t">${CTRY[o.c]}・${o.who}</div><div class="d">${Object.entries(o.need).map(([id, n]) => `${SEA[id].n} ${f.wh[id] || 0}/${n}`).join('、')}<br><small style="color:#0277bd">產地：${Z.n}（Lv.${Z.lv}${Z.hull ? `・${WHULL[Z.hull].n}` : ''}）</small><br>獎勵 💰${o.coin} · +${o.e} 經驗</div></div>${o.done ? '<button class="b g" disabled>交過了</button>' : `<button class="b o" data-act="wofoGive" data-i="${i}" ${ok ? '' : 'disabled'}>交貨</button>`}</div>`; }).join(''));
+  };
+  S.modal();
+}
+async function wofoGive(i) {
+  let up = 0, who = ''; const r = await txMe(f => { const L = wofoList(f), o = L[i]; if (!o || o.done) return ab('這張訂單交過了'); for (const [id, n] of Object.entries(o.need)) if ((f.wh[id] || 0) < n) return ab(`${SEA[id].n}不夠`);
+    for (const [id, n] of Object.entries(o.need)) f.wh[id] -= n; o.done = 1; f.wofo = {d:twDay(), list:L}; f.coins += o.coin; up = gainExp(f, o.e); who = `${CTRY[o.c]}・${o.who}`; addTrade(f, `各國海鮮訂單：${who}`, o.coin); bump(f, 'order'); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🌏 交貨成功！${who}說謝謝`); if (up) lvToast(up); renderTop(); rerenderModal();
 }
 // ----- 3D 漁港 -----
 function boatModel(b) {
@@ -1260,16 +1338,25 @@ function boatModel(b) {
   G.add(ball('#e53935', U(.1), [wd / 2, 1.1, -len / 2 + .3]), ball('#43a047', U(.1), [-wd / 2, 1.1, -len / 2 + .3]));
   if (hu >= 1) G.add(blk('#fafafa', [wd * .6, .9, 1.1], [0, 2.2 + ch, .5]), blk('#81d4fa', [wd * .62, .3, .08], [0, 2.35 + ch, -.08]), rod('#eceff1', [.05, 1, .05], [0, 3.1 + ch, .6]), blk('#eceff1', [.8, .06, .12], [0, 3.6 + ch, .6]));
   if (hu >= 2) G.add(blk('#c62828', [wd + .06, .3, len + .06], [0, .25, 0]), rod('#ffb300', [.1, 2.4, .1], [.5, 2.2, len / 2 - 1.2]), blk('#ffb300', [.1, .1, 2.4], [.5, 3.3, len / 2 - 2.2], [.3, 0, 0]), ...[0, 1, 2, 3].map(i => blk('#ff7043', [.6, .5, .6], [-.45 + (i % 2) * .9, 1.25, len / 2 - 1.6 - Math.floor(i / 2) * .7])), rod('#212121', [.25, .7, .25], [-.4, 2 + ch, 1.3]));
+  if (b.w) {   // 🌏 國際漁船：白色船身＋藍色腰線、雷達罩、地球旗
+    G.add(blk('#0277bd', [wd + .06, .16, len + .06], [0, .62, 0]), ball('#fafafa', U(.32), [0, 2.35 + ch + hu * 1.1, .9]), rod('#eceff1', [.05, 1.6, .05], [0, 2.9 + ch + hu * 1.1, -.3]));
+    const fl = textPlane('🌏', '#0d47a1', '#ffffff', .9, .6, 90); fl.position.set(.45, 3.4 + ch + hu * 1.1, -.3); fl.material.side = THREE.DoubleSide; G.add(fl); }
   G.userData.len = len; return G;
 }
+// 碼頭的泊位：中間往兩邊排，東邊有防波堤所以只到 x=+10，其餘一路往西排
+const HB_SLOTS = [0, -5, 5, -10, 10, ...Array.from({length:28}, (_, i) => -15 - i * 5)];
+const hbSlot = i => HB_SLOTS[i] ?? (-15 - (i - 5) * 5);
 function buildHarbor(S3) {
   const X = HB_X, G = new THREE.Group(); G.position.x = X;
-  const gr = new THREE.Mesh(geoOf('hbg', () => new THREE.PlaneGeometry(162, 70)), mat('#b0bec5')); gr.rotation.x = -Math.PI / 2; gr.position.set(0, -.03, 28); gr.receiveShadow = true; G.add(gr);
-  const flo = new THREE.Mesh(geoOf('hbf', () => new THREE.PlaneGeometry(170, 92)), mat('#0d47a1')); flo.rotation.x = -Math.PI / 2; flo.position.set(0, -1.6, -52); G.add(flo);
-  const sea = waveWater(170, 92, '#1e88e5', .88, 2.2); sea.position.set(0, -.1, -52); G.add(sea); W.hbSea = sea;
-  G.add(blk('#78909c', [162, 1.4, 1], [0, -.6, -6.6]), blk('#cfd8dc', [10, .05, 14], [0, .01, 3]));
-  G.add(blk('#8d6e63', [38, .3, 3], [0, .15, -8.6]), ...Array.from({length:10}, (_, i) => rod('#5d4037', [.18, 2, .18], [-18 + i * 4, -.8, -10])));
-  for (let i = 0; i <= 8; i++) G.add(blk('#8d6e63', [.7, .25, 6], [-16 + i * 4, .12, -13]), rod('#5d4037', [.14, 1.6, .14], [-16 + i * 4, -.5, -15.6]), rod('#eeeeee', [.12, .5, .12], [-16 + i * 4, .45, -10.3]));
+  // 漁港擴大：碼頭一路往西延伸，好友的漁船、國際漁船全部都停得下
+  const gr = new THREE.Mesh(geoOf('hbg2', () => new THREE.PlaneGeometry(330, 70)), mat('#b0bec5')); gr.rotation.x = -Math.PI / 2; gr.position.set(-65, -.03, 28); gr.receiveShadow = true; G.add(gr);
+  const flo = new THREE.Mesh(geoOf('hbf2', () => new THREE.PlaneGeometry(350, 92)), mat('#0d47a1')); flo.rotation.x = -Math.PI / 2; flo.position.set(-65, -1.6, -52); G.add(flo);
+  const sea = waveWater(350, 92, '#1e88e5', .88, 3); sea.position.set(-65, -.1, -52); G.add(sea); W.hbSea = sea;
+  G.add(blk('#78909c', [330, 1.4, 1], [-65, -.6, -6.6]), blk('#cfd8dc', [10, .05, 14], [0, .01, 3]));
+  G.add(blk('#8d6e63', [172, .3, 3], [-68, .15, -8.6]), ...Array.from({length:43}, (_, i) => rod('#5d4037', [.18, 2, .18], [12 - i * 4, -.8, -10])));
+  for (let x = 12.5; x >= -152.5; x -= 5) G.add(blk('#8d6e63', [.7, .25, 6], [x, .12, -13]), rod('#5d4037', [.14, 1.6, .14], [x, -.5, -15.6]), rod('#eeeeee', [.12, .5, .12], [x, .45, -10.3]));
+  for (let x = -30; x >= -150; x -= 20) G.add(rod('#455a64', [.1, 3.4, .1], [x, 1.7, -7.6]), ball('#fff59d', U(.25), [x, 3.5, -7.6]));
+  for (let i = 0; i < 7; i++) { const z = -10.6, x = -27 - i * 20; const t = textPlane(`⚓ ${i + 1} 號碼頭`, '#ffffff', '#0d47a1', 2.4, .5, 90); t.position.set(x, 1.2, -7.4); G.add(t, rod('#eceff1', [.08, 1, .08], [x, .5, -7.5])); }
   // 防波堤＋燈塔
   G.add(blk('#90a4ae', [30, 1.6, 3], [28, -.1, -24]), ...Array.from({length:12}, (_, i) => grp(cone('#b0bec5', [.6, 1, .6], [0, .3, 0]), cone('#b0bec5', [.6, 1, .6], [.5, .3, .4], [0, 0, 1.6]), cone('#b0bec5', [.6, 1, .6], [-.5, .3, .4], [0, 0, -1.6])).translateX(15 + i * 2.4).translateZ(-22.2)));
   G.add(grp(M(gTap(), '#fafafa', [1.1, 6, 1.1], [0, 3.8, 0]), blk('#c62828', [1.2, .6, 1.2], [0, 2.6, 0]), blk('#c62828', [1, .6, 1], [0, 5, 0]), rod('#ffe082', [.7, .8, .7], [0, 7.2, 0]), cone('#c62828', [.9, .7, .9], [0, 8, 0])).translateX(41).translateZ(-24));
@@ -1278,6 +1365,11 @@ function buildHarbor(S3) {
   fs.position.set(17, 0, -1.5); fs.traverse(o => o.userData.hit = {type:'hbBoat'}); G.add(fs); const ft = textPlane('⛽ 加油・漁船', '#ffffff', '#ef6c00', 3, .6, 90); ft.position.set(17, 2.8, .35); G.add(ft);
   const mk = grp(blk('#e3f2fd', [6, 3, 4], [0, 1.5, 0]), ...gableRoof(6, 4, 3, .4, '#1565c0', '#e3f2fd', {t:.2}), blk('#5d4037', [1.6, 2, .08], [0, 1, 2.02]), ...[0, 1, 2].map(i => blk('#90caf9', [1.2, .4, .9], [-2 + i * 2, .2, 3])), ...[0, 1, 2].map(i => ball(['#ef5350', '#90a4ae', '#ffb74d'][i], [.35, .12, .15], [-2 + i * 2, .48, 3])));
   mk.position.set(-17, 0, -2.5); mk.traverse(o => o.userData.hit = {type:'hbOrder'}); G.add(mk); const mt = textPlane('📋 外海訂單', '#ffffff', '#1565c0', 2.8, .55, 90); mt.position.set(-17, 2.45, -.43); G.add(mt);
+  // 🌏 各國海鮮訂單大樓、國際漁船中心
+  const wo = grp(blk('#fff8e1', [7, 3.6, 4], [0, 1.8, 0]), ...gableRoof(7, 4, 3.6, .4, '#00838f', '#fff8e1', {t:.2}), blk('#5d4037', [1.6, 2.1, .08], [0, 1.05, 2.02]), ...[-2.4, 2.4].map(x => blk('#b2ebf2', [1.4, 1, .08], [x, 2, 2.02])), rod('#9e9e9e', [.06, 3, .06], [3.2, 5, 1.4]), blk('#0277bd', [.9, .6, .04], [3.68, 6, 1.4]));
+  wo.position.set(-27, 0, -2.5); wo.traverse(o => o.userData.hit = {type:'hbWorld'}); G.add(wo); const wt = textPlane('🌏 各國海鮮訂單', '#ffffff', '#00838f', 3.6, .6, 90); wt.position.set(-27, 2.95, -.42); G.add(wt);
+  const wc = grp(blk('#e3f2fd', [6.5, 3, 4], [0, 1.5, 0]), blk('#0277bd', [7, .45, 4.5], [0, 3.2, 0]), blk('#5d4037', [1.5, 2, .08], [0, 1, 2.02]), ...[-2.2, 2.2].map(x => blk('#bbdefb', [1.4, 1, .08], [x, 1.8, 2.02])), ball('#fafafa', U(.6), [2.2, 3.9, 0]), rod('#ffb300', [.15, 2.4, .15], [-3.8, 1.2, 1.2]));
+  wc.position.set(-38, 0, -2); wc.traverse(o => o.userData.hit = {type:'hbWBoat'}); G.add(wc); const wct = textPlane('🌏 國際漁船中心', '#ffffff', '#0277bd', 3.6, .6, 90); wct.position.set(-38, 2.6, .1); G.add(wct);
   for (let i = 0; i < 8; i++) G.add(blk(['#8d6e63', '#a1887f', '#1565c0'][i % 3], [.9, .7, .7], [-6 + (i % 4) * 1, .35 + Math.floor(i / 4) * .7, -5.4]));
   for (const [x, z] of [[5, -5.4], [6.2, -5.3]]) G.add(rod('#1565c0', [.4, 1, .4], [x, .5, z]));
   G.add(grp(...Array.from({length:6}, (_, i) => rod('#795548', [.04, 2, .04], [i * .6, 1, 0])), blk('#455a64', [3, 1.4, .03], [1.5, 1.2, 0])).translateX(-6).translateZ(6));
@@ -1288,23 +1380,33 @@ function buildHarbor(S3) {
   W.hbNpc = []; for (const [id, x, z, ry] of [['hai', -4, -7.4, Math.PI / 2], ['zhang', 8, -7.6, Math.PI], ['de', -9, 3.6, 0]]) { const m = vilModel(id); m.position.set(X + x, .3 * (z < -6), z); m.rotation.y = ry; W.hbKeepG.add(m); W.hbNpc.push({m, ph:x}); }
 }
 const HB_SAY = ['今天黑潮好強！', '剛剛有人撈到寶箱喔', '劍旗魚要用延繩釣', '油價又漲了…', '深海的魚長得好奇怪', '金目鯛最好吃了', '出海要看天氣', '我的船要換大引擎了'];
-function harborList() {
-  const L = []; const me = boatOf(S.my); if (me) L.push({uid:S.uid, nm:myName(), b:me, me:1});
-  for (const x of S.friends || []) { const b = boatOf(x.farm); if (b) L.push({uid:x.uid, nm:dn(x.farm), b}); }
-  return L.slice(0, 9);
+function harborList() {   // 漁港擴大：我和所有好友的漁船＋國際漁船都停在碼頭上
+  const L = [], add = (uid, nm, f, me) => { for (const k of ['boat', 'wboat']) { const b = boatOf(f, k); if (b) L.push({id:uid + ':' + k, uid, k, nm, b, me}); } };
+  add(S.uid, myName(), S.my, 1); for (const x of S.friends || []) add(x.uid, dn(x.farm), x.farm, 0);
+  return L.slice(0, HB_SLOTS.length);
 }
 function syncHarbor() {
   if (!W.hbG) return; const on = S.scene === 'harbor';
   const L = on ? harborList() : [], seen = new Set();
-  L.forEach((B, i) => { const key = B.uid + ':' + (B.b.eng || 0) + ':' + (B.b.hold || 0) + ':' + (B.b.hull || 0) + ':' + B.b.col; let E = W.hbBoats.get(B.uid);
-    if (!E || E.key !== key) { if (E) W.hbKeepG.remove(E.m); E = {key, m:boatModel(B.b)}; E.m.traverse(o => o.userData.hit = {type:'hbBoatOf', uid:B.uid}); W.hbKeepG.add(E.m); W.hbBoats.set(B.uid, E); }
-    E.i = i; E.B = B; seen.add(B.uid); });
+  L.forEach((B, i) => { const key = B.id + ':' + (B.b.eng || 0) + ':' + (B.b.hold || 0) + ':' + (B.b.hull || 0) + ':' + B.b.col; let E = W.hbBoats.get(B.id);
+    if (!E || E.key !== key) { if (E) W.hbKeepG.remove(E.m); E = {key, m:boatModel(B.b)}; E.m.traverse(o => o.userData.hit = {type:'hbBoatOf', uid:B.uid, k:B.k}); W.hbKeepG.add(E.m); W.hbBoats.set(B.id, E); }
+    E.i = i; E.B = B; seen.add(B.id); });
   for (const [u, E] of W.hbBoats) if (!seen.has(u)) { W.hbKeepG.remove(E.m); W.hbBoats.delete(u); }
   if (!on) return;
-  for (const [u, E] of W.hbBoats) { const st = boatState(E.B.b), Z = E.B.b.go ? ZONES[E.B.b.go.z] : null;
-    const tx = st === 'sea' ? `🌊 在${Z.n}捕魚・還要 ${fmtDur(boatEnd(E.B.b) - now())}` : st === 'back' ? (E.B.me ? '📦 回港了！點船卸貨' : '📦 滿載回港') : '⚓ 在港休息';
-    ov('hb' + u, `<b>${E.B.me ? '⭐ ' : ''}${esc(E.B.nm)}的漁船</b><br><small>${tx}</small>`, v => v.copy(E.m.position).setY(st === 'sea' ? 4.5 : 5.2), 'tag'); }
-  if (!harborList().length) ov('hbNone', '還沒有人有漁船，點「🚢 我的漁船」買一艘吧！', v => v.set(HB_X, 3, -12), 'tag');
+  for (const [u, E] of W.hbBoats) { const st = boatState(E.B.b), Z = E.B.b.go ? ZONES[E.B.b.go.z] : null, nm = E.B.k === 'wboat' ? '🌏 國際漁船' : '漁船';
+    const tx = st === 'sea' ? `${Z.em} 在${Z.n}${Z.wz ? '捕海鮮' : '捕魚'}・還要 ${fmtDur(boatEnd(E.B.b) - now())}` : st === 'back' ? (E.B.me ? '📦 回港了！點船卸貨' : '📦 滿載回港') : '⚓ 在港休息';
+    ov('hb' + u, `<b>${E.B.me ? '⭐ ' : ''}${esc(E.B.nm)}的${nm}</b><br><small>${tx}</small>`, v => v.copy(E.m.position).setY(st === 'sea' ? 4.5 : 5.2), 'tag'); }
+  if (!L.length) ov('hbNone', '還沒有人有漁船，點「🚢 我的漁船」買一艘吧！', v => v.set(HB_X, 3, -12), 'tag');
+  if (L.length > 5) ov('hbMore', `⚓ 碼頭上一共 ${L.length} 艘船，按「⬅️ ➡️」往兩邊看`, v => v.set(HB_X + (S.hbOff || 0), .4, -6.2), 'tag');
+}
+function hbPan(d) { const L = harborList(), minX = Math.min(0, ...L.map((_, i) => hbSlot(i))); S.hbOff = Math.max(minX - 5, Math.min(10, (S.hbOff || 0) + d)); setCam('harbor'); renderScene(); }
+function hbFocus(id) { const i = harborList().findIndex(B => B.id === id); if (i < 0) return; closeModal(); S.hbOff = hbSlot(i); setCam('harbor'); renderScene(); }
+function openHbList() {
+  S.modal = () => { const L = harborList();
+    openModal('⚓ 碼頭名單', `<div class="popbox"><small>我和好友們所有的漁船都停在這裡。點「👀 去看」鏡頭就會移到那艘船。</small></div>` + (L.length ? L.map((B, i) => { const st = boatState(B.b), Z = B.b.go ? ZONES[B.b.go.z] : null;
+      return `<div class="item"><div class="pic" style="font-size:28px">${B.k === 'wboat' ? '🌏' : hullOf(B.b).em}</div><div class="info"><div class="t">${esc(B.nm)}${B.me ? '（我）' : ''}的${B.k === 'wboat' ? '國際漁船' : '漁船'} <small>${hullOf(B.b).n}</small></div><div class="d">${hbSlot(i) > -17 ? '中央碼頭' : `${Math.floor((-hbSlot(i) - 17) / 20) + 1} 號碼頭`}・${st === 'sea' ? `${Z.em} 在${Z.n}` : st === 'back' ? '📦 回港了' : '⚓ 在港休息'}・出海 ${B.b.trips || 0} 次</div></div><button class="b" data-act="hbFocus" data-id="${B.id}">👀 去看</button></div>`; }).join('') : '<div class="empty">還沒有人有漁船</div>'));
+  };
+  S.modal();
 }
 function harborTick(t, dt) {
   if (!W.hbG || S.scene !== 'harbor') return;
@@ -1314,11 +1416,11 @@ function harborTick(t, dt) {
   for (const N of W.hbNpc || []) { const u = N.m.userData; if (u.armR) u.armR.rotation.z = Math.sin(t * 1.3 + N.ph) * .3; }
   if (t - (W.hbSayT || 0) > 4) { W.hbSayT = t; const N = rnd(W.hbNpc); fx3(N.m.position.x, 2.6, N.m.position.z, `💬 ${rnd(HB_SAY)}`, '#0d47a1'); }
   const pn = performance.now();
-  for (const [u, E] of W.hbBoats) { const b = E.B.b, st = boatState(b), m = E.m, bx = HB_X + [0, -4, 4, -8, 8, -12, 12, -16, 16][E.i], bz = -13.2 - Math.max(0, (m.userData.len * (1.25 - (b.hull || 0) * .12) - 6) / 2);
+  for (const [u, E] of W.hbBoats) { const b = E.B.b, st = boatState(b), m = E.m, bx = HB_X + hbSlot(E.i), bz = -13.2 - Math.max(0, (m.userData.len * (1.25 - (b.hull || 0) * .12) - 6) / 2);
     let x = bx, z = bz, ry = 0, y = .05 + Math.sin(t * 1.5 + E.i) * .08;
     const lv = W.hbLeave?.uid === u ? (pn - W.hbLeave.t0) / 7000 : 2, back = st === 'sea' ? 0 : b.go ? Math.max(0, 1 - (now() - boatEnd(b)) / 7000) : 0;
     if (st === 'sea' && lv < 1) { const k = lv * lv; z = bz - k * 30; x = bx + Math.max(0, lv - .4) * 30; ry = -Math.max(0, lv - .4) * 1.2; }
-    else if (st === 'sea') { const a = t * .05 + E.i * 1.7; x = HB_X + Math.sin(a) * 40; z = -46 - (E.i % 3) * 5; ry = Math.cos(a) > 0 ? -Math.PI / 2 : Math.PI / 2; y = Math.sin(t * 1.2 + E.i) * .15; m.scale.setScalar(.9); }
+    else if (st === 'sea') { const a = t * .05 + E.i * 1.7; x = bx + Math.sin(a) * 14; z = -46 - (E.i % 3) * 5; ry = Math.cos(a) > 0 ? -Math.PI / 2 : Math.PI / 2; y = Math.sin(t * 1.2 + E.i) * .15; m.scale.setScalar(.9); }
     else if (back > 0) { z = bz - back * back * 30; ry = Math.PI; }
     if (st !== 'sea') m.scale.setScalar(1.25 - (b.hull || 0) * .12);
     m.position.set(x, y, z); m.rotation.set(Math.sin(t * 1.1 + E.i) * .03, ry, Math.sin(t * 1.3 + E.i) * .04);
@@ -4129,7 +4231,7 @@ function goPlace(pl) {
   setTimeout(() => { if (S.place !== pl) return; const t = now(), m = TRIPS[pl] ? rnd(TRIP_HI[pl]) : pl === 'harbor' ? rnd(['漁港好熱鬧 ⚓', '來看大家的漁船！', '今天要出海嗎？']) : pl === 'dock' ? rnd(['大家好～今天魚況怎麼樣？🎣', '我來釣魚囉！', '嗨～有人釣到大魚了嗎？']) : pl === 'museum' ? rnd(['哇～這些巨大蔬果好壯觀！🏛️', '來參觀展覽囉！', '這顆也太大了吧！']) : PL_HI[pl] ? rnd(PL_HI[pl]) : rnd(['夜市好熱鬧！🏮', '來玩遊戲囉～', '嗨～大家晚安！']); S.spokeT = t;
     B.setPresence(S.uid, {n:myName(), lv:levelOf(S.my.exp).L, g:myGender(), lk:S.my.look || null, vh:rideOf(S.my), at:hereAt(), t, off:false, say:{m, t, d:3500}, wave:t, waveTo:'', back:false, arr:true}); Music.babble(myGender(), m); }, 2100);
 }
-function leavePlace() { if (!S.place) return false; S.place = null; S.golf = null; S.hillGo = null; S.pstroll = null; S.pfind = null; const gu = $('#golfUI'); if (gu) gu.hidden = true; fishStop(true); $('#fishUI').hidden = true; if (typeof mkStop === 'function') mkStop(); return true; }
+function leavePlace() { if (!S.place) return false; S.place = null; S.hbOff = 0; S.golf = null; S.hillGo = null; S.pstroll = null; S.pfind = null; const gu = $('#golfUI'); if (gu) gu.hidden = true; fishStop(true); $('#fishUI').hidden = true; if (typeof mkStop === 'function') mkStop(); return true; }
 function fishStart() {
   if (S.scene !== 'dock') return;
   if (S.fishing && S.fishing.ph !== 'idle' && S.fishing.ph !== 'walk') return;
@@ -4321,9 +4423,8 @@ function openMap() {
     openModal('🗺️ 出門去哪裡？', `<div class="popbox"><small>這些地方是<b>大家共用</b>的，好友也在的話會看到彼此，一起玩更熱鬧！</small></div>
       <div class="item" data-act="goDock" style="cursor:pointer"><div class="pic" style="font-size:34px">🎣</div><div class="info"><div class="t">釣魚碼頭</div><div class="d">真的要拋竿、等浮標、慢慢收線！天氣、白天晚上會出現不同的魚，有超稀有大魚。週三釣魚大賽。</div></div></div>
       <div class="item" data-act="goMarket" style="cursor:pointer;${mo ? '' : 'opacity:.6'}"><div class="pic" style="font-size:34px">🏮</div><div class="info"><div class="t">夜市 ${mo ? '<span class="rare" style="background:#e53935">營業中</span>' : ''}</div><div class="d">每週一晚上 6 點～12 點開！撈金魚、套圈圈、射氣球、彈珠台，玩分數換獎品，還有「夜市高手」排行。</div></div></div>
-      <div class="item" data-act="goHarbor" style="cursor:pointer"><div class="pic" style="font-size:34px">⚓</div><div class="info"><div class="t">開心漁港（深海漁船）</div><div class="d">買漁船、加油、改裝引擎和貨艙，出海捕深海魚和寶箱！看得到每個好友的漁船</div></div></div>
+      <div class="item" data-act="goHarbor" style="cursor:pointer"><div class="pic" style="font-size:34px">⚓</div><div class="info"><div class="t">開心漁港（深海漁船＋🌏國際漁船）</div><div class="d">深海漁船捕深海魚；🌏 國際漁船去日本、挪威、阿拉斯加…捕各國海鮮，交各國海鮮訂單！碼頭擴大，看得到所有好友的船</div></div></div>
       <div class="item" data-act="trip" style="cursor:pointer;background:#e1f5fe"><div class="pic" style="font-size:34px">✈️</div><div class="info"><div class="t">環島旅遊</div><div class="d">付旅費去台北101、九份、墾丁、日月潭、阿里山、澎湖、太魯閣、蘭嶼！買當地種子、紀念品，寄明信片給好友</div></div></div>
-      <div class="item" data-act="goPost" style="cursor:pointer"><div class="pic" style="font-size:34px">🏤</div><div class="info"><div class="t">開心郵局</div><div class="d">寫信、寄倉庫的東西給好友，郵差會送到好友農場的信箱！</div></div></div>
       <div class="item" data-act="goMuseum" style="cursor:pointer"><div class="pic" style="font-size:34px">🏛️</div><div class="info"><div class="t">展覽館</div><div class="d">六層樓的冠軍展覽：1F 賽馬、2F 巨大蔬果、3F 寵物選美、4F 釣魚大賽、5F 高爾夫球王、6F 米其林大廚，冠軍太多會輪流展覽！</div></div></div>
       <div class="item" data-act="goHill" style="cursor:pointer;background:#f1f8e9"><div class="pic" style="font-size:34px">⛰️</div><div class="info"><div class="t">後山探險 ${hillToday()?.st >= 3 ? '✅' : '<span class="rare" style="background:#43a047">今天還沒去</span>'}</div><div class="d">每天可以去一次！沿著步道走 3 站，會遇到迷路的小貓、神秘寶箱、山上的老爺爺…還會撿到稀有種子</div></div></div>
       <div class="item" data-act="goPark" style="cursor:pointer"><div class="pic" style="font-size:34px">🐾</div><div class="info"><div class="t">寵物公園</div><div class="d">帶寵物出門散步逛小鎮，遇到好友的寵物會一起玩，寵物偶爾會撿到小東西回來</div></div></div>
@@ -5518,6 +5619,7 @@ function buildPost(S3) {
   W.postRunner = null;
 }
 function postTick(t, dt) {
+  if (W.mailman?.m) { W.mailman.on = false; W.mailman.m.visible = false; } return;   // 郵局已取消
   for (const N of W.postNpc || []) { const u = N.m.userData; if (S.scene === 'post' && u.armR) u.armR.rotation.z = Math.sin(t * 1.5 + N.ph) * .25; }
   // 郵局寄出時：郵差背著郵包跑出去
   const R = W.postRunner; if (R && S.scene === 'post') { const k = (now() - R.t0) / 3500; if (k >= 1) { R.m.visible = false; W.postRunner = null; } else { R.m.position.set(POST_X + .8 + k * 16, Math.abs(Math.sin(t * 12)) * .06, 3.5 - k * 1.5); R.m.rotation.y = .1; const u = R.m.userData; if (u.legL) { const sw = Math.sin(t * 14) * .7; u.legL.rotation.z = sw; u.legR.rotation.z = -sw; } } }
@@ -5530,6 +5632,7 @@ function postTick(t, dt) {
 function postmanModel() { const m = charModel('boy', 'postman', {top:'#2e7d32', bot:'#1b5e20', hat:'cap', hc:'#2e7d32', st:'suit', ac:'bag'}); m.scale.setScalar(1.25); m.traverse(o => { if (o.isMesh) o.userData.hit = {type:'mailman'}; }); return m; }
 // ----- 農場上的信箱和郵差 -----
 function syncMailbox(f, own) {
+  if (W.mailbox) W.mailbox.visible = false; return;   // 郵局已取消：農場上不再放信箱
   if (!W.mailbox) { const g = grp(rod('#6d4c41', [.12, 1.1, .12], [0, .55, 0]), blk('#c62828', [.75, .55, .5], [0, 1.25, 0]), M(gBucket(), '#c62828', [.38, .2, .25], [0, 1.53, 0], [0, 0, 0]), blk('#212121', [.05, .06, .3], [.38, 1.35, 0]));
     const flag = grp(rod('#424242', [.03, .5, .03], [0, .25, 0]), blk('#fdd835', [.25, .16, .03], [.13, .45, 0])); flag.position.set(.1, 1.15, .27); g.add(flag); g.userData.flag = flag;
     g.position.set(MAILBOX_XZ[0], 0, MAILBOX_XZ[1]); g.rotation.y = -.25; g.scale.setScalar(1.3); g.traverse(o => o.userData.hit = {type:'mailbox'}); W.scene.add(g); W.mailbox = g; }
@@ -5630,6 +5733,16 @@ async function signMail() {
   for (const g of got) if (g.from && g.from !== S.uid) B.sendGift({from:S.uid, fromName:myName(), to:g.from, kind:'receipt', item:'letter', n:1, ref:g.t, t:ts}).catch(() => {});   // 回條：讓寄件人知道簽收了
   Music.sfx('ding'); toast(`✍️ 簽收了 ${got.length} 封，放進信箱了！`); if (W.mailman?.on) fx3(W.mailman.x, 2.6, W.mailman.z, '謝謝您！👋', '#2e7d32');
   renderScene(); renderTop(); renderTools(); openMailbox();
+}
+async function autoMail() {   // 郵局取消了：還沒收的信／明信片直接收下，附的東西放進倉庫
+  const L = (S.gifts || []).filter(isMail); if (!L.length || S.autoMailing) return; S.autoMailing = 1; const got = [];
+  try { for (const g0 of L) { const g = await B.takeGift(g0.id).catch(() => null); S.gifts = S.gifts.filter(x => x.id !== g0.id); if (g) got.push(g); }
+    if (!got.length) return;
+    await txMe(f => { for (const g of got) { if (g.item && g.item !== 'letter' && isItem(g.item)) { f.wh[g.item] = (f.wh[g.item] || 0) + g.n; dexAdd(f, g.item, g.n); } if (g.kind === 'card' && g.card) (f.cards ??= {})[g.card] = (f.cards[g.card] || 0) + 1; } return {}; }).catch(() => {});
+    const its = got.filter(g => g.item && g.item !== 'letter' && isItem(g.item));
+    toast(`📦 郵局停止服務了，${[...new Set(got.map(g => g.fromName))].join('、')} 寄給你的${its.length ? '東西（' + its.map(g => `${itemInfo(g.item).n}×${g.n}`).join('、') + '）已經直接放進倉庫' : '信已經收下了'}`);
+    renderTop(); renderStrip();
+  } finally { S.autoMailing = 0; }
 }
 async function handleReceipts(list) {   // 寄件人收到回條：更新「寄出的信」狀態
   const R = list.filter(g => g.kind === 'receipt'); if (!R.length) return; const done = [], ids = new Set(R.map(g => g.id));
@@ -7004,7 +7117,7 @@ function init3D() {
   requestAnimationFrame(loop);
 }
 function setCam(scene, instant) {
-  const st = $('#stage'), portrait = st.clientWidth / Math.max(1, st.clientHeight) < 1; if (scene === 'golf') SCENE_T.golf.z = portrait ? 1.2 : -2.4;
+  const st = $('#stage'), portrait = st.clientWidth / Math.max(1, st.clientHeight) < 1; if (scene === 'golf') SCENE_T.golf.z = portrait ? 1.2 : -2.4; if (scene === 'harbor') SCENE_T.harbor.x = HB_X + (S.hbOff || 0);
   const tgt = SCENE_T[scene] || FARM_T;
   const off = W.camera.position.clone().sub(W.controls.target);
   if (instant || off.length() < 1) { off.set(0, portrait ? 24 : 12, portrait ? 28 : 16.2); }
@@ -7053,7 +7166,7 @@ function hoverAt(cx, cy) {
   else if (h.type === 'gpump') { ring.position.set(PUMP_XZ[0], .4, PUMP_XZ[1]); ring.scale.setScalar(1.8); }
   else if (h.type === 'stall') { ring.position.set(TOWN_T.x - 3.4, .06, -.6); ring.scale.setScalar(1.6); }
   else if (h.type === 'vboard' || h.type === 'visitor' || h.type === 'party' || h.type === 'hillEv' || h.type === 'vlot') ring.visible = false;
-  else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbBoatOf') ring.visible = false;
+  else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbWorld' || h.type === 'hbWBoat' || h.type === 'hbBoatOf') ring.visible = false;
   else if (h.type === 'vil') { const P = W.vils?.find(x => x.id === h.id); if (P) { ring.position.set(P.m.position.x, .06, P.m.position.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'deco') { const d = S.view?.deco?.at?.[h.i]; if (d) { ring.position.set(d.x, .06, d.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'cell') { ring.position.set(h.c[0], .08, h.c[1]); ring.scale.setScalar(.55); }
@@ -7501,7 +7614,7 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
     T = own ? (S.homeEdit ? [['homeDone','✅','完成', 1], ['homeDeco','🛋️','家具', 1], ...flT] : [['hand','✋','走走'], ...flT, ['homeDeco','🛋️','裝潢', 1], ['homeArrange','🔧','擺設', 1], ['homeUp', MANSION[Math.min(3, hl + 1)].em, hl >= 3 ? '城堡' : '升級', 1], ['trophies','🏆','獎盃櫃', 1], ['leaveHome','🚪','出門', 1]]) : [['hand','✋','參觀'], ...flT, ['trophies','🏆','獎盃櫃', 1], ['leaveHome','🚪','出門', 1]]; }
   else if (S.scene === 'market') T = [['hand','✋','逛逛'], ['mkGames','🎮','攤位遊戲', 1], ['mkShop','🎁','換獎品', 1], ['mkRank','🏆','夜市高手', 1], ['leaveP','🏠','回農場', 1]];
   else if (S.scene === 'rest') T = isOwn() ? [['hand','✋','走走'], ['rest','🍜','餐廳'], ['restMenu','📋','菜單', 1], ['restDecoM','🎨','裝潢', 1], ['restChef','👨‍🍳','廚師', 1], ['restCash','💰', restOf(S.my)?.cash ? `收錢 ${restOf(S.my).cash}` : '收銀', 1], ['restRev','⭐','評價', 1], ['restRank','🏆','好友餐廳', 1]] : [['hand','✋','走走'], ['restRev','⭐','評價', 1], ['restRank','🏆','好友餐廳', 1]];
-  else if (S.scene === 'harbor') T = [['hand','✋','走走'], ['boat','🚢', boatState(boatOf(S.my)) === 'back' ? '卸貨！' : '我的漁船', 1], ['offo','📋','外海訂單', 1], ['leaveP','🏠','回農場', 1]];
+  else if (S.scene === 'harbor') T = [['hand','✋','走走'], ['boat','🚢', boatState(boatOf(S.my)) === 'back' ? '卸貨！' : '我的漁船', 1], ['wboat','🌏', boatState(boatOf(S.my, 'wboat')) === 'back' ? '卸貨！' : '國際漁船', 1], ['offo','📋','外海訂單', 1], ['wofo','🗺️','各國訂單', 1], ['hbL','⬅️','往左看', 1], ['hbR','➡️','往右看', 1], ['hbList','⚓','碼頭名單', 1], ['leaveP','🏠','回農場', 1]];
   else if (TRIPS[S.scene]) T = [['hand','✋','走走'], ['tripSeed','🌱','當地種子', 1], ['tripSouv','🎁','紀念品', 1], ['tripCard','🖼️','明信片', 1], ['tripBook','📔','手冊', 1], ['leaveP','🏠','回家', 1]];
   else if (placesTools()) T = placesTools();
   else if (S.scene === 'post') T = [['hand','✋','走走'], ['postWrite','✉️','寫信', 1], ['mailbox','📬', `信箱${toSign().length + mailUnread() ? '×' + (toSign().length + mailUnread()) : ''}`, 1], ['leaveP','🏠','回農場', 1]];
@@ -7629,9 +7742,11 @@ function tipFor(h) {
   if (h.type === 'tripSeed') return '<b>🌱 當地種子攤</b><br>這裡限定的種子';
   if (h.type === 'hbBoat') return '<b>⛽ 加油站</b><br>漁船加油、改裝、出海';
   if (h.type === 'hbOrder') return '<b>📋 外海訂單</b><br>深海魚賣好價錢';
+  if (h.type === 'hbWorld') return '<b>🌏 各國海鮮訂單</b><br>世界各國的餐廳要當地海鮮';
+  if (h.type === 'hbWBoat') return '<b>🌏 國際漁船中心</b><br>買船、加油、改裝、出海去世界各國';
   if (h.type === 'hbBoatOf') return `<b>🚢 ${esc(W.hbBoats?.get(h.uid)?.B.nm || '')}的漁船</b>`;
   if (h.type === 'tripSouv') return '<b>🎁 紀念品店</b><br>買回家擺著展示';
-  if (h.type === 'tripBox') return '<b>📮 郵筒</b><br>寄明信片給好友';
+  if (h.type === 'tripBox') return '<b>🖼️ 明信片</b><br>買當地明信片收藏';
   if (h.type === 'helper') return `<b>👨‍🌾 幫手${HELPER_N}</b><br>正在幫忙澆水、除草、抓蟲`;
   if (h.type === 'mus') return `<b>${MU_FL[h.k].em} ${h.k + 1}F ${MU_FL[h.k].n}</b><br>點一下看冠軍名單`;
   if (h.type === 'mk') { const G = MK_GAMES[h.id]; return `<b>${G.em} ${G.n}</b><br>${G.pts}<br>點一下玩（💰${MK_COST}）`; }
@@ -7689,7 +7804,9 @@ function clickHit(h) {
   if (h.type === 'tripSeed') return openTripSeeds();
   if (h.type === 'hbBoat') return openBoat();
   if (h.type === 'hbOrder') return openOffo();
-  if (h.type === 'hbBoatOf') { if (h.uid === S.uid) return openBoat(); const E = W.hbBoats?.get(h.uid), b = E?.B.b, st = boatState(b); return toast(`🚢 ${E?.B.nm || ''}的${hullOf(b).n}：${ENG[b?.eng || 0].n}、${HOLD[b?.hold || 0].n}、出海 ${b?.trips || 0} 次${st === 'sea' ? `，現在在${ZONES[b.go.z].n}捕魚` : ''}`); }
+  if (h.type === 'hbWorld') return openWofo();
+  if (h.type === 'hbWBoat') return openBoat('wboat');
+  if (h.type === 'hbBoatOf') { if (h.uid === S.uid) return openBoat(h.k); const E = W.hbBoats?.get(h.uid + ':' + (h.k || 'boat')), b = E?.B.b, st = boatState(b); return toast(`${b?.w ? '🌏' : '🚢'} ${E?.B.nm || ''}的${hullOf(b).n}：${ENG[b?.eng || 0].n}、${HOLD[b?.hold || 0].n}、出海 ${b?.trips || 0} 次${st === 'sea' ? `，現在在${ZONES[b.go.z].n}捕魚` : ''}`); }
   if (h.type === 'tripSouv') return openTripSouv();
   if (h.type === 'tripBox') return openTripCard();
   if (h.type === 'mailman') return isOwn() && toSign().length ? openSign() : toast('📮 郵差：「您好，送信來囉！」');
@@ -8035,19 +8152,40 @@ async function cleanPoop(k) {
 }
 
 /* ================= 視窗 ================= */
-function openModal(title, html) { $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false; }
+function openModal(title, html) {
+  // 重畫同一個視窗時，只改有變的地方（不整個換掉）：下拉選單不會被關掉、圖片不會閃、畫面不會亂跳
+  if (S.reMB && !$('#modal').hidden && $('#mt').textContent === title) { const t = document.createElement('div'); t.innerHTML = html; morphKids($('#mb'), t); return; }
+  $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false;
+}
+function morphKids(a, b) {
+  const ac = [...a.childNodes], bc = [...b.childNodes];
+  for (let i = 0; i < bc.length; i++) {
+    const x = ac[i], y = bc[i];
+    if (!x) { a.appendChild(y); continue; }
+    if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && x.id !== y.id)) { a.replaceChild(y, x); continue; }
+    if (x.nodeType !== 1) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; }
+    for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name);
+    for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value);
+    if (x.tagName === 'INPUT' && (x.type === 'checkbox' || x.type === 'radio')) x.checked = y.checked;
+    if (x.tagName === 'BUTTON' || x.tagName === 'INPUT' || x.tagName === 'SELECT') x.disabled = y.disabled;
+    if (x.tagName === 'CANVAS') continue;
+    morphKids(x, y);
+  }
+  for (let i = ac.length - 1; i >= bc.length; i--) if (ac[i].parentNode === a) a.removeChild(ac[i]);
+}
 function closeModal() { $('#modal').hidden = true; S.modal = null; }
 function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入框、下拉選單、多行文字、簽名板），不會跳掉
   if ($('#modal').hidden || !S.modal) return; if (uiDefer('modal', rerenderModal)) return;
   const y = $('#mb').scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
   document.querySelectorAll('#mb input[id], #mb textarea[id], #mb select[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file') keep[i.id] = i.value; });
   document.querySelectorAll('#mb canvas[id]').forEach(c => { try { pics[c.id] = c.toDataURL(); } catch {} });
-  S.modal();
-  for (const [k, v] of Object.entries(keep)) { const el = document.getElementById(k); if (!el) continue; if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v)) continue; el.value = v; }
+  const cvs = new Set(document.querySelectorAll('#mb canvas[id]'));
+  S.reMB = 1; try { S.modal(); } finally { S.reMB = 0; }
+  for (const [k, v] of Object.entries(keep)) { const el = document.getElementById(k); if (!el || el.value === v) continue; if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v)) continue; el.value = v; }
   document.querySelectorAll('#mb input.sq[data-p]').forEach(sqTotal);
-  for (const [k, u] of Object.entries(pics)) { const c = document.getElementById(k); if (!c) continue; const im = new Image(); im.onload = () => c.getContext('2d').drawImage(im, 0, 0); im.src = u; }
-  const el = fid && document.getElementById(fid); if (el) { el.focus({preventScroll:true}); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} }
-  $('#mb').scrollTop = y;
+  for (const [k, u] of Object.entries(pics)) { const c = document.getElementById(k); if (!c || cvs.has(c)) continue; const im = new Image(); im.onload = () => c.getContext('2d').drawImage(im, 0, 0); im.src = u; }
+  const el = fid && document.getElementById(fid); if (el && document.activeElement !== el) { el.focus({preventScroll:true}); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} }
+  if ($('#mb').scrollTop !== y) $('#mb').scrollTop = y;
 }
 const catTabs = (cur, act) => `<div class="cat">${Object.entries(CAT_N).map(([k, n]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-c="${k}">${n}</button>`).join('')}</div>`;
 function seedRows(mode) {
@@ -8234,8 +8372,10 @@ async function refreshFriends() {
   try { const g = await B.listGifts(S.uid), old = new Set(S.gifts.map(x => x.id)), nw = g.filter(x => !old.has(x.id));
     if (S.giftsInit && nw.some(x => !isMail(x) && !isRcpt(x))) toast(`🎁 收到 ${nw.filter(x => !isMail(x) && !isRcpt(x)).length} 份禮物！到「消息」收下`);
     if (g.some(x => x.kind === 'receipt')) setTimeout(() => handleReceipts(S.gifts), 50);
+    if (g.some(isMail)) setTimeout(autoMail, 60);
     if (g.some(x => x.kind === 'found' || x.kind === 'partyJoin' || x.kind === 'hide')) setTimeout(() => handleSysGifts(), 80);
     { const bs = boatState(boatOf(S.my)); if (bs === 'back' && S.boatNote !== S.my.boat.go?.t0) { S.boatNote = S.my.boat.go?.t0; toast('🚢 你的漁船滿載回港了！去⚓漁港卸貨'); renderTools(); } }
+    { const wb = boatOf(S.my, 'wboat'); if (boatState(wb) === 'back' && S.wboatNote !== wb.go?.t0) { S.wboatNote = wb.go?.t0; toast(`🌏 你的國際漁船從${ZONES[wb.go.z].n}滿載回港了！去⚓漁港卸貨`); renderTools(); } }
     S.gifts = g; S.giftsInit = true; } catch { S.gifts = []; }
   renderStrip(); renderTop(); rerenderModal();
 }
@@ -8316,7 +8456,7 @@ async function acceptReq(r) {
 }
 function openMsgs() {
   const f = S.my; const seen = f.logSeen || 0; const logs = [...(f.log || [])].reverse();
-  S.modal = () => openModal('📜 消息與禮物', (toSign().length + mailUnread() ? `<div class="mgbtn" style="margin-top:0"><button class="b o" data-act="mailbox">📬 ${toSign().length ? `郵差送來 ${toSign().length} 封要簽收` : `有 ${mailUnread()} 封新的信`}，去信箱</button></div>` : '') + (S.gifts.some(g => !isMail(g) && !isRcpt(g)) ? `<div class="sec" style="margin-top:0">🎁 收到的禮物</div>` + S.gifts.filter(g => !isMail(g) && !isRcpt(g)).map(g => `<div class="item"><div class="pic">${itemIcon(g.item)}</div><div class="info"><div class="t">${esc(g.fromName)} 送你 ${itemInfo(g.item).n} ×${g.n}</div><div class="d">${fmtTime(g.t)}</div></div><div class="acts"><button class="b o" data-act="takeGift" data-id="${esc(g.id)}">收下</button></div></div>`).join('') + '<div class="sec">📜 農場消息</div>' : '')
+  S.modal = () => openModal('📜 消息與禮物', (false ? `<div class="mgbtn" style="margin-top:0"><button class="b o" data-act="mailbox">📬 ${toSign().length ? `郵差送來 ${toSign().length} 封要簽收` : `有 ${mailUnread()} 封新的信`}，去信箱</button></div>` : '') + (S.gifts.some(g => !isMail(g) && !isRcpt(g)) ? `<div class="sec" style="margin-top:0">🎁 收到的禮物</div>` + S.gifts.filter(g => !isMail(g) && !isRcpt(g)).map(g => `<div class="item"><div class="pic">${itemIcon(g.item)}</div><div class="info"><div class="t">${esc(g.fromName)} 送你 ${itemInfo(g.item).n} ×${g.n}</div><div class="d">${fmtTime(g.t)}</div></div><div class="acts"><button class="b o" data-act="takeGift" data-id="${esc(g.id)}">收下</button></div></div>`).join('') + '<div class="sec">📜 農場消息</div>' : '')
     + (logs.length ? logs.map(l => `<div class="log ${l.t > seen ? 'new' : ''}"><time>${fmtTime(l.t)}</time><span>${esc(l.m)}</span></div>`).join('') : '<div class="empty">目前沒有消息</div>')
     + `<div class="sec">💰 交易紀錄</div>` + ((S.my.trade || []).length ? [...S.my.trade].reverse().map(l => `<div class="log"><time>${fmtTime(l.t)}</time><span style="flex:1">${esc(l.m)}</span>${l.c ? `<b style="color:${l.c > 0 ? '#2e7d32' : '#c62828'};white-space:nowrap">${l.c > 0 ? '+' : ''}${l.c}💰</b>` : ''}</div>`).join('') : '<div class="empty">還沒有交易，賣東西、市集成交都會記在這裡</div>'));
   S.modal(); txMe(f => { f.logSeen = now(); return {}; }).catch(() => {});
@@ -9322,7 +9462,7 @@ const ACT = {
   async hRename(d) { const v = ($('#hnm')?.value || '').trim(); if (!v || [...v].length > 8) return toast('名字要 1～8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { const h = horseOf(f).list.find(x => x.id === +d.id); if (!h) return ab('找不到這匹馬'); h.n = v; return {}; }, () => { toast(`🐎 改名成「${v}」了！`); Music.sfx('pop'); }); },
   async petRename(d) { const v = ($('#pnm_' + d.k)?.value || '').trim(); if ([...v].length > 8) return toast('名字最多 8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { if (!f.pets.includes(d.k)) return ab('沒有這隻寵物'); const x = px(f, d.k); if (v) x.nm = v; else delete x.nm; return {}; }, () => { toast(v ? `🐾 ${PETS[d.k].n}改名叫「${v}」了！` : `🐾 改回「${PETS[d.k].n}」`); Music.voice(PETS[d.k].kind); }); },
   hEnter(d) { return run(() => hEnter(+d.id)); },
-  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfDraw() { return run(golfDraw); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy() { return run(boatBuy); }, boatUp(d) { return run(() => boatUp(d.k)); }, boatHull() { return run(boatHull); }, boatFuel(d) { return run(() => boatFuel(d.n)); }, boatGo(d) { return run(() => boatGo(d.k)); }, boatUnload() { return run(boatUnload); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
+  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goDock() { goPlace('dock'); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goHill() { goPlace('hill'); }, goPark() { goPlace('park'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, hillGo, hillCh(d) { return run(() => hillChoose(+d.j)); }, hillLog: openHillLog, pstroll() { return run(parkStroll); }, pwalkInfo: openPwalk, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfDraw() { return run(golfDraw); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, musF5() { musGo(5); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy(d) { return run(() => boatBuy(d.b)); }, wboat() { openBoat('wboat'); }, wofo: openWofo, wofoGive(d) { return run(() => wofoGive(+d.i)); }, hbL() { hbPan(-20); }, hbR() { hbPan(20); }, hbList: openHbList, hbFocus(d) { hbFocus(d.id); }, boatUp(d) { return run(() => boatUp(d.k, d.b)); }, boatHull(d) { return run(() => boatHull(d.b)); }, boatFuel(d) { return run(() => boatFuel(d.n, d.b)); }, boatGo(d) { return run(() => boatGo(d.k, d.b)); }, boatUnload(d) { return run(() => boatUnload(d.b)); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
   fishGo: fishStart, fishCast, fishHook, fishQuit() { fishStop(); renderTools(); }, fishKeep(d) { return run(() => fishKeep(d.m)); }, aqShow: openAquarium, aqSell(d) { return run(() => aqSell(+d.i)); }, fishDex: openFishDex, fishCup: openFishCup,
   fcEnter(d) { return run(() => fcEnter(+d.i)); },
   petShow() { S.psv = null; openPetShow(); }, petDress(d) { openPetDress(d.k); }, paccBuy(d) { return run(() => paccBuy(d.k, d.id)); }, paccOn(d) { return run(() => paccOn(d.k, d.id)); }, paccOff(d) { return run(() => paccOff(d.k, d.s)); }, petBath(d) { return run(() => petBath(d.k)); },
