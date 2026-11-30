@@ -1662,7 +1662,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const now = () => Date.now();
-const today = () => new Date().toLocaleDateString('sv');
+const today = () => twDay();   // 一律用台灣日期：手機、電腦時區設定不一樣也不會讓每日任務一直被重置
 const clone = o => JSON.parse(JSON.stringify(o));
 const nameKey = n => n.trim().toLowerCase();
 const hex = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1702,11 +1702,25 @@ const rnd = a => a[Math.floor(Math.random() * a.length)];
 
 function levelOf(exp) { let L = 1, need = 100, e = exp || 0; while (e >= need) { e -= need; L++; need = 100 + (L - 1) * 80; } return {L, cur:e, need}; }
 function gainExp(f, n) { const b = levelOf(f.exp).L; f.exp = (f.exp || 0) + n; const a = levelOf(f.exp).L; if (a > b) f.gacha = (f.gacha || 0) + (a - b); return a > b ? a : 0; }
-function daily(f) { if (!f.daily || f.daily.day !== today()) f.daily = {day:today(), help:0, prank:0, t:{}, cl:[], bonus:false, spin:false, vis:[]}; f.daily.t ??= {}; f.daily.cl ??= []; f.daily.vis ??= []; return f.daily; }
+function daily(f) {
+  if (!f.daily || f.daily.day !== today()) { const old = f.daily; f.daily = {day:today(), help:0, prank:0, t:{}, cl:[], bonus:false, spin:false, vis:[]}; if (old?.day && old.day < today()) taskCarry(f, old); }
+  f.daily.t ??= {}; f.daily.cl ??= []; f.daily.vis ??= []; return f.daily; }
+// 前一天做完但還沒按「領取」的任務：換日時自動把獎勵發給你，不會因為過了 12 點就不見
+function taskCarry(f, old) {
+  if (!S.uid || f.uid && f.uid !== S.uid) return; const L = taskSet(S.uid, old.day), cl = [...(old.cl || [])]; let c = 0, e = 0;
+  for (const T of L) if ((old.t?.[T.k] || 0) >= T.need && !cl.includes(T.k)) { cl.push(T.k); c += T.c; e += T.e; }
+  let bonus = ''; if (cl.length >= 5 && !old.bonus && c) { c += 100; f.fert = (f.fert || 0) + 2; f.feed = (f.feed || 0) + 10; bonus = '＋全部完成大獎（化肥×2、飼料×10）'; }
+  if (!c && !e) return; f.coins += c; gainExp(f, e); addTrade(f, '昨天的每日任務獎勵', c); addLog(f, `📋 ${old.day.slice(5).replace('-', '/')} 做完但還沒領的每日任務，獎勵自動發給你了：💰${c} ＋ ${e} 經驗${bonus}`);
+}
 const dailyView = f => f && f.daily && f.daily.day === today() ? {t:{}, cl:[], vis:[], ...f.daily} : {t:{}, cl:[], vis:[], help:0, prank:0, bonus:false, spin:false};
 function bump(f, k, n = 1) { const d = daily(f); d.t[k] = (d.t[k] || 0) + n; f.st ??= {}; f.st[k] = (f.st[k] || 0) + n; }
 function addLog(f, m) { f.log = f.log || []; f.log.push({t:now(), m}); if (f.log.length > 40) f.log = f.log.slice(-40); }
 const _rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function taskSet(uid, day) {   // 某一天的 5 個任務（不改全域資料，領獎時用這個比對，跟畫面一定一致）
+  const pool = Object.keys(TASKS), R = _rng(hashStr('task:' + day + ':' + uid)), out = []; while (out.length < 5) out.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
+  return out.map(k => { const B = TASKS[k], n0 = B.need0 ?? B.need, c0 = B.c0 ?? B.c, e0 = B.e0 ?? B.e, [a, b] = TASK_RANGE[k] || [n0, n0], n = a + Math.floor(R() * (b - a + 1)), k2 = n / n0;
+    return {k, need:n, c:Math.round(c0 * (.6 + .4 * k2)), e:Math.max(2, Math.round(e0 * (.6 + .4 * k2)))}; });
+}
 function todayTasks(uid) { const pool = Object.keys(TASKS), R = _rng(hashStr('task:' + today() + ':' + uid)), out = []; while (out.length < 5) out.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
   for (const k of out) { const [a, b] = TASK_RANGE[k] || [TASKS[k].need0 ?? TASKS[k].need, TASKS[k].need0 ?? TASKS[k].need]; TASKS[k].need0 ??= TASKS[k].need; TASKS[k].c0 ??= TASKS[k].c; TASKS[k].e0 ??= TASKS[k].e; const n = a + Math.floor(R() * (b - a + 1)), k2 = n / TASKS[k].need0;
     TASKS[k].need = n; TASKS[k].c = Math.round(TASKS[k].c0 * (.6 + .4 * k2)); TASKS[k].e = Math.max(2, Math.round(TASKS[k].e0 * (.6 + .4 * k2))); TASKS[k].n = TASKS[k].n.replace(/\d+/, n); }
@@ -8523,9 +8537,9 @@ function openChat() {
 }
 async function say(m) {
   m = String(m || '').trim().slice(0, 24); if (!m) return; closeModal(); const t = now();
+  if (!(dailyView(S.my).t.chat >= 1)) txMe(f => { bump(f, 'chat'); return {}; }).catch(() => {});
   if (m === '👋 揮手打招呼') { const o = hereList().filter(p => p.uid !== S.uid); return o.length ? o.forEach((p, k) => setTimeout(() => waveAt(p.uid, p.n, false), k * 1600)) : waveAt(S.uid, myName()); }
   await B.setPresence(S.uid, {say:{m, t}, at:hereAt(), t, n:myName(), lv:levelOf(S.my.exp).L, g:myGender(), off:false});
-  if (!(dailyView(S.my).t.chat >= 1)) txMe(f => { bump(f, 'chat'); return {}; }).catch(() => {});
 }
 function openHelp() {
   S.modal = null;
@@ -9508,7 +9522,7 @@ const ACT = {
   async pickFry(d) { const c = SEA[d.id]; if (!(S.my.fry[d.id] > 0) && S.my.coins < c.cost) return toast(`金幣不夠買${c.n}苗`); S.fry = d.id; S.tool = 'stock'; closeModal(); renderTools(); const i = S.pendingPond; S.pendingPond = -1; if (i >= 0 && isOwn()) run(() => stockPond(i)); else toast(`已選擇${c.n}苗，點空魚池放養`); },
   async buyFry(d) { const c = SEA[d.id], n = +d.n; const r = await txMe(f => { if (f.coins < c.cost * n) return ab('金幣不夠'); f.coins -= c.cost * n; f.fry[d.id] = (f.fry[d.id] || 0) + n; return {}; }); toast(r.abort ? r.msg : `買了 ${n} 份${c.n}苗`); },
 
-  async claim(d) { const T = TASKS[d.k]; const r = await txMe(f => { const dd = daily(f); if (dd.cl.includes(d.k)) return ab('已經領過了'); if ((dd.t[d.k] || 0) < T.need) return ab('還沒完成'); dd.cl.push(d.k); f.coins += T.c; return {up:gainExp(f, T.e)}; }); if (r.abort) return toast(r.msg); toast(`✅ 任務獎勵：${T.c} 金幣 + ${T.e} 經驗`); Music.sfx('coin'); lvToast(r.up); },
+  async claim(d) { const r = await txMe(f => { const dd = daily(f), T = taskSet(S.uid, dd.day).find(x => x.k === d.k); if (!T) return ab('今天的任務換新了，重新打開任務看看'); if (dd.cl.includes(d.k)) return ab('已經領過了'); if ((dd.t[d.k] || 0) < T.need) return ab(`還沒完成（${dd.t[d.k] || 0}/${T.need}）`); dd.cl.push(d.k); f.coins += T.c; return {T, up:gainExp(f, T.e)}; }); if (r.abort) { toast(r.msg); return rerenderModal(); } toast(`✅ 任務獎勵：${r.T.c} 金幣 + ${r.T.e} 經驗`); Music.sfx('coin'); lvToast(r.up); rerenderModal(); },
   async claimBonus() { const r = await txMe(f => { const dd = daily(f); if (dd.bonus) return ab('已經領過了'); if (dd.cl.length < 5) return ab('還有任務沒完成'); dd.bonus = true; f.coins += 100; f.fert = (f.fert || 0) + 2; f.feed = (f.feed || 0) + 10; return {}; }); toast(r.abort ? r.msg : '🎁 大獎到手：100 金幣、化肥×2、飼料×10！'); },
   async setGender(d) { const first = S.charFirst; await txMe(f => { if (f.gender !== d.g) f.look = null; f.gender = d.g; return {}; }); S.charFirst = false; beat(); if (W.scene) W.peopleKey = null; if (d.keep) { renderScene(); return S.modal && S.modal(); } closeModal(); toast(d.g === 'girl' ? '👧 換成女生主角了！' : '👦 換成男生主角了！'); setTimeout(() => greet(first), 600); if (first && typeof S.my.tut === 'number' && !TS.on) setTimeout(() => startTut(S.my.tut), 6200); else if (TS.on) $('#tutAv').src = thumbURL('char', d.g); },
   char() { openChar(false); }, lookSet(d) { return run(() => lookSet(d.p, d.v)); }, lookReset() { return run(async () => { await txMe(f => { f.look = null; return {}; }); beat(); if (W.scene) { W.peopleKey = null; renderScene(); } }); }, ride(d) { return run(() => rideSet(d.k)); }, buyVeh(d) { return run(() => buyVeh(d.k)); }, shopVeh() { openShop('veh'); },
