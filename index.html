@@ -1681,7 +1681,8 @@ const maskMail = m => { const [a, b] = String(m).split('@'); return (a.length <=
 // 指定玩家的更新獎勵：名單裡的帳號下次登入會自動收到一次，並寫進消息欄
 const GRANTS = [
   {id:'upd20261104', n:'更新獎勵', c:500, fert:10, users:['Asd123', 'jtrn193', '偷偷偷摸摸', '游家的魚', 'qq666', 'tg12300']},
-  {id:'upd20261128', n:'新玩法更新獎勵', gacha:1, users:'*', until:'2026-12-31'},   // 後山、寵物公園、鄰居村、高爾夫、美食大賽…更新完成，每個玩家一張抽抽樂券
+  {id:'upd20261128', n:'新玩法更新獎勵', gacha:1, users:'*', until:'2026-12-31'},
+  {id:'fix20261204', n:'每日任務領不到的補償', c:3000, fert:20, users:'*', until:'2027-01-31'},   // 每日任務按領取沒反應、倉庫產品亂跳的補償：每個玩家 3000 金幣＋20 包化肥   // 後山、寵物公園、鄰居村、高爾夫、美食大賽…更新完成，每個玩家一張抽抽樂券
 ];
 const grantTxt = G => [G.c ? `💰金幣 ${G.c}` : '', G.fert ? `🧪化肥 ×${G.fert}` : '', G.gacha ? `🎰抽抽樂券 ×${G.gacha}` : ''].filter(Boolean).join('＋');
 async function giveGrants() {
