@@ -1243,7 +1243,7 @@ async function boatUnload(bk = 'boat') {
     addLog(f, `🚢 漁船從${ZONES[g.z].n}回來了，卸下 ${Object.values(g.cargo || {}).reduce((a, c) => a + c, 0)} 條魚${C ? '和一個寶箱' : ''}`); res = {ex, up}; return {}; });
   if (r.abort) return toast(r.msg); Music.sfx('coin'); renderTop(); renderScene(); if (res?.up) lvToast(res.up);
   const C = go.chest;
-  S.modal = () => openModal('📦 卸貨囉！', `<div class="popbox">🚢 從 <b>${ZONES[go.z].em} ${ZONES[go.z].n}</b> 回來的漁獲，已經放進倉庫（+${res?.ex || 0} 經驗）</div><div class="hbcatch">${Object.entries(go.cargo || {}).map(([id, n]) => `<div class="hbf ${SEA[id].deep >= 4 ? 'rare' : ''}">${itemIcon(id)}<b>${SEA[id].n}</b><small>×${n}・${SEA[id].sell}💰</small></div>`).join('')}</div>
+  S.modal = () => openModal('📦 卸貨囉！', `<div class="popbox">${ZONES[go.z].wz ? "🌏" : "🚢"} 從 <b>${ZONES[go.z].em} ${ZONES[go.z].n}</b> 回來的漁獲，已經放進倉庫（+${res?.ex || 0} 經驗）</div><div class="hbcatch">${Object.entries(go.cargo || {}).map(([id, n]) => `<div class="hbf ${SEA[id].deep >= 4 ? 'rare' : ''}">${itemIcon(id)}<b>${SEA[id].n}</b><small>×${n}・${SEA[id].sell}💰</small></div>`).join('')}</div>
     ${C ? `<div class="hbchest"><div class="chestIco">🧰</div><b>撈到一個寶箱！</b><br>💰 ${C.c}${C.pearl ? '　🖤 黑珍珠 ×1' : ''}${C.fert ? `　🧪 化肥 ×${C.fert}` : ''}${C.gold ? '　🎰 扭蛋券 ×1' : ''}</div>` : ''}
     <div class="mgbtn" style="display:flex;gap:6px;justify-content:center">${ZONES[go.z].wz ? '<button class="b o" data-act="wofo">🌏 去交各國訂單</button><button class="b" data-act="wboat">🌏 再出海</button>' : '<button class="b o" data-act="offo">📋 去交外海訂單</button><button class="b" data-act="boat">🚢 再出海</button>'}</div>`);
   S.modal();
@@ -8255,10 +8255,15 @@ function sqTotal(el) { const t = $('#sqt_' + el.id.slice(3)); if (t) t.textConte
 document.addEventListener('input', e => { if (e.target.classList?.contains('sq')) sqTotal(e.target); });
 function openWh(cat) {
   S.whCat = WH_CAT[cat] ? cat : null;   // 從工廠、魚塭、牧場打開時只列那一類，一個一個賣（已經沒有一鍵全部賣掉，避免按錯）
+  S.whOrd = null;
   S.modal = () => {
-    const f = S.my, C = WH_CAT[S.whCat]; const items = Object.entries(f.wh || {}).filter(([id, n]) => n > 0 && isItem(id) && (!C || C[1](id)));
+    const f = S.my, C = WH_CAT[S.whCat], ok = id => isItem(id) && (!C || C[1](id));
+    // 順序固定：打開倉庫時排好，賣完的東西留一格「賣完了」，下面的東西不會往上跳到手指下面
+    const ord = S.whOrd ||= Object.entries(f.wh || {}).filter(([id, n]) => n > 0 && ok(id)).map(([id]) => id);
+    for (const [id, n] of Object.entries(f.wh || {})) if (n > 0 && ok(id) && !ord.includes(id)) ord.push(id);
+    const items = ord.filter(id => (f.wh[id] || 0) > 0).map(id => [id, f.wh[id]]), gone = new Set(ord.filter(id => !((f.wh[id] || 0) > 0)));
     let body = `<div class="sec">${C ? C[0] : '🧺 收成、動物產品、海鮮、加工品'}${C ? ' <button class="b g" style="padding:2px 8px;font-size:12px" data-act="wh">看全部</button>' : ''}</div>`;
-    body += items.length ? items.map(([id, n]) => `<div class="item"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n} × ${n}</div><div class="d">每個 ${sellOf(id)}💰，全部 ${n * sellOf(id)}💰${id === 'grass' ? '<br>（留著可以餵動物）' : id === 'manure' ? '<br>（可以當化肥用）' : ''}</div></div><div class="sqbox"><div class="sqrow"><button class="b g sqb" data-act="sqAdj" data-id="${id}" data-v="-1">−</button><input type="number" id="sq_${id}" class="sq" min="1" max="${n}" value="1" inputmode="numeric" data-p="${sellOf(id)}"><button class="b g sqb" data-act="sqAdj" data-id="${id}" data-v="1">＋</button></div>
+    body += ord.length ? ord.map(id => [id, f.wh[id] || 0]).map(([id, n]) => gone.has(id) ? `<div class="item dim" id="whr_${id}"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n} × 0</div><div class="d">✅ 賣完了</div></div></div>` : `<div class="item" id="whr_${id}"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n} × ${n}</div><div class="d">每個 ${sellOf(id)}💰，全部 ${n * sellOf(id)}💰${id === 'grass' ? '<br>（留著可以餵動物）' : id === 'manure' ? '<br>（可以當化肥用）' : ''}</div></div><div class="sqbox"><div class="sqrow"><button class="b g sqb" data-act="sqAdj" data-id="${id}" data-v="-1">−</button><input type="number" id="sq_${id}" class="sq" min="1" max="${n}" value="1" inputmode="numeric" data-p="${sellOf(id)}"><button class="b g sqb" data-act="sqAdj" data-id="${id}" data-v="1">＋</button></div>
         <div class="sqrow">${[10, Math.floor(n / 2)].filter((v, k, a) => v > 1 && v < n && a.indexOf(v) === k).map(v => `<button class="b g sqq" data-act="sqSet" data-id="${id}" data-v="${v}">${v === Math.floor(n / 2) ? '一半' : v}</button>`).join('')}<button class="b g sqq" data-act="sqSet" data-id="${id}" data-v="${n}">全部</button></div>
         <button class="b o" data-act="sell" data-id="${id}" style="width:100%">賣出 <span id="sqt_${id}">${sellOf(id)}</span>💰</button></div></div>`).join('')
       : `<div class="empty">倉庫是空的，快去收成或偷菜吧！</div>`;
@@ -9100,25 +9105,30 @@ async function expBack(k) {
 
 /* ================= 市集攤位介面 ================= */
 function openStall() {
+  S.stOrd = null;
   S.modal = () => {
     const own = isOwn(), f = own ? S.my : S.view, st = stallView(f), sl = st.sl.filter(s => (s.s || 0) < s.n);
     let body = '';
     if (own) {
       body += `<div class="d" style="font-size:13px;color:#8d6e63;margin-bottom:8px">把倉庫的東西擺上攤位、自己訂價格！村民和路過的客人會來買，好友來你的小鎮也能買。價格越便宜賣越快，原價大約每小時賣 4 個（現在 ${sl.length}/${STALL_SLOTS} 格）。</div>`;
-      body += sl.length ? sl.map((s, i) => `<div class="item"><div class="pic">${itemIcon(s.id)}</div><div class="info"><div class="t">${itemInfo(s.id).n} <small>剩 ${s.n - (s.s || 0)}/${s.n}</small></div><div class="d">每個 ${s.p}💰（倉庫賣 ${sellOf(s.id)}💰）· 預估每小時賣 ${stallRate(s.id, s.p).toFixed(1)} 個</div></div><div class="acts"><button class="b g" data-act="stallOff" data-i="${st.sl.indexOf(s)}">收回</button></div></div>`).join('') : '<div class="empty">攤位還空空的，從下面選東西上架吧！</div>';
-      if (sl.length < STALL_SLOTS) {
-        const items = Object.entries(f.wh).filter(([k, n]) => n > 0 && isItem(k) && k !== 'manure' && k !== 'grass');
+      // 攤位固定顯示 4 格（空的也佔一格），上架、賣完時下面的東西不會整排跳動
+      body += Array.from({length:STALL_SLOTS}, (_, i) => sl[i]).map((s, i) => !s ? `<div class="item dim"><div class="pic" style="font-size:26px">➕</div><div class="info"><div class="t">空的攤位格</div><div class="d">從下面選東西上架</div></div></div>` : `<div class="item"><div class="pic">${itemIcon(s.id)}</div><div class="info"><div class="t">${itemInfo(s.id).n} <small>剩 ${s.n - (s.s || 0)}/${s.n}</small></div><div class="d">每個 ${s.p}💰（倉庫賣 ${sellOf(s.id)}💰）· 預估每小時賣 ${stallRate(s.id, s.p).toFixed(1)} 個</div></div><div class="acts"><button class="b g" data-act="stallOff" data-i="${st.sl.indexOf(s)}">收回</button></div></div>`).join('');
+      {
+        const okK = k => isItem(k) && k !== 'manure' && k !== 'grass', ord = S.stOrd ||= Object.entries(f.wh).filter(([k, n]) => n > 0 && okK(k)).map(([k]) => k);
+        for (const [k, n] of Object.entries(f.wh)) if (n > 0 && okK(k) && !ord.includes(k)) ord.push(k);
+        const full = sl.length >= STALL_SLOTS, items = ord.map(k => [k, f.wh[k] || 0]);   // 順序固定，上架完的留一格「都上架了」
         body += `<div class="sec">📦 上架（每格最多 ${STALL_MAXN} 個，價格 ${Math.round(STALL_MIN * 100)}%～${Math.round(STALL_MAX * 100)}%）</div>`;
         body += items.length ? items.map(([k, n]) => { const base = stallBase(k), def = Math.round(base * 1.3);
-          return `<div class="item"><div class="pic">${itemIcon(k)}</div><div class="info"><div class="t">${itemInfo(k).n} <small>（有 ${n}）</small></div><div class="d">倉庫價 ${sellOf(k)}💰</div>
+          if (n <= 0) return `<div class="item dim" id="str_${k}"><div class="pic">${itemIcon(k)}</div><div class="info"><div class="t">${itemInfo(k).n} <small>（有 0）</small></div><div class="d">✅ 都上架或賣掉了</div></div></div>`;
+          return `<div class="item" id="str_${k}"><div class="pic">${itemIcon(k)}</div><div class="info"><div class="t">${itemInfo(k).n} <small>（有 ${n}）</small></div><div class="d">倉庫價 ${sellOf(k)}💰</div>
             <div class="row" style="margin:4px 0 0;gap:4px;align-items:center;font-size:12px">數量<input type="number" id="stn_${k}" class="sq" min="1" max="${Math.min(n, STALL_MAXN)}" value="${Math.min(n, 10)}">單價<input type="number" id="stp_${k}" class="sq" min="${Math.ceil(base * STALL_MIN)}" max="${Math.floor(base * STALL_MAX)}" value="${def}">💰</div></div>
-            <div class="acts"><button class="b o" data-act="stallOn" data-k="${k}">上架</button></div></div>`; }).join('') : '<div class="empty">倉庫裡沒有可以上架的東西</div>';
+            <div class="acts"><button class="b o" data-act="stallOn" data-k="${k}" ${full ? 'disabled' : ''}>${full ? '攤位滿了' : '上架'}</button></div></div>`; }).join('') : '<div class="empty">倉庫裡沒有可以上架的東西</div>';
       }
       const tr = (S.my.trade || []).filter(t => t.m.includes('攤位')).slice(-8).reverse();
       if (tr.length) body += `<div class="sec">🧾 最近的攤位生意</div>` + tr.map(l => `<div class="log"><time>${fmtTime(l.t)}</time><span style="flex:1">${esc(l.m)}</span><b style="color:#2e7d32">+${l.c}💰</b></div>`).join('');
     } else {
       body += `<div class="d" style="font-size:13px;color:#8d6e63;margin-bottom:8px">這是 ${esc(dn(f))} 的攤位，買的東西會放進你的倉庫，錢會給 ${esc(dn(f))}。</div>`;
-      body += sl.length ? sl.map(s => { const i = st.sl.indexOf(s), left = s.n - (s.s || 0); return `<div class="item"><div class="pic">${itemIcon(s.id)}</div><div class="info"><div class="t">${itemInfo(s.id).n} <small>剩 ${left}</small></div><div class="d">每個 ${s.p}💰${s.p < sellOf(s.id) ? ' 🔥比倉庫賣價還便宜！' : ''}</div>
+      body += sl.length || st.sl.length ? st.sl.map(s => { const i = st.sl.indexOf(s), left = s.n - (s.s || 0); if (left <= 0) return `<div class="item dim"><div class="pic">${itemIcon(s.id)}</div><div class="info"><div class="t">${itemInfo(s.id).n}</div><div class="d">✅ 賣完了</div></div></div>`; return `<div class="item"><div class="pic">${itemIcon(s.id)}</div><div class="info"><div class="t">${itemInfo(s.id).n} <small>剩 ${left}</small></div><div class="d">每個 ${s.p}💰${s.p < sellOf(s.id) ? ' 🔥比倉庫賣價還便宜！' : ''}</div>
         <div class="row" style="margin:4px 0 0;gap:4px;align-items:center;font-size:12px">買<input type="number" id="stb_${i}" class="sq" min="1" max="${left}" value="1">個</div></div><div class="acts"><button class="b o" data-act="stallBuy" data-i="${i}">購買</button></div></div>`; }).join('') : '<div class="empty">攤位上沒有東西</div>';
     }
     openModal(own ? '🏪 我的市集攤位' : `🏪 ${dn(f)}的攤位`, body);
@@ -9578,7 +9588,8 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) { if (S.ptrDown) uiFlush(); return; }
   const fn = ACT[el.dataset.act]; if (!fn || el.disabled || el.classList.contains('busyBtn')) { if (S.ptrDown) uiFlush(); return; }
   Music.kick();
-  let p; try { p = fn(el.dataset, el); } catch (err) { console.error(err); toast('出錯了：' + err.message); }
+  // 複製一份 data-*：畫面重畫時按鈕會被重複利用，還在連線中的動作不能讀到新的值
+  let p; try { p = fn({...el.dataset}, el); } catch (err) { console.error(err); toast('出錯了：' + err.message); }
   uiFlush();
   if (p && typeof p.then === 'function') {
     let shown = false; const tm = setTimeout(() => { shown = true; el.classList.add('busyBtn'); netSpin(1); }, 280);
