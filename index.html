@@ -4470,17 +4470,31 @@ const MU_PNPC = [['阿土伯', '大黃', 'dog', {top:'straw', neck:'scarf'}], ['
 const MU_FNPC = [['阿海伯', 'd_marlin', 296], ['阿德師', 'd_tuna', 238], ['里長伯', 'd_sunfish', 251], ['小豆', 'd_mahi', 141]];
 const musY = (F = S.musF || 0) => F * MH;
 const musFriends = () => [[S.my, S.uid, myName()], ...(S.friends || []).map(x => [x.farm, x.uid, dn(x.farm)])];
-function musAll() { const L = []; for (const [f, uid, n] of musFriends()) for (const x of (f?.green?.mus || [])) if (GIANT[x.k]) L.push({...x, uid, n}); return L.sort((a, b) => b.w - a.w || a.r - b.r || b.v - a.v); }
+// 比賽一公布，冠軍就自動上展覽館（不用等冠軍本人上線領獎）：從大家的報名資料算出每一場的冠軍，跟已經領過獎的紀錄合併
+function musAuto(kind) {
+  const C = W.musAutoC ??= {}, ck = kind + ':' + Math.floor(now() / 10000) + ':' + (S.friends || []).length; if (C[kind]?.k === ck) return C[kind].L;
+  const fs = musFriends(), keys = get => [...new Set(fs.flatMap(([f]) => Object.keys(get(f) || {})))].sort().slice(-8), d = twDay(), L = [];
+  try {
+    if (kind === 'fish') for (const c of keys(f => dockView(f).ent)) { if (c > d) continue; const w = fcField(c)[0]; if (w && !w.npc) L.push({cid:c, k:w.k, cm:w.cm, uid:w.uid, o:w.n}); }
+    if (kind === 'pet') for (const c of keys(f => f?.pshow?.ent)) { if (!psReady(c)) continue; const w = psField(c)[0]; if (w && !w.npc) L.push({cid:c, k:w.k, on:w.on, pn:esc(w.pn || PETS[w.k]?.n || ''), uid:w.uid, o:w.n}); }
+    if (kind === 'golf') for (const c of keys(f => golfV(f).reg)) { if (c >= d) continue; const w = golfField(c)[0]; if (w && !w.npc && w.done) L.push({cid:c, s:w.s, uid:w.uid, o:w.n}); }
+    if (kind === 'food') for (const c of keys(f => foodV(f).ent)) { if (c > d) continue; const w = foodField(c)[0]; if (w && !w.npc) L.push({cid:c, n:w.d, ing:w.e.ing, st:w.e.st, pl:w.e.pl, sc:w.sc, uid:w.uid, o:w.n}); }
+    if (kind === 'giant') for (const k of keys(f => f?.green?.ent)) { const w = +k; if (w > pumpResWk()) continue; const x = pumpRank(w)[0]; if (x) L.push({k:giantOf(w), v:x.kg, w, r:1, uid:x.uid, n:x.n}); }
+  } catch (e) { console.warn('musAuto', kind, e); }
+  C[kind] = {k:ck, L}; return L;
+}
+const musMerge = (L, A, id) => { const have = new Set(L.map(id)); for (const x of A) if (!have.has(id(x))) { have.add(id(x)); L.push(x); } return L; };
+function musAll() { const L = []; for (const [f, uid, n] of musFriends()) for (const x of (f?.green?.mus || [])) if (GIANT[x.k]) L.push({...x, uid, n}); musMerge(L, musAuto('giant'), x => x.k + ':' + x.w); return L.sort((a, b) => b.w - a.w || a.r - b.r || b.v - a.v); }
 function musHorses() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.horse?.mus || [])) L.push({...x, n:(x.id != null && f.horse.list?.find(h => h.id === x.id)?.n) || x.n, uid, o}); return L.sort((a, b) => (b.rid > a.rid ? 1 : b.rid < a.rid ? -1 : 0) || a.r - b.r); }
-function musPets() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.pshow?.mus || [])) if (PETS[x.k]) L.push({...x, pn:esc(f.petx?.[x.k]?.nm || x.pn || PETS[x.k].n), uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1)); }
-function musFish() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.dock?.mus || [])) if (DFISH[x.k]) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.cm - a.cm); }
+function musPets() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.pshow?.mus || [])) if (PETS[x.k]) L.push({...x, pn:esc(f.petx?.[x.k]?.nm || x.pn || PETS[x.k].n), uid, o}); musMerge(L, musAuto('pet').filter(x => PETS[x.k]), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1)); }
+function musFish() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.dock?.mus || [])) if (DFISH[x.k]) L.push({...x, uid, o}); musMerge(L, musAuto('fish').filter(x => DFISH[x.k]), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.cm - a.cm); }
 // 每層樓的四件展品：{who（冠軍名字）, what（產品）, date, npc, mk()（3D 模型）}
 const MU_ROT = 15000;   // 冠軍太多：每 15 秒輪流換一組展覽
 function musPage(L) { if (L.length <= 4) return L; const n = Math.ceil(L.length / 4), k = Math.floor(now() / MU_ROT) % n; return L.slice(k * 4, k * 4 + 4); }
 const MU_GNPC = [['阿德師', 10], ['里長伯', 11], ['阿海伯', 12], ['小豆', 13]];
 const MU_DNPC = [['阿德師', '招牌麵包布丁', ['wheat', 'egg', 'milk'], 1, 3], ['美玉姨', '古早味番茄蛋', ['tomato', 'egg', 'garlic'], 0, 0], ['阿海伯', '鮮魚湯', ['tomato', 'garlic', 'radish'], 1, 2], ['小豆', '草莓蛋糕', ['strawberry', 'egg', 'milk'], 2, 4]];
-function musGolf() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.golf?.mus || [])) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || a.s - b.s); }
-function musFood() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.food?.mus || [])) L.push({...x, uid, o}); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.sc - a.sc); }
+function musGolf() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.golf?.mus || [])) L.push({...x, uid, o}); musMerge(L, musAuto('golf'), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || a.s - b.s); }
+function musFood() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.food?.mus || [])) L.push({...x, uid, o}); musMerge(L, musAuto('food'), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.sc - a.sc); }
 const musCount = F => F === 0 ? musHorses().filter(x => x.r === 1).length : F === 1 ? musAll().filter(x => x.r === 1).length : F === 2 ? musPets().length : F === 3 ? musFish().length : F === 4 ? musGolf().length : musFood().length;
 function golfStatue(npc) { const c = npc ? '#9e9e9e' : '#ffca28', g = grp(rod(c, [.5, .12, .5], [0, .06, 0]), rod('#eeeeee', [.03, 1.6, .03], [-.3, .9, 0], [0, 0, .25]), blk(c, [.28, .1, .12], [-.08, .1, 0]), ball('#ffffff', U(.14), [.3, .2, .2]), rod('#eeeeee', [.03, 1.8, .03], [.45, .9, -.3]), blk('#e53935', [.5, .32, .03], [.7, 1.6, -.3])); return g; }
 function musFloor(F) {
@@ -4567,7 +4581,7 @@ function musTick(t, dt) {
     const sw = Math.sin(t * 7 + C.ph) * .55; if (u.legL) { u.legL.rotation.z = sw; u.legR.rotation.z = -sw; } }
 }
 function musGo(F) {
-  S.musF = Math.max(0, Math.min(MU_FL.length - 1, F)); SCENE_T.museum.y = musY(); W.musTalk = []; const cap = $('#musCap'); if (cap) cap.innerHTML = `<div>🛗 ${S.musF + 1}F ${MU_FL[S.musF].em} ${MU_FL[S.musF].n}展覽</div>`;
+  S.musF = Math.max(0, Math.min(MU_FL.length - 1, F)); W.musSyncT = 0; SCENE_T.museum.y = musY(); W.musTalk = []; const cap = $('#musCap'); if (cap) cap.innerHTML = `<div>🛗 ${S.musF + 1}F ${MU_FL[S.musF].em} ${MU_FL[S.musF].n}展覽</div>`;
   setCam('museum'); renderScene(); renderTools(); Music.sfx('pop');
 }
 function openMuseum(F0) {
@@ -6864,6 +6878,7 @@ function openPump() {
     const cl = own && pumpClaimable(S.my);
     if (cl) body += `<div class="mgbtn"><button class="b o" data-act="pumpClaim">${cl.rw ? `🎁 領第 ${cl.k + 1} 名獎勵（${rwText(cl.rw)}）${cl.k === 0 ? '，冠軍作品送去展覽館' : '，作品給村民買走'}` : `📦 第 ${cl.k + 1} 名，結算（作品給村民買走）`}</button></div>`;
     body += `<div class="mgbtn"><button class="b" data-act="goMuseum" data-f="1">🏛️ 去展覽館 2F 看冠軍作品</button></div>`;
+    if (own && mine.res) { const R = mine.res, RK = giantOf(R.w), rr = giantRw(RK)[R.k]; body += `<div class="d" style="text-align:center;margin-top:6px">📜 我上次的成績：${wkRange(R.w)} ${gNm(RK)}大賽第 ${R.k + 1} 名${rr ? `（${rwText(rr)}，已發放）` : ''}</div>`; }
     if (mine.rec) body += `<div class="d" style="text-align:center;margin-top:6px">🏅 我的南瓜最重紀錄：${mine.rec} kg</div>`;
     openModal(`${GIANT[curK].em} 巨大蔬果大賽`, body);
   };
@@ -6900,11 +6915,14 @@ async function pumpClaim() {
   await fast(f => { const G = greenOf(f); if ((G.cl || 0) >= cl.w) return ab('已經領過了'); G.cl = cl.w; const v = G.ent[cl.w];
     let i = G.bag.findIndex((b, j) => j === G.entI && b.kg === v); if (i < 0) i = G.bag.findIndex(b => b.kg === v && itemW(b) === cl.w); const it = i >= 0 ? G.bag.splice(i, 1)[0] : null; G.entI = null;
     if (cl.rw) giveRw(f, cl.rw, k, wkRange(cl.w));
+    G.res = {w:cl.w, k:cl.k, kg:v, t:now()}; if (cl.k !== 0) addLog(f, `🏆 ${gNm(k)}大賽（${wkRange(cl.w)}）第 ${cl.k + 1} 名${cl.rw ? `，獎勵 ${rwText(cl.rw)} 已經發給你了` : ''}`);
     if (cl.k === 0) { (G.mus ??= []).push({k, v, w:cl.w, r:1, t:now()}); if (G.mus.length > 24) G.mus = G.mus.slice(-24);
       addLog(f, `🏆 ${gNm(k)}大賽冠軍！獎勵 ${rwText(cl.rw)}，冠軍${gNm(k)}被村民搬到展覽館展覽了`); }
-    else if (it) { if (cl.rw) addLog(f, `🏆 ${gNm(k)}大賽第 ${cl.k + 1} 名！獎勵 ${rwText(cl.rw)}`); const c = giantPrice(it), who = rnd(BUYERS); f.coins += c; addTrade(f, `${who}買走${gNm(k)}`, c); addLog(f, `🧑‍🌾 ${gNm(k)}大賽第 ${cl.k + 1} 名，${who}買走了你的${gNm(k)}，💰${c}`); }
+    else if (it) { const c = giantPrice(it), who = rnd(BUYERS); f.coins += c; addTrade(f, `${who}買走${gNm(k)}`, c); addLog(f, `🧑‍🌾 ${gNm(k)}大賽第 ${cl.k + 1} 名，${who}買走了你的${gNm(k)}，💰${c}`); }
     giantSellOld(f); return {}; },
-    () => { if (cl.rw) { toast(`🏆 ${gNm(k)}大賽第 ${cl.k + 1} 名！${rwText(cl.rw)}${cl.k === 0 ? '，冠軍作品送去展覽館了' : '，作品給村民買走了'}`); Music.sfx('coin'); Music.sparkle(); } else { toast('📦 結算好了，作品給村民買走了'); Music.sfx('coin'); } });
+    () => { if (cl.rw) { Music.sfx('coin'); Music.sparkle(); } else Music.sfx('coin');
+      const msg = `${GIANT[k].em} <b>${gNm(k)}大賽</b>（${wkRange(cl.w)}）<br>你是第 <b>${cl.k + 1}</b> 名！${cl.rw ? `<br>🎁 獎勵 <b>${rwText(cl.rw)}</b> 已經放進你的帳戶了` : ''}${cl.k === 0 ? '<br>🏛️ 冠軍作品送去展覽館 2F 展覽了' : ''}`;
+      popLater('🏆 溫室比賽結果', `<div class="mgres" style="font-size:16px;line-height:1.7">${msg}</div><div class="mgbtn"><button class="b o" data-act="close">好！</button></div>`); });
 }
 
 function syncFest() {
@@ -7706,7 +7724,7 @@ function renderScene() {
     if (S.thief) list.push({uid:'vil:th', n:VIL[S.thief.v].n, vil:S.thief.v, npc:true, t:now(), say:{m:S.thief.pk && now() - S.thief.t0 > 2000 ? '救命呀～！😱' : '嘿嘿嘿……偷偷摘一點……', t:S.thief.pk && now() - S.thief.t0 > 2000 ? S.thief.t0 + 2200 : S.thief.t0, d:5000}});
     else if (!S.decoMode) for (const q of vilToday(S.my, S.uid).filter(q => !q.done).slice(0, 2)) list.push({uid:'vil:' + q.v, n:VIL[q.v].n + ' ❗', vil:q.v, npc:true, t:now()});
   }
-  S.people = list; syncPeople(list);
+  S.people = list; syncPeople(list); if (S.scene === 'museum') syncMuseum();   // 展覽品的名字牌跟著畫面一起更新（換樓層、輪流展覽時馬上換）
   const others = list.filter(p => p.uid !== S.uid && !p.npc); $('#hereBox').hidden = !others.length; $('#hereBox').textContent = others.length ? `👀 現在在這裡：${others.map(p => p.n).join('、')}` : '';
   ovSweep();
   if (S.hover) showTip(S.hover);
@@ -7885,7 +7903,9 @@ async function resync() { const f = await B.getFarm(S.uid).catch(() => null); if
 S.pend = [];
 // 存檔排隊：每個動作先在本機算好、畫面馬上更新；伺服器那邊一次只送一批，連續點很多下會合併成一次存檔，不會互相卡住
 S.txq = []; S.txOn = false;
-function txMe(fn) {
+function txMe(fn0) {
+  // 同一個動作不管在畫面先算、存到伺服器、或重新套用，都用同一組亂數 → 轉盤、寵物禮物、抽到的東西前後一定一樣，不會「畫面顯示 A、實際拿到 B」
+  const seed = Math.floor(Math.random() * 4294967296), fn = f => { const R0 = Math.random; Math.random = _rng(seed); try { return fn0(f); } finally { Math.random = R0; } };
   const o = optimistic(fn); S.lastOpt = o; const ok = o && !o.abort;
   if (o && o.abort) return Promise.resolve(o);   // 本機就知道不行（錢不夠等），馬上回應，不用等伺服器
   const P = {fn, rev:0}; if (ok) S.pend.push(P);
@@ -8186,6 +8206,7 @@ async function cleanPoop(k) {
 function openModal(title, html) {
   // 重畫同一個視窗時，只改有變的地方（不整個換掉）：下拉選單不會被關掉、圖片不會閃、畫面不會亂跳
   if (S.reMB && !$('#modal').hidden && $('#mt').textContent === title) { const t = document.createElement('div'); t.innerHTML = html; morphKids($('#mb'), t); return; }
+  if (S.popOn && S.popOn[0] !== title) { (S.popQ ??= []).unshift(S.popOn); S.popOn = null; }   // 通知被別的視窗蓋掉 → 等一下再出現
   $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false;
 }
 function morphKids(a, b) {
@@ -8204,7 +8225,10 @@ function morphKids(a, b) {
   }
   for (let i = ac.length - 1; i >= bc.length; i--) if (ac[i].parentNode === a) a.removeChild(ac[i]);
 }
-function closeModal() { $('#modal').hidden = true; S.modal = null; }
+function closeModal() { $('#modal').hidden = true; S.modal = null; S.popOn = null; if (S.popQ?.length) setTimeout(popNext, 350); }
+// 重要的通知（例如比賽結果）：如果現在有別的視窗開著，等關掉之後再跳出來，不會被蓋掉
+function popLater(title, html) { (S.popQ ??= []).push([title, html]); if ($('#modal').hidden) popNext(); }
+function popNext() { if (!$('#modal').hidden || !S.popQ?.length) return; const P = S.popQ.shift(), [t, h] = P; S.popOn = null; S.modal = () => openModal(t, h); S.modal(); S.popOn = P; }
 function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入框、下拉選單、多行文字、簽名板），不會跳掉
   if ($('#modal').hidden || !S.modal) return; if (uiDefer('modal', rerenderModal)) return;
   const y = $('#mb').scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
