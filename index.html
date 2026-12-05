@@ -2166,25 +2166,31 @@ const itemLv = id => CROPS[id] ? CROPS[id].lv : PROD[id] ? ANIMALS[PROD[id].from
 const recipeOk = (r, L) => Object.keys(RECIPES[r].need).every(id => itemLv(id) <= L);
 function recipeReward(r, need = RECIPES[r].need) { let v = 0; for (const [id, n] of Object.entries(need)) v += itemInfo(id).sell * n; return {c:Math.round(v * 1.5 + 20), e:Math.round(5 + v * 0.06)}; }
 const orderLeft = o => Object.entries(RECIPES[o.r].need).map(([id, n]) => [id, n - ((o.got || {})[id] || 0)]).filter(([, n]) => n > 0);
+function orderRefill(f, i) {   // 新訂單直接放在原來那一格，其他訂單不會跟著移動
+  const n0 = f.orders.length; fillOrders(f); if (f.orders.length > n0) f.orders.splice(Math.min(i, n0), 0, f.orders.splice(n0, 1)[0]);
+}
 function fillOrders(f) {
   const L = levelOf(f.exp).L, slots = orderSlots(L); let ch = false;
   const pool = Object.keys(RECIPES).filter(r => recipeOk(r, L) && Object.keys(RECIPES[r].need).every(id => !PROC[id] || f.fac?.own?.[PROC[id].m]));
+  // 新訂單用固定的亂數（跟目前訂單、完成數、換單次數有關）：畫面先換好的那張，跟存到伺服器的一定是同一張，不會換完又變一次
+  const R = _rng(hashStr('ord:' + (S.uid || '') + ':' + (f.ordersDone || 0) + ':' + (f.daily?.swap || 0) + ':' + f.orders.map(o => o.r).join()));
   while (f.orders.length < slots && pool.length) {
-    const cand = pool.filter(r => !f.orders.some(o => o.r === r)); const r = rnd(cand.length ? cand : pool);
+    const cand = pool.filter(r => !f.orders.some(o => o.r === r)), C = cand.length ? cand : pool, r = C[Math.floor(R() * C.length)];
     f.orders.push({r, t:now(), got:{}}); ch = true;
   }
   return ch;
 }
 function tickOwn(f, msgs) {
-  let ch = false; const t = now(); const pk = petOf(f); const bugRate = pk ? PETS[pk].bug : 0; const rain = isRain();
+  // 固定亂數：畫面先算的和存到伺服器的一樣，蟲、草不會一下出現一下消失
+  let ch = false; const t = now(); const RR = _rng(hashStr("tick:" + (S.uid || "") + ":" + Math.floor(t / 30000) + ":" + (f.plots || []).reduce((a, p) => a + (p.k || 0), 0) + ":" + (f.ranch?.pt || 0))), pick = a => a[Math.floor(RR() * a.length)]; const pk = petOf(f); const bugRate = pk ? PETS[pk].bug : 0; const rain = isRain();
   for (let i = 0; i < f.plotCount; i++) {
     const p = f.plots[i]; if (p.s !== 'grow' || !CROPS[p.c]) continue;
     const g = totalMs(p), iv = Math.max(15000 / SPEED, g / 4), end = Math.min(t, p.p + g);
     const k = Math.floor((end - p.p) / iv), done = p.k || 0;
     if (k > done) {
-      for (let j = done; j < k; j++) if (Math.random() < 0.35 && probs(p) < 3) {
-        const o = rnd(p.d || rain ? ['w', 'b'] : ['d', 'w', 'b']);
-        if (o === 'b' && Math.random() < bugRate) continue;
+      for (let j = done; j < k; j++) if (RR() < 0.35 && probs(p) < 3) {
+        const o = pick(p.d || rain ? ['w', 'b'] : ['d', 'w', 'b']);
+        if (o === 'b' && RR() < bugRate) continue;
         if (o === 'd') p.d = true; else p[o] = (p[o] || 0) + 1;
       }
       p.k = k; ch = true;
@@ -2193,7 +2199,7 @@ function tickOwn(f, msgs) {
   for (let i = 0; i < f.fish.n; i++) {
     const q = f.fish.ponds[i]; if (q.s !== 'grow' || !SEA[q.c]) continue;
     const g = seaMs(q.c), iv = Math.max(20000 / SPEED, g / 3), end = Math.min(t, q.p + g), k = Math.floor((end - q.p) / iv), done = q.k || 0;
-    if (k > done) { for (let j = done; j < k; j++) if (Math.random() < 0.3 && (q.g || 0) < 2) q.g = (q.g || 0) + 1; q.k = k; ch = true; }
+    if (k > done) { for (let j = done; j < k; j++) if (RR() < 0.3 && (q.g || 0) < 2) q.g = (q.g || 0) + 1; q.k = k; ch = true; }
   }
   if (rain) for (let i = 0; i < f.plotCount; i++) if (f.plots[i].s === 'grow' && f.plots[i].d) { f.plots[i].d = false; ch = true; }
   for (const k of f.pets || []) {
@@ -2212,7 +2218,7 @@ function tickOwn(f, msgs) {
     if (did) { x.sk = t; ch = true; msgs?.push(did); }
   }
   const r = f.ranch;
-  if (r.animals.length && t - (r.pt || 0) > 15 * 60000 / SPEED) { r.pt = t; ch = true; if (r.poop < MAX_POOP && Math.random() < 0.3 + 0.05 * r.animals.length) r.poop++; }
+  if (r.animals.length && t - (r.pt || 0) > 15 * 60000 / SPEED) { r.pt = t; ch = true; if (r.poop < MAX_POOP && RR() < 0.3 + 0.05 * r.animals.length) r.poop++; }
   if (fillOrders(f)) ch = true;
   if (f.town?.stall && stallSim(f, msgs)) ch = true;
   if (!f.horse) { f.horse = horseStarter(f); addLog(f, '🐎 新的「馬場」開幕了！送你 3 匹馬：2 匹公馬、1 匹母馬，快去馬場看看吧'); msgs?.push('🐎 新設施「馬場」開幕！送你 3 匹馬'); ch = true; }
@@ -2224,6 +2230,7 @@ function tickOwn(f, msgs) {
   if (giantSellOld(f, msgs)) ch = true;
   if (helperRefund(f, msgs)) ch = true;
   if (f.hs || f.seek) { delete f.hs; delete f.seek; ch = true; }   // 捉迷藏已取消，清掉舊紀錄
+  if (S.giftsInit && mkAutoAck(f)) ch = true;
   if (restSim(f, msgs)) ch = true;
   return ch;
 }
@@ -4435,7 +4442,8 @@ const dockBadge = f => (fcClaimable(f) ? 1 : 0);
 function openMap() {
   S.modal = () => {
     const mo = typeof marketOpen === 'function' && marketOpen();
-    openModal('🗺️ 出門去哪裡？', `<div class="popbox"><small>這些地方是<b>大家共用</b>的，好友也在的話會看到彼此，一起玩更熱鬧！</small></div>
+    const PR = placeRewards(S.my);
+    openModal('🗺️ 出門去哪裡？', `${PR.length ? `<div class="popbox" style="background:#fff3e0;border-color:#ffb74d">🎁 <b>有 ${PR.length} 個獎可以領！</b>${PR.map(([em, t, a]) => `<div class="row" style="margin-top:5px;align-items:center;gap:6px"><span style="flex:1">${em} ${t}</span><button class="b o" data-act="${a}">去領獎</button></div>`).join('')}</div>` : ''}<div class="popbox"><small>這些地方是<b>大家共用</b>的，好友也在的話會看到彼此，一起玩更熱鬧！</small></div>
       <div class="item" data-act="goDock" style="cursor:pointer"><div class="pic" style="font-size:34px">🎣</div><div class="info"><div class="t">釣魚碼頭</div><div class="d">真的要拋竿、等浮標、慢慢收線！天氣、白天晚上會出現不同的魚，有超稀有大魚。週三釣魚大賽。</div></div></div>
       <div class="item" data-act="goMarket" style="cursor:pointer;${mo ? '' : 'opacity:.6'}"><div class="pic" style="font-size:34px">🏮</div><div class="info"><div class="t">夜市 ${mo ? '<span class="rare" style="background:#e53935">營業中</span>' : ''}</div><div class="d">每週一晚上 6 點～12 點開！撈金魚、套圈圈、射氣球、彈珠台，玩分數換獎品，還有「夜市高手」排行。</div></div></div>
       <div class="item" data-act="goHarbor" style="cursor:pointer"><div class="pic" style="font-size:34px">⚓</div><div class="info"><div class="t">開心漁港（深海漁船＋🌏國際漁船）</div><div class="d">深海漁船捕深海魚；🌏 國際漁船去日本、挪威、阿拉斯加…捕各國海鮮，交各國海鮮訂單！碼頭擴大，看得到所有好友的船</div></div></div>
@@ -5802,7 +5810,15 @@ function mkField(day) {
   return ps.sort((a, b) => b.p - a.p);
 }
 function mkClaimable(f) { const M = mkView(f), d = twDay(); const day = Object.keys(M.n || {}).filter(x => x < d && M.n[x] > 0 && !M.cl?.[x]).sort()[0]; if (!day) return null; const fl = mkField(day), k = fl.findIndex(x => x.me); return k < 0 ? null : {day, k, rw:MK_RW[k] || null, fl}; }
-const mkBadge = f => mkClaimable(f) ? 1 : 0;
+const mkBadge = f => mkClaimable(f)?.rw ? 1 : 0;   // 沒進前三名（沒有獎品）的不亮紅點
+// 夜市高手沒進前三名的那幾天：自動看過，不會一直卡著紅點、也不會擋住後面有得獎的那天
+function mkAutoAck(f) { const M = f.mk; if (!M?.n) return false; const d = twDay(); let ch = false;
+  for (const day of Object.keys(M.n).filter(x => x < d && M.n[x] > 0 && !M.cl?.[x])) { const fl = mkField(day), k = fl.findIndex(x => x.me); if (k < 0 || !MK_RW[k]) { (M.cl ??= {})[day] = k < 0 ? 99 : k + 1; ch = true; } }
+  return ch; }
+// 出門地圖上的紅點是哪些獎：列出來，一按就到領獎的地方
+function placeRewards(f) { const L = [];
+  if (fcClaimable(f)) L.push(['🎣', '釣魚大賽結果出爐了', 'fishCup']); if (mkClaimable(f)?.rw) L.push(['🏮', '夜市高手得獎了', 'mkRank']);
+  if (golfClaimable(f)) L.push(['⛳', '高爾夫球賽結果出爐了', 'golfCup']); if (foodClaimable(f)) L.push(['🍳', '美食大賽結果出爐了', 'food']); return L; }
 // ----- 3D 夜市 -----
 function textPlane(text, bg, fg, w, h, fs = 64) {
   const CW = 1024, c = document.createElement('canvas'); c.width = CW; c.height = Math.max(64, Math.round(CW * h / w)); const x = c.getContext('2d'), clear = bg === 'transparent';
@@ -7615,7 +7631,7 @@ function renderTop() { if (uiDefer('top', renderTop)) return;
   const unread = (f.log || []).filter(l => l.t > (f.logSeen || 0)).length + S.gifts.filter(g => !isRcpt(g) && (!isMail(g) || mailDue(g))).length;
   const set = (id, n) => { $(id).textContent = n; $(id).classList.toggle('on', n > 0); };
   set('#bdM', unread); set('#bdF', S.reqs.length); set('#bdT', taskClaimable(f)); set('#bdO', orderReady(f)); set('#bdG', f.gacha || 0);
-  set('#bdV', vilPending(f)); { const G = greenView(f); set('#bdH', (G.plots || []).slice(0, G.n || GH_START).filter(ghMature).length + (pumpMature(G.pump) ? 1 : 0) + (pumpClaimable(f) ? 1 : 0)); } set('#bdC', coopReady(f)); set('#bdS', horseBadge(f)); set('#bdP', dockBadge(f) + (typeof mkBadge === 'function' ? mkBadge(f) : 0)); set('#bdE', festReady(f)); set('#bdX', achClaimable(f) + petGiftReady(f) + (bingoRes(f) && !f.bingo.cl ? 1 : 0) + (psClaimable(f) ? 1 : 0));
+  set('#bdV', vilPending(f)); { const G = greenView(f); set('#bdH', (G.plots || []).slice(0, G.n || GH_START).filter(ghMature).length + (pumpMature(G.pump) ? 1 : 0) + (pumpClaimable(f) ? 1 : 0)); } set('#bdC', coopReady(f)); set('#bdS', horseBadge(f)); set('#bdP', placeRewards(f).length); set('#bdE', festReady(f)); set('#bdX', achClaimable(f) + petGiftReady(f) + (bingoRes(f) && !f.bingo.cl ? 1 : 0) + (psClaimable(f) ? 1 : 0));
 }
 function renderTools() { if (uiDefer('tools', renderTools)) return;
   const own = isOwn(), f = S.my; let T;
@@ -8999,7 +9015,8 @@ function thiefCheck() {
 async function thiefEnd(v, pk) {
   if (!S.thief) return; S.thief = null; renderScene();
   if (pk) {
-    const r = await txMe(f => { const s = rnd(Object.keys(CROPS).filter(c => CROPS[c].lv <= levelOf(f.exp).L && !CROPS[c].vil && !CROPS[c].gh)); f.seeds[s] = (f.seeds[s] || 0) + 2; addLog(f, `🐾 你的${petNm(pk, f)}抓到來偷菜的${VIL[v].n}！${VIL[v].n}道歉，送你 ${CROPS[s].n}種子×2`); return {s}; }).catch(() => ({abort:1}));
+    const s = rnd(Object.keys(CROPS).filter(c => CROPS[c].lv <= levelOf(S.my.exp).L && !CROPS[c].vil && !CROPS[c].gh));
+    const r = await txMe(f => { f.seeds[s] = (f.seeds[s] || 0) + 2; addLog(f, `🐾 你的${petNm(pk, f)}抓到來偷菜的${VIL[v].n}！${VIL[v].n}道歉，送你 ${CROPS[s].n}種子×2`); return {s}; }).catch(() => ({abort:1}));
     if (!r.abort) { toast(`🐾 ${petNm(pk, S.my)}抓到${VIL[v].n}了！「對不起啦～這個給你賠罪」🌱${CROPS[r.s].n}種子×2`); Music.sfx('coin'); }
   } else {
     const r = await txMe(f => { const has = Object.keys(f.wh).filter(k => CROPS[k] && f.wh[k] > 0 && k !== 'grass'); let m;
@@ -9515,7 +9532,7 @@ const ACT = {
       let moved = 0; for (const [id, n] of orderLeft(x)) { const give = Math.min(n, f.wh[id] || 0); if (give > 0) { f.wh[id] -= give; x.got[id] = (x.got[id] || 0) + give; moved += give; } }
       if (!moved) return ab('倉庫裡沒有這張訂單需要的東西');
       if (orderLeft(x).length) return {moved, done:false};
-      const rw0 = recipeReward(x.r), rw = {c:Math.round(festBonus('order') ? rw0.c * 1.5 : rw0.c), e:rw0.e}, R = RECIPES[x.r]; dexAdd(f, 'r:' + x.r); f.coins += rw.c; const up = gainExp(f, rw.e); f.orders.splice(i, 1); f.ordersDone = (f.ordersDone || 0) + 1; bump(f, 'order'); fillOrders(f); return {moved, done:true, rw, up, n:R.n};
+      const rw0 = recipeReward(x.r), rw = {c:Math.round(festBonus('order') ? rw0.c * 1.5 : rw0.c), e:rw0.e}, R = RECIPES[x.r]; dexAdd(f, 'r:' + x.r); f.coins += rw.c; const up = gainExp(f, rw.e); f.orders.splice(i, 1); f.ordersDone = (f.ordersDone || 0) + 1; bump(f, 'order'); orderRefill(f, i); return {moved, done:true, rw, up, n:R.n};
     }, r => {
       if (r.done) { toast(`🍳 ${r.n}完成！獲得 💰${r.rw.c} + ${r.rw.e} 經驗`); Music.sfx('coin'); lvToast(r.up); }
       else { toast(`📦 交了 ${r.moved} 份材料，繼續收集吧！`); Music.sfx('pop'); }
@@ -9523,7 +9540,7 @@ const ACT = {
   },
   async swapOrder(d) {
     const i = +d.i;
-    const r = await txMe(f => { const x = f.orders[i]; if (!x) return ab('沒有這張訂單'); if (Object.values(x.got || {}).some(v => v > 0)) return ab('已經交過貨的訂單不能換'); const dd = daily(f); if ((dd.swap || 0) >= DAILY_SWAP) return ab('今天換單次數用完了'); dd.swap = (dd.swap || 0) + 1; f.orders.splice(i, 1); fillOrders(f); return {}; });
+    const r = await txMe(f => { const x = f.orders[i]; if (!x) return ab('沒有這張訂單'); if (Object.values(x.got || {}).some(v => v > 0)) return ab('已經交過貨的訂單不能換'); const dd = daily(f); if ((dd.swap || 0) >= DAILY_SWAP) return ab('今天換單次數用完了'); dd.swap = (dd.swap || 0) + 1; f.orders.splice(i, 1); orderRefill(f, i); return {}; });
     if (r.abort) toast(r.msg);
   },
   gacha: openGacha, drawGacha() { return run(drawGacha); },
