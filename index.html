@@ -4472,25 +4472,26 @@ const musY = (F = S.musF || 0) => F * MH;
 const musFriends = () => [[S.my, S.uid, myName()], ...(S.friends || []).map(x => [x.farm, x.uid, dn(x.farm)])];
 // 比賽一公布，冠軍就自動上展覽館（不用等冠軍本人上線領獎）：從大家的報名資料算出每一場的冠軍，跟已經領過獎的紀錄合併
 function musAuto(kind) {
-  const C = W.musAutoC ??= {}, ck = kind + ':' + Math.floor(now() / 10000) + ':' + (S.friends || []).length; if (C[kind]?.k === ck) return C[kind].L;
+  const C = W.musAutoC ??= {}, ck = kind + ':' + Math.floor(now() / 10000) + ':' + (S.friends || []).length + ':' + (S.frT || 0); if (C[kind]?.k === ck) return C[kind].L;
   const fs = musFriends(), keys = get => [...new Set(fs.flatMap(([f]) => Object.keys(get(f) || {})))].sort().slice(-8), d = twDay(), L = [];
   try {
     if (kind === 'fish') for (const c of keys(f => dockView(f).ent)) { if (c > d) continue; const w = fcField(c)[0]; if (w && !w.npc) L.push({cid:c, k:w.k, cm:w.cm, uid:w.uid, o:w.n}); }
     if (kind === 'pet') for (const c of keys(f => f?.pshow?.ent)) { if (!psReady(c)) continue; const w = psField(c)[0]; if (w && !w.npc) L.push({cid:c, k:w.k, on:w.on, pn:esc(w.pn || PETS[w.k]?.n || ''), uid:w.uid, o:w.n}); }
     if (kind === 'golf') for (const c of keys(f => golfV(f).reg)) { if (c >= d) continue; const w = golfField(c)[0]; if (w && !w.npc && w.done) L.push({cid:c, s:w.s, uid:w.uid, o:w.n}); }
     if (kind === 'food') for (const c of keys(f => foodV(f).ent)) { if (c > d) continue; const w = foodField(c)[0]; if (w && !w.npc) L.push({cid:c, n:w.d, ing:w.e.ing, st:w.e.st, pl:w.e.pl, sc:w.sc, uid:w.uid, o:w.n}); }
+    if (kind === 'horse') for (const c of keys(f => horseView(f).ent)) { if (c > d) continue; const w = hrField(c)[0]; if (w && !w.npc) L.push({rid:c, n:w.hn, col:w.col, r:1, uid:w.uid, o:w.n}); }
     if (kind === 'giant') for (const k of keys(f => f?.green?.ent)) { const w = +k; if (w > pumpResWk()) continue; const x = pumpRank(w)[0]; if (x) L.push({k:giantOf(w), v:x.kg, w, r:1, uid:x.uid, n:x.n}); }
   } catch (e) { console.warn('musAuto', kind, e); }
   C[kind] = {k:ck, L}; return L;
 }
 const musMerge = (L, A, id) => { const have = new Set(L.map(id)); for (const x of A) if (!have.has(id(x))) { have.add(id(x)); L.push(x); } return L; };
 function musAll() { const L = []; for (const [f, uid, n] of musFriends()) for (const x of (f?.green?.mus || [])) if (GIANT[x.k]) L.push({...x, uid, n}); musMerge(L, musAuto('giant'), x => x.k + ':' + x.w); return L.sort((a, b) => b.w - a.w || a.r - b.r || b.v - a.v); }
-function musHorses() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.horse?.mus || [])) L.push({...x, n:(x.id != null && f.horse.list?.find(h => h.id === x.id)?.n) || x.n, uid, o}); return L.sort((a, b) => (b.rid > a.rid ? 1 : b.rid < a.rid ? -1 : 0) || a.r - b.r); }
+function musHorses() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.horse?.mus || [])) L.push({...x, n:(x.id != null && f.horse.list?.find(h => h.id === x.id)?.n) || x.n, uid, o}); musMerge(L, musAuto('horse'), x => x.rid + ':' + x.r); return L.sort((a, b) => (b.rid > a.rid ? 1 : b.rid < a.rid ? -1 : 0) || a.r - b.r); }
 function musPets() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.pshow?.mus || [])) if (PETS[x.k]) L.push({...x, pn:esc(f.petx?.[x.k]?.nm || x.pn || PETS[x.k].n), uid, o}); musMerge(L, musAuto('pet').filter(x => PETS[x.k]), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1)); }
 function musFish() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.dock?.mus || [])) if (DFISH[x.k]) L.push({...x, uid, o}); musMerge(L, musAuto('fish').filter(x => DFISH[x.k]), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || b.cm - a.cm); }
 // 每層樓的四件展品：{who（冠軍名字）, what（產品）, date, npc, mk()（3D 模型）}
-const MU_ROT = 15000;   // 冠軍太多：每 15 秒輪流換一組展覽
-function musPage(L) { if (L.length <= 4) return L; const n = Math.ceil(L.length / 4), k = Math.floor(now() / MU_ROT) % n; return L.slice(k * 4, k * 4 + 4); }
+const MU_ROT = 15000;   // 冠軍太多：最新的冠軍固定擺第一格，其他三格每 15 秒輪流換以前的冠軍
+function musPage(L) { if (L.length <= 4) return L; const R = L.slice(1), k = Math.floor(now() / MU_ROT) * 3; return [L[0], ...[0, 1, 2].map(i => R[(k + i) % R.length])]; }
 const MU_GNPC = [['阿德師', 10], ['里長伯', 11], ['阿海伯', 12], ['小豆', 13]];
 const MU_DNPC = [['阿德師', '招牌麵包布丁', ['wheat', 'egg', 'milk'], 1, 3], ['美玉姨', '古早味番茄蛋', ['tomato', 'egg', 'garlic'], 0, 0], ['阿海伯', '鮮魚湯', ['tomato', 'garlic', 'radish'], 1, 2], ['小豆', '草莓蛋糕', ['strawberry', 'egg', 'milk'], 2, 4]];
 function musGolf() { const L = []; for (const [f, uid, o] of musFriends()) for (const x of (f?.golf?.mus || [])) L.push({...x, uid, o}); musMerge(L, musAuto('golf'), x => x.cid); return L.sort((a, b) => (b.cid > a.cid ? 1 : -1) || a.s - b.s); }
@@ -4504,8 +4505,8 @@ function musFloor(F) {
     return L.map(x => ({who:x.o, what:`${FOOD_ST[x.st]?.[1] || '🍽️'}「${esc(x.n)}」${x.sc ? ` ${x.sc} 分` : ''}`, date:x.npc ? '村民的拿手菜' : `${hrDate(x.cid)} 美食大賽冠軍`, npc:x.npc, me:x.uid === S.uid, key:'fd' + x.o + x.n + x.cid, mk:() => dishModel(x), fit:[2.2, 1.4], glass:1})); }
   if (F === 0) { const L = musPage(musHorses().filter(x => x.r === 1)); while (L.length < 4) { const [o, n, col] = MU_HNPC[L.length]; L.push({o, n, col, npc:1}); }
     return L.map(x => ({who:x.o, what:`🐎「${x.n}」`, date:x.npc ? '村民的馬' : `${hrDate(x.rid)} 賽馬冠軍`, npc:x.npc, me:x.uid === S.uid, key:'h' + x.n + x.col + x.rid, mk:() => horseStatue(x.col, 1, x.npc), fit:[2.4, 2.2]})); }
-  if (F === 1) { const all = musAll(); return GIANT_ORDER.map(k => { const ch = all.filter(y => y.k === k && y.r === 1), x = ch.length ? ch[Math.floor(now() / MU_ROT) % ch.length] : {k, n:MU_NPC[k][0], v:MU_NPC[k][1], npc:1};
-    return {who:x.n, what:`${GIANT[k].em}${gNm(k)} ${x.v}${gU(k)}`, date:x.npc ? '村民紀錄' : `${wkRange(x.w).split('～')[0]} 那週冠軍`, npc:x.npc, me:x.uid === S.uid, key:'g' + k + x.v + x.n, mk:() => giantVeg(k, x.v), fit:[1.9, 1.7], glass:1}; }); }
+  if (F === 1) { const L = musPage(musAll().filter(y => y.r === 1)); for (const k of GIANT_ORDER) if (L.length < 4 && !L.some(y => y.k === k)) L.push({k, n:MU_NPC[k][0], v:MU_NPC[k][1], npc:1}); for (const k of GIANT_ORDER) if (L.length < 4) L.push({k, n:MU_NPC[k][0], v:MU_NPC[k][1], npc:1});
+    return L.map(x => { const k = x.k; return {who:x.n, what:`${GIANT[k].em}${gNm(k)} ${x.v}${gU(k)}`, date:x.npc ? '村民紀錄' : `${wkRange(x.w).split('～')[0]} 那週冠軍`, npc:x.npc, me:x.uid === S.uid, key:'g' + k + x.v + x.n + x.w, mk:() => giantVeg(k, x.v), fit:[1.9, 1.7], glass:1}; }); }
   if (F === 2) { const L = musPage(musPets()); while (L.length < 4) { const [o, pn, k, on] = MU_PNPC[L.length]; L.push({o, pn, k:PETS[k] ? k : Object.keys(PETS)[L.length], on, npc:1}); }
     return L.map(x => ({who:x.o, what:`🐾 ${x.pn} ${Object.values(x.on || {}).map(id => PACC[id]?.em || '').join('')}`, date:x.npc ? '村民的寵物' : `${hrDate(x.cid)} 選美冠軍${x.th ? '・' + x.th : ''}`, npc:x.npc, me:x.uid === S.uid, key:'p' + x.k + JSON.stringify(x.on) + x.pn, mk:() => { const m = petModel(x.k); petAccMesh(m, x.on); return m; }, fit:[2.1, 1.9]})); }
   const L = musPage(musFish()); while (L.length < 4) { const [o, k, cm] = MU_FNPC[L.length]; L.push({o, k, cm, npc:1}); }
@@ -4587,7 +4588,7 @@ function musGo(F) {
 function openMuseum(F0) {
   S.modal = () => {
     const ck = giantOf();
-    let body = `<div class="popbox">🏛️ <b>歡樂展覽館</b>（六層樓，大家共用）<br><small>每一場比賽的<b>冠軍</b>都會被村民搬來這裡展覽，上面寫著冠軍的名字。冠軍換人時會自動更新，冠軍太多的話會<b>輪流展覽</b>（每 15 秒換一組），好友也可以一起來參觀！<br>本週巨大蔬果大賽比的是 ${GIANT[ck].em} <b>${gNm(ck)}</b>。</small></div>`;
+    let body = `<div class="popbox">🏛️ <b>歡樂展覽館</b>（六層樓，大家共用）<br><small>每一場比賽的<b>冠軍</b>都會被村民搬來這裡展覽，上面寫著冠軍的名字。比賽一公布，<b>最新的冠軍馬上擺到第一格</b>；冠軍太多的話，其他格會<b>輪流展覽</b>以前的冠軍（每 15 秒換一次），好友也可以一起來參觀！<br>本週巨大蔬果大賽比的是 ${GIANT[ck].em} <b>${gNm(ck)}</b>。</small></div>`;
     body += `<div class="mgbtn" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${MU_FL.map((x, F) => `<button class="b ${F === (S.musF || 0) ? 'o' : ''}" data-act="musF" data-f="${F}">${F + 1}F ${x.em} ${x.n}</button>`).join('')}</div>`;
     MU_FL.forEach((x, F) => { const n = musCount(F); body += `<div class="sec">${F + 1}F ${x.em} ${x.n}${n > 4 ? `<small>（${n} 位冠軍輪流展覽）</small>` : ''}</div>` + musFloor(F).map(e => `<div class="log"><span style="width:28px">${e.npc ? '🏅' : '🏆'}</span><span style="flex:1"><b>${esc(e.who)}</b>${e.me ? '（我）' : ''} ${e.what}</span><small style="color:#8d6e63">${e.date}</small></div>`).join(''); });
     openModal('🏛️ 展覽館', body);
@@ -8421,7 +8422,7 @@ async function refreshFriends() {
   if (!S.my) return;
   const ids = [...(S.my.friends || [])];
   const arr = await Promise.all(ids.map(async uid => ({uid, farm:normalize(await B.getFarm(uid).catch(() => null)), pres:await B.getPresence(uid).catch(() => null)})));
-  S.friends = arr.filter(x => x.farm); for (const x of arr) if (x.pres) S.pres[x.uid] = x.pres;
+  S.friends = arr.filter(x => x.farm); S.frT = now(); for (const x of arr) if (x.pres) S.pres[x.uid] = x.pres;
   if (S.my && arr.every(x => x.farm) && !S.autoCl && pumpClaimable(S.my)) { S.autoCl = 1; pumpClaim().catch(() => {}).finally(() => { S.autoCl = 0; }); }
   if (S.uid && S.my) {
     if (S.friendIds) for (const x of S.friends) if (!S.friendIds.has(x.uid) && !S.selfAdded.has(x.uid)) { toast(`🎉 ${dn(x.farm)} 接受了你的好友邀請！`); Music.sfx('ding'); }
