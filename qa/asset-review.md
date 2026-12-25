@@ -1,6 +1,6 @@
 # 3D 資產驗收報表（自動產生）
 
-產生時間：2026-12-25T11:40:28.368Z　實測時間：2026-12-25T11:04:48.586Z　Three.js r160
+產生時間：2026-12-25T13:06:11.095Z　實測時間：2026-12-25T13:05:53.513Z　Three.js r160
 
 量測環境：ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)（雲端容器、沒有 GPU）。三角形、材質、尺寸、draw calls 跟裝置無關，可以直接比預算；**FPS、手機表現一律「未驗證」**，要真機量測。
 
@@ -8,7 +8,7 @@
 
 | 項目 | 數量 |
 |---|---|
-| 總資產數 | 670 |
+| 總資產數 | 677 |
 | 通過自動檢查 | 0 |
 | 通過人工畫風檢查 | 0 |
 | 通過實機效能驗收 | 0 |
@@ -18,7 +18,7 @@
 |---|---|
 | TODO | 0 |
 | IN_PROGRESS | 0 |
-| AUTO_FAILED | 670 |
+| AUTO_FAILED | 677 |
 | VISUAL_REJECTED | 0 |
 | PERFORMANCE_FAILED | 0 |
 | PENDING_REVIEW | 0 |
@@ -28,11 +28,11 @@
 
 | 原因 | 資產數 |
 |---|---|
-| 材質不是 PBR | 670 |
-| 沒有任何貼圖或法線貼圖 | 659 |
+| 材質不是 PBR | 677 |
+| 沒有任何貼圖或法線貼圖 | 665 |
 | 第 N 階段所有作物共用同一個模型 | 172 |
 | 模型底部在 y=-N | 126 |
-| 沒有 LOD | 74 |
+| 沒有 LOD | 81 |
 | 沒有骨架與蒙皮 | 66 |
 | 單株三角形 N 超過手機預算 N | 49 |
 | 三角形 N 超過手機預算 N | 30 |
@@ -51,9 +51,9 @@
 | 牧場與風景動物（ANI） | 16 | 2728／1472 | 24 | MeshLambertMaterial | 0 | 0 | 0 |
 | 農作物（含生長階段、巨大蔬果）（CRP） | 348 | 7440／1680 | 76 | MeshLambertMaterial | 0 | 0 | 0 |
 | 樹木（TRE） | 7 | 1620／740 | 18 | MeshLambertMaterial | 0 | 0 | 0 |
-| 建築（BLD） | 12 | 3280／958 | 56 | MeshLambertMaterial | 0 | 0 | 0 |
+| 建築（BLD） | 13 | 3280／564 | 56 | MeshLambertMaterial、MeshBasicMaterial | 1 | 0 | 0 |
 | 工廠機器（FAC） | 8 | 2384／772 | 27 | MeshLambertMaterial、MeshPhongMaterial | 0 | 0 | 0 |
-| 車輛與漁船（VEH） | 24 | 2364／1068 | 117 | MeshLambertMaterial、MeshBasicMaterial | 3 | 0 | 0 |
+| 車輛與漁船（VEH） | 30 | 2364／912 | 117 | MeshLambertMaterial、MeshBasicMaterial | 3 | 0 | 0 |
 | 魚蝦貝類（SEA） | 91 | 5180／984 | 37 | MeshLambertMaterial | 0 | 0 | 0 |
 | 產品與加工品（PRD） | 39 | 1404／160 | 12 | MeshLambertMaterial | 0 | 0 | 0 |
 | 裝飾與家具（DEC） | 75 | 3020／244 | 29 | MeshLambertMaterial、MeshBasicMaterial | 8 | 0 | 0 |
@@ -68,12 +68,16 @@
 | SCN-FARM-DAY | before/desktop-high | 763 | 207839 | calls FAIL、tris PASS | 2.3（P95 516.1 ms） |
 | SCN-FARM-DAY | before/mobile-save | 460 | 168037 | calls FAIL、tris PASS | 20.6（P95 59.4 ms） |
 | SCN-FARM-DAY | before/mobile-std | 516 | 172529 | calls FAIL、tris PASS | 7.4（P95 177.1 ms） |
+| SCN-FARM-DAY | stage2/desktop-high | 802 | 209853 | calls FAIL、tris PASS | 3.1（P95 339.5 ms） |
+| SCN-FARM-DAY | stage2/mobile-std | 526 | 174351 | calls FAIL、tris PASS | 11.1（P95 96.2 ms） |
 | SCN-FARM-NIGHT | after/desktop-high | 755 | 207055 | calls FAIL、tris PASS | 1.8（P95 642.9 ms） |
 | SCN-FARM-NIGHT | after/mobile-save | 521 | 173497 | calls FAIL、tris PASS | 20（P95 60.2 ms） |
 | SCN-FARM-NIGHT | after/mobile-std | 457 | 167685 | calls FAIL、tris PASS | 7.6（P95 157.7 ms） |
 | SCN-FARM-NIGHT | before/desktop-high | 755 | 206979 | calls FAIL、tris PASS | 2.4（P95 513.3 ms） |
 | SCN-FARM-NIGHT | before/mobile-save | 521 | 173797 | calls FAIL、tris PASS | 19.4（P95 63.5 ms） |
 | SCN-FARM-NIGHT | before/mobile-std | 549 | 176709 | calls FAIL、tris PASS | 6.9（P95 187 ms） |
+| SCN-FARM-NIGHT | stage2/desktop-high | 755 | 207161 | calls FAIL、tris PASS | 3.2（P95 338.2 ms） |
+| SCN-FARM-NIGHT | stage2/mobile-std | 523 | 173979 | calls FAIL、tris PASS | 11.4（P95 95.4 ms） |
 | SCN-FARM-RAIN | after/desktop-high | 748 | 205983 | calls FAIL、tris PASS | 1.9（P95 629.4 ms） |
 | SCN-FARM-RAIN | after/mobile-save | 486 | 170181 | calls FAIL、tris PASS | 20.1（P95 60.7 ms） |
 | SCN-FARM-RAIN | after/mobile-std | 545 | 174161 | calls FAIL、tris PASS | 7.7（P95 155.8 ms） |
@@ -104,6 +108,8 @@
 | SCN-FACTORY | before/desktop-high | 340 | 133836 | calls PASS、tris PASS | 2.4（P95 506.1 ms） |
 | SCN-FACTORY | before/mobile-save | 269 | 92907 | calls FAIL、tris PASS | 28.4（P95 42.4 ms） |
 | SCN-FACTORY | before/mobile-std | 269 | 92907 | calls FAIL、tris PASS | 8.1（P95 146.5 ms） |
+| SCN-FACTORY | stage2/desktop-high | 340 | 133836 | calls PASS、tris PASS | 3.8（P95 278.8 ms） |
+| SCN-FACTORY | stage2/mobile-std | 269 | 92907 | calls FAIL、tris PASS | 14.8（P95 72.5 ms） |
 | SCN-GREENHOUSE | after/desktop-high | 336 | 94531 | calls PASS、tris PASS | 2.2（P95 502.5 ms） |
 | SCN-GREENHOUSE | after/mobile-save | 229 | 57918 | calls FAIL、tris PASS | 29.2（P95 41.4 ms） |
 | SCN-GREENHOUSE | after/mobile-std | 229 | 57918 | calls FAIL、tris PASS | 10.7（P95 113.6 ms） |
@@ -169,6 +175,8 @@
 | SCN-PARK | before/desktop-high | 263 | 28024 | calls PASS、tris PASS | 3.1（P95 366.1 ms） |
 | SCN-PARK | before/mobile-save | 245 | 24432 | calls FAIL、tris PASS | 39.5（P95 31.2 ms） |
 | SCN-PARK | before/mobile-std | 245 | 24432 | calls FAIL、tris PASS | 14（P95 91.2 ms） |
+| SCN-LOGISTICS | stage2/desktop-high | 53 | 4622 | calls PASS、tris PASS | 7.2（P95 152.3 ms） |
+| SCN-LOGISTICS | stage2/mobile-std | 52 | 4620 | calls PASS、tris PASS | 31.2（P95 34.6 ms） |
 
 ## 逐項資產
 
@@ -641,6 +649,7 @@
 | BLD_HALL_TUDI | 土地公廟 | 3280 | 5.104×3.762×5.121 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
 | BLD_HALL_CAISHEN | 財神殿 | 3052 | 6.504×4.262×5.921 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
 | BLD_HALL_YUELAO | 月老殿 | 3268 | 5.104×3.762×5.121 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| BLD_MC_SHED | 農機棚 | 234 | 10.6×3.173×4.491 | AUTO_FAILED | 材質不是 PBR（MeshBasicMaterial、MeshLambertMaterial）；沒有 LOD（遠近同一個模型） |
 
 ### 工廠機器（FAC）
 
@@ -659,6 +668,12 @@
 
 | Asset ID | 名稱 | 三角形 | 尺寸 寬×高×深（公尺） | 狀態 | 沒過的原因 |
 |---|---|---|---|---|---|
+| MC_TRACTOR | 農機 拖拉機 | 712 | 1.82×2.034×3.257 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| MC_SEEDER | 農機 播種機 | 860 | 1.82×2.034×3.38 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| MC_HARVESTER | 農機 收割機 | 740 | 2.807×2.632×3.53 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| MC_IRRIGATION | 農機 灌溉系統 | 132 | 2.05×1.1×0.92 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| MC_FERTILIZER | 農機 自動施肥機 | 792 | 1.82×2.034×3.31 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
+| MC_TRUCK | 農機 農業運輸車 | 428 | 1.52×1.909×3.4 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
 | VEH_TRACTOR_SCENERY | 拖拉機（風景） | 432 | 2.9×2.22×1.64 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
 | VEH_SCOOTER | 交通工具 🛵 橘色速克達 | 1232 | 1.615×1.43×0.44 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |
 | VEH_VESPA | 交通工具 🛵 黃色偉士牌 | 1312 | 1.7×1.52×0.555 | AUTO_FAILED | 材質不是 PBR（MeshLambertMaterial）；沒有任何貼圖或法線貼圖（純色材質）；沒有 LOD（遠近同一個模型） |

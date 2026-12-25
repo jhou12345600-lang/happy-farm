@@ -229,6 +229,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .bar{height:8px;background:#eee;border-radius:5px;overflow:hidden;margin-top:4px}
 /* V3 大型訂單：進度條動畫、等級標籤、交貨飛入動畫 */
 .bar.bo{height:11px}.bar.bo i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#43a047);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ecoch{display:flex;gap:6px;align-items:flex-end;margin:6px 0 2px}.ecoch>div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;min-width:0}.ecoch .eb{height:80px;width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;border-bottom:1px solid #d7ccc8}.ecoch .eb i{width:38%;min-height:2px;display:block;border-radius:3px 3px 0 0}.ecoch .in{background:#66bb6a}.ecoch .out{background:#ef5350}.ecoch b.p{color:#2e7d32}.ecoch b.m{color:#c62828}
 .need small.bowh{white-space:nowrap;color:#8d6e63}.need small.bowh.ok{color:#2e7d32;font-weight:800}
 .botier{display:inline-block;font-size:11px;font-weight:800;padding:0 6px;border-radius:8px;color:#fff;background:#8d6e63}.botier.t1{background:#78909c}.botier.t2{background:#1e88e5}.botier.t3{background:#8e24aa}
 .bofx{position:fixed;z-index:60;pointer-events:none;font-size:15px;font-weight:900;color:#2e7d32;background:#fffde7;border:2px solid #ffca28;border-radius:12px;padding:2px 7px;display:flex;gap:3px;align-items:center;animation:bofly 1.25s ease-out forwards}
@@ -1697,7 +1698,7 @@ async function giveGrants() {
 }
 const itemInfo = id => CROPS[id] || PROD[id] || SEA[id] || PROC[id] || {n:id, sell:0};
 const isItem = id => !!(CROPS[id] || PROD[id] || SEA[id] || PROC[id]);
-const sellOf = id => Math.round(itemInfo(id).sell * (festBonus('sell') ? 1.2 : 1));
+const sellOf = id => Math.max(1, Math.round(itemInfo(id).sell * (festBonus('sell') ? 1.2 : 1) * (typeof mktOf === 'function' ? mktOf(id) : 1)));   // V3：市場行情每天 85%～115%
 const xb = e => festBonus('exp') ? Math.round(e * 1.5) : e;
 const isOnline = p => p && !p.off && p.t && now() - p.t < 90000;
 const rnd = a => a[Math.floor(Math.random() * a.length)];
@@ -1973,7 +1974,7 @@ function facCollect(f, k) {
   const v = jobsView(q), got = [];
   while (q.j.length && v[got.length] && v[got.length].e <= now()) {
     const j = q.j.shift(), P = PROC[j.r]; q.s = v[got.length].e;
-    f.wh[j.r] = (f.wh[j.r] || 0) + PROC_N; dexAdd(f, j.r, PROC_N); bump(f, 'proc'); got.push({r:j.r, n:PROC_N, e:P.exp, up:gainExp(f, P.exp)});
+    const m = j.m || 1; f.wh[j.r] = (f.wh[j.r] || 0) + PROC_N * m; dexAdd(f, j.r, PROC_N * m); bump(f, 'proc'); got.push({r:j.r, n:PROC_N * m, e:P.exp * m, up:gainExp(f, P.exp * m)});
   }
   if (!q.j.length) delete f.fac.q[k];
   return got;
@@ -2264,7 +2265,7 @@ function fillOrders(f, at) {
 }
 function tickOwn(f, msgs) {
   // 固定亂數：畫面先算的和存到伺服器的一樣，蟲、草不會一下出現一下消失
-  let ch = false; const t = now(); const RR = _rng(hashStr("tick:" + (S.uid || "") + ":" + Math.floor(t / 30000) + ":" + (f.plots || []).reduce((a, p) => a + (p.k || 0), 0) + ":" + (f.ranch?.pt || 0))), pick = a => a[Math.floor(RR() * a.length)]; const pk = petOf(f); const bugRate = pk ? PETS[pk].bug : 0; const rain = isRain();
+  let ch = false; const t = now(); const irr = mcIrr(f); const RR = _rng(hashStr("tick:" + (S.uid || "") + ":" + Math.floor(t / 30000) + ":" + (f.plots || []).reduce((a, p) => a + (p.k || 0), 0) + ":" + (f.ranch?.pt || 0))), pick = a => a[Math.floor(RR() * a.length)]; const pk = petOf(f); const bugRate = pk ? PETS[pk].bug : 0; const rain = isRain();
   for (let i = 0; i < f.plotCount; i++) {
     const p = f.plots[i]; if (p.s !== 'grow' || !CROPS[p.c]) continue;
     const g = totalMs(p), iv = Math.max(15000 / SPEED, g / 4), end = Math.min(t, p.p + g);
@@ -2273,7 +2274,7 @@ function tickOwn(f, msgs) {
       for (let j = done; j < k; j++) if (RR() < 0.35 && probs(p) < 3) {
         const o = pick(p.d || rain ? ['w', 'b'] : ['d', 'w', 'b']);
         if (o === 'b' && RR() < bugRate) continue;
-        if (o === 'd') p.d = true; else p[o] = (p[o] || 0) + 1;
+        if (o === 'd') { if (i < irr) continue; p.d = true; } else p[o] = (p[o] || 0) + 1;   // 有灑水器的田不會乾
       }
       p.k = k; ch = true;
     }
@@ -2283,7 +2284,8 @@ function tickOwn(f, msgs) {
     const g = seaMs(q.c), iv = Math.max(20000 / SPEED, g / 3), end = Math.min(t, q.p + g), k = Math.floor((end - q.p) / iv), done = q.k || 0;
     if (k > done) { for (let j = done; j < k; j++) if (RR() < 0.3 && (q.g || 0) < 2) q.g = (q.g || 0) + 1; q.k = k; ch = true; }
   }
-  if (rain) for (let i = 0; i < f.plotCount; i++) if (f.plots[i].s === 'grow' && f.plots[i].d) { f.plots[i].d = false; ch = true; }
+  for (let i = 0; i < f.plotCount; i++) if ((rain || i < irr) && f.plots[i].s === 'grow' && f.plots[i].d) { f.plots[i].d = false; ch = true; }
+  if (stage2Tick(f, msgs)) ch = true;   // V3 第二階段：工廠自動排程、貨車到貨、每天維護費、規模升級
   for (const k of f.pets || []) {
     const P = PETS[k], x = f.petx?.[k]; if (!P || !x || x.ex) continue; const L = petLvOf(x.a).L;
     if (L < 5 || t - (x.sk || 0) < PET_SKILL_IV / SPEED) continue;
@@ -3191,6 +3193,8 @@ function assetRegistry() {
   add('BLD_SHOPHOUSE', 'BLD', '小鎮店鋪', 'shopHouse', () => shopHouse('#fff3e0', '#8d6e63', '#e53935')); add('BLD_TEMPLE', 'BLD', '廟宇', 'templeModel', () => templeModel()); add('BLD_STALL', 'BLD', '市集攤位', 'stallModel', () => stallModel());
   for (const H of HALLS) add('BLD_HALL_' + up(H.id), 'BLD', H.n, 'hallModel', () => hallModel(H.id)); for (const H of HALLS) add('GOD_' + up(H.id), 'NPC', H.god + '神像', 'godModel', () => godModel(H.id));
   for (const k of Object.keys(MACH)) add('FAC_' + up(k), 'FAC', '工廠機器 ' + MACH[k].n, 'machineModel', () => machineModel(k));
+  for (const k of MC_KEYS) add('MC_' + up(k), 'VEH', '農機 ' + MC[k].n, 'mcModel', () => mcModel(k));
+  add('BLD_MC_SHED', 'BLD', '農機棚', 'buildMcShed', () => { const g = new THREE.Group(); const w = {...W}; const S3 = new THREE.Group(); buildMcShed(S3); Object.assign(W, {mcParkG:w.mcParkG, mcPark:w.mcPark, mcSpr:w.mcSpr}); return S3.children[0]; });
   add('VEH_TRACTOR_SCENERY', 'VEH', '拖拉機（風景）', 'tractorModel', () => tractorModel()); for (const k of Object.keys(VEH)) add('VEH_' + up(k), 'VEH', '交通工具 ' + VEH[k].n, 'vehModel', () => vehModel(k));
   [0, 1, 2].forEach(h => add('VEH_BOAT_HULL' + h, 'VEH', '深海漁船 ' + HULL[h].n, 'boatModel', () => boatModel({hull:h, hold:h, eng:h}))); [0, 1, 2].forEach(h => add('VEH_WBOAT_HULL' + h, 'VEH', '國際漁船 ' + WHULL[h].n, 'boatModel', () => boatModel({w:1, hull:h, hold:h, eng:h, col:'#00897b'})));
   for (const k of Object.getOwnPropertyNames(SEA)) if (SEA[k]?.m) add('SEA_' + up(k), 'SEA', '海鮮 ' + SEA[k].n, 'seaModel', () => seaModel(k));
@@ -3201,7 +3205,7 @@ function assetRegistry() {
   for (const k of Object.keys(HOME_ITEMS)) add('HOM_' + up(k), 'DEC', '家具 ' + HOME_ITEMS[k].n, 'homeItemModel', () => homeItemModel(k));
   return L;
 }
-if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), s2:{mktToday:d => mktToday(d), sellOf:id => sellOf(id), ecoUpkeepTotal:f => ecoUpkeepTotal(f), ecoAssets:f => ecoAssets(f), ecoStage:f => ecoStage(f), lgList:f => lgList(f), mcSpec:(f, k) => mcSpec(f, k), maxQ:f => maxQ(f), get MC() { return MC; }, get FAC_L() { return FAC_L; }, get LG_L() { return LG_L; }, PROC_N, get mcRun() { return W.mcRun; }, get mcHold() { return W.mcHold; }}, bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -4281,6 +4285,364 @@ function v3Retire(f, msgs) {
   if (c || rws.length) { const txt = `🎣 釣魚碼頭、後山探險、寵物公園已經停辦。${c ? `${nAq ? `魚缸裡的 ${nAq} 條魚（照原價）` : ''}${nAq && rws.some(x => x.includes('退費')) ? '和' : ''}${rws.some(x => x.includes('退費')) ? '還沒比賽的報名費' : ''}換成 💰${c}` : ''}${rws.length ? `；${rws.join('、')}` : ''}，已經放進你的帳戶。`; addLog(f, txt); msgs?.push(txt); }
   return true;
 }
+/* ================= 🚜 V3 第二階段：農機、工廠產能、物流中心、農場經營 =================
+   所有效果都寫進存檔、走交易（txMe）；動畫只是把「已經存好的結果」照順序演出來（機器開到哪一塊田，那一塊才換樣子）。 */
+// ----- 農機：等級 1～3，買／升級要錢，每次使用付燃料費，每天有維護費（見農場經營） -----
+const MC = {
+  tractor:{n:'拖拉機', em:'🚜', lv:5, d:'一鍵翻地：收成完的枯地一次翻好，可以馬上再種', L:[{c:3000, n:7, fee:3}, {c:6000, n:14, fee:2}, {c:12000, n:21, fee:1}]},
+  seeder:{n:'播種機', em:'🌱', lv:8, d:'一鍵播種：選好種子，空地一次種滿（先用種子袋裡的，不夠才買）', L:[{c:5000, n:7, fee:4}, {c:10000, n:14, fee:3}, {c:20000, n:21, fee:2}]},
+  harvester:{n:'收割機', em:'🌾', lv:10, d:'機器收成：成熟的田一次收完、順便翻地，等級高還會多收', L:[{c:8000, n:21, fee:4, bonus:0}, {c:16000, n:21, fee:3, bonus:1}, {c:32000, n:21, fee:3, bonus:2}]},
+  irrigation:{n:'灌溉系統', em:'💦', lv:6, d:'灑水器自動澆水：裝到灑水器的田不會乾（不用燃料費）', L:[{c:4000, n:7}, {c:8000, n:14}, {c:15000, n:21}]},
+  fertilizer:{n:'自動施肥機', em:'🧪', lv:12, d:'播種機播種時自動施肥（用你的化肥或有機肥料），也可以一鍵施肥；等級高會省肥料', L:[{c:6000, save:0, fee:2}, {c:12000, save:.25, fee:2}, {c:24000, save:.5, fee:1}]},
+  truck:{n:'農業運輸車', em:'🚚', lv:10, d:'物流中心出貨用的貨車：等級越高一趟載越多、跑越快', L:[{c:10000, cap:100, sp:1}, {c:20000, cap:200, sp:1.25}, {c:40000, cap:400, sp:1.5}]},
+};
+const MC_KEYS = Object.keys(MC);
+const mcLv = (f, k) => f?.mc?.own?.[k] || 0;
+const mcSpec = (f, k) => MC[k].L[mcLv(f, k) - 1] || null;
+const mcIrr = f => mcSpec(f, 'irrigation')?.n || 0;   // 有灑水器的田（從第 1 塊開始算）
+const mcOf = f => { f.mc ??= {}; f.mc.own ??= {}; return f.mc; };
+// 每天維護費：裝備價值的 0.5%（只在當天有上線時收、最多收當時金幣的 10%，見 ecoUpkeep）
+const mcUpkeep = (k, lv) => lv ? Math.round(MC[k].L.slice(0, lv).reduce((a, x) => a + x.c, 0) * .005) : 0;
+
+// ----- 工廠等級（多批量、自動排程） -----
+const FAC_L = [{n:'小型加工廠', q:3, m:1, auto:false, c:0, lv:0}, {n:'中型加工廠', q:5, m:2, auto:true, c:15000, lv:12}, {n:'自動化工廠', q:8, m:3, auto:true, c:40000, lv:20}];
+const facL = f => Math.max(1, Math.min(FAC_L.length, f?.fac?.L || 1));
+const maxQ = f => FAC_L[facL(f) - 1].q;
+const facUpkeep = L => L > 1 ? Math.round(FAC_L.slice(1, L).reduce((a, x) => a + x.c, 0) * .005) : 0;
+
+// ----- 物流中心（出門的新地方）：大型配送合約、貨車實際跑一趟才算交貨 -----
+const LOGI_X = -1280, LG_L = [null, {n:'小型物流站', docks:1, c:15000, lv:12}, {n:'物流中心', docks:2, c:40000, lv:16}, {n:'物流公司', docks:3, c:90000, lv:22}];
+const LG_HOURS = 2;   // 一趟（出發 → 送到客戶）要幾小時，貨車等級越高越快
+const lgLv = f => f?.lg?.lv || 0;
+const lgOf = f => { f.lg ??= {lv:0}; f.lg.trips ??= []; return f.lg; };
+const lgTripMs = f => Math.round(LG_HOURS * 3600e3 / (mcSpec(f, 'truck')?.sp || 1) / SPEED);
+const lgUpkeep = L => L ? Math.round(LG_L.slice(1, L + 1).reduce((a, x) => a + x.c, 0) * .005) : 0;
+const LG_WHO = ['全聯超市', '好市多', '家樂福', '連鎖早餐店', '學校營養午餐', '飯店集團', '量販店', '食品工廠', '網購生鮮', '夜市聯合會'];
+function lgList(f) {   // 配送合約板：3 張大型合約（中階起），交齊隔天換新，沒交完的保留
+  const L0 = levelOf(f.exp || 0).L, ok = id => isItem(id) && itemLv(id) <= L0 && id !== 'grass' && id !== 'manure' && (!PROC[id] || f.fac?.own?.[PROC[id].m]) && !CROPS[id]?.gh && !CROPS[id]?.vil;
+  const pool = {crop:Object.keys(CROPS).filter(ok), prod:Object.keys(PROD).filter(id => ok(id) && (f.ranch?.animals || []).some(a => a.k === PROD[id].from)), sea:Object.keys(SEA).filter(ok), proc:Object.keys(PROC).filter(ok)};
+  return boBoard(f, 'lgc', 3, (i, R) => { const cats = Object.keys(pool).filter(c => pool[c].length), w = {}, k = 2 + Math.floor(R() * 2);
+    for (let j = 0; j < k && cats.length; j++) { const c = cats[Math.floor(R() * cats.length)], cand = pool[c].filter(x => !w[x]); if (cand.length) w[cand[Math.floor(R() * cand.length)]] = 1; }
+    if (!Object.keys(w).length) w.wheat = 1;
+    return boMake(f, i === 2 && L0 >= BO_T[3].lv ? 3 : 2, w, R, {who:LG_WHO[Math.floor(R() * LG_WHO.length)], done:0}, 1.3); });
+}
+const lgInTransit = (f, cid) => { const o = {}; for (const T of f.lg?.trips || []) if (T.cid === cid) for (const [id, n] of Object.entries(T.load)) o[id] = (o[id] || 0) + n; return o; };
+
+// ----- 農場經營：收支帳、市場行情、維護費、企業規模 -----
+const ECO_CAT = {order:'訂單／合約', sell:'賣東西', bonus:'獎金與其他收入', seed:'種子', fuel:'燃料費', upkeep:'設備維護', invest:'設備投資', buy:'採購', other:'其他'};
+function ledger(f, cat, amt) {
+  if (!amt) return; f.eco ??= {}; f.eco.d ??= {}; const d = twDay(), D = f.eco.d[d] ??= {i:{}, o:{}}, side = amt > 0 ? D.i : D.o; side[cat] = (side[cat] || 0) + Math.abs(Math.round(amt));
+  const ks = Object.keys(f.eco.d).sort(); for (const k of ks.slice(0, Math.max(0, ks.length - 14))) delete f.eco.d[k];
+}
+const ledgerCat = (m, c) => c > 0 ? (/訂單|委託|合約|合作/.test(m) ? 'order' : /賣|買走|攤位/.test(m) ? 'sell' : 'bonus')
+  : (/燃料|加油|維護/.test(m) ? 'fuel' : /種子/.test(m) ? 'seed' : /升級|蓋|擴建|裝潢|翻新|買(漁船|機|拖|播|收割|灌溉|施肥|運輸)/.test(m) ? 'invest' : /買|請|僱用/.test(m) ? 'buy' : 'other');
+// 市場行情：每天每一類 85%～115%（台灣日期決定，大家看到的一樣），只影響倉庫賣出價；訂單照市價基準算，不會被行情放大
+const MKT_CAT = {crop:'🌾 農作物', prod:'🥚 動物產品', sea:'🐟 海鮮', proc:'🏭 加工品'};
+const itemCatOf = id => CROPS[id] ? 'crop' : PROD[id] ? 'prod' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : null;
+function mktToday(day = twDay()) { const R = seededR(strHash('mkt:' + day)), o = {}; for (const k of Object.keys(MKT_CAT)) o[k] = Math.round((.85 + R() * .3) * 100) / 100; return o; }
+const mktOf = id => { const c = itemCatOf(id); return c ? mktToday()[c] : 1; };
+// 每天維護費：只在「當天第一次上線」收一次，沒上線的日子不累積；最多收當時金幣的 10%，金幣少於 1000 不收 → 不會讓離線玩家破產
+function ecoUpkeepTotal(f) { return MC_KEYS.reduce((a, k) => a + mcUpkeep(k, mcLv(f, k)), 0) + facUpkeep(facL(f)) + lgUpkeep(lgLv(f)); }
+function ecoUpkeep(f, msgs) {
+  const d = twDay(); f.eco ??= {}; if (f.eco.up === d) return false; f.eco.up = d;
+  const tot = ecoUpkeepTotal(f); if (!tot) return true;
+  const pay = f.coins < 1000 ? 0 : Math.min(tot, Math.floor(f.coins * .1));
+  if (pay) { f.coins -= pay; ledger(f, 'upkeep', -pay); (f.trade ??= []).push({t:now(), m:'今天的設備維護費', c:-pay}); if (f.trade.length > 40) f.trade = f.trade.slice(-40); }
+  if (pay < tot) addLog(f, `🔧 今天的設備維護費 💰${tot}，${pay ? `只收了 💰${pay}（最多收金幣的 10%）` : '因為金幣少於 1000，今天免收'}`);
+  return true;
+}
+// 企業規模：照實際買下的資產（土地、機器、農機、工廠、物流、漁船、房子）算，不能用賣東西刷
+function ecoAssets(f) {
+  let v = 0; for (let n = START_P + 1; n <= (f.plotCount || START_P); n++) v += plotPrice(n);
+  for (const k of Object.keys(f.fac?.own || {})) v += MACH[k]?.price || 0;
+  for (const k of MC_KEYS) v += MC[k].L.slice(0, mcLv(f, k)).reduce((a, x) => a + x.c, 0);
+  v += FAC_L.slice(1, facL(f)).reduce((a, x) => a + x.c, 0) + LG_L.slice(1, lgLv(f) + 1).reduce((a, x) => a + x.c, 0);
+  for (const bk of ['boat', 'wboat']) { const b = boatOf(f, bk); if (b) { const HL = bk === 'wboat' ? WHULL : HULL; v += (bk === 'wboat' ? WBOAT_PRICE : BOAT_PRICE) + HL.slice(1, (b.hull || 0) + 1).reduce((a, x) => a + x.c, 0) + ENG.slice(1, (b.eng || 0) + 1).reduce((a, x) => a + x.c, 0) + HOLD.slice(1, (b.hold || 0) + 1).reduce((a, x) => a + x.c, 0); } }
+  return v;
+}
+const ECO_STG = [{n:'小農夫', em:'🧑‍🌾', v:0}, {n:'家庭農場', em:'🏡', v:30000}, {n:'專業農場', em:'🚜', v:100000}, {n:'農業公司', em:'🏭', v:250000}, {n:'農業集團', em:'🏢', v:600000}];
+const ecoStage = f => { const v = ecoAssets(f); let i = 0; ECO_STG.forEach((s, k) => { if (v >= s.v) i = k; }); return i; };
+function ecoStageUp(f, msgs) {   // 第一次升到新的規模：送 1 張抽抽樂券（每一階只送一次）
+  const i = ecoStage(f), had = f.eco?.stg ?? 0; if (i <= had) { if (f.eco && f.eco.stg == null) f.eco.stg = i; return false; }
+  f.eco ??= {}; f.eco.stg = i; f.gacha = (f.gacha || 0) + (i - had); const S2 = ECO_STG[i], m = `${S2.em} 恭喜！農場規模升級成「${S2.n}」，送你 🎰抽抽樂券 ×${i - had}`; addLog(f, m); msgs?.push(m); return true;
+}
+
+// ----- 每次 tick（在交易裡跑）：自動排程、貨車到貨、每天維護費、規模升級 -----
+function stage2Tick(f, msgs) {
+  let ch = false;
+  if (ecoUpkeep(f, msgs)) ch = true;
+  if (ecoStageUp(f, msgs)) ch = true;
+  if (facAutoRun(f)) ch = true;
+  return stage2Trips(f, msgs) || ch;
+}
+// 工廠自動排程：做好的先收，再照設定補排程（材料夠、庫存還沒到目標才排）
+function facAutoRun(f) {
+  let ch = false;
+  if (FAC_L[facL(f) - 1].auto) for (const [k, A] of Object.entries(f.fac?.auto || {})) {
+    if (!A || !f.fac.own?.[k] || !PROC[A.r] || PROC[A.r].m !== k) continue;
+    if (facCollect(f, k).length) ch = true;
+    const q = f.fac.q[k] ??= {s:now(), j:[]}, P = PROC[A.r], mx = FAC_L[facL(f) - 1].m;
+    while (q.j.length < maxQ(f) && (f.wh[A.r] || 0) + q.j.length * PROC_N * mx < A.keep) {
+      const m = Math.max(0, ...[mx, 2, 1].filter(x => x <= mx && Object.entries(P.need).every(([x2, n]) => (f.wh[x2] || 0) >= n * x)));
+      if (!m) break; for (const [x, n] of Object.entries(P.need)) f.wh[x] -= n * m; if (!q.j.length) q.s = now(); q.j.push({r:A.r, cut:0, h:[], m}); ch = true;
+    }
+    if (!q.j.length) delete f.fac.q[k];
+  }
+  return ch;
+}
+// 貨車到貨：時間到才把貨算進合約（動畫裡貨車也是這時候到）
+function stage2Trips(f, msgs) {
+  let ch = false; const G = f.lg; if (G?.trips?.length) { const list = f.lgc?.list || [];
+    for (const T of G.trips.filter(T => T.t0 + T.dur <= now())) {
+      G.trips = G.trips.filter(x => x !== T); ch = true; const o = list.find(x => x.id === T.cid);
+      if (!o || o.done) { for (const [id, n] of Object.entries(T.load)) f.wh[id] = (f.wh[id] || 0) + n; continue; }
+      o.got ??= {}; for (const [id, n] of Object.entries(T.load)) { const u = Math.min(n, Math.max(0, (o.need[id] || 0) - (o.got[id] || 0))); o.got[id] = (o.got[id] || 0) + u; if (n - u > 0) f.wh[id] = (f.wh[id] || 0) + n - u; }
+      if (!boLeft(o).length) { o.done = 1; f.coins += o.rw.c; addTrade(f, `配送合約：${o.who}`, o.rw.c); const up = gainExp(f, o.rw.e); bump(f, 'order'); const m = `🚚 配送合約「${o.who}」全部送到了！💰${o.rw.c} + ${o.rw.e} 經驗`; addLog(f, m); msgs?.push(m); if (up) msgs?.push(`⭐ 升到 Lv.${up}！`); }
+      else msgs?.push(`🚚 貨車把 ${Object.values(T.load).reduce((a, b) => a + b, 0)} 件貨送到「${o.who}」了（還差 ${boTot(o) - boGot(o)} 件）`);
+    }
+  }
+  return ch;
+}
+
+// ----- 農機的動作（每一個都是一次交易；算好哪幾塊田，再讓機器照順序開過去） -----
+const mcBusy = () => !!W.mcRun;
+// 先把這幾塊田「畫面上的樣子」留住，機器開到才換（資料已經存好了）
+function mcHoldPlots(idx) { W.mcHold = {...(W.mcHold || {})}; for (const i of idx) W.mcHold[i] = JSON.parse(JSON.stringify(S.my.plots[i])); }
+function mcRelease(i) { if (!W.mcHold) return; if (i == null) W.mcHold = null; else { delete W.mcHold[i]; if (!Object.keys(W.mcHold).length) W.mcHold = null; } }
+function mcCheck(k) { if (!isOwn()) return '回自己的農場才能用農機'; if (!mcLv(S.my, k)) return `還沒有${MC[k].n}，到「🚜 農機」買一台`; if (mcBusy()) return '農機還在田裡工作，等它回來'; if (S.scene !== 'farm') return '到農場才能用農機'; return ''; }
+async function mcDo(k, plan, apply, done) {
+  const bad = mcCheck(k); if (bad) return toast(bad);
+  const idx0 = plan(S.my); if (!idx0.length) return toast(done.empty);
+  closeModal(); mcHoldPlots(idx0);
+  const r = await txMe(f => { const sp = mcSpec(f, k); const idx = plan(f).slice(0, sp.n ?? 21); if (!idx.length) return ab(done.empty);
+    if (f.coins < (sp.fee || 0) * idx.length) return ab(`燃料費要 💰${(sp.fee || 0) * idx.length}，金幣不夠`);
+    const out = apply(f, idx, sp); if (out.abort) return out;
+    const fee = (sp.fee || 0) * idx.length; if (f.coins < fee) return ab(`燃料費要 💰${fee}，金幣不夠`); f.coins -= fee; ledger(f, 'fuel', -fee); if (fee) { (f.trade ??= []).push({t:now(), m:`${MC[k].n}燃料費（${idx.length} 塊田）`, c:-fee}); if (f.trade.length > 40) f.trade = f.trade.slice(-40); }
+    return {...out, idx, fee}; });
+  if (r.abort) { mcRelease(); renderScene(); return toast(r.msg); }
+  for (const i of idx0) if (!r.idx.includes(i)) mcRelease(i);
+  mcStart(k, r.idx, r.fx || {}); toast(done.ok(r)); Music.sfx('pop'); if (r.up) lvToast(r.up);
+}
+const mcTractor = () => mcDo('tractor', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'dead' ? i : -1).filter(i => i >= 0),
+  (f, idx) => { let up = 0; for (const i of idx) { f.plots[i] = {s:'empty'}; up = gainExp(f, 1) || up; } return {up, fx:Object.fromEntries(idx.map(i => [i, '⛏️ +1 經驗']))}; },
+  {empty:'沒有要翻的枯地', ok:r => `🚜 拖拉機出發！翻好 ${r.idx.length} 塊地（燃料 💰${r.fee}，+${r.idx.length} 經驗）`});
+function mcSeedPick() { return S.mcSeed || S.my.mc?.seed || S.seed || ''; }
+const mcSeeder = () => { const sel = document.getElementById('mcSeed')?.value; if (sel) S.mcSeed = sel; const id = mcSeedPick(), c = CROPS[id]; if (!c || c.gh || c.vil && !(S.my.seeds[id] > 0)) return toast('先在「🚜 農機」選要播的種子'); return mcDo('seeder', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead' ? i : -1).filter(i => i >= 0),
+  (f, idx) => { if (levelOf(f.exp).L < c.lv) return ab(`Lv.${c.lv} 才能種${c.n}`); const fz = mcSpec(f, 'fertilizer'); let bought = 0, fert = 0, used = 0; const okIdx = [];
+    for (const i of idx) { if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (f.coins >= c.cost) { f.coins -= c.cost; bought++; } else break;
+      const p = f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0}; bump(f, 'plant'); okIdx.push(i);
+      if (fz) { const free = Math.random() < fz.save; if (free || f.fert > 0 || f.wh.manure > 0) { if (!free) { if (f.fert > 0) f.fert--; else f.wh.manure--; used++; } p.f = Math.round(growMs(p.c) * .3); fert++; } } }
+    if (!okIdx.length) return ab(`金幣不夠買${c.n}種子`); if (bought) { addTrade(f, `買${c.n}種子 ×${bought}（播種機）`, -bought * c.cost); }
+    f.mc ??= {}; f.mc.seed = id; idx.length = 0; idx.push(...okIdx);
+    return {bought, fert, used, fx:Object.fromEntries(okIdx.map(i => [i, `🌱${fz && f.plots[i].f ? '🧪' : ''}`]))}; },
+  {empty:'沒有空地可以播種', ok:r => `🌱 播種機出發！種了 ${r.idx.length} 塊${c.n}${r.bought ? `（買了 ${r.bought} 包種子）` : ''}${r.fert ? `，自動施肥 ${r.fert} 塊（用掉 ${r.used} 包肥料）` : ''}（燃料 💰${r.fee}）`}); };
+const mcHarvest = () => mcDo('harvester', f => f.plots.slice(0, f.plotCount).map((p, i) => isMature(p) ? i : -1).filter(i => i >= 0),
+  (f, idx, sp) => { const got = {}, fx = {}; let e = 0, up = 0, extra = 0;
+    for (const i of idx) { const h = doHarvest(f, i); const b = sp.bonus || 0; if (b) { f.wh[h.c] = (f.wh[h.c] || 0) + b; dexAdd(f, h.c, b); extra += b; } got[h.c] = (got[h.c] || 0) + h.amt + b; e += h.exp; up = h.up || up; f.plots[i] = {s:'empty'}; fx[i] = `+${h.amt + b} ${CROPS[h.c].n}${b ? `（機器多收 ${b}）` : ''}`; }
+    return {got, e, up, extra, fx}; },
+  {empty:'田裡沒有成熟的作物', ok:r => `🌾 收割機出發！收了 ${r.idx.length} 塊田：${gotStr(r.got)}${r.extra ? `（機器多收 ${r.extra} 個）` : ''}，收完順便翻好地（燃料 💰${r.fee}，+${r.e} 經驗）`});
+const mcFert = () => mcDo('fertilizer', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'grow' && CROPS[p.c] && !p.f && !isMature(p) ? i : -1).filter(i => i >= 0),
+  (f, idx, sp) => { const ok = [], fx = {}; let used = 0; for (const i of idx) { const p = f.plots[i], free = Math.random() < sp.save; if (!free) { if (f.fert > 0) f.fert--; else if (f.wh.manure > 0) f.wh.manure--; else break; used++; } p.f = Math.round(Math.min(matureAt(p) - now(), growMs(p.c) * .3)); ok.push(i); fx[i] = `🧪 快了 ${fmtDur(p.f)}`; }
+    if (!ok.length) return ab('沒有化肥了，去商店買，或去馬場收有機肥料'); idx.length = 0; idx.push(...ok); return {used, fx}; },
+  {empty:'沒有需要施肥的田', ok:r => `🧪 施肥機出發！施肥 ${r.idx.length} 塊田（用掉 ${r.used} 包肥料，燃料 💰${r.fee}）`});
+async function mcBuy(k) {
+  const L = mcLv(S.my, k), nx = MC[k].L[L]; if (!nx) return toast('已經是最高等級了');
+  if (!confirm(`${L ? '升級' : '買'}${MC[k].n}（第 ${L + 1} 級）要 💰${nx.c}，確定嗎？`)) return;
+  const r = await txMe(f => { const M = mcOf(f), l = M.own[k] || 0, n2 = MC[k].L[l]; if (l !== L) return ab('等級變了，再看一次'); if (levelOf(f.exp).L < MC[k].lv) return ab(`Lv.${MC[k].lv} 才能買${MC[k].n}`); if (f.coins < n2.c) return ab('金幣不夠');
+    f.coins -= n2.c; M.own[k] = l + 1; addTrade(f, `${l ? '升級' : '買'}${MC[k].n}（第 ${l + 1} 級）`, -n2.c); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`${MC[k].em} ${MC[k].n} 第 ${L + 1} 級${L ? '升級好了' : '買好了，停在農機棚'}！`); renderTop(); renderScene(); rerenderModal();
+}
+function openMcCenter() {
+  S.modal = () => {
+    const f = S.my, L = levelOf(f.exp).L, seeds = Object.keys(CROPS).filter(id => !CROPS[id].gh && CROPS[id].lv <= L && (!CROPS[id].vil || f.seeds[id] > 0) && id !== 'grass'), cur = mcSeedPick();
+    const cnt = {tractor:f.plots.slice(0, f.plotCount).filter(p => p.s === 'dead').length, seeder:f.plots.slice(0, f.plotCount).filter(p => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead').length, harvester:f.plots.slice(0, f.plotCount).filter(isMature).length, fertilizer:f.plots.slice(0, f.plotCount).filter(p => p.s === 'grow' && CROPS[p.c] && !p.f && !isMature(p)).length};
+    let body = `<div class="popbox">🚜 <b>農機中心</b><br><small>買農機以後，翻地、播種、收成、施肥都可以<b>一鍵完成</b>，機器會真的開進田裡做完一塊才換下一塊。每次使用付一點<b>燃料費</b>；每天第一次上線收<b>維護費</b>（設備價值的 0.5%，最多收金幣的 10%，金幣少於 1000 不收）。</small></div>`;
+    body += MC_KEYS.map(k => { const M = MC[k], lv = mcLv(f, k), sp = mcSpec(f, k), nx = M.L[lv], lock = L < M.lv;
+      const spec = s => k === 'irrigation' ? `灑水器 ${s.n} 塊田` : k === 'truck' ? `一趟載 ${s.cap} 件、速度 ×${s.sp}` : k === 'harvester' ? `一次收全部成熟的田${s.bonus ? `、每塊多收 ${s.bonus} 個` : ''}・燃料 💰${s.fee}／塊` : k === 'fertilizer' ? `${s.save ? `${Math.round(s.save * 100)}% 機會不用肥料` : '每塊用 1 包肥料'}・燃料 💰${s.fee}／塊` : `一次最多 ${s.n} 塊・燃料 💰${s.fee}／塊`;
+      const act = !lv ? '' : k === 'tractor' ? `<button class="b o" data-act="mcTractor" ${cnt.tractor ? '' : 'disabled'}>⛏️ 一鍵翻地（${cnt.tractor}）</button>` : k === 'seeder' ? `<button class="b o" data-act="mcSeeder" ${cnt.seeder ? '' : 'disabled'}>🌱 一鍵播種（${cnt.seeder}）</button>` : k === 'harvester' ? `<button class="b o" data-act="mcHarvest" ${cnt.harvester ? '' : 'disabled'}>🌾 機器收成（${cnt.harvester}）</button>` : k === 'fertilizer' ? `<button class="b o" data-act="mcFert" ${cnt.fertilizer ? '' : 'disabled'}>🧪 一鍵施肥（${cnt.fertilizer}）</button>` : k === 'truck' ? '<button class="b" data-act="goLogi">🚚 去物流中心</button>' : '';
+      return `<div class="item ${lock ? 'dim' : ''}"><div class="pic" style="font-size:32px">${M.em}</div><div class="info"><div class="t">${M.n} ${lv ? `<span class="botier t${Math.min(3, lv)}">第 ${lv} 級</span>` : '<small style="color:#8d6e63">還沒有</small>'}</div><div class="d">${M.d}</div>
+        ${sp ? `<div class="d">現在：${spec(sp)}・維護費 💰${mcUpkeep(k, lv)}／天</div>` : ''}${nx ? `<div class="d" style="color:#1565c0">${lv ? '升級' : '買'}第 ${lv + 1} 級：${spec(nx)}（💰${nx.c}）</div>` : '<div class="d">✅ 已經是最高等級</div>'}
+        ${k === 'seeder' && lv ? `<div class="d">要播的種子：<select id="mcSeed">${seeds.map(id => `<option value="${id}" ${id === cur ? 'selected' : ''}>${CROPS[id].n}（種子 ${f.seeds[id] || 0}、買 💰${CROPS[id].cost}）</option>`).join('')}</select></div>` : ''}</div>
+        <div class="acts">${act}${nx ? (lock ? `<button class="b g" disabled>Lv.${M.lv} 解鎖</button>` : `<button class="b ${lv ? 'g' : 'o'}" data-act="mcBuy" data-k="${k}">${lv ? '⬆️ 升級' : '🛒 買'} 💰${nx.c}</button>`) : ''}</div></div>`; }).join('');
+    openModal('🚜 農機中心', body);
+  };
+  S.modal();
+}
+
+// ----- 3D：農機模型、農機棚、灑水器 -----
+function mcWheel(g, D, w, x, z, c = '#fdd835') { const h = new THREE.Group(); h.position.set(x, D / 2, z); h.add(rod('#212121', [D / 2, w, D / 2], [0, 0, 0], [0, 0, Math.PI / 2]), rod(c, [D * .25, w + .02, D * .25], [0, 0, 0], [0, 0, Math.PI / 2])); h.userData.wheel = D / 2; g.add(h); (g.userData.wheels ??= []).push(h); return h; }
+function mcTractorBody(c = '#c62828') {
+  const g = new THREE.Group();
+  g.add(blk('#263238', [.7, .18, 2.3], [0, .55, .1]), blk(c, [.82, .62, 1.25], [0, .95, .55]), blk(c, [.7, .14, 1.15], [0, 1.32, .55]), blk('#37474f', [.84, .06, .1], [0, .95, 1.18]), blk('#fff59d', [.14, .1, .04], [-.26, 1.05, 1.2]), blk('#fff59d', [.14, .1, .04], [.26, 1.05, 1.2]),
+    rod('#424242', [.05, .7, .05], [.28, 1.65, .95]), blk(c, [1.1, .1, 1.15], [0, .95, -.45]), blk('#5d4037', [.42, .12, .38], [0, 1.12, -.45]), blk('#5d4037', [.42, .4, .08], [0, 1.32, -.66]),
+    ...[[-.5, -.95], [.5, -.95], [-.5, .05], [.5, .05]].map(([x, z]) => rod('#37474f', [.035, 1, .035], [x, 1.5, z])), blk('#eceff1', [1.15, .06, 1.15], [0, 2.02, -.45]), blk('#b3e5fc', [.98, .5, .03], [0, 1.6, .06]), blk('#455a64', [.12, .5, .12], [0, 1.25, .05]));
+  mcWheel(g, 1.2, .36, -.72, -.45); mcWheel(g, 1.2, .36, .72, -.45); mcWheel(g, .66, .24, -.58, .95, '#eceff1'); mcWheel(g, .66, .24, .58, .95, '#eceff1');
+  return g;
+}
+function mcModel(k) {
+  let g;
+  if (k === 'tractor') { g = mcTractorBody('#c62828'); const p = new THREE.Group(); p.position.set(0, .35, -1.55); p.add(blk('#455a64', [1.3, .1, .2], [0, .25, .2]), ...[-.45, 0, .45].map(x => blk('#90a4ae', [.08, .45, .5], [x, 0, -.1], [.5, 0, 0]))); g.add(p); }
+  else if (k === 'seeder') { g = mcTractorBody('#2e7d32'); const p = new THREE.Group(); p.position.set(0, .45, -1.7); p.add(blk('#fbc02d', [1.4, .55, .7], [0, .5, 0]), blk('#f57f17', [1.45, .08, .75], [0, .8, 0]), blk('#455a64', [1.5, .1, .15], [0, .12, .4]), ...[-.5, -.17, .17, .5].map(x => rod('#90a4ae', [.15, .05, .15], [x, 0, -.25], [0, 0, Math.PI / 2]))); g.add(p); }
+  else if (k === 'fertilizer') { g = mcTractorBody('#1565c0'); const p = new THREE.Group(); p.position.set(0, .4, -1.55); p.add(cone('#eceff1', [.48, .8, .48], [0, .75, 0], [Math.PI, 0, 0]), rod('#cfd8dc', [.48, .12, .48], [0, 1.2, 0]), blk('#455a64', [.5, .1, .6], [0, .3, .3])); const disc = grp(rod('#78909c', [.3, .04, .3], [0, 0, 0]), blk('#37474f', [.5, .05, .06], [0, .03, 0])); disc.position.y = .22; disc.userData.spin = 14; p.add(disc); g.add(p); }
+  else if (k === 'harvester') {
+    g = new THREE.Group(); const c = '#43a047';
+    g.add(blk(c, [1.5, 1.2, 2.4], [0, 1.25, -.2]), blk('#2e7d32', [1.55, .1, 2.45], [0, 1.88, -.2]), blk('#e0e0e0', [1.1, .7, .9], [0, 2.3, -.4]), blk('#fdd835', [1.2, .5, 1], [0, 2.05, -.4]),
+      blk('#37474f', [.9, .06, .85], [0, 2.45, .65]), ...[[-.42, .25], [.42, .25], [-.42, 1.05], [.42, 1.05]].map(([x, z]) => rod('#37474f', [.035, .8, .035], [x, 2.05, z])), blk('#b3e5fc', [.86, .7, .03], [0, 2.05, 1.06]), blk('#b3e5fc', [.03, .5, .75], [-.44, 2.1, .65]), blk('#b3e5fc', [.03, .5, .75], [.44, 2.1, .65]),
+      blk(c, [.9, .3, .9], [0, 1.8, .65]), rod('#388e3c', [.09, 1.5, .09], [.85, 2.2, -.6], [0, 0, 1.1]), blk('#fbc02d', [2.4, .25, .5], [0, .55, 1.55]), blk('#455a64', [2.5, .06, .7], [0, .4, 1.6]));
+    const reel = new THREE.Group(); reel.position.set(0, .85, 1.75); reel.add(rod('#ef6c00', [.05, 2.3, .05], [0, 0, 0], [0, 0, Math.PI / 2]), ...[0, 1, 2, 3].map(i => { const a = i * Math.PI / 2; return blk('#ffb74d', [2.3, .05, .05], [0, Math.cos(a) * .28, Math.sin(a) * .28]); })); reel.userData.spinX = 6; g.add(reel);
+    mcWheel(g, 1.25, .4, -.85, .55); mcWheel(g, 1.25, .4, .85, .55); mcWheel(g, .75, .28, -.7, -1.1, '#eceff1'); mcWheel(g, .75, .28, .7, -1.1, '#eceff1');
+  }
+  else if (k === 'truck') {
+    g = new THREE.Group();
+    g.add(blk('#263238', [.9, .15, 3.4], [0, .45, 0]), blk('#1e88e5', [1.2, 1.05, 1.1], [0, 1.1, 1.05]), blk('#b3e5fc', [1.1, .45, .04], [0, 1.35, 1.61]), blk('#1565c0', [1.22, .08, 1.12], [0, 1.66, 1.05]), blk('#fff59d', [.18, .1, .04], [-.4, .8, 1.61]), blk('#fff59d', [.18, .1, .04], [.4, .8, 1.61]),
+      blk('#eceff1', [1.3, 1.35, 2.2], [0, 1.25, -.6]), blk('#43a047', [1.32, .32, 1.6], [0, 1.35, -.6]), blk('#b0bec5', [1.3, .05, 2.2], [0, .58, -.6]));
+    mcWheel(g, .66, .26, -.62, 1.05, '#9e9e9e'); mcWheel(g, .66, .26, .62, 1.05, '#9e9e9e'); mcWheel(g, .66, .26, -.62, -1.1, '#9e9e9e'); mcWheel(g, .66, .26, .62, -1.1, '#9e9e9e');
+  }
+  else { g = new THREE.Group(); g.add(blk('#78909c', [.9, .7, .7], [0, .35, 0]), rod('#1e88e5', [.25, .4, .25], [0, .9, 0]), rod('#90a4ae', [.06, 1.4, .06], [.55, .7, 0], [0, 0, Math.PI / 2]), rod('#2e7d32', [.37, .3, .37], [-.65, .45, .2], [0, 0, Math.PI / 2])); }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g;
+}
+const MC_SHED = {x:3.4, z:-8.7}, MC_SLOT = {tractor:-3.2, seeder:-1.6, fertilizer:0, harvester:1.8, truck:3.6}, MC_SC = .72;
+function buildMcShed(S3) {
+  const g = new THREE.Group(), X = MC_SHED.x, Z = MC_SHED.z;
+  g.add(blk('#cfd8dc', [10, .08, 3.8], [X, .04, Z]), blk('#b0bec5', [10, 2.6, .2], [X, 1.3, Z - 1.8]), blk('#b0bec5', [.2, 2.6, 3.6], [X - 5, 1.3, Z]), blk('#b0bec5', [.2, 2.6, 3.6], [X + 5, 1.3, Z]),
+    ...[-4.9, -1.6, 1.6, 4.9].map(dx => rod('#607d8b', [.09, 2.8, .09], [X + dx, 1.4, Z + 1.8])), blk('#546e7a', [10.6, .12, 4.4], [X, 2.85, Z - .1], [-.12, 0, 0]), blk('#455a64', [10.6, .08, .3], [X, 2.68, Z + 2.05]));
+  const sg = textPlane('🚜 農機棚', '#fff', '#37474f', 2.6, .55, 70); sg.position.set(X, 2.35, Z + 1.95); g.add(sg);
+  mergeVC(g); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(g);
+  W.mcParkG = new THREE.Group(); S3.add(W.mcParkG); W.mcPark = {};
+  // 灑水器：每塊田一支（InstancedMesh，一個 draw call），沒有灌溉系統時藏起來
+  const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(.04, .05, 1.1, 6), mat('#78909c'), MAXP), head = new THREE.InstancedMesh(new THREE.SphereGeometry(.1, 8, 6), mat('#1e88e5'), MAXP);
+  const spray = new THREE.InstancedMesh(new THREE.ConeGeometry(.9, .7, 10, 1, true), new THREE.MeshLambertMaterial({color:'#bbdefb', transparent:true, opacity:.28, depthWrite:false, side:THREE.DoubleSide}), MAXP);
+  for (const m of [pole, head, spray]) { m.count = 0; m.frustumCulled = false; S3.add(m); } W.mcSpr = {pole, head, spray, n:-1};
+}
+function syncMcShed(f) {
+  if (!W.mcParkG) return; const own = isOwn() && S.scene === 'farm', fv = own ? f : S.view || f;
+  const key = MC_KEYS.filter(k => k !== 'irrigation').map(k => mcLv(fv, k)).join() + (W.mcRun ? '|' + W.mcRun.k : '');
+  if (W.mcParkKey !== key) { W.mcParkKey = key; W.mcParkG.clear();
+    for (const k of Object.keys(MC_SLOT)) { if (!mcLv(fv, k) || W.mcRun?.k === k) continue; const m = mcModel(k); m.scale.setScalar(MC_SC); m.position.set(MC_SHED.x + MC_SLOT[k], 0, MC_SHED.z + .1); W.mcParkG.add(m); }
+    mergeVC(W.mcParkG); }   // 停在棚子裡的農機烘成一個網格：1 個 draw call
+  const n = Math.min(mcIrr(fv), fv.plotCount || 0), Sp = W.mcSpr; if (Sp && Sp.n !== n) { Sp.n = n; const M = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) { const [x, z] = plotXZ(i); M.makeTranslation(x + 1.05, .55, z - 1.05); Sp.pole.setMatrixAt(i, M); M.makeTranslation(x + 1.05, 1.12, z - 1.05); Sp.head.setMatrixAt(i, M); M.makeTranslation(x + 1.05, .78, z - 1.05); Sp.spray.setMatrixAt(i, M); }
+    Sp.pole.count = Sp.head.count = Sp.spray.count = n; for (const m of [Sp.pole, Sp.head, Sp.spray]) m.instanceMatrix.needsUpdate = true; }
+}
+// 機器開的路線：棚子 → 田的東邊小路 → 南邊大門 → 照順序開過每一塊田 → 原路回棚子
+function mcRoute(k, idx) {
+  const sx = MC_SHED.x + (MC_SLOT[k] ?? 0), out = [[sx, MC_SHED.z + .1], [sx, -6.4], [12.2, -6.4], [12.2, 6.4], [0, 6.4], [0, 4.4]];
+  const pts = out.map(([x, z]) => ({x, z})); for (const i of idx) { const [x, z] = plotXZ(i); pts.push({x, z, i}); }
+  pts.push({x:0, z:4.4}, ...out.slice().reverse().map(([x, z]) => ({x, z, back:1}))); return pts;
+}
+function mcStart(k, idx, fx) {
+  const ord = idx.slice().sort((a, b) => { const ra = Math.floor(a / 7), rb = Math.floor(b / 7); return rb - ra || (ra % 2 ? b - a : a - b); });   // 從靠大門那一排開始，蛇行
+  const m = mcModel(k); m.scale.setScalar(MC_SC); const p0 = mcRoute(k, ord)[0]; m.position.set(p0.x, 0, p0.z); W.scene.add(m);
+  W.mcRun = {k, m, pts:mcRoute(k, ord), seg:1, fx, wait:0}; W.mcParkKey = null; renderScene();
+}
+function mcFinish() { const R = W.mcRun; if (!R) return; W.scene.remove(R.m); W.mcRun = null; mcRelease(); W.mcParkKey = null; renderScene(); }
+function mcTick(dt) {
+  const R = W.mcRun; if (!R) return;
+  if (S.scene !== 'farm' || !isOwn()) return mcFinish();   // 離開農場就直接收工（資料早就存好了）
+  if (R.wait > 0) { R.wait -= dt; return; }
+  const T = R.pts[R.seg]; if (!T) return mcFinish();
+  const P = R.m.position, dx = T.x - P.x, dz = T.z - P.z, d = Math.hypot(dx, dz), sp = T.i != null || R.pts[R.seg - 1]?.i != null ? 3.2 : 9, step = Math.min(d, sp * dt);
+  if (d > .001) { P.x += dx / d * step; P.z += dz / d * step; const ry = Math.atan2(dx, dz); R.m.rotation.y += Math.atan2(Math.sin(ry - R.m.rotation.y), Math.cos(ry - R.m.rotation.y)) * Math.min(1, dt * 10);
+    for (const w of R.m.userData.wheels || []) w.rotation.x += step / (w.userData.wheel * MC_SC); }
+  R.m.traverse(o => { if (o.userData.spin) o.rotation.y += o.userData.spin * dt; if (o.userData.spinX) o.rotation.x += o.userData.spinX * dt; });
+  if (step >= d - 1e-4) { if (T.i != null) { mcRelease(T.i); renderScene(); if (R.fx[T.i]) fxPlot(T.i, R.fx[T.i], R.k === 'harvester' ? '#2e7d32' : '#5d4037'); Music.sfx('pop'); R.wait = .18; } R.seg++; }
+}
+
+// ----- 3D：物流中心（出門的新地方） -----
+const LG_ROAD = [[-6, 2.2], [6, 2.2], [18, 2.2], [40, 2.2]];   // 出貨路線（相對物流中心）：從月台開上大馬路往東開走
+function buildLogi(S3) {
+  const X = LOGI_X, g = new THREE.Group(); S3.add(plGround(X, '#9e9d8c'));
+  g.add(blk('#cfd8dc', [60, .06, 4.2], [X + 10, .03, 2.2]), ...Array.from({length:14}, (_, i) => blk('#fafafa', [1.6, .02, .14], [X - 18 + i * 4, .07, 2.2])),
+    blk('#b0bec5', [22, .1, 9], [X - 4, .05, -5]), blk('#eceff1', [18, 5.5, 7], [X - 4, 2.75, -7.5]), blk('#90a4ae', [18.4, .3, 7.4], [X - 4, 5.6, -7.5]), blk('#607d8b', [18.6, .5, 1.2], [X - 4, 4.4, -3.6]),
+    ...[-10, -5.5, -1, 3.5].map(dx => blk('#455a64', [3, 3, .1], [X + dx + .5, 1.5, -3.95])), blk('#9e9e9e', [18, .9, 1.6], [X - 4, .45, -3.1]),
+    blk('#43a047', [5, .1, 4], [X + 9, .05, -6]), blk('#8d6e63', [3, 2.6, 2.4], [X + 9, 1.3, -6.8]), blk('#fdd835', [3.2, .2, 2.6], [X + 9, 2.7, -6.8]));
+  const sg = textPlane('🚚 歡樂物流中心', '#fff', '#1565c0', 6, 1, 90); sg.position.set(X - 4, 4.4, -3.0); g.add(sg);
+  for (let i = 0; i < 10; i++) g.add(blk(i % 3 ? '#a1887f' : '#8d6e63', [.9, .7, .9], [X + 6.5 + (i % 4) * 1, .35 + Math.floor(i / 4) * .7, -1.9 - (i % 2) * 1]));
+  mergeVC(g); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(plKeep(g));
+  W.lgG = plKeep(new THREE.Group()); S3.add(W.lgG); W.lgTrucks = [];
+}
+const lgDock = i => [LOGI_X - 9.5 + i * 4.5, -1.8];
+function lgTruckPos(T) {   // 依真正的出發時間和到貨時間算貨車在路上的位置
+  const k = Math.max(0, Math.min(1, (now() - T.t0) / T.dur)), pts = [lgDock(T.dock || 0).map((v, j) => j ? v + .2 : v), ...LG_ROAD.map(([x, z]) => [LOGI_X + x, z])];
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), tot = seg.reduce((a, b) => a + b, 0); let d = k * tot;
+  for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const a = pts[i], b = pts[i + 1], t = seg[i] ? Math.min(1, d / seg[i]) : 1; return {x:a[0] + (b[0] - a[0]) * t, z:a[1] + (b[1] - a[1]) * t, ry:Math.atan2(b[0] - a[0], b[1] - a[1]), k, dist:k * tot}; } d -= seg[i]; }
+  return {x:pts[0][0], z:pts[0][1], ry:0, k, dist:0};
+}
+function syncLogi() {
+  if (!W.lgG) return; const on = S.scene === 'logi'; W.lgG.visible = on; if (!on) return;
+  const f = S.my, G = f.lg || {}, docks = LG_L[lgLv(f)]?.docks || 0, has = mcLv(f, 'truck'), key = docks + '|' + has + '|' + (G.trips || []).map(T => T.id + ':' + (T.dock || 0)).join();
+  if (W.lgKey !== key) { W.lgKey = key; W.lgG.clear(); W.lgTrucks = [];
+    for (let i = 0; i < docks; i++) { const T = (G.trips || []).find(x => (x.dock || 0) === i), m = has ? mcModel('truck') : null; if (m) { const [x, z] = lgDock(i); m.position.set(x, 0, z); m.rotation.y = Math.PI; W.lgG.add(m); W.lgTrucks.push({m, T, dist:0}); } } }
+  W.lgTrucks.forEach((V, i) => { const [x, z] = lgDock(i); ov('lgt' + i, V.T ? `🚚 送貨中 ${Math.floor(lgTruckPos(V.T).k * 100)}%<br><small>${esc(f.lgc?.list?.find(o => o.id === V.T.cid)?.who || '')}・還要 ${fmtDur(V.T.t0 + V.T.dur - now())}</small>` : '🚚 待命中', v => V.T ? v.copy(V.m.position).setY(2.4) : v.set(x, 2.4, z), 'tag'); });
+}
+function lgTick(t, dt) {
+  if (S.scene !== 'logi' || !W.lgTrucks) return; let gone = false;
+  for (const V of W.lgTrucks) { if (!V.T) continue; const p = lgTruckPos(V.T); if (p.k >= 1) { gone = true; continue; } const d = p.dist - V.dist; V.dist = p.dist; V.m.position.set(p.x, 0, p.z); V.m.rotation.y = p.ry; if (d > 0) for (const w of V.m.userData.wheels || []) w.rotation.x += d / w.userData.wheel; }
+  if (gone && now() - (W.lgTickT || 0) > 3000) { W.lgTickT = now(); tickNow().then(() => { W.lgKey = null; renderScene(); rerenderModal(); }); }
+}
+async function lgShip(i) {
+  const o0 = lgList(S.my)[i]; if (!o0) return;
+  const r = await txMe(f => { const G = lgOf(f), list = lgList(f), o = list[i]; if (!o || o.done || o.id !== o0.id) return ab('合約變了，再看一次'); const tr = mcSpec(f, 'truck'); if (!tr) return ab('還沒有農業運輸車，到農場的「🚜 農機」買一台');
+    const docks = LG_L[lgLv(f)]?.docks || 0, used = G.trips.map(T => T.dock || 0), dock = [...Array(docks).keys()].find(d => !used.includes(d)); if (dock == null) return ab(docks ? '貨車都出去送貨了，等它們回來' : '先蓋物流站');
+    const tr2 = lgInTransit(f, o.id), load = {}; let cap = tr.cap, n = 0;
+    for (const [id, left] of boLeft(o)) { const need = left - (tr2[id] || 0), g = Math.min(need, f.wh[id] || 0, cap); if (g > 0) { f.wh[id] -= g; load[id] = g; cap -= g; n += g; } if (!cap) break; }
+    if (!n) return ab('倉庫裡沒有這張合約還要的東西（在路上的已經扣掉了）');
+    f.lgc = {...(f.lgc || {}), d:twDay(), list}; G.trips.push({id:Math.floor(Math.random() * 2 ** 31).toString(36), cid:o.id, load, t0:now(), dur:lgTripMs(f), dock}); return {n, who:o.who}; });
+  if (r.abort) return toast(r.msg); Music.sfx('pop'); toast(`🚚 裝了 ${r.n} 件貨，出發送去「${r.who}」！到了才會算交貨`); W.lgKey = null; renderScene(); rerenderModal();
+}
+async function lgBuild() {
+  const L = lgLv(S.my), nx = LG_L[L + 1]; if (!nx) return toast('已經是最高等級了'); if (!confirm(`${L ? '升級成' : '蓋'}${nx.n}（${nx.docks} 個出貨月台）要 💰${nx.c}，確定嗎？`)) return;
+  const r = await txMe(f => { const G = lgOf(f); if ((G.lv || 0) !== L) return ab('等級變了，再看一次'); if (levelOf(f.exp).L < nx.lv) return ab(`Lv.${nx.lv} 才能蓋`); if (f.coins < nx.c) return ab('金幣不夠'); f.coins -= nx.c; G.lv = L + 1; addTrade(f, `${L ? '升級' : '蓋'}${nx.n}`, -nx.c); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🏗️ ${nx.n}${L ? '升級好了' : '蓋好了'}！`); W.lgKey = null; renderTop(); renderScene(); rerenderModal();
+}
+async function lgCancel(i) {
+  const o = lgList(S.my)[i]; if (!o || o.done) return; if (Object.keys(lgInTransit(S.my, o.id)).length) return toast('還有貨車在路上送這張，等送到再取消');
+  if (!confirm(`取消「${o.who}」這張合約？已經送到的 ${boGot(o)} 件會退回倉庫。`)) return;
+  const r = await txMe(f => { const list = lgList(f), x = list[i]; if (!x || x.id !== o.id || x.done) return ab('合約變了'); const back = boRefund(f, x); x.done = 1; x.cx = 1; f.lgc = {...(f.lgc || {}), d:twDay(), list}; return {back}; });
+  if (r.abort) return toast(r.msg); toast(`↩️ 合約取消了${r.back ? `，${r.back} 件退回倉庫` : ''}，明天會有新的合約`); rerenderModal();
+}
+function openLogi() {
+  S.modal = () => {
+    const f = S.my, L = lgLv(f), C = LG_L[L], nx = LG_L[L + 1], tr = mcSpec(f, 'truck'), G = f.lg || {}, list = lgList(f), docks = C?.docks || 0, busy = (G.trips || []).length;
+    let body = `<div class="popbox">🚚 <b>${C ? C.n : '物流中心（還沒蓋）'}</b><br><small>接<b>大型配送合約</b>，用 🚚 農業運輸車把貨送到超市、飯店、學校。貨車裝好貨出發，<b>真的開到客戶那裡（約 ${fmtDur(lgTripMs(f))}）才算交貨</b>；可以分好幾趟送。月台越多，同時出去的貨車越多。</small></div>`;
+    body += `<div class="item"><div class="pic" style="font-size:30px">🏗️</div><div class="info"><div class="t">出貨月台 ${docks} 個${busy ? `（${busy} 台在路上）` : ''}</div><div class="d">${tr ? `運輸車第 ${mcLv(f, 'truck')} 級：一趟 ${tr.cap} 件、速度 ×${tr.sp}` : '⚠️ 還沒有農業運輸車（到農場「🚜 農機」買）'}${C ? `・維護費 💰${lgUpkeep(L)}／天` : ''}</div>${nx ? `<div class="d" style="color:#1565c0">${L ? '升級' : '蓋'}「${nx.n}」：${nx.docks} 個月台（Lv.${nx.lv}，💰${nx.c}）</div>` : ''}</div><div class="acts">${nx ? (levelOf(f.exp).L < nx.lv ? `<button class="b g" disabled>Lv.${nx.lv} 解鎖</button>` : `<button class="b ${L ? 'g' : 'o'}" data-act="lgBuild">${L ? '⬆️ 升級' : '🏗️ 蓋'} 💰${nx.c}</button>`) : ''}</div></div>`;
+    for (const T of G.trips || []) { const o = list.find(x => x.id === T.cid), k = Math.min(1, (now() - T.t0) / T.dur); body += `<div class="item"><div class="pic" style="font-size:26px">🚚</div><div class="info"><div class="t">送去「${esc(o?.who || '?')}」</div><div class="d">${Object.entries(T.load).map(([id, n]) => `${itemInfo(id).n}×${n}`).join('、')}</div><div class="bar bo"><i style="width:${k * 100}%"></i></div><div class="d">${k >= 1 ? '✅ 到了，正在交貨' : `還要 ${fmtDur(T.t0 + T.dur - now())}`}</div></div></div>`; }
+    body += `<div class="sec">📋 配送合約</div>` + (L ? list.map((o, i) => { const tr2 = lgInTransit(f, o.id), ship = Object.values(tr2).reduce((a, b) => a + b, 0), can = !o.done && tr && busy < docks && boLeft(o).some(([id, n]) => (f.wh[id] || 0) > 0 && n - (tr2[id] || 0) > 0);
+      return `<div class="item ${o.done ? 'dim' : ''}"><div class="pic" style="font-size:28px">${o.done ? (o.cx ? '✖️' : '✅') : '📦'}</div><div class="info"><div class="t">${esc(o.who)}</div>${o.done ? `<div class="d">${o.cx ? '已取消' : '✅ 全部送到了'}，明天換新的合約</div>` : boNeedHtml(f, o) + (ship ? `<div class="d">🚚 路上還有 ${ship} 件</div>` : '')}<div class="d">完成獎勵 💰${o.rw.c} + ${o.rw.e} 經驗</div></div>
+        <div class="acts">${o.done ? '' : `<button class="b o" data-act="lgShip" data-i="${i}" ${can ? '' : 'disabled'}>🚚 裝車出貨</button>${boGot(o) || ship ? '' : `<button class="b g" data-act="lgCancel" data-i="${i}">取消</button>`}`}</div></div>`; }).join('') : '<div class="empty">先蓋物流站才能接配送合約</div>');
+    openModal('🚚 物流中心', body);
+  };
+  S.modal();
+}
+
+// ----- 📊 農場經營 -----
+function openEco() {
+  S.modal = () => {
+    const f = S.my, st = ecoStage(f), v = ecoAssets(f), nx = ECO_STG[st + 1], M = mktToday(), days = Object.keys(f.eco?.d || {}).sort().slice(-7), D = f.eco?.d || {}, sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+    const mx = Math.max(1, ...days.map(d => Math.max(sum(D[d].i), sum(D[d].o)))), td = D[twDay()] || {i:{}, o:{}};
+    let body = `<div class="popbox" style="text-align:center"><div style="font-size:34px">${ECO_STG[st].em}</div><b style="font-size:17px">${ECO_STG[st].n}</b><div class="d">農場資產 💰${v.toLocaleString()}（土地、農機、工廠、物流、漁船，照買下來的價錢算）</div>${nx ? `<div class="bar bo"><i style="width:${Math.min(100, (v - ECO_STG[st].v) / (nx.v - ECO_STG[st].v) * 100)}%"></i></div><div class="d">再投資 💰${(nx.v - v).toLocaleString()} 升成「${nx.em} ${nx.n}」（每升一階送 1 張抽抽樂券）</div>` : '<div class="d">🏆 已經是最大的農業集團了！</div>'}</div>`;
+    body += `<div class="sec">📈 今日市場行情（倉庫賣出價，每天變動 85%～115%）</div><div class="need">${Object.entries(MKT_CAT).map(([k, n]) => `<span class="${M[k] >= 1 ? 'ok' : 'no'}">${n} ${Math.round(M[k] * 100)}%${M[k] >= 1.08 ? ' 🔥好價錢' : M[k] <= .92 ? ' 先別賣' : ''}</span>`).join('')}</div>`;
+    body += `<div class="sec">💰 最近 ${days.length} 天收支（從 V3 第二階段開始記錄）</div>` + (days.length ? `<div class="ecoch">${days.map(d => { const i = sum(D[d].i), o = sum(D[d].o), n = i - o; return `<div><div class="eb"><i class="in" style="height:${i / mx * 100}%"></i><i class="out" style="height:${o / mx * 100}%"></i></div><small>${d.slice(5)}</small><b class="${n >= 0 ? 'p' : 'm'}">${n >= 0 ? '+' : ''}${n}</b></div>`; }).join('')}</div><div class="d" style="text-align:center"><span style="color:#2e7d32">■ 收入</span>　<span style="color:#c62828">■ 支出</span>　數字＝當天淨利</div>` : '<div class="empty">還沒有紀錄，玩一陣子再來看</div>');
+    body += `<div class="sec">🧾 今天的收入／支出明細</div><div class="row" style="gap:8px;align-items:flex-start"><div style="flex:1">${Object.entries(td.i).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="log"><span style="flex:1">${ECO_CAT[k] || k}</span><b style="color:#2e7d32">+${n}</b></div>`).join('') || '<div class="d">今天還沒有收入</div>'}</div><div style="flex:1">${Object.entries(td.o).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="log"><span style="flex:1">${ECO_CAT[k] || k}</span><b style="color:#c62828">-${n}</b></div>`).join('') || '<div class="d">今天還沒有支出</div>'}</div></div><div class="d">今天淨利：<b>${sum(td.i) - sum(td.o) >= 0 ? '+' : ''}${sum(td.i) - sum(td.o)}</b></div>`;
+    const ups = [...MC_KEYS.filter(k => mcLv(f, k)).map(k => [MC[k].em + ' ' + MC[k].n + ' 第 ' + mcLv(f, k) + ' 級', mcUpkeep(k, mcLv(f, k))]), ...(facL(f) > 1 ? [['🏭 ' + FAC_L[facL(f) - 1].n, facUpkeep(facL(f))]] : []), ...(lgLv(f) ? [['🚚 ' + LG_L[lgLv(f)].n, lgUpkeep(lgLv(f))]] : [])];
+    body += `<div class="sec">🔧 每天維護費</div>` + (ups.length ? ups.map(([n, c]) => `<div class="log"><span style="flex:1">${n}</span><b>💰${c}</b></div>`).join('') + `<div class="d">合計 💰${ecoUpkeepTotal(f)}／天：只在每天第一次上線時收，沒上線的日子不累積；最多收當時金幣的 10%，金幣少於 1000 不收，不會讓你破產。</div>` : '<div class="empty">還沒有需要維護的設備</div>');
+    body += `<div class="mgbtn" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="b" data-act="mcCenter">🚜 農機中心</button><button class="b" data-act="goLogi">🚚 物流中心</button><button class="b" data-act="scene" data-s="factory">🏭 工廠</button></div>`;
+    openModal('📊 農場經營', body);
+  };
+  S.modal();
+}
+async function facUp() {
+  const L = facL(S.my), nx = FAC_L[L]; if (!nx) return toast('已經是最高等級了'); if (!confirm(`升級成「${nx.n}」要 💰${nx.c}：每台機器排程 ${nx.q} 個、一次最多 ×${nx.m} 批量、可以自動排程。確定嗎？`)) return;
+  const r = await txMe(f => { if (facL(f) !== L) return ab('等級變了'); if (levelOf(f.exp).L < nx.lv) return ab(`Lv.${nx.lv} 才能升級`); if (f.coins < nx.c) return ab('金幣不夠'); f.coins -= nx.c; f.fac.L = L + 1; addTrade(f, `工廠升級成${nx.n}`, -nx.c); return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🏭 升級成「${nx.n}」了！`); renderTop(); rerenderModal();
+}
+const facAuto2 = d => facAutoSet(d.k, d.r, Math.max(0, +d.keep || 0));
+async function facAutoSet(k, r, keep) {
+  const res = await txMe(f => { if (!FAC_L[facL(f) - 1].auto) return ab('工廠升到「中型加工廠」才能自動排程'); f.fac.auto ??= {}; if (!keep) delete f.fac.auto[k]; else f.fac.auto[k] = {r, keep}; facAutoRun(f); return {}; });
+  if (res.abort) return toast(res.msg); toast(keep ? `🔁 ${MACH[k].n}會自動做「${PROC[r].n}」，庫存補到 ${keep} 個為止` : `⏹️ ${MACH[k].n}的自動排程關掉了`); rerenderModal();
+}
+
+Object.assign(PLACES, {logi:{n:'物流中心', em:'🚚'}}); SCENE_T.logi = new THREE.Vector3(LOGI_X + 2, 0, -1.5);
 function openMap() {
   S.modal = () => {
     const mo = typeof marketOpen === 'function' && marketOpen();
@@ -4290,6 +4652,7 @@ function openMap() {
       <div class="item" data-act="goHarbor" style="cursor:pointer"><div class="pic" style="font-size:34px">⚓</div><div class="info"><div class="t">開心漁港（深海漁船＋🌏國際漁船）</div><div class="d">深海漁船捕深海魚；🌏 國際漁船去日本、挪威、阿拉斯加…捕各國海鮮，交各國海鮮訂單！碼頭擴大，看得到所有好友的船</div></div></div>
       <div class="item" data-act="trip" style="cursor:pointer;background:#e1f5fe"><div class="pic" style="font-size:34px">✈️</div><div class="info"><div class="t">環島旅遊</div><div class="d">付旅費去台北101、九份、墾丁、日月潭、阿里山、澎湖、太魯閣、蘭嶼！買當地種子、紀念品，寄明信片給好友</div></div></div>
       <div class="item" data-act="goMuseum" style="cursor:pointer"><div class="pic" style="font-size:34px">🏛️</div><div class="info"><div class="t">展覽館</div><div class="d">五層樓的冠軍展覽：1F 賽馬、2F 巨大蔬果、3F 寵物選美、4F 高爾夫球王、5F 米其林大廚，每場比賽一公布就換上最新的冠軍！</div></div></div>
+      <div class="item" data-act="goLogi" style="cursor:pointer;background:#e3f2fd"><div class="pic" style="font-size:34px">🚚</div><div class="info"><div class="t">物流中心 ${(S.my.lg?.trips || []).length ? `<span class="rare" style="background:#1e88e5">${S.my.lg.trips.length} 台送貨中</span>` : ''}</div><div class="d">接大型配送合約（超市、飯店、學校），用農業運輸車把貨送過去，貨車真的開到了才算交貨</div></div></div>
       <div class="item" data-act="goVillage" style="cursor:pointer"><div class="pic" style="font-size:34px">🏘️</div><div class="info"><div class="t">好友鄰居村</div><div class="d">所有好友的農場連在一起！看得到隔壁的田、成熟的作物和走來走去的鄰居，點一下就能過去</div></div></div>
       <div class="item" data-act="goGolf" style="cursor:pointer"><div class="pic" style="font-size:34px">⛳</div><div class="info"><div class="t">高爾夫球場 ${golfClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : golfToday() && golfV(S.my).reg?.[golfToday()] && !golfV(S.my).sc?.[golfToday()]?.done ? '<span class="rare" style="background:#e53935">今天比賽</span>' : ''}</div><div class="d">隨時可以練習！每週一高爾夫球賽，比誰桿數最少（週二～日報名）。冠軍上展覽館 4F</div></div></div>
       <div class="item" data-act="food" style="cursor:pointer"><div class="pic" style="font-size:34px">🍳</div><div class="info"><div class="t">美食大賽 ${foodClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : ''}</div><div class="d">用自己的產品做一道料理，給 20 位村民評審投票！每週二公布，冠軍上展覽館 5F 米其林大廚樓</div></div></div>
@@ -4935,7 +5298,7 @@ function farmFunTick(t, dt) { vvTick(t, dt); visTick(t); partyTick(t); }
 const VILL_X = -960, GOLF_X = -1120;
 Object.assign(PLACES, {village:{n:'好友鄰居村', em:'🏘️'}, golf:{n:'高爾夫球場', em:'⛳'}});
 Object.assign(SCENE_T, {village:new THREE.Vector3(VILL_X, 0, -1.5), golf:new THREE.Vector3(GOLF_X, 0, 1.2)});
-const PL_HI = {village:['大家的農場都在這裡耶 🏘️', '去隔壁串門子！', '鄰居們好～'], golf:['來打高爾夫囉 ⛳', '一桿進洞！', '今天手感不錯']};
+const PL_HI = {logi:['物流中心好忙碌 🚚', '貨車要出發囉！', '今天要送貨去哪裡？'], village:['大家的農場都在這裡耶 🏘️', '去隔壁串門子！', '鄰居們好～'], golf:['來打高爾夫囉 ⛳', '一桿進洞！', '今天手感不錯']};
 const plGround = (X, c, w = 150, d = 120) => { const g = new THREE.Mesh(geoOf('plg' + w + 'x' + d, () => new THREE.PlaneGeometry(w, d)), mat(c)); g.rotation.x = -Math.PI / 2; g.position.set(X, -.03, -12); g.receiveShadow = true; return g; };
 const plKeep = g => { (W.plKeep ??= []).push(g); g.userData.hitRoot = 1; return g; };
 const meP = () => (W.people || []).find(P => P.uid === S.uid);
@@ -5257,10 +5620,11 @@ function dishModel(E) {   // 展覽用的料理模型
 }
 
 /* ----- 共用：同步、每幀、工具列 ----- */
-function placesSync() { vlSync(); golfSync(); }
-function placesTick(t, dt) { vlTick(t, dt); golfTick(t, dt); }
+function placesSync() { vlSync(); golfSync(); syncLogi(); }
+function placesTick(t, dt) { vlTick(t, dt); golfTick(t, dt); lgTick(t, dt); }
 function placesTools() {
   if (S.scene === 'village') return [['hand','✋','走走'], ...(vlPages() > 1 ? [['vlPrev','◀️','前一排', 1], ['vlNext','▶️','後一排', 1]] : []), ['vlList','📋','鄰居名單', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'logi') return [['hand','✋','走走'], ['logi','📋','配送合約', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'golf') return [['golfPlay','🏌️', S.golf ? (S.golf.off ? '比賽中' : '重新練習') : '練習', 1], ['golfCup','🏆','球賽', 1], ['food','🍳','美食大賽', 1], ['leaveP','🏠','回農場', 1]];
   return null;
 }
@@ -6442,7 +6806,7 @@ async function qianDraw(h) { S.anim = Date.now() + 3500;
   if (lv <= 1) { Music.sfx('coin'); Music.sparkle(); } else if (lv >= 3) Music.sfx('bad'); renderAll();
 }
 // 點地面走過去
-const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
+const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], logi:[-16, 16], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
 function walkTap(cx, cy) {
   if (!W.scene || W.race || S.decoMode || !S.my) return;
   const r = W.renderer.domElement.getBoundingClientRect(); W.ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); W.ray.setFromCamera(W.ndc, W.camera);
@@ -6608,6 +6972,20 @@ function syncFest() {
   G.traverse(o => { if (o.isMesh) o.castShadow = false; });
 }
 
+// 把一整組不透明、沒貼圖的小方塊烘成「一個網格＋頂點顏色」：不管幾種顏色都只要 1 個 draw call（效能優化用）
+const VC_MAT = new THREE.MeshLambertMaterial({vertexColors:true});
+function mergeVC(root) {
+  root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), parts = [];
+  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material) && !o.material.map && !o.material.transparent && !o.material.vertexColors && o.material.color && o.geometry.attributes.position) parts.push(o); });
+  if (parts.length < 2) return root;
+  let n = 0; const geos = parts.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry; n += g.attributes.position.count; return g; });
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), mw = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(); let off = 0, shadow = false;
+  parts.forEach((o, k) => { const g = geos[k], Pa = g.attributes.position, Na = g.attributes.normal, c = o.material.color; mw.multiplyMatrices(inv, o.matrixWorld); nm.getNormalMatrix(mw); shadow ||= o.castShadow;
+    for (let i = 0; i < Pa.count; i++, off++) { v.fromBufferAttribute(Pa, i).applyMatrix4(mw); pos.set([v.x, v.y, v.z], off * 3); if (Na) { v.fromBufferAttribute(Na, i).applyMatrix3(nm).normalize(); nor.set([v.x, v.y, v.z], off * 3); } col.set([c.r, c.g, c.b], off * 3); }
+    o.parent.remove(o); });
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); bg.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); bg.setAttribute('color', new THREE.BufferAttribute(col, 3)); bg.computeBoundingSphere();
+  const m = new THREE.Mesh(bg, VC_MAT); m.castShadow = shadow; m.receiveShadow = true; root.add(m); return root;
+}
 function mergeLocal(root) {
   root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), groups = new Map(), mw = new THREE.Matrix4();
   root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material) && !o.material.map && o.geometry.attributes.position) { let g = groups.get(o.material); if (!g) groups.set(o.material, g = []); g.push(o); } });
@@ -6768,7 +7146,7 @@ function buildWorld() {
   // 窗戶晚上會亮
   W.winMat = new THREE.MeshLambertMaterial({color:'#bbdefb', emissive:'#000000'});
   const glass = mat('#bbdefb'); S3.traverse(o => { if (o.isMesh && o.material === glass) o.material = W.winMat; });
-  buildScenery(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildVillage(S3); buildGolf(S3); buildEnv(S3);
+  buildScenery(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildVillage(S3); buildMcShed(S3); buildLogi(S3); buildGolf(S3); buildEnv(S3);
   mergeStatic(S3); prepSeason(S3); buildWalkers(S3); buildMuseumPeople(S3); buildHome(S3);
   W.vilG = new THREE.Group(); W.decoG = new THREE.Group(); W.greenG = new THREE.Group(); W.templeG = new THREE.Group(); S3.add(W.vilG, W.decoG, W.greenG, W.templeG);
   W.stallG = stallModel(); W.stallGoods = new THREE.Group(); W.stallG.add(W.stallGoods); W.stallG.position.set(TOWN_T.x - 3.4, 0, -.6); W.stallG.traverse(o => o.userData.hit = {type:'stall'}); S3.add(W.stallG);
@@ -6811,7 +7189,7 @@ function setCam(scene, instant) {
   if (instant || off.length() < 1) { off.set(0, portrait ? 24 : 12, portrait ? 28 : 16.2); }
   W.camAnim = {from:W.controls.target.clone(), to:tgt.clone(), t0:performance.now(), dur:instant ? 0 : 900, off};
   // 旅遊景點：鏡頭放低一點，看得到遠方的地標；離開時恢復
-  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf'; }
+  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'logi' ? new THREE.Vector3(0, portrait ? 34 : 20, portrait ? 34 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi'; }
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
 }
 // 場景裡其他可以點的東西（信箱、郵差、展覽品、漁船、旅遊攤位、委託板、訪客、派對、鄰居村…）：找出底下有 hit 的最上層群組，快取起來
@@ -6911,7 +7289,8 @@ function rebuildPlot(P, i, key, p) {
   if (dryNow(p)) { const d = grp(ball('#2196f3', U(.26), [0, 0, 0]), cone('#2196f3', [.19, .34, .19], [0, .27, 0]), ball('#bbdefb', U(.07), [-.09, .07, .18])); d.position.set(0, 2.1, 0); P.content.add(d); P.drop = d;
     for (let k = 0; k < 4; k++) P.content.add(blk('#a07c4f', [1.6 - k * .2, .015, .035], [0, .005, -.6 + k * .4], [0, .4 + k * .7, 0])); }
 }
-function syncField(f, own) {
+function syncField(f0, own) {
+  const f = own && W.mcHold ? {...f0, plots:f0.plots.map((p, i) => W.mcHold[i] || p)} : f0;   // 農機還沒開到的田，先顯示原本的樣子
   for (let i = 0; i < MAXP; i++) {
     const P = W.plots[i], key = plotKey(f, i, own);
     if (P.key !== key) {
@@ -7148,7 +7527,7 @@ function loop() {
     if (waving) { const T2 = P.waveTo && W.people.find(q => q.uid === P.waveTo); if (T2) { const a2 = Math.atan2(-(T2.m.position.z - P.m.position.z), T2.m.position.x - P.m.position.x), ac = -Math.PI / 2; let dd = a2 - ac; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); P.m.rotation.y = ac + dd * .6; } else P.m.rotation.y = -Math.PI / 2; if (u.head) u.head.rotation.z = Math.sin(t * 5) * .15; if (wa < 1400) P.m.position.y = Math.abs(Math.sin(wa / 1400 * Math.PI * 2)) * .45; const pop = wa < 300 ? wa / 300 : wa > 3400 ? (3800 - wa) / 400 : 1; P.m.scale.setScalar(1.25 * (1 + .22 * pop)); if (!P.hiFx || now() - P.hiFx > 1300) { P.hiFx = now(); fx3(P.m.position.x, 3.3, P.m.position.z, rnd(['👋', '👋✨', '💕']), '#e91e63'); } }
     else if (P.m.scale.x !== 1.25) P.m.scale.setScalar(1.25);
   }
-  mkTick(t, dt); musTick(t, dt); postTick(t, dt); farmFunTick(t, dt); placesTick(t, dt); tripTick(t, dt); harborTick(t, dt); restTick(t, dt); walkTick(t, dt); helperTick(t, dt); homeTick(t);
+  mcTick(dt); mkTick(t, dt); musTick(t, dt); postTick(t, dt); farmFunTick(t, dt); placesTick(t, dt); tripTick(t, dt); harborTick(t, dt); restTick(t, dt); walkTick(t, dt); helperTick(t, dt); homeTick(t);
   { const py = S.scene === 'home' ? HOME_T.y : S.scene === 'museum' ? musY() : 0; for (const P of W.people || []) P.m.position.y = py; if (S.scene === 'home') { W.rain.visible = W.snow.visible = false; if (W.bub) W.bub.visible = false; } }
   if (W.hoverRing.visible) W.hoverRing.material.opacity = .55 + Math.sin(t * 6) * .3;
   W.renderer.render(W.scene, W.camera);
@@ -7291,7 +7670,7 @@ function renderTop() { if (uiDefer('top', renderTop)) return;
 }
 function renderTools() { if (uiDefer('tools', renderTools)) return;
   const own = isOwn(), f = S.my; let T;
-  if (S.scene === 'factory') T = own ? [['hand','✋','手'], ['collectAll','📥','全部收取', 1], ['whProc','📦','加工品倉庫', 1], ['machShop','🏗️','蓋機器', 1]] : [['hand','✋','幫加速']];
+  if (S.scene === 'factory') T = own ? [['hand','✋','手'], ['collectAll','📥','全部收取', 1], ['whProc','📦','加工品倉庫', 1], ['machShop','🏗️','蓋機器', 1], ['goLogi','🚚','物流中心', 1], ['eco','📊','經營', 1]] : [['hand','✋','幫加速']];
   else if (S.scene === 'fish') T = own ? [['hand','✋','手'], ['stock','🐟', S.fry ? SEA[S.fry].n : '放魚苗'], ['pondAll','🧺','一鍵收成', 1], ['whSea','📦','海鮮倉庫', 1], ['buyPond','➕','擴建魚池', 1], ['aqShow','🐠','魚缸', 1]]
                                   : [['hand','✋','偷撈'], ['cleanTip2','🧹','幫撈垃圾', 1]];
   else if (S.scene === 'ranch') T = own ? [['hand','✋','收集'], ['aniAll','🧺','一鍵收成', 1], ['poopAll','🧹','清便便', 1], ['feedAll','🌾','餵食', 1], ['buyAni','🛒','買動物', 1], ['whProd','📦','產品倉庫', 1]]
@@ -7310,7 +7689,7 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
   else if (S.scene === 'temple') T = [['hand','✋','手'], ['templeInfo','🏯','廟宇', 1], ['qianShow','📜','今日籤詩', 1], ['toTown','🏘️','回小鎮', 1]];
   else if (S.scene === 'town') T = own ? [['hand','✋','手'], ['vilList','📋','村民委託', 1], ['stall','🏪','我的攤位', 1], ['toTemple','🏯','去廟裡', 1], ['bingo','🎱','賓果', 1], ['petShow','🐶','寵物選美', 1]] : [['hand','✋','逛逛'], ['stall','🏪','逛攤位', 1], ['toTemple','🏯','去廟裡', 1]];
   else if (S.decoMode && own) T = [['decoDone','✅','完成', 1], ['decoTool','🪑','換裝飾', 1]];
-  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['vboard','📌','委託板', 1], ...(visNow() && !isStray(visNow()) ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
+  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['mcCenter','🚜','農機', 1], ['eco','📊','經營', 1], ['vboard','📌','委託板', 1], ...(visNow() && !isStray(visNow()) ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
                : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ...(partyOn(S.view) ? [['pjoin','🎉','參加派對', 1]] : []), ['goIn','🏠','進屋', 1]];
   if (!T.some(t => t[0] === S.tool && !t[3])) S.tool = 'hand';
   const html = T.map(([id, ic, tl, instant]) => {
@@ -7338,7 +7717,7 @@ function renderScene() {
   if (f) {
     BUD = performance.now() + 10; BUILT = 0; W.syncPending = false;
     const order = {farm:[syncField, syncDeco, syncPets, syncRanch, syncFish, syncFactory, syncTown], ranch:[syncRanch, syncPets, syncField, syncDeco, syncFish, syncFactory, syncTown], fish:[syncFish, syncPets, syncField, syncDeco, syncRanch, syncFactory, syncTown], factory:[syncFactory, syncPets, syncField, syncDeco, syncRanch, syncFish, syncTown], green:[syncGreen, syncPets, syncField, syncDeco, syncRanch, syncFish, syncFactory, syncTown], town:[syncTown, syncStall, syncPets, syncField, syncDeco, syncRanch, syncFish, syncFactory]}[S.scene] || [syncField, syncDeco, syncRanch, syncFish, syncPets, syncFactory, syncTown];
-    for (const fn of order) fn(f, own); if (S.scene !== 'green') syncGreen(f, own); syncTemple(f, own); syncStable(f, own); syncWalkers(); syncHelper(f); syncHouse(f); syncMailbox(f, own); farmFunSync(f, own); placesSync(); syncHarbor(); syncRest(); syncHome(f); syncFest(); syncMuseum();
+    for (const fn of order) fn(f, own); if (S.scene !== 'green') syncGreen(f, own); syncTemple(f, own); syncStable(f, own); syncMcShed(f); syncWalkers(); syncHelper(f); syncHouse(f); syncMailbox(f, own); farmFunSync(f, own); placesSync(); syncHarbor(); syncRest(); syncHome(f); syncFest(); syncMuseum();
     { const T = templeView(f); setSign(W.templeSign, `${dn(f)}的廟宇`, T.lv >= HALLS.length ? '三座殿都蓋好了 🙏' : `${HALLS[T.lv].n} 建造中 ${Math.floor(tpProg(T) * 100)}%`); }
     if (S.place === 'market') setSign(W.mkSign, '🏮 歡樂夜市', `${marketOpen() ? '營業中～12 點收攤' : '收攤囉'} · 現在 ${hereList().length} 人`);
     if (S.place === 'post') setSign(W.postSign, '🏤 開心郵局', `寫信、寄東西給好友 · 現在 ${hereList().length} 人`);
@@ -7576,7 +7955,7 @@ function sellGroup(ids, label, none) {
     addTrade(f, `倉庫一次賣出${label ? '全部' + label : '全部'}：${parts.slice(0, 6).join('、')}${parts.length > 6 ? ` 等 ${parts.length} 種` : ''}`, g); return {g, k}; },
     r => { toast(`${label ? label + '全部' : '全部'}賣出 ${r.k} 個，賺了 ${r.g} 金幣 💰`); Music.sfx('coin'); });
 }
-function addTrade(f, m, c) { f.trade = f.trade || []; f.trade.push({t:now(), m, c:c || 0}); if (f.trade.length > 40) f.trade = f.trade.slice(-40); }
+function addTrade(f, m, c) { if (c) ledger(f, ledgerCat(m, c), c); f.trade = f.trade || []; f.trade.push({t:now(), m, c:c || 0}); if (f.trade.length > 40) f.trade = f.trade.slice(-40); }
 // 先用本機算出的結果馬上給回饋，伺服器結果回來後只在不一致時更正
 async function fast(fn, show) {
   const p = txMe(fn), o = S.lastOpt, early = o && !o.abort;
@@ -7638,7 +8017,7 @@ const ACT_PLOT = {
       const p = f.plots[i];
       if (p.s === 'dead') return ab('先用 ⛏️ 翻地才能播種'); if (p.s !== 'empty' && CROPS[p.c]) return ab('這塊地已經種東西了');
       if (levelOf(f.exp).L < c.lv) return ab(`Lv.${c.lv} 才能種${c.n}`);
-      let bought = false; if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (f.coins >= c.cost) { f.coins -= c.cost; bought = true; } else return ab(`金幣不夠買${c.n}種子`);
+      let bought = false; if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (f.coins >= c.cost) { f.coins -= c.cost; bought = true; ledger(f, 'seed', -c.cost); } else return ab(`金幣不夠買${c.n}種子`);
       f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0}; bump(f, 'plant'); return {bought};
     });
     if (r.abort) return toast(r.msg); fxPlot(i, r.bought ? `🌱 -${c.cost}💰` : '🌱 播種', '#558b2f');
@@ -8231,6 +8610,10 @@ function openHelp() {
     <p>🐟 <b>魚塭</b>：${Object.keys(SEA).length} 種魚蝦貝類（吳郭魚、鮭魚、鮪魚、龍蝦、帝王蟹、牡蠣、海膽、章魚…），放魚苗養大就能撈。水面有垃圾記得撈掉。</p>
     <p>🍳 <b>料理訂單</b>：村民會點菜，把需要的材料<b>慢慢收集、分次交貨</b>，交齊就能拿大獎勵，不能用錢買。</p>
     <p>🏭 <b>加工廠</b>：蓋${MACH_KEYS.length}種機器（磨坊、果汁機、果醬坊、烘焙坊、乳品坊、罐頭工廠…），把原料做成 ${Object.keys(PROC).length} 種加工品，更值錢，也能完成更多料理訂單。好友可以來幫你加速。</p>
+    <p>🚜 <b>農機</b>（農場工具列「🚜 農機」）：拖拉機一鍵翻地、播種機一鍵播種、收割機機器收成（等級高會多收）、灌溉系統自動澆水、自動施肥機、農業運輸車。每台 3 個等級，用的時候付燃料費，機器會真的開進田裡一塊一塊做。</p>
+    <p>🏭 <b>工廠升級</b>：升到中型加工廠可以一次做 ×2 批量、自動排程（設好庫存目標，材料夠就自己一直做）；自動化工廠 ×3 批量、排程 8 個。</p>
+    <p>🚚 <b>物流中心</b>（出門）：接大型配送合約，用運輸車裝貨出發，貨車真的開到客戶那裡才算交貨；月台越多，同時出去的車越多。</p>
+    <p>📊 <b>農場經營</b>：每天的收入支出和淨利、今日市場行情（倉庫賣價每天 85%～115%）、設備維護費（只在當天第一次上線收、最多收金幣 10%、金幣少於 1000 不收）、農場規模從小農夫一路升到農業集團（每升一階送抽抽樂券）。</p>
     <p>☀️🌙 <b>日夜與天氣</b>：跟著台灣時間變白天黑夜。<b>下雨會自動澆水</b>；晚上 7 點後偷菜每次多 1 個，但狗貓晚上比較警覺。</p>
     <p>🧑‍🌾 <b>主角</b>：可以選男生或女生（個人資料可更換），登入時主角會跟你揮手打招呼。</p>
     <p>🌾 <b>收成量</b>：每塊田、每次動物生產、每池海鮮都是 6 個，每次加工 3 個；施肥有 40% 機率大豐收雙倍。倉庫可以自己決定要賣幾個。</p>
@@ -8960,7 +9343,7 @@ function machText(i) {
   let t = `<b>${M2.n}</b>`;
   if (done) t += `<br>✅ 做好 ${done} 個${isOwn() ? '，點一下收取' : ''}`;
   if (run) t += `<br>⏳ 正在做${PROC[run.r].n}，還要 ${fmtDur(run.e - now())}`;
-  t += v.length ? `<br>排程 ${v.length}/${MAX_Q}` : `<br>閒置中${isOwn() ? '，點一下開始生產' : ''}`;
+  t += v.length ? `<br>排程 ${v.length}/${maxQ(f)}` : `<br>閒置中${isOwn() ? '，點一下開始生產' : ''}`;
   if (!isOwn() && run) t += '<br>點一下可以幫忙加速 🤝';
   return t;
 }
@@ -8972,22 +9355,25 @@ function openMachine(i) {
     let body = '';
     if (!has) {
       if (!own) return openModal(`🏭 ${M2.n}`, '<div class="empty">好友還沒有蓋這台機器</div>');
-      body += `<div class="item"><div class="pic">${icon('mach', k)}</div><div class="info"><div class="t">${M2.n}</div><div class="d">把原料加工成更值錢的商品，可以賣錢或拿去完成訂單。一次最多排 ${MAX_Q} 個工作。</div></div><div class="acts">${L < M2.lv ? `<button class="b g" disabled>Lv.${M2.lv} 解鎖</button>` : `<button class="b o" data-act="buyMach" data-k="${k}">蓋 ${M2.price}💰</button>`}</div></div><div class="sec">可以做的東西</div>`;
+      body += `<div class="item"><div class="pic">${icon('mach', k)}</div><div class="info"><div class="t">${M2.n}</div><div class="d">把原料加工成更值錢的商品，可以賣錢或拿去完成訂單。一次最多排 ${maxQ(S.my)} 個工作。</div></div><div class="acts">${L < M2.lv ? `<button class="b g" disabled>Lv.${M2.lv} 解鎖</button>` : `<button class="b o" data-act="buyMach" data-k="${k}">蓋 ${M2.price}💰</button>`}</div></div><div class="sec">可以做的東西</div>`;
     } else {
-      body += `<div class="sec" style="margin-top:0">📋 生產排程（${v.length}/${MAX_Q}）</div>` + (v.length ? v.map((j, n) => {
+      if (own) { const FL = FAC_L[facL(f) - 1], nx = FAC_L[facL(f)], A = f.fac.auto?.[k];
+        body += `<div class="popbox" style="margin-top:0">🏭 <b>${FL.n}</b>：每台排程 ${FL.q} 個、一次最多 ×${FL.m} 批量${FL.auto ? '、可以自動排程' : ''}${nx ? `<br><small>升級「${nx.n}」：排程 ${nx.q} 個、×${nx.m} 批量${nx.auto ? '、自動排程' : ''}（Lv.${nx.lv}，💰${nx.c}）</small> <button class="b ${levelOf(S.my.exp).L < nx.lv ? 'g' : 'o'}" style="padding:2px 8px;font-size:12px" data-act="facUp" ${levelOf(S.my.exp).L < nx.lv ? 'disabled' : ''}>⬆️ 升級</button>` : ''}`
+          + (FL.auto ? `<br>🔁 自動排程：${A && PROC[A.r] ? `一直做「${PROC[A.r].n}」，庫存補到 <b>${A.keep}</b> 個（材料不夠會等）${[30, 100, 300].map(n => ` <button class="b ${A.keep === n ? 'o' : ''}" style="padding:1px 7px;font-size:12px" data-act="facAuto" data-k="${k}" data-r="${A.r}" data-keep="${n}">${n}</button>`).join('')} <button class="b g" style="padding:1px 7px;font-size:12px" data-act="facAuto" data-k="${k}" data-r="${A.r}" data-keep="0">⏹️ 停</button>` : '關閉（在下面的商品按「🔁 自動」）'}` : '') + '</div>'; }
+      body += `<div class="sec" style="margin-top:0">📋 生產排程（${v.length}/${maxQ(f)}）</div>` + (v.length ? v.map((j, n) => {
         const P = PROC[j.r], start = n ? v[n - 1].e : q.s, total = Math.max(1, j.e - start), pct = Math.min(1, Math.max(0, (now() - start) / total)), ready = j.e <= now();
-        return `<div class="item ${ready ? 'done' : ''}"><div class="pic">${icon('proc', j.r)}</div><div class="info"><div class="t">${P.n}</div><div class="d">${ready ? '✅ 做好了' : start <= now() ? `⏳ 還要 ${fmtDur(j.e - now())}` : '排隊中'}${(j.h || []).length ? ` · 🤝 ${j.h.length} 位好友幫忙加速` : ''}</div><div class="bar"><i style="width:${pct * 100}%"></i></div></div></div>`;
+        return `<div class="item ${ready ? 'done' : ''}"><div class="pic">${icon('proc', j.r)}</div><div class="info"><div class="t">${P.n}${(j.m || 1) > 1 ? ` <small>×${j.m} 批（${PROC_N * j.m} 個）</small>` : ''}</div><div class="d">${ready ? '✅ 做好了' : start <= now() ? `⏳ 還要 ${fmtDur(j.e - now())}` : '排隊中'}${(j.h || []).length ? ` · 🤝 ${j.h.length} 位好友幫忙加速` : ''}</div><div class="bar"><i style="width:${pct * 100}%"></i></div></div></div>`;
       }).join('') : '<div class="empty">閒置中，從下面選東西開始做吧</div>');
       if (own && v.some(j => j.e <= now())) body += `<button class="b" style="width:100%;padding:10px;font-size:15px;margin-bottom:6px" data-act="collectMach" data-k="${k}">📥 收取做好的東西</button>`;
       if (!own) { const run = v.find(j => j.e > now()); body += run ? ((run.h || []).includes(S.uid) ? '<div class="empty">你已經幫這個工作加速過了 👍</div>' : `<button class="b o" style="width:100%;padding:10px;font-size:15px" data-act="helpMach" data-k="${k}">🤝 幫忙加速（縮短 25%）</button>`) : '<div class="empty">機器現在沒在工作</div>'; }
       if (own) body += '<div class="sec">🧾 選擇要生產的東西</div>';
     }
     if (own) body += recs.map(([id, P]) => {
-      const lock = L < P.lv, okMat = Object.entries(P.need).every(([x, n]) => (S.my.wh[x] || 0) >= n), full = v.length >= MAX_Q && !v.some(j => j.e <= now());
+      const lock = L < P.lv, okMat = Object.entries(P.need).every(([x, n]) => (S.my.wh[x] || 0) >= n), full = v.length >= maxQ(S.my) && !v.some(j => j.e <= now()), FL = FAC_L[facL(S.my) - 1], canM = m => Object.entries(P.need).every(([x, n]) => (S.my.wh[x] || 0) >= n * m);
       return `<div class="item ${lock ? 'dim' : ''}"><div class="pic">${icon('proc', id)}</div><div class="info"><div class="t">${P.n} <small style="color:#8d6e63">（庫存 ${S.my.wh[id] || 0}）</small></div>
         <div class="need">${Object.entries(P.need).map(([x, n]) => `<span class="${(S.my.wh[x] || 0) >= n ? 'ok' : 'no'}">${itemIcon(x)}${itemInfo(x).n} ${S.my.wh[x] || 0}/${n}</span>`).join('')}</div>
         <div class="d">需要 ${fmtDur(procMs(id))} · 一次做 ${PROC_N} 個 · 每個 ${P.sell}💰 · +${P.exp} 經驗</div></div>
-        <div class="acts">${lock ? `<button class="b g" disabled>Lv.${P.lv}</button>` : !has ? '' : full ? '<button class="b g" disabled>排滿了</button>' : okMat ? `<button class="b o" data-act="startProc" data-k="${k}" data-r="${id}">⚙️ 生產</button>` : '<button class="b g" disabled>材料不夠</button>'}</div></div>`;
+        <div class="acts">${lock ? `<button class="b g" disabled>Lv.${P.lv}</button>` : !has ? '' : (full ? '<button class="b g" disabled>排滿了</button>' : okMat ? [1, 2, 3].filter(m => m <= FL.m).map(m => `<button class="b ${m === 1 ? 'o' : ''}" data-act="startProc" data-k="${k}" data-r="${id}" data-m="${m}" ${canM(m) ? '' : 'disabled'}>⚙️ 生產${m > 1 ? ` ×${m}` : ''}</button>`).join('') : '<button class="b g" disabled>材料不夠</button>') + (FL.auto && S.my.fac.auto?.[k]?.r !== id ? `<button class="b g" data-act="facAuto" data-k="${k}" data-r="${id}" data-keep="100">🔁 自動</button>` : '')}</div></div>`;
     }).join('');
     openModal(`🏭 ${M2.n}${own ? '' : `（${dn(f)}家）`}`, body);
   };
@@ -9005,17 +9391,18 @@ function showGot(k, got) {
   fxMach(k, Object.entries(c).map(([r, n]) => `+${n} ${PROC[r].n}`).join(' ')); fxMach(k, `+${got.reduce((a, g) => a + g.e, 0)} 經驗`, '#f57c00', -.5);
   Music.sfx('coin'); lvToast(Math.max(0, ...got.map(g => g.up)));
 }
-async function startProc(k, rid) {
+async function startProc(k, rid, m = 1) {
   const P = PROC[rid];
   const r = await txMe(f => {
     if (!f.fac.own[k]) return ab('還沒有這台機器'); if (levelOf(f.exp).L < P.lv) return ab(`Lv.${P.lv} 才能做${P.n}`);
-    for (const [x, n] of Object.entries(P.need)) if ((f.wh[x] || 0) < n) return ab(`${itemInfo(x).n}不夠`);
+    if (m > FAC_L[facL(f) - 1].m) return ab(`工廠升級後才能一次做 ×${m}`);
+    for (const [x, n] of Object.entries(P.need)) if ((f.wh[x] || 0) < n * m) return ab(`${itemInfo(x).n}不夠`);
     const got = facCollect(f, k), q = f.fac.q[k] ??= {s:now(), j:[]};
-    if (q.j.length >= MAX_Q) return ab('排程滿了，等做好再排');
-    for (const [x, n] of Object.entries(P.need)) f.wh[x] -= n;
-    if (!q.j.length) q.s = now(); q.j.push({r:rid, cut:0, h:[]}); return {got};
+    if (q.j.length >= maxQ(f)) return ab('排程滿了，等做好再排');
+    for (const [x, n] of Object.entries(P.need)) f.wh[x] -= n * m;
+    if (!q.j.length) q.s = now(); q.j.push({r:rid, cut:0, h:[], m}); return {got};
   });
-  if (r.abort) return toast(r.msg); showGot(k, r.got); fxMach(k, `⚙️ 開始做${P.n}`, '#5d4037', .5); Music.sfx('pop');
+  if (r.abort) return toast(r.msg); showGot(k, r.got); fxMach(k, `⚙️ 開始做${P.n}${m > 1 ? ` ×${m} 批` : ''}`, '#5d4037', .5); Music.sfx('pop');
 }
 async function collectMach(k) { const r = await txMe(f => { const got = facCollect(f, k); return got.length ? {got} : ab('還沒有做好的東西'); }); if (r.abort) return toast(r.msg); showGot(k, r.got); }
 async function collectAll() {
@@ -9169,7 +9556,10 @@ const ACT = {
   decoTool() { openDeco(); }, decoTab(d) { openDeco(d.t); }, decoBuy(d) { return run(() => decoBuy(d.k)); }, decoPlace(d) { decoStart(d.k); }, decoDone: decoEnd, decoRot(d) { return run(() => decoEdit(+d.i, 'rot')); }, decoMove(d) { return run(() => decoEdit(+d.i, 'move')); }, decoTake(d) { return run(() => decoEdit(+d.i, 'take')); }, like() { return run(likeFarm); },
   fest: openFest, festGift(d) { return run(() => festGift(d.k)); }, mg(d) { openMG(d.k); }, mgPick(d) { return mgPick(+d.i); }, mgAns(d) { return mgAns(d.o); }, santaGo, raceGo: startRace, raceEnd: endRace, festDeliver(d) { return run(() => festDeliver(d.k, d.r)); },
   coop: openCoop, coopNew(d) { return run(() => coopNew(+d.i)); }, coopGive(d) { return run(() => coopGive(d.id)); }, coopClaim(d) { return run(() => coopClaim(d.id)); }, coopDel(d) { return run(() => coopDel(d.id)); },
-  buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r)); }, collectMach(d) { return run(() => collectMach(d.k)); }, helpMach(d) { return run(() => helpMach(d.k)); },
+  buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r, Math.max(1, +d.m || 1))); },
+  mcCenter: openMcCenter, mcTractor() { return run(mcTractor); }, mcSeeder() { return run(mcSeeder); }, mcHarvest() { return run(mcHarvest); }, mcFert() { return run(mcFert); }, mcBuy(d) { return run(() => mcBuy(d.k)); },
+  goLogi() { goPlace('logi'); }, logi: openLogi, lgShip(d) { return run(() => lgShip(+d.i)); }, lgBuild() { return run(lgBuild); }, lgCancel(d) { return run(() => lgCancel(+d.i)); },
+  eco: openEco, facUp() { return run(facUp); }, facAuto(d) { return run(() => facAuto2(d)); }, collectMach(d) { return run(() => collectMach(d.k)); }, helpMach(d) { return run(() => helpMach(d.k)); },
   collectAll() { return run(collectAll); }, machShop() { openShop('mach'); },
   goMach(d) { closeModal(); if (!isOwn()) goHome(); S.scene = 'factory'; setCam('factory'); renderTools(); renderScene(); openMachine(+d.i); },
 

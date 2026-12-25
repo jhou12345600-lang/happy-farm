@@ -6028,5 +6028,68 @@
    "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
    "evidence": "qa/screenshots/assets/VEH_TRACTOR_SCENERY.jpg"
   }
+ },
+ "MC_TRACTOR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_TRACTOR.jpg"
+  }
+ },
+ "MC_SEEDER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_SEEDER.jpg"
+  }
+ },
+ "MC_HARVESTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_HARVESTER.jpg"
+  }
+ },
+ "MC_IRRIGATION": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_IRRIGATION.jpg"
+  }
+ },
+ "MC_FERTILIZER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_FERTILIZER.jpg"
+  }
+ },
+ "MC_TRUCK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "第二階段新增的農機：車身、輪子、駕駛座都是單色方塊和圓柱組成，輪子會照移動方向轉、收割機捲輪和施肥圓盤會轉，但材質沒有金屬／塑膠質感、沒有貼圖。",
+   "evidence": "qa/screenshots/assets/MC_TRUCK.jpg"
+  }
+ },
+ "BLD_MC_SHED": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "農機棚：鐵皮屋頂和牆是單色方塊，沒有鐵皮浪板、鏽痕等細節。",
+   "evidence": "qa/screenshots/assets/BLD_MC_SHED.jpg"
+  }
  }
 }
