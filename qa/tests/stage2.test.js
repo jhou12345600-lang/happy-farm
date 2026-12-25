@@ -13,7 +13,7 @@ const H = require('./h.js');
   // --- 買拖拉機、升級
   await set("f.exp = 600000; f.coins = 200000; f.tut = 'done'; f.plotCount = 21; while (f.plots.length < 21) f.plots.push({s:'empty'});"); await reload(); await W(1500);
   let c0 = (await my()).coins; await A('mcBuy', { k: 'tractor' }); await W(1500); let f = await my();
-  ok(f.mc?.own?.tractor === 1 && f.coins === c0 - 3000, `買拖拉機第 1 級 💰3000（${c0} → ${f.coins}）`);
+  const tb = (f.trade || []).filter(t => /買拖拉機/.test(t.m)).reduce((x, t) => x + t.c, 0); ok(f.mc?.own?.tractor === 1 && tb === -3000, `買拖拉機第 1 級 💰3000（交易紀錄 ${tb}）`);
   await A('mcBuy', { k: 'tractor' }); await W(1500); f = await my(); ok(f.mc.own.tractor === 2, '升級拖拉機到第 2 級');
   // --- 拖拉機：5 塊枯地一鍵翻好，燃料費 = 2 × 5，機器真的開過去（動畫跑完才全部換樣子）
   await set("for (let i = 0; i < 5; i++) f.plots[i] = {s:'dead', c:'wheat'}; for (let i = 5; i < 21; i++) f.plots[i] = {s:'grow', c:'wheat', p:now, w:0, b:0, d:false, st:0, th:[], k:0, f:0};"); await reload(); await W(1500);
