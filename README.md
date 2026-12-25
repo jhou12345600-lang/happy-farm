@@ -120,3 +120,7 @@
 - `tools/asset-audit.mjs`：依第七部分的規則逐項檢查，產生 `asset-manifest.json` 和 `qa/asset-review.md`；`--gate` 會在要發布的資產沒 APPROVED 時擋下來。人工審查紀錄在 `qa/asset-reviews.json`。
 - `tools/perf-bench.cjs`：每個場景量 Draw Calls、三角形、資源數量、畫格時間、JS Heap 並截圖；`tools/perf-compare.mjs` 產生改版前後比較 `qa/performance/report.md`。
 - 這些工具需要 Node.js 和 Playwright（`npm i -D playwright`），在本機起一個靜態伺服器（例如 `python3 -m http.server 8766`）後執行。
+
+### V3.2 第六階段（第一部分）
+- 人物、動物、寵物改成有骨架的蒙皮網格（SkinnedMesh），一個人物從 46 個 draw call 變成 1 個；同款模型共用網格，記憶體比之前少。
+- 美術精緻化（新造型、LOD、手機畫質分級）還沒做，詳見 `qa/v32-stage6-report.md`。

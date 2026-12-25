@@ -1,0 +1,727 @@
+{
+ "label": "v32main",
+ "profile": "desktop-high",
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "perfMode": "high",
+ "budget": {
+  "calls": 400,
+  "tris": 1500000
+ },
+ "date": "2026-12-25T21:04:15.513Z",
+ "runsPerScene": 1,
+ "secondsPerRun": 5,
+ "environment": {
+  "browser": "Chromium (Playwright, headless)",
+  "gl": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "note": "沒有 GPU 的雲端容器、SwiftShader 軟體繪圖；FPS 與畫格時間只能比較改版前後，不代表任何真機成績。網路為本機伺服器，未模擬 30／10 Mbps。"
+ },
+ "scenes": [
+  {
+   "id": "SCN-FARM-DAY",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 273,
+      "registerToPlayable": 10777
+     },
+     "frames": 6,
+     "avgFps": 1.2,
+     "low1Fps": 1,
+     "p95FrameMs": 1011.3,
+     "renderCpuMsAvg": 14.1,
+     "renderCpuMsP95": 16.7,
+     "drawCalls": 718,
+     "triangles": 204537,
+     "geometries": 200,
+     "textures": 22,
+     "programs": 23,
+     "meshes": 5903,
+     "visibleMeshes": 5719,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 66.6,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.2,
+   "low1Fps": 1,
+   "p95FrameMs": 1011.3,
+   "drawCalls": 718,
+   "triangles": 204537,
+   "geometries": 200,
+   "textures": 22,
+   "jsHeapMB": 66.6,
+   "registerToPlayableMs": 10777,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-FARM-NIGHT",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 124,
+      "registerToPlayable": 8718
+     },
+     "frames": 6,
+     "avgFps": 1.2,
+     "low1Fps": 1,
+     "p95FrameMs": 1040.5,
+     "renderCpuMsAvg": 11.6,
+     "renderCpuMsP95": 15,
+     "drawCalls": 758,
+     "triangles": 207505,
+     "geometries": 196,
+     "textures": 22,
+     "programs": 23,
+     "meshes": 5901,
+     "visibleMeshes": 5751,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 65.4,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.2,
+   "low1Fps": 1,
+   "p95FrameMs": 1040.5,
+   "drawCalls": 758,
+   "triangles": 207505,
+   "geometries": 196,
+   "textures": 22,
+   "jsHeapMB": 65.4,
+   "registerToPlayableMs": 8718,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-FARM-RAIN",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 187,
+      "registerToPlayable": 9531
+     },
+     "frames": 6,
+     "avgFps": 1.2,
+     "low1Fps": 1,
+     "p95FrameMs": 962.7,
+     "renderCpuMsAvg": 12.4,
+     "renderCpuMsP95": 23,
+     "drawCalls": 745,
+     "triangles": 205797,
+     "geometries": 199,
+     "textures": 21,
+     "programs": 23,
+     "meshes": 5901,
+     "visibleMeshes": 5716,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 63.9,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.2,
+   "low1Fps": 1,
+   "p95FrameMs": 962.7,
+   "drawCalls": 745,
+   "triangles": 205797,
+   "geometries": 199,
+   "textures": 21,
+   "jsHeapMB": 63.9,
+   "registerToPlayableMs": 9531,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-RANCH",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 152,
+      "registerToPlayable": 9221
+     },
+     "frames": 7,
+     "avgFps": 1.4,
+     "low1Fps": 1.2,
+     "p95FrameMs": 813.2,
+     "renderCpuMsAvg": 10.9,
+     "renderCpuMsP95": 18.9,
+     "drawCalls": 369,
+     "triangles": 174586,
+     "geometries": 222,
+     "textures": 23,
+     "programs": 23,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 63,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.4,
+   "low1Fps": 1.2,
+   "p95FrameMs": 813.2,
+   "drawCalls": 369,
+   "triangles": 174586,
+   "geometries": 222,
+   "textures": 23,
+   "jsHeapMB": 63,
+   "registerToPlayableMs": 9221,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-STABLE",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 193,
+      "registerToPlayable": 10159
+     },
+     "frames": 9,
+     "avgFps": 1.8,
+     "low1Fps": 1.7,
+     "p95FrameMs": 583.3,
+     "renderCpuMsAvg": 8.2,
+     "renderCpuMsP95": 9.9,
+     "drawCalls": 240,
+     "triangles": 64143,
+     "geometries": 230,
+     "textures": 23,
+     "programs": 26,
+     "meshes": 5837,
+     "visibleMeshes": 5657,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 67,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.8,
+   "low1Fps": 1.7,
+   "p95FrameMs": 583.3,
+   "drawCalls": 240,
+   "triangles": 64143,
+   "geometries": 230,
+   "textures": 23,
+   "jsHeapMB": 67,
+   "registerToPlayableMs": 10159,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-FISHPOND",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 165,
+      "registerToPlayable": 8365
+     },
+     "frames": 7,
+     "avgFps": 1.3,
+     "low1Fps": 1,
+     "p95FrameMs": 972.5,
+     "renderCpuMsAvg": 12.6,
+     "renderCpuMsP95": 20.7,
+     "drawCalls": 449,
+     "triangles": 153600,
+     "geometries": 225,
+     "textures": 23,
+     "programs": 26,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 66.7,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.3,
+   "low1Fps": 1,
+   "p95FrameMs": 972.5,
+   "drawCalls": 449,
+   "triangles": 153600,
+   "geometries": 225,
+   "textures": 23,
+   "jsHeapMB": 66.7,
+   "registerToPlayableMs": 8365,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-FACTORY",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 207,
+      "registerToPlayable": 8951
+     },
+     "frames": 8,
+     "avgFps": 1.6,
+     "low1Fps": 1.4,
+     "p95FrameMs": 738.7,
+     "renderCpuMsAvg": 8.7,
+     "renderCpuMsP95": 13.4,
+     "drawCalls": 340,
+     "triangles": 133636,
+     "geometries": 243,
+     "textures": 23,
+     "programs": 23,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 64.1,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.6,
+   "low1Fps": 1.4,
+   "p95FrameMs": 738.7,
+   "drawCalls": 340,
+   "triangles": 133636,
+   "geometries": 243,
+   "textures": 23,
+   "jsHeapMB": 64.1,
+   "registerToPlayableMs": 8951,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-GREENHOUSE",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 179,
+      "registerToPlayable": 9553
+     },
+     "frames": 7,
+     "avgFps": 1.4,
+     "low1Fps": 1,
+     "p95FrameMs": 989.5,
+     "renderCpuMsAvg": 10.1,
+     "renderCpuMsP95": 11,
+     "drawCalls": 313,
+     "triangles": 92427,
+     "geometries": 230,
+     "textures": 24,
+     "programs": 25,
+     "meshes": 5837,
+     "visibleMeshes": 5657,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 66.7,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.4,
+   "low1Fps": 1,
+   "p95FrameMs": 989.5,
+   "drawCalls": 313,
+   "triangles": 92427,
+   "geometries": 230,
+   "textures": 24,
+   "jsHeapMB": 66.7,
+   "registerToPlayableMs": 9553,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-TOWN",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 159,
+      "registerToPlayable": 8221
+     },
+     "frames": 7,
+     "avgFps": 1.3,
+     "low1Fps": 1.1,
+     "p95FrameMs": 933.4,
+     "renderCpuMsAvg": 9.5,
+     "renderCpuMsP95": 14,
+     "drawCalls": 495,
+     "triangles": 113365,
+     "geometries": 265,
+     "textures": 23,
+     "programs": 23,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 68.4,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.3,
+   "low1Fps": 1.1,
+   "p95FrameMs": 933.4,
+   "drawCalls": 495,
+   "triangles": 113365,
+   "geometries": 265,
+   "textures": 23,
+   "jsHeapMB": 68.4,
+   "registerToPlayableMs": 8221,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-TEMPLE",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 165,
+      "registerToPlayable": 9156
+     },
+     "frames": 8,
+     "avgFps": 1.5,
+     "low1Fps": 1.5,
+     "p95FrameMs": 673.6,
+     "renderCpuMsAvg": 9.2,
+     "renderCpuMsP95": 11.4,
+     "drawCalls": 213,
+     "triangles": 52836,
+     "geometries": 309,
+     "textures": 24,
+     "programs": 24,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 63.7,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.5,
+   "low1Fps": 1.5,
+   "p95FrameMs": 673.6,
+   "drawCalls": 213,
+   "triangles": 52836,
+   "geometries": 309,
+   "textures": 24,
+   "jsHeapMB": 63.7,
+   "registerToPlayableMs": 9156,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-RESTAURANT",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 165,
+      "registerToPlayable": 8808
+     },
+     "frames": 8,
+     "avgFps": 1.6,
+     "low1Fps": 1.1,
+     "p95FrameMs": 903.9,
+     "renderCpuMsAvg": 6.8,
+     "renderCpuMsP95": 8.3,
+     "drawCalls": 36,
+     "triangles": 10100,
+     "geometries": 216,
+     "textures": 24,
+     "programs": 25,
+     "meshes": 5834,
+     "visibleMeshes": 5654,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 63.8,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.6,
+   "low1Fps": 1.1,
+   "p95FrameMs": 903.9,
+   "drawCalls": 36,
+   "triangles": 10100,
+   "geometries": 216,
+   "textures": 24,
+   "jsHeapMB": 63.8,
+   "registerToPlayableMs": 8808,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-HARBOR",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 163,
+      "registerToPlayable": 9573
+     },
+     "frames": 12,
+     "avgFps": 2.4,
+     "low1Fps": 1.8,
+     "p95FrameMs": 542.7,
+     "renderCpuMsAvg": 7.2,
+     "renderCpuMsP95": 14.5,
+     "drawCalls": 113,
+     "triangles": 41441,
+     "geometries": 222,
+     "textures": 23,
+     "programs": 24,
+     "meshes": 5831,
+     "visibleMeshes": 5651,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 75.4,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 2.4,
+   "low1Fps": 1.8,
+   "p95FrameMs": 542.7,
+   "drawCalls": 113,
+   "triangles": 41441,
+   "geometries": 222,
+   "textures": 23,
+   "jsHeapMB": 75.4,
+   "registerToPlayableMs": 9573,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-MARKET",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 196,
+      "registerToPlayable": 8678
+     },
+     "frames": 7,
+     "avgFps": 1.3,
+     "low1Fps": 1.2,
+     "p95FrameMs": 867,
+     "renderCpuMsAvg": 9,
+     "renderCpuMsP95": 12.2,
+     "drawCalls": 316,
+     "triangles": 81052,
+     "geometries": 322,
+     "textures": 32,
+     "programs": 23,
+     "meshes": 5856,
+     "visibleMeshes": 5706,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 63.8,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.3,
+   "low1Fps": 1.2,
+   "p95FrameMs": 867,
+   "drawCalls": 316,
+   "triangles": 81052,
+   "geometries": 322,
+   "textures": 32,
+   "jsHeapMB": 63.8,
+   "registerToPlayableMs": 8678,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-MUSEUM",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 171,
+      "registerToPlayable": 8993
+     },
+     "frames": 8,
+     "avgFps": 1.5,
+     "low1Fps": 1.2,
+     "p95FrameMs": 844.1,
+     "renderCpuMsAvg": 10,
+     "renderCpuMsP95": 22.2,
+     "drawCalls": 466,
+     "triangles": 67668,
+     "geometries": 280,
+     "textures": 31,
+     "programs": 23,
+     "meshes": 6200,
+     "visibleMeshes": 6020,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 61.5,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 1.5,
+   "low1Fps": 1.2,
+   "p95FrameMs": 844.1,
+   "drawCalls": 466,
+   "triangles": 67668,
+   "geometries": 280,
+   "textures": 31,
+   "jsHeapMB": 61.5,
+   "registerToPlayableMs": 8993,
+   "budget": {
+    "drawCalls": "FAIL",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-VILLAGE",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 163,
+      "registerToPlayable": 8739
+     },
+     "frames": 14,
+     "avgFps": 2.8,
+     "low1Fps": 2.6,
+     "p95FrameMs": 392,
+     "renderCpuMsAvg": 7.4,
+     "renderCpuMsP95": 9.4,
+     "drawCalls": 201,
+     "triangles": 16214,
+     "geometries": 237,
+     "textures": 23,
+     "programs": 24,
+     "meshes": 5959,
+     "visibleMeshes": 5779,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 67,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 2.8,
+   "low1Fps": 2.6,
+   "p95FrameMs": 392,
+   "drawCalls": 201,
+   "triangles": 16214,
+   "geometries": 237,
+   "textures": 23,
+   "jsHeapMB": 67,
+   "registerToPlayableMs": 8739,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  },
+  {
+   "id": "SCN-GOLF",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 151,
+      "registerToPlayable": 8414
+     },
+     "frames": 16,
+     "avgFps": 3,
+     "low1Fps": 2.8,
+     "p95FrameMs": 351,
+     "renderCpuMsAvg": 7.6,
+     "renderCpuMsP95": 12.9,
+     "drawCalls": 137,
+     "triangles": 21394,
+     "geometries": 239,
+     "textures": 23,
+     "programs": 24,
+     "meshes": 5856,
+     "visibleMeshes": 5676,
+     "instancedMeshes": 433,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 67.1,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 3,
+   "low1Fps": 2.8,
+   "p95FrameMs": 351,
+   "drawCalls": 137,
+   "triangles": 21394,
+   "geometries": 239,
+   "textures": 23,
+   "jsHeapMB": 67.1,
+   "registerToPlayableMs": 8414,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  }
+ ]
+}
