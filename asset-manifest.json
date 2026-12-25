@@ -1,7 +1,7 @@
 {
  "schema": "happy-farm-asset-manifest/1",
- "generated": "2026-12-25T16:56:59.489Z",
- "captureDate": "2026-12-25T16:46:51.312Z",
+ "generated": "2026-12-25T18:10:59.608Z",
+ "captureDate": "2026-12-25T18:08:34.328Z",
  "three": "r160",
  "renderer": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
  "statusRule": "AUTO_FAILED > VISUAL_REJECTED > PERFORMANCE_FAILED；自動、人工、整合、效能全部 PASS 才是 APPROVED，其餘 PENDING_REVIEW",
@@ -32,7 +32,7 @@
     "h": 2.209,
     "d": 0.765
    },
-   "buildMs": 84.8,
+   "buildMs": 77,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -105,7 +105,7 @@
     "h": 1.837,
     "d": 0.888
    },
-   "buildMs": 2.7,
+   "buildMs": 2.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -155,7 +155,7 @@
    "assetId": "NPC_TU",
    "category": "NPC",
    "displayName": "村民 阿土伯",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 2800,
@@ -177,7 +177,7 @@
     "h": 1.682,
     "d": 0.676
    },
-   "buildMs": 1,
+   "buildMs": 0.7,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -227,7 +227,7 @@
    "assetId": "NPC_YU",
    "category": "NPC",
    "displayName": "村民 美玉姨",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 2984,
@@ -299,7 +299,7 @@
    "assetId": "NPC_DOU",
    "category": "NPC",
    "displayName": "村民 小豆",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 2972,
@@ -321,7 +321,7 @@
     "h": 1.682,
     "d": 0.676
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -371,7 +371,7 @@
    "assetId": "NPC_DE",
    "category": "NPC",
    "displayName": "村民 阿德師",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3280,
@@ -393,7 +393,7 @@
     "h": 1.776,
     "d": 0.676
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -443,7 +443,7 @@
    "assetId": "NPC_HAI",
    "category": "NPC",
    "displayName": "村民 阿海伯",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3288,
@@ -465,7 +465,7 @@
     "h": 1.695,
     "d": 0.676
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -515,7 +515,7 @@
    "assetId": "NPC_LI",
    "category": "NPC",
    "displayName": "村民 茉莉",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3108,
@@ -537,7 +537,7 @@
     "h": 1.661,
     "d": 0.676
    },
-   "buildMs": 0.4,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -587,7 +587,7 @@
    "assetId": "NPC_ZHANG",
    "category": "NPC",
    "displayName": "村民 里長伯",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3228,
@@ -609,7 +609,7 @@
     "h": 1.653,
     "d": 0.676
    },
-   "buildMs": 1.3,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -659,7 +659,7 @@
    "assetId": "NPC_CHENG",
    "category": "NPC",
    "displayName": "村民 廟公阿成",
-   "modelPath": "index.html#L3828（程序化：vilModel()）",
+   "modelPath": "index.html#L3829（程序化：vilModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 2728,
@@ -681,7 +681,7 @@
     "h": 1.653,
     "d": 0.676
    },
-   "buildMs": 0.6,
+   "buildMs": 0.7,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -731,7 +731,7 @@
    "assetId": "NPC_POSTMAN",
    "category": "NPC",
    "displayName": "郵差",
-   "modelPath": "index.html#L5966（程序化：postmanModel()）",
+   "modelPath": "index.html#L6268（程序化：postmanModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3724,
@@ -804,7 +804,7 @@
    "assetId": "NPC_SANTA",
    "category": "NPC",
    "displayName": "聖誕老公公",
-   "modelPath": "index.html#L3710（程序化：santaModel()）",
+   "modelPath": "index.html#L3711（程序化：santaModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3072,
@@ -826,7 +826,7 @@
     "h": 1.844,
     "d": 0.82
    },
-   "buildMs": 0.8,
+   "buildMs": 1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -899,7 +899,7 @@
     "h": 1.134,
     "d": 0.473
    },
-   "buildMs": 1.2,
+   "buildMs": 1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1042,7 +1042,7 @@
     "h": 1.197,
     "d": 0.499
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1185,7 +1185,7 @@
     "h": 1.071,
     "d": 0.447
    },
-   "buildMs": 1.5,
+   "buildMs": 0.8,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1329,7 +1329,7 @@
     "h": 0.864,
     "d": 0.51
    },
-   "buildMs": 0.1,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1473,7 +1473,7 @@
     "h": 0.754,
     "d": 0.414
    },
-   "buildMs": 19.5,
+   "buildMs": 21.9,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1616,7 +1616,7 @@
     "h": 0.977,
     "d": 0.42
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1760,7 +1760,7 @@
     "h": 1.26,
     "d": 0.559
    },
-   "buildMs": 0.1,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1832,7 +1832,7 @@
     "h": 1.218,
     "d": 0.669
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -1976,7 +1976,7 @@
     "h": 1.161,
     "d": 0.499
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2048,7 +2048,7 @@
     "h": 1.218,
     "d": 0.669
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2120,7 +2120,7 @@
     "h": 1.449,
     "d": 0.604
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2264,7 +2264,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.6,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2406,7 +2406,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2548,7 +2548,7 @@
     "h": 1.083,
     "d": 0.429
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2619,7 +2619,7 @@
     "h": 1.133,
     "d": 0.411
    },
-   "buildMs": 0.8,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2690,7 +2690,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2761,7 +2761,7 @@
     "h": 1.083,
     "d": 0.472
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -2974,7 +2974,7 @@
     "h": 1.1,
     "d": 0.419
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3045,7 +3045,7 @@
     "h": 1.43,
     "d": 0.545
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3116,7 +3116,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3187,7 +3187,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3258,7 +3258,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3329,7 +3329,7 @@
     "h": 1.083,
     "d": 0.411
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3616,7 +3616,7 @@
     "h": 1.004,
     "d": 0.708
    },
-   "buildMs": 0.2,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3760,7 +3760,7 @@
     "h": 0.881,
     "d": 0.356
    },
-   "buildMs": 0.3,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3833,7 +3833,7 @@
     "h": 0.69,
     "d": 0.514
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -3978,7 +3978,7 @@
     "h": 0.934,
     "d": 0.644
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4050,7 +4050,7 @@
     "h": 1.219,
     "d": 0.671
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4123,7 +4123,7 @@
     "h": 1.616,
     "d": 0.495
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4196,7 +4196,7 @@
     "h": 1.448,
     "d": 0.63
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4268,7 +4268,7 @@
     "h": 1.04,
     "d": 0.62
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4318,7 +4318,7 @@
    "assetId": "ANI_BUFFALO",
    "category": "ANI",
    "displayName": "水牛（風景）",
-   "modelPath": "index.html#L3415（程序化：buffaloModel()）",
+   "modelPath": "index.html#L3416（程序化：buffaloModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1472,
@@ -4391,7 +4391,7 @@
    "assetId": "ANI_EGRET",
    "category": "ANI",
    "displayName": "白鷺鷥（風景）",
-   "modelPath": "index.html#L3416（程序化：egretModel()）",
+   "modelPath": "index.html#L3417（程序化：egretModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 424,
@@ -4413,7 +4413,7 @@
     "h": 0.915,
     "d": 0.228
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4463,7 +4463,7 @@
    "assetId": "ANI_RACEHORSE",
    "category": "ANI",
    "displayName": "賽馬",
-   "modelPath": "index.html#L4089（程序化：horseModel()）",
+   "modelPath": "index.html#L4090（程序化：horseModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1696,
@@ -4485,7 +4485,7 @@
     "h": 2.585,
     "d": 0.791
    },
-   "buildMs": 0.3,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4559,7 +4559,7 @@
     "h": 0.156,
     "d": 1.12
    },
-   "buildMs": 2.8,
+   "buildMs": 2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4699,7 +4699,7 @@
     "h": 0.332,
     "d": 0.913
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4769,7 +4769,7 @@
     "h": 0.69,
     "d": 1.286
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4839,7 +4839,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4911,7 +4911,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -4981,7 +4981,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5051,7 +5051,7 @@
     "h": 0.51,
     "d": 1.214
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5196,7 +5196,7 @@
     "h": 0.147,
     "d": 0.592
    },
-   "buildMs": 0.6,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5266,7 +5266,7 @@
     "h": 0.244,
     "d": 0.987
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5336,7 +5336,7 @@
     "h": 0.433,
     "d": 1.316
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5408,7 +5408,7 @@
     "h": 0.167,
     "d": 1.22
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5481,7 +5481,7 @@
     "h": 0.174,
     "d": 0.534
    },
-   "buildMs": 0.7,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5551,7 +5551,7 @@
     "h": 0.29,
     "d": 0.889
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5623,7 +5623,7 @@
     "h": 0.619,
     "d": 1.186
    },
-   "buildMs": 0.3,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5840,7 +5840,7 @@
     "h": 0.231,
     "d": 0.953
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5912,7 +5912,7 @@
     "h": 0.309,
     "d": 1.27
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -5984,7 +5984,7 @@
     "h": 0.147,
     "d": 0.82
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6056,7 +6056,7 @@
     "h": 0.171,
     "d": 0.397
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6196,7 +6196,7 @@
     "h": 0.381,
     "d": 0.881
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6266,7 +6266,7 @@
     "h": 0.273,
     "d": 1.22
    },
-   "buildMs": 0.6,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6411,7 +6411,7 @@
     "h": 0.696,
     "d": 0.972
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6483,7 +6483,7 @@
     "h": 0.929,
     "d": 1.296
    },
-   "buildMs": 0.7,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6555,7 +6555,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6627,7 +6627,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6697,7 +6697,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6767,7 +6767,7 @@
     "h": 0.633,
     "d": 1.214
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6837,7 +6837,7 @@
     "h": 0.16,
     "d": 0.82
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -6979,7 +6979,7 @@
     "h": 0.329,
     "d": 0.895
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7049,7 +7049,7 @@
     "h": 0.489,
     "d": 1.282
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7119,7 +7119,7 @@
     "h": 0.126,
     "d": 0.82
    },
-   "buildMs": 0.5,
+   "buildMs": 1.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7264,7 +7264,7 @@
     "h": 0.231,
     "d": 0.953
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7336,7 +7336,7 @@
     "h": 0.411,
     "d": 1.27
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7409,7 +7409,7 @@
     "h": 0.367,
     "d": 1.12
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7552,7 +7552,7 @@
     "h": 0.99,
     "d": 1.256
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7834,7 +7834,7 @@
     "h": 0.286,
     "d": 0.661
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7904,7 +7904,7 @@
     "h": 0.381,
     "d": 0.881
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -7974,7 +7974,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8046,7 +8046,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8186,7 +8186,7 @@
     "h": 0.51,
     "d": 1.214
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8258,7 +8258,7 @@
     "h": 0.283,
     "d": 1.12
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8400,7 +8400,7 @@
     "h": 0.728,
     "d": 1.003
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8755,7 +8755,7 @@
     "h": 0.705,
     "d": 1.408
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -8969,7 +8969,7 @@
     "h": 0.286,
     "d": 0.661
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9039,7 +9039,7 @@
     "h": 0.381,
     "d": 0.881
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9182,7 +9182,7 @@
     "h": 0.279,
     "d": 0.586
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9322,7 +9322,7 @@
     "h": 0.72,
     "d": 1.326
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9465,7 +9465,7 @@
     "h": 0.147,
     "d": 0.592
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9535,7 +9535,7 @@
     "h": 0.244,
     "d": 0.987
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9605,7 +9605,7 @@
     "h": 0.433,
     "d": 1.316
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9677,7 +9677,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -9749,7 +9749,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10104,7 +10104,7 @@
     "h": 0.696,
     "d": 0.972
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10176,7 +10176,7 @@
     "h": 0.929,
     "d": 1.296
    },
-   "buildMs": 1.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10248,7 +10248,7 @@
     "h": 0.126,
     "d": 0.82
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10321,7 +10321,7 @@
     "h": 0.139,
     "d": 0.572
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10393,7 +10393,7 @@
     "h": 0.231,
     "d": 0.953
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10465,7 +10465,7 @@
     "h": 0.411,
     "d": 1.27
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10681,7 +10681,7 @@
     "h": 0.113,
     "d": 1.012
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -10821,7 +10821,7 @@
     "h": 0.213,
     "d": 0.82
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11317,7 +11317,7 @@
     "h": 0.72,
     "d": 1.395
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11462,7 +11462,7 @@
     "h": 0.279,
     "d": 0.586
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11532,7 +11532,7 @@
     "h": 0.465,
     "d": 0.976
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11602,7 +11602,7 @@
     "h": 0.72,
     "d": 1.326
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11744,7 +11744,7 @@
     "h": 0.198,
     "d": 0.537
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11814,7 +11814,7 @@
     "h": 0.329,
     "d": 0.895
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11884,7 +11884,7 @@
     "h": 0.489,
     "d": 1.282
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -11954,7 +11954,7 @@
     "h": 0.199,
     "d": 1.22
    },
-   "buildMs": 1.2,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12167,7 +12167,7 @@
     "h": 0.625,
     "d": 1.185
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12237,7 +12237,7 @@
     "h": 0.367,
     "d": 1.12
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12310,7 +12310,7 @@
     "h": 0.594,
     "d": 0.754
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12380,7 +12380,7 @@
     "h": 0.99,
     "d": 1.256
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12520,7 +12520,7 @@
     "h": 0.273,
     "d": 1.22
    },
-   "buildMs": 0.6,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12593,7 +12593,7 @@
     "h": 0.418,
     "d": 0.583
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12665,7 +12665,7 @@
     "h": 0.696,
     "d": 0.972
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12737,7 +12737,7 @@
     "h": 0.929,
     "d": 1.296
    },
-   "buildMs": 0.5,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12809,7 +12809,7 @@
     "h": 0.201,
     "d": 1.22
    },
-   "buildMs": 0.4,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -12952,7 +12952,7 @@
     "h": 0.458,
     "d": 0.826
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13022,7 +13022,7 @@
     "h": 0.66,
     "d": 1.242
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13162,7 +13162,7 @@
     "h": 0.279,
     "d": 0.581
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13302,7 +13302,7 @@
     "h": 0.65,
     "d": 1.303
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13374,7 +13374,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13446,7 +13446,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13656,7 +13656,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13728,7 +13728,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13868,7 +13868,7 @@
     "h": 0.633,
     "d": 1.214
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -13938,7 +13938,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14150,7 +14150,7 @@
     "h": 0.606,
     "d": 1.214
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14220,7 +14220,7 @@
     "h": 0.225,
     "d": 0.82
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14363,7 +14363,7 @@
     "h": 0.502,
     "d": 0.994
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14505,7 +14505,7 @@
     "h": 0.201,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14578,7 +14578,7 @@
     "h": 0.275,
     "d": 0.496
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14648,7 +14648,7 @@
     "h": 0.458,
     "d": 0.826
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14718,7 +14718,7 @@
     "h": 0.66,
     "d": 1.242
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14788,7 +14788,7 @@
     "h": 0.16,
     "d": 0.82
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -14860,7 +14860,7 @@
     "h": 0.198,
     "d": 0.537
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15213,7 +15213,7 @@
     "h": 0.469,
     "d": 0.889
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15353,7 +15353,7 @@
     "h": 0.16,
     "d": 0.82
    },
-   "buildMs": 0.1,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15495,7 +15495,7 @@
     "h": 0.329,
     "d": 0.895
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15565,7 +15565,7 @@
     "h": 0.489,
     "d": 1.282
    },
-   "buildMs": 0.1,
+   "buildMs": 0.7,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15635,7 +15635,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -15989,7 +15989,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16059,7 +16059,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16273,7 +16273,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16343,7 +16343,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16413,7 +16413,7 @@
     "h": 0.565,
     "d": 1.214
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16483,7 +16483,7 @@
     "h": 0.126,
     "d": 0.82
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16555,7 +16555,7 @@
     "h": 0.143,
     "d": 0.497
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16625,7 +16625,7 @@
     "h": 0.239,
     "d": 0.829
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16767,7 +16767,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16839,7 +16839,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -16909,7 +16909,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17049,7 +17049,7 @@
     "h": 0.16,
     "d": 0.82
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17331,7 +17331,7 @@
     "h": 0.273,
     "d": 1.22
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17548,7 +17548,7 @@
     "h": 0.929,
     "d": 1.296
    },
-   "buildMs": 0.3,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17620,7 +17620,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17692,7 +17692,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -17832,7 +17832,7 @@
     "h": 0.633,
     "d": 1.214
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -18118,7 +18118,7 @@
     "h": 0.45,
     "d": 1.378
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -18400,7 +18400,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -18684,7 +18684,7 @@
     "h": 0.606,
     "d": 1.214
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -18754,7 +18754,7 @@
     "h": 0.213,
     "d": 0.82
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -18827,7 +18827,7 @@
     "h": 0.279,
     "d": 0.586
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19110,7 +19110,7 @@
     "h": 0.068,
     "d": 0.607
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19180,7 +19180,7 @@
     "h": 0.113,
     "d": 1.012
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19250,7 +19250,7 @@
     "h": 0.149,
     "d": 1.399
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19390,7 +19390,7 @@
     "h": 0.179,
     "d": 0.218
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19460,7 +19460,7 @@
     "h": 0.299,
     "d": 0.364
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19600,7 +19600,7 @@
     "h": 0.23,
     "d": 0.82
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -19893,7 +19893,7 @@
     "h": 0.581,
     "d": 0.38
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20037,7 +20037,7 @@
     "h": 1.652,
     "d": 0.564
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20109,7 +20109,7 @@
     "h": 2.203,
     "d": 0.752
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20181,7 +20181,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20463,7 +20463,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20605,7 +20605,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20675,7 +20675,7 @@
     "h": 0.606,
     "d": 1.214
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20745,7 +20745,7 @@
     "h": 0.147,
     "d": 0.38
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -20955,7 +20955,7 @@
     "h": 0.474,
     "d": 0.485
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21025,7 +21025,7 @@
     "h": 0.109,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21097,7 +21097,7 @@
     "h": 0.124,
     "d": 0.62
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21379,7 +21379,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21449,7 +21449,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21519,7 +21519,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21591,7 +21591,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21733,7 +21733,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21803,7 +21803,7 @@
     "h": 0.645,
     "d": 1.214
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -21875,7 +21875,7 @@
     "h": 0.109,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22017,7 +22017,7 @@
     "h": 0.206,
     "d": 1.033
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22087,7 +22087,7 @@
     "h": 0.61,
     "d": 1.378
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22301,7 +22301,7 @@
     "h": 0.286,
     "d": 0.661
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22371,7 +22371,7 @@
     "h": 0.381,
     "d": 0.881
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22441,7 +22441,7 @@
     "h": 0.114,
     "d": 0.38
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22513,7 +22513,7 @@
     "h": 0.133,
     "d": 0.62
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22583,7 +22583,7 @@
     "h": 0.222,
     "d": 1.033
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -22797,7 +22797,7 @@
     "h": 0.133,
     "d": 0.62
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23009,7 +23009,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23149,7 +23149,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23363,7 +23363,7 @@
     "h": 0.25,
     "d": 0.546
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23503,7 +23503,7 @@
     "h": 0.565,
     "d": 1.214
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23573,7 +23573,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23789,7 +23789,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23861,7 +23861,7 @@
     "h": 0.396,
     "d": 0.38
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -23931,7 +23931,7 @@
     "h": 0.648,
     "d": 0.285
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24217,7 +24217,7 @@
     "h": 0.162,
     "d": 0.46
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24287,7 +24287,7 @@
     "h": 0.27,
     "d": 0.767
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24499,7 +24499,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24569,7 +24569,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24711,7 +24711,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24781,7 +24781,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -24921,7 +24921,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25133,7 +25133,7 @@
     "h": 1.08,
     "d": 0.474
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25203,7 +25203,7 @@
     "h": 1.44,
     "d": 0.632
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25276,7 +25276,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25418,7 +25418,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25488,7 +25488,7 @@
     "h": 0.606,
     "d": 1.214
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25628,7 +25628,7 @@
     "h": 0.648,
     "d": 0.285
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25768,7 +25768,7 @@
     "h": 1.44,
     "d": 0.632
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25841,7 +25841,7 @@
     "h": 0.481,
     "d": 0.38
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -25981,7 +25981,7 @@
     "h": 1.349,
     "d": 1.15
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26051,7 +26051,7 @@
     "h": 1.799,
     "d": 1.533
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26123,7 +26123,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26263,7 +26263,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26333,7 +26333,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26405,7 +26405,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26475,7 +26475,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26687,7 +26687,7 @@
     "h": 0.182,
     "d": 1.22
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26829,7 +26829,7 @@
     "h": 0.416,
     "d": 0.911
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -26899,7 +26899,7 @@
     "h": 0.565,
     "d": 1.214
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27394,7 +27394,7 @@
     "h": 0.502,
     "d": 0.994
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27464,7 +27464,7 @@
     "h": 0.705,
     "d": 1.408
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27536,7 +27536,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27676,7 +27676,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27818,7 +27818,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27890,7 +27890,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -27962,7 +27962,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28034,7 +28034,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28106,7 +28106,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28176,7 +28176,7 @@
     "h": 0.842,
     "d": 0.672
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28246,7 +28246,7 @@
     "h": 1.403,
     "d": 1.12
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28316,7 +28316,7 @@
     "h": 1.87,
     "d": 1.493
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28458,7 +28458,7 @@
     "h": 0.809,
     "d": 0.69
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28670,7 +28670,7 @@
     "h": 0.499,
     "d": 0.38
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -28930,7 +28930,7 @@
    "assetId": "TRE_GENERIC_0",
    "category": "TRE",
    "displayName": "果樹",
-   "modelPath": "index.html#L3318（程序化：mkTree()）",
+   "modelPath": "index.html#L3319（程序化：mkTree()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 740,
@@ -28952,7 +28952,7 @@
     "h": 3.5,
     "d": 2.473
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29001,7 +29001,7 @@
    "assetId": "TRE_GENERIC_1",
    "category": "TRE",
    "displayName": "杉樹",
-   "modelPath": "index.html#L3318（程序化：mkTree()）",
+   "modelPath": "index.html#L3319（程序化：mkTree()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 112,
@@ -29023,7 +29023,7 @@
     "h": 3.95,
     "d": 3.316
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29072,7 +29072,7 @@
    "assetId": "TRE_GENERIC_2",
    "category": "TRE",
    "displayName": "闊葉樹",
-   "modelPath": "index.html#L3318（程序化：mkTree()）",
+   "modelPath": "index.html#L3319（程序化：mkTree()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 320,
@@ -29143,7 +29143,7 @@
    "assetId": "TRE_BANANA",
    "category": "TRE",
    "displayName": "香蕉樹",
-   "modelPath": "index.html#L3395（程序化：bananaTree()）",
+   "modelPath": "index.html#L3396（程序化：bananaTree()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1020,
@@ -29165,7 +29165,7 @@
     "h": 2.001,
     "d": 3.058
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29214,7 +29214,7 @@
    "assetId": "TRE_BAMBOO",
    "category": "TRE",
    "displayName": "竹林",
-   "modelPath": "index.html#L3396（程序化：bambooClump()）",
+   "modelPath": "index.html#L3397（程序化：bambooClump()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1620,
@@ -29285,7 +29285,7 @@
    "assetId": "TRE_BANYAN",
    "category": "TRE",
    "displayName": "榕樹",
-   "modelPath": "index.html#L3397（程序化：banyan()）",
+   "modelPath": "index.html#L3398（程序化：banyan()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 940,
@@ -29307,7 +29307,7 @@
     "h": 5.1,
     "d": 6.467
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29378,7 +29378,7 @@
     "h": 4.276,
     "d": 3.798
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29427,7 +29427,7 @@
    "assetId": "BLD_FARMHOUSE_LV0",
    "category": "BLD",
    "displayName": "農舍 第 1 級",
-   "modelPath": "index.html#L6778（程序化：houseVariant()）",
+   "modelPath": "index.html#L7080（程序化：houseVariant()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 310,
@@ -29450,7 +29450,7 @@
     "h": 5.8,
     "d": 7.111
    },
-   "buildMs": 1.6,
+   "buildMs": 1.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29500,7 +29500,7 @@
    "assetId": "BLD_FARMHOUSE_LV1",
    "category": "BLD",
    "displayName": "農舍 第 2 級",
-   "modelPath": "index.html#L6778（程序化：houseVariant()）",
+   "modelPath": "index.html#L7080（程序化：houseVariant()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 358,
@@ -29523,7 +29523,7 @@
     "h": 8.2,
     "d": 7.009
    },
-   "buildMs": 0.7,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29573,7 +29573,7 @@
    "assetId": "BLD_FARMHOUSE_LV2",
    "category": "BLD",
    "displayName": "農舍 第 3 級",
-   "modelPath": "index.html#L6778（程序化：houseVariant()）",
+   "modelPath": "index.html#L7080（程序化：houseVariant()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 958,
@@ -29596,7 +29596,7 @@
     "h": 7.264,
     "d": 8.553
    },
-   "buildMs": 0.8,
+   "buildMs": 0.9,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29646,7 +29646,7 @@
    "assetId": "BLD_FARMHOUSE_LV3",
    "category": "BLD",
    "displayName": "農舍 第 4 級",
-   "modelPath": "index.html#L6778（程序化：houseVariant()）",
+   "modelPath": "index.html#L7080（程序化：houseVariant()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 964,
@@ -29668,7 +29668,7 @@
     "h": 14.3,
     "d": 10.2
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29717,7 +29717,7 @@
    "assetId": "BLD_SANHEYUAN",
    "category": "BLD",
    "displayName": "三合院",
-   "modelPath": "index.html#L3405（程序化：sanheyuan()）",
+   "modelPath": "index.html#L3406（程序化：sanheyuan()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3030,
@@ -29740,7 +29740,7 @@
     "h": 3.344,
     "d": 10.774
    },
-   "buildMs": 1.5,
+   "buildMs": 1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29790,7 +29790,7 @@
    "assetId": "BLD_FARMHOUSE_FAR",
    "category": "BLD",
    "displayName": "遠景農舍",
-   "modelPath": "index.html#L3393（程序化：farmhouseFar()）",
+   "modelPath": "index.html#L3394（程序化：farmhouseFar()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 50,
@@ -29813,7 +29813,7 @@
     "h": 4,
     "d": 3.791
    },
-   "buildMs": 0.5,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29863,7 +29863,7 @@
    "assetId": "BLD_SHOPHOUSE",
    "category": "BLD",
    "displayName": "小鎮店鋪",
-   "modelPath": "index.html#L3853（程序化：shopHouse()）",
+   "modelPath": "index.html#L3854（程序化：shopHouse()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 110,
@@ -29886,7 +29886,7 @@
     "h": 3.799,
     "d": 4.664
    },
-   "buildMs": 0.6,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -29936,7 +29936,7 @@
    "assetId": "BLD_TEMPLE",
    "category": "BLD",
    "displayName": "廟宇",
-   "modelPath": "index.html#L3398（程序化：templeModel()）",
+   "modelPath": "index.html#L3399（程序化：templeModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 564,
@@ -29958,7 +29958,7 @@
     "h": 3.275,
     "d": 3.12
    },
-   "buildMs": 0.6,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30007,7 +30007,7 @@
    "assetId": "BLD_STALL",
    "category": "BLD",
    "displayName": "市集攤位",
-   "modelPath": "index.html#L9513（程序化：stallModel()）",
+   "modelPath": "index.html#L9815（程序化：stallModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 268,
@@ -30029,7 +30029,7 @@
     "h": 2.648,
     "d": 1.678
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30078,7 +30078,7 @@
    "assetId": "BLD_HALL_TUDI",
    "category": "BLD",
    "displayName": "土地公廟",
-   "modelPath": "index.html#L3951（程序化：hallModel()）",
+   "modelPath": "index.html#L3952（程序化：hallModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3280,
@@ -30100,7 +30100,7 @@
     "h": 3.762,
     "d": 5.121
    },
-   "buildMs": 0.9,
+   "buildMs": 0.6,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30149,7 +30149,7 @@
    "assetId": "BLD_HALL_CAISHEN",
    "category": "BLD",
    "displayName": "財神殿",
-   "modelPath": "index.html#L3951（程序化：hallModel()）",
+   "modelPath": "index.html#L3952（程序化：hallModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3052,
@@ -30220,7 +30220,7 @@
    "assetId": "BLD_HALL_YUELAO",
    "category": "BLD",
    "displayName": "月老殿",
-   "modelPath": "index.html#L3951（程序化：hallModel()）",
+   "modelPath": "index.html#L3952（程序化：hallModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3268,
@@ -30291,7 +30291,7 @@
    "assetId": "GOD_TUDI",
    "category": "NPC",
    "displayName": "土地公神像",
-   "modelPath": "index.html#L3939（程序化：godModel()）",
+   "modelPath": "index.html#L3940（程序化：godModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1832,
@@ -30313,7 +30313,7 @@
     "h": 1.325,
     "d": 0.609
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30364,7 +30364,7 @@
    "assetId": "GOD_CAISHEN",
    "category": "NPC",
    "displayName": "財神爺神像",
-   "modelPath": "index.html#L3939（程序化：godModel()）",
+   "modelPath": "index.html#L3940（程序化：godModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1604,
@@ -30437,7 +30437,7 @@
    "assetId": "GOD_YUELAO",
    "category": "NPC",
    "displayName": "月老神像",
-   "modelPath": "index.html#L3939（程序化：godModel()）",
+   "modelPath": "index.html#L3940（程序化：godModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1820,
@@ -30459,7 +30459,7 @@
     "h": 1.22,
     "d": 0.614
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30532,7 +30532,7 @@
     "h": 3.405,
     "d": 1.9
    },
-   "buildMs": 0.7,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30674,7 +30674,7 @@
     "h": 2.06,
     "d": 1.14
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30746,7 +30746,7 @@
     "h": 2.161,
     "d": 1.806
    },
-   "buildMs": 0.6,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30819,7 +30819,7 @@
     "h": 2.47,
     "d": 1.515
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30890,7 +30890,7 @@
     "h": 1.9,
     "d": 1.428
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -30960,7 +30960,7 @@
     "h": 2.2,
     "d": 1.45
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31078,7 +31078,7 @@
    "assetId": "MC_TRACTOR",
    "category": "VEH",
    "displayName": "農機 拖拉機",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 712,
@@ -31100,7 +31100,7 @@
     "h": 2.034,
     "d": 3.257
    },
-   "buildMs": 0.7,
+   "buildMs": 0.6,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31149,7 +31149,7 @@
    "assetId": "MC_SEEDER",
    "category": "VEH",
    "displayName": "農機 播種機",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 860,
@@ -31171,7 +31171,7 @@
     "h": 2.034,
     "d": 3.38
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31220,7 +31220,7 @@
    "assetId": "MC_HARVESTER",
    "category": "VEH",
    "displayName": "農機 收割機",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 740,
@@ -31242,7 +31242,7 @@
     "h": 2.632,
     "d": 3.53
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31291,7 +31291,7 @@
    "assetId": "MC_IRRIGATION",
    "category": "VEH",
    "displayName": "農機 灌溉系統",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 132,
@@ -31362,7 +31362,7 @@
    "assetId": "MC_FERTILIZER",
    "category": "VEH",
    "displayName": "農機 自動施肥機",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 792,
@@ -31384,7 +31384,7 @@
     "h": 2.034,
     "d": 3.31
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31433,7 +31433,7 @@
    "assetId": "MC_TRUCK",
    "category": "VEH",
    "displayName": "農機 農業運輸車",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 428,
@@ -31504,7 +31504,7 @@
    "assetId": "MC_EXCAVATOR",
    "category": "VEH",
    "displayName": "農機 挖掘機",
-   "modelPath": "index.html#L4750（程序化：mcModel()）",
+   "modelPath": "index.html#L4753（程序化：mcModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 916,
@@ -31526,7 +31526,7 @@
     "h": 2.374,
     "d": 3.94
    },
-   "buildMs": 0.5,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31572,10 +31572,229 @@
    "release": false
   },
   {
+   "assetId": "BLD_FLAG_LV1",
+   "category": "BLD",
+   "displayName": "農場品牌旗艦店 第 1 級（農產品專賣店）",
+   "modelPath": "index.html#L6127（程序化：flagModel()）",
+   "procedural": true,
+   "lodPaths": "無（同一個模型）",
+   "triangles": 2894,
+   "drawCallsIsolated": 78,
+   "meshes": 78,
+   "materials": 20,
+   "materialTypes": [
+    "MeshStandardMaterial",
+    "MeshBasicMaterial"
+   ],
+   "textures": {
+    "count": 10,
+    "normalMaps": 19,
+    "spec": "畫布產生的文字／圖示貼圖",
+    "compression": "未壓縮（CanvasTexture）"
+   },
+   "animation": "N/A",
+   "worldSizeM": {
+    "w": 11.6,
+    "h": 4.225,
+    "d": 7.6
+   },
+   "buildMs": 10.5,
+   "sourceLicense": {
+    "author": "本專案（程式產生，未使用外部模型）",
+    "license": "專案自有",
+    "file": "licenses/PROCEDURAL.md"
+   },
+   "screenshot": "qa/screenshots/assets/BLD_FLAG_LV1.jpg",
+   "desktopTest": {
+    "device": "雲端容器 headless Chromium（SwiftShader 軟體繪圖，無 GPU）",
+    "fps": "未驗證",
+    "drawCalls": 78,
+    "note": "單獨繪製時的 draw calls；FPS 須實機量測"
+   },
+   "mobileTest": {
+    "device": "未驗證",
+    "fps": "未驗證",
+    "drawCalls": "未驗證"
+   },
+   "checks": {
+    "source": "PASS",
+    "build": "PASS",
+    "trisDesktop": "PASS",
+    "trisMobile": "PASS",
+    "pbrMaterial": "FAIL",
+    "textureDetail": "PASS",
+    "skeletonAnim": "N/A",
+    "lod": "FAIL",
+    "worldScale": "N/A",
+    "grounded": "PASS",
+    "license": "PASS",
+    "screenshot": "PASS"
+   },
+   "autoResult": "FAIL",
+   "autoFailReasons": [
+    "材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）",
+    "沒有 LOD（遠近同一個模型）"
+   ],
+   "visualResult": "PASS",
+   "visualNote": "鄉村木造小店：木板外牆（木紋貼圖＋橫向板條）、山牆斜屋頂（屋瓦貼圖）、門框玻璃門、兩扇有窗框和窗台的窗戶、裡面看得到貨架和收銀台、門口花盆和蔬果箱。造型仍簡化但不是積木風。",
+   "integrationResult": "PASS",
+   "performanceResult": "未驗證",
+   "status": "AUTO_FAILED",
+   "reviewer": "Claude（開發者初審，待專案負責人複審）",
+   "reviewDate": "2026-12-26",
+   "release": false
+  },
+  {
+   "assetId": "BLD_FLAG_LV2",
+   "category": "BLD",
+   "displayName": "農場品牌旗艦店 第 2 級（大型農場直營店）",
+   "modelPath": "index.html#L6127（程序化：flagModel()）",
+   "procedural": true,
+   "lodPaths": "無（同一個模型）",
+   "triangles": 5206,
+   "drawCallsIsolated": 144,
+   "meshes": 144,
+   "materials": 26,
+   "materialTypes": [
+    "MeshStandardMaterial",
+    "MeshBasicMaterial"
+   ],
+   "textures": {
+    "count": 13,
+    "normalMaps": 24,
+    "spec": "畫布產生的文字／圖示貼圖",
+    "compression": "未壓縮（CanvasTexture）"
+   },
+   "animation": "N/A",
+   "worldSizeM": {
+    "w": 13.2,
+    "h": 4.681,
+    "d": 7.69
+   },
+   "buildMs": 7.6,
+   "sourceLicense": {
+    "author": "本專案（程式產生，未使用外部模型）",
+    "license": "專案自有",
+    "file": "licenses/PROCEDURAL.md"
+   },
+   "screenshot": "qa/screenshots/assets/BLD_FLAG_LV2.jpg",
+   "desktopTest": {
+    "device": "雲端容器 headless Chromium（SwiftShader 軟體繪圖，無 GPU）",
+    "fps": "未驗證",
+    "drawCalls": 144,
+    "note": "單獨繪製時的 draw calls；FPS 須實機量測"
+   },
+   "mobileTest": {
+    "device": "未驗證",
+    "fps": "未驗證",
+    "drawCalls": "未驗證"
+   },
+   "checks": {
+    "source": "PASS",
+    "build": "PASS",
+    "trisDesktop": "PASS",
+    "trisMobile": "PASS",
+    "pbrMaterial": "FAIL",
+    "textureDetail": "PASS",
+    "skeletonAnim": "N/A",
+    "lod": "FAIL",
+    "worldScale": "N/A",
+    "grounded": "PASS",
+    "license": "PASS",
+    "screenshot": "PASS"
+   },
+   "autoResult": "FAIL",
+   "autoFailReasons": [
+    "材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）",
+    "沒有 LOD（遠近同一個模型）"
+   ],
+   "visualResult": "PASS",
+   "visualNote": "比第 1 級明顯擴建：主店變寬＋側邊倉庫、門廊木柱、紅白條紋雨棚、四扇窗、戶外蔬果展示、兩支路燈（晚上會亮）、更大的招牌。",
+   "integrationResult": "PASS",
+   "performanceResult": "未驗證",
+   "status": "AUTO_FAILED",
+   "reviewer": "Claude（開發者初審，待專案負責人複審）",
+   "reviewDate": "2026-12-26",
+   "release": false
+  },
+  {
+   "assetId": "BLD_FLAG_LV3",
+   "category": "BLD",
+   "displayName": "農場品牌旗艦店 第 3 級（高級農業品牌旗艦店）",
+   "modelPath": "index.html#L6127（程序化：flagModel()）",
+   "procedural": true,
+   "lodPaths": "無（同一個模型）",
+   "triangles": 2140,
+   "drawCallsIsolated": 96,
+   "meshes": 96,
+   "materials": 24,
+   "materialTypes": [
+    "MeshStandardMaterial",
+    "MeshBasicMaterial"
+   ],
+   "textures": {
+    "count": 11,
+    "normalMaps": 21,
+    "spec": "畫布產生的文字／圖示貼圖",
+    "compression": "未壓縮（CanvasTexture）"
+   },
+   "animation": "N/A",
+   "worldSizeM": {
+    "w": 11.6,
+    "h": 8.205,
+    "d": 8.4
+   },
+   "buildMs": 9.3,
+   "sourceLicense": {
+    "author": "本專案（程式產生，未使用外部模型）",
+    "license": "專案自有",
+    "file": "licenses/PROCEDURAL.md"
+   },
+   "screenshot": "qa/screenshots/assets/BLD_FLAG_LV3.jpg",
+   "desktopTest": {
+    "device": "雲端容器 headless Chromium（SwiftShader 軟體繪圖，無 GPU）",
+    "fps": "未驗證",
+    "drawCalls": 96,
+    "note": "單獨繪製時的 draw calls；FPS 須實機量測"
+   },
+   "mobileTest": {
+    "device": "未驗證",
+    "fps": "未驗證",
+    "drawCalls": "未驗證"
+   },
+   "checks": {
+    "source": "PASS",
+    "build": "PASS",
+    "trisDesktop": "PASS",
+    "trisMobile": "PASS",
+    "pbrMaterial": "FAIL",
+    "textureDetail": "PASS",
+    "skeletonAnim": "N/A",
+    "lod": "FAIL",
+    "worldScale": "N/A",
+    "grounded": "PASS",
+    "license": "PASS",
+    "screenshot": "PASS"
+   },
+   "autoResult": "FAIL",
+   "autoFailReasons": [
+    "材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）",
+    "沒有 LOD（遠近同一個模型）"
+   ],
+   "visualResult": "FAIL",
+   "visualNote": "兩層樓、紅磚柱、大片玻璃櫥窗、二樓陽台、入口雨遮、屋頂招牌、精品展示台、店內燈光，和前兩級明顯不同；但牆面是大面積單色方塊、細節不夠，還不到高級旗艦店的質感（第六階段補細節）。",
+   "integrationResult": "PASS",
+   "performanceResult": "未驗證",
+   "status": "AUTO_FAILED",
+   "reviewer": "Claude（開發者初審，待專案負責人複審）",
+   "reviewDate": "2026-12-26",
+   "release": false
+  },
+  {
    "assetId": "BLD_MC_SHED",
    "category": "BLD",
    "displayName": "農機棚",
-   "modelPath": "index.html#L4786（程序化：buildMcShed()）",
+   "modelPath": "index.html#L4789（程序化：buildMcShed()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 234,
@@ -31598,7 +31817,7 @@
     "h": 3.173,
     "d": 4.491
    },
-   "buildMs": 12.4,
+   "buildMs": 5.8,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31648,7 +31867,7 @@
    "assetId": "VEH_TRACTOR_SCENERY",
    "category": "VEH",
    "displayName": "拖拉機（風景）",
-   "modelPath": "index.html#L3388（程序化：tractorModel()）",
+   "modelPath": "index.html#L3389（程序化：tractorModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 432,
@@ -31670,7 +31889,7 @@
     "h": 2.22,
     "d": 1.64
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31741,7 +31960,7 @@
     "h": 1.43,
     "d": 0.44
    },
-   "buildMs": 1.4,
+   "buildMs": 0.9,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -31812,7 +32031,7 @@
     "h": 1.52,
     "d": 0.555
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32096,7 +32315,7 @@
     "h": 0.933,
     "d": 1.01
    },
-   "buildMs": 0.5,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32167,7 +32386,7 @@
     "h": 0.923,
     "d": 1.01
    },
-   "buildMs": 0.6,
+   "buildMs": 1.8,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32309,7 +32528,7 @@
     "h": 0.845,
     "d": 0.42
    },
-   "buildMs": 0.6,
+   "buildMs": 0.7,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32380,7 +32599,7 @@
     "h": 1.11,
     "d": 0.42
    },
-   "buildMs": 0.2,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32451,7 +32670,7 @@
     "h": 1.265,
     "d": 0.99
    },
-   "buildMs": 0.5,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32522,7 +32741,7 @@
     "h": 1.59,
     "d": 1.01
    },
-   "buildMs": 2.8,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32593,7 +32812,7 @@
     "h": 0.98,
     "d": 1.04
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32664,7 +32883,7 @@
     "h": 1.745,
     "d": 1.01
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32735,7 +32954,7 @@
     "h": 1.61,
     "d": 1.12
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32806,7 +33025,7 @@
     "h": 2.38,
     "d": 1.105
    },
-   "buildMs": 1.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32877,7 +33096,7 @@
     "h": 0.87,
     "d": 1.28
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -32948,7 +33167,7 @@
     "h": 4.3,
     "d": 5.58
    },
-   "buildMs": 0.5,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33019,7 +33238,7 @@
     "h": 4.88,
     "d": 7.791
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33162,7 +33381,7 @@
     "h": 4.8,
     "d": 5.59
    },
-   "buildMs": 4.3,
+   "buildMs": 3.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33235,7 +33454,7 @@
     "h": 6.05,
     "d": 7.801
    },
-   "buildMs": 1.6,
+   "buildMs": 1.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33308,7 +33527,7 @@
     "h": 7.3,
     "d": 10.012
    },
-   "buildMs": 1.7,
+   "buildMs": 1.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33380,7 +33599,7 @@
     "h": 0.256,
     "d": 0.179
    },
-   "buildMs": 0.6,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33449,7 +33668,7 @@
     "h": 0.208,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33587,7 +33806,7 @@
     "h": 0.283,
     "d": 0.166
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33865,7 +34084,7 @@
     "h": 0.237,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -33934,7 +34153,7 @@
     "h": 0.181,
     "d": 0.124
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34003,7 +34222,7 @@
     "h": 0.283,
     "d": 0.166
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34074,7 +34293,7 @@
     "h": 0.208,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34212,7 +34431,7 @@
     "h": 0.161,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34352,7 +34571,7 @@
     "h": 0.345,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34421,7 +34640,7 @@
     "h": 0.208,
     "d": 0.285
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34490,7 +34709,7 @@
     "h": 0.227,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34561,7 +34780,7 @@
     "h": 0.414,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34630,7 +34849,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34699,7 +34918,7 @@
     "h": 0.392,
     "d": 0.562
    },
-   "buildMs": 0.2,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34771,7 +34990,7 @@
     "h": 0.256,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -34842,7 +35061,7 @@
     "h": 0.256,
     "d": 0.179
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35051,7 +35270,7 @@
     "h": 0.345,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35122,7 +35341,7 @@
     "h": 0.324,
     "d": 0.466
    },
-   "buildMs": 0.5,
+   "buildMs": 0.6,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35191,7 +35410,7 @@
     "h": 0.366,
     "d": 0.497
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35331,7 +35550,7 @@
     "h": 0.289,
     "d": 0.95
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35402,7 +35621,7 @@
     "h": 0.18,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35471,7 +35690,7 @@
     "h": 0.299,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35540,7 +35759,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35609,7 +35828,7 @@
     "h": 0.437,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35678,7 +35897,7 @@
     "h": 0.276,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35747,7 +35966,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35816,7 +36035,7 @@
     "h": 0.324,
     "d": 0.466
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -35954,7 +36173,7 @@
     "h": 0.218,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36023,7 +36242,7 @@
     "h": 0.322,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36161,7 +36380,7 @@
     "h": 0.283,
     "d": 0.355
    },
-   "buildMs": 0.3,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36232,7 +36451,7 @@
     "h": 0.289,
     "d": 0.95
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36303,7 +36522,7 @@
     "h": 0.161,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36441,7 +36660,7 @@
     "h": 0.392,
     "d": 0.562
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36513,7 +36732,7 @@
     "h": 0.283,
     "d": 0.166
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36584,7 +36803,7 @@
     "h": 0.181,
     "d": 0.124
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -36862,7 +37081,7 @@
     "h": 0.283,
     "d": 0.355
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37002,7 +37221,7 @@
     "h": 0.322,
     "d": 0.179
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37071,7 +37290,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37140,7 +37359,7 @@
     "h": 0.289,
     "d": 0.95
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37211,7 +37430,7 @@
     "h": 0.186,
     "d": 0.228
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37280,7 +37499,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37489,7 +37708,7 @@
     "h": 0.167,
     "d": 0.228
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37558,7 +37777,7 @@
     "h": 0.289,
     "d": 0.95
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37698,7 +37917,7 @@
     "h": 0.345,
     "d": 0.179
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37836,7 +38055,7 @@
     "h": 0.2,
     "d": 0.187
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37905,7 +38124,7 @@
     "h": 0.299,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -37974,7 +38193,7 @@
     "h": 0.345,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38043,7 +38262,7 @@
     "h": 0.322,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38112,7 +38331,7 @@
     "h": 0.483,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38181,7 +38400,7 @@
     "h": 0.276,
     "d": 0.179
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38250,7 +38469,7 @@
     "h": 0.283,
     "d": 0.166
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38321,7 +38540,7 @@
     "h": 0.299,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38459,7 +38678,7 @@
     "h": 0.13,
     "d": 0.157
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38601,7 +38820,7 @@
     "h": 0.283,
     "d": 0.166
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38741,7 +38960,7 @@
     "h": 0.161,
     "d": 0.179
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -38810,7 +39029,7 @@
     "h": 0.283,
     "d": 0.355
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39160,7 +39379,7 @@
     "h": 0.167,
     "d": 0.228
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39298,7 +39517,7 @@
     "h": 0.257,
     "d": 0.725
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39367,7 +39586,7 @@
     "h": 0.391,
     "d": 0.179
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39505,7 +39724,7 @@
     "h": 0.283,
     "d": 0.355
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39714,7 +39933,7 @@
     "h": 0.26,
     "d": 0.19
    },
-   "buildMs": 0.2,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39783,7 +40002,7 @@
     "h": 0.26,
     "d": 0.19
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39921,7 +40140,7 @@
     "h": 0.32,
     "d": 0.228
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -39990,7 +40209,7 @@
     "h": 0.22,
     "d": 0.228
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40059,7 +40278,7 @@
     "h": 0.24,
     "d": 0.24
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40128,7 +40347,7 @@
     "h": 0.33,
     "d": 0.204
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40197,7 +40416,7 @@
     "h": 0.342,
     "d": 0.448
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40266,7 +40485,7 @@
     "h": 0.446,
     "d": 0.03
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40404,7 +40623,7 @@
     "h": 0.342,
     "d": 0.448
    },
-   "buildMs": 0,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40473,7 +40692,7 @@
     "h": 0.42,
     "d": 0.323
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40542,7 +40761,7 @@
     "h": 0.48,
     "d": 0.304
    },
-   "buildMs": 0.3,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40611,7 +40830,7 @@
     "h": 0.48,
     "d": 0.304
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40680,7 +40899,7 @@
     "h": 0.48,
     "d": 0.304
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40749,7 +40968,7 @@
     "h": 0.405,
     "d": 0.326
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40820,7 +41039,7 @@
     "h": 0.405,
     "d": 0.326
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -40964,7 +41183,7 @@
     "h": 0.469,
     "d": 0.25
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41036,7 +41255,7 @@
     "h": 0.469,
     "d": 0.25
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41108,7 +41327,7 @@
     "h": 0.469,
     "d": 0.25
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41180,7 +41399,7 @@
     "h": 0.285,
     "d": 0.3
    },
-   "buildMs": 0.3,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41252,7 +41471,7 @@
     "h": 0.285,
     "d": 0.3
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41324,7 +41543,7 @@
     "h": 0.285,
     "d": 0.3
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41396,7 +41615,7 @@
     "h": 0.285,
     "d": 0.3
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41467,7 +41686,7 @@
     "h": 0.27,
     "d": 0.2
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41536,7 +41755,7 @@
     "h": 0.162,
     "d": 0.3
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41605,7 +41824,7 @@
     "h": 0.27,
     "d": 0.2
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41674,7 +41893,7 @@
     "h": 0.075,
     "d": 0.52
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41815,7 +42034,7 @@
     "h": 0.168,
     "d": 0.48
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -41884,7 +42103,7 @@
     "h": 0.185,
     "d": 0.4
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42026,7 +42245,7 @@
     "h": 0.285,
     "d": 0.3
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42235,7 +42454,7 @@
     "h": 0.366,
     "d": 0.48
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42304,7 +42523,7 @@
     "h": 0.366,
     "d": 0.48
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42420,7 +42639,7 @@
    "assetId": "GNT_PUMPKIN",
    "category": "CRP",
    "displayName": "巨大南瓜",
-   "modelPath": "index.html#L6974（程序化：giantVeg()）",
+   "modelPath": "index.html#L7276（程序化：giantVeg()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1440,
@@ -42442,7 +42661,7 @@
     "h": 2.524,
     "d": 3.148
    },
-   "buildMs": 0.3,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42489,7 +42708,7 @@
    "assetId": "GNT_WATERMELON",
    "category": "CRP",
    "displayName": "巨大西瓜",
-   "modelPath": "index.html#L6974（程序化：giantVeg()）",
+   "modelPath": "index.html#L7276（程序化：giantVeg()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1020,
@@ -42511,7 +42730,7 @@
     "h": 2.646,
     "d": 2.646
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42560,7 +42779,7 @@
    "assetId": "GNT_WINTERMELON",
    "category": "CRP",
    "displayName": "巨大冬瓜",
-   "modelPath": "index.html#L6974（程序化：giantVeg()）",
+   "modelPath": "index.html#L7276（程序化：giantVeg()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 2140,
@@ -42582,7 +42801,7 @@
     "h": 1.645,
     "d": 1.564
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42631,7 +42850,7 @@
    "assetId": "GNT_LUFFA",
    "category": "CRP",
    "displayName": "巨大絲瓜",
-   "modelPath": "index.html#L6974（程序化：giantVeg()）",
+   "modelPath": "index.html#L7276（程序化：giantVeg()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1260,
@@ -42653,7 +42872,7 @@
     "h": 0.515,
     "d": 0.469
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42700,7 +42919,7 @@
    "assetId": "DEC_POT",
    "category": "DEC",
    "displayName": "裝飾 小盆栽",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 328,
@@ -42722,7 +42941,7 @@
     "h": 0.75,
     "d": 0.571
    },
-   "buildMs": 0.5,
+   "buildMs": 0.4,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42769,7 +42988,7 @@
    "assetId": "DEC_HAY",
    "category": "DEC",
    "displayName": "裝飾 稻草捆",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 80,
@@ -42840,7 +43059,7 @@
    "assetId": "DEC_SIGN",
    "category": "DEC",
    "displayName": "裝飾 木頭路標",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 64,
@@ -42862,7 +43081,7 @@
     "h": 1.3,
     "d": 0.12
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -42909,7 +43128,7 @@
    "assetId": "DEC_MAILBOX",
    "category": "DEC",
    "displayName": "裝飾 紅色郵筒",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 104,
@@ -42978,7 +43197,7 @@
    "assetId": "DEC_BENCH",
    "category": "DEC",
    "displayName": "裝飾 木頭長椅",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 48,
@@ -43000,7 +43219,7 @@
     "h": 0.925,
     "d": 0.455
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43047,7 +43266,7 @@
    "assetId": "DEC_SCARE",
    "category": "DEC",
    "displayName": "裝飾 稻草人",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 256,
@@ -43069,7 +43288,7 @@
     "h": 2.125,
     "d": 1.4
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43116,7 +43335,7 @@
    "assetId": "DEC_FLOWERBED",
    "category": "DEC",
    "displayName": "裝飾 花圃",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1680,
@@ -43185,7 +43404,7 @@
    "assetId": "DEC_BIRDHOUSE",
    "category": "DEC",
    "displayName": "裝飾 小鳥屋",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 216,
@@ -43207,7 +43426,7 @@
     "h": 1.921,
     "d": 0.598
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43254,7 +43473,7 @@
    "assetId": "DEC_LAMP",
    "category": "DEC",
    "displayName": "裝飾 古早路燈",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 112,
@@ -43323,7 +43542,7 @@
    "assetId": "DEC_UMBRELLA",
    "category": "DEC",
    "displayName": "裝飾 遮陽傘",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 140,
@@ -43392,7 +43611,7 @@
    "assetId": "DEC_PICNIC",
    "category": "DEC",
    "displayName": "裝飾 野餐桌",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 352,
@@ -43461,7 +43680,7 @@
    "assetId": "DEC_SWING",
    "category": "DEC",
    "displayName": "裝飾 鞦韆",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 292,
@@ -43483,7 +43702,7 @@
     "h": 2.022,
     "d": 1.354
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43530,7 +43749,7 @@
    "assetId": "DEC_WELL",
    "category": "DEC",
    "displayName": "裝飾 古井",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 232,
@@ -43552,7 +43771,7 @@
     "h": 1.871,
     "d": 1.181
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43599,7 +43818,7 @@
    "assetId": "DEC_STONELAMP",
    "category": "DEC",
    "displayName": "裝飾 石燈籠",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 240,
@@ -43621,7 +43840,7 @@
     "h": 1.3,
     "d": 0.8
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43668,7 +43887,7 @@
    "assetId": "DEC_WINDMILL",
    "category": "DEC",
    "displayName": "裝飾 小風車",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 96,
@@ -43690,7 +43909,7 @@
     "h": 2.225,
     "d": 1.55
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43737,7 +43956,7 @@
    "assetId": "DEC_ARCH",
    "category": "DEC",
    "displayName": "裝飾 花拱門",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 3020,
@@ -43759,7 +43978,7 @@
     "h": 2.65,
     "d": 0.279
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43808,7 +44027,7 @@
    "assetId": "DEC_MINIPOND",
    "category": "DEC",
    "displayName": "裝飾 小水池",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1480,
@@ -43877,7 +44096,7 @@
    "assetId": "DEC_CHICKSTATUE",
    "category": "DEC",
    "displayName": "裝飾 雞雕像",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 456,
@@ -43899,7 +44118,7 @@
     "h": 1.24,
     "d": 0.6
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -43946,7 +44165,7 @@
    "assetId": "DEC_BUNNYSTATUE",
    "category": "DEC",
    "displayName": "裝飾 兔子雕像",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 712,
@@ -44015,7 +44234,7 @@
    "assetId": "DEC_FOUNTAIN",
    "category": "DEC",
    "displayName": "裝飾 噴水池",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 340,
@@ -44037,7 +44256,7 @@
     "h": 1.65,
     "d": 2
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44084,7 +44303,7 @@
    "assetId": "DEC_GOLDSCARE",
    "category": "DEC",
    "displayName": "裝飾 黃金稻草人",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 396,
@@ -44106,7 +44325,7 @@
     "h": 2.32,
     "d": 1.4
    },
-   "buildMs": 0.1,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44153,7 +44372,7 @@
    "assetId": "DEC_CANDYCART",
    "category": "DEC",
    "displayName": "裝飾 柑仔店推車",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1584,
@@ -44175,7 +44394,7 @@
     "h": 1.958,
     "d": 1.045
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44222,7 +44441,7 @@
    "assetId": "DEC_SLIDE",
    "category": "DEC",
    "displayName": "裝飾 溜滑梯",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 232,
@@ -44244,7 +44463,7 @@
     "h": 1.54,
     "d": 0.72
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44291,7 +44510,7 @@
    "assetId": "DEC_OVEN",
    "category": "DEC",
    "displayName": "裝飾 麵包窯",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 384,
@@ -44313,7 +44532,7 @@
     "h": 1.8,
     "d": 1.4
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44360,7 +44579,7 @@
    "assetId": "DEC_BOAT",
    "category": "DEC",
    "displayName": "裝飾 好運號漁船",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 113,
@@ -44383,7 +44602,7 @@
     "h": 2.35,
     "d": 1
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44432,7 +44651,7 @@
    "assetId": "DEC_FLOWERCART",
    "category": "DEC",
    "displayName": "裝飾 花車",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1836,
@@ -44454,7 +44673,7 @@
     "h": 1.34,
     "d": 1.031
    },
-   "buildMs": 0.6,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44503,7 +44722,7 @@
    "assetId": "DEC_PAVILION",
    "category": "DEC",
    "displayName": "裝飾 涼亭",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 272,
@@ -44525,7 +44744,7 @@
     "h": 3.3,
     "d": 4.4
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44572,7 +44791,7 @@
    "assetId": "DEC_LION",
    "category": "DEC",
    "displayName": "裝飾 石獅子",
-   "modelPath": "index.html#L3889（程序化：decoModel()）",
+   "modelPath": "index.html#L3890（程序化：decoModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 992,
@@ -44641,7 +44860,7 @@
    "assetId": "HOM_BED1",
    "category": "DEC",
    "displayName": "家具 木頭床",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 60,
@@ -44663,7 +44882,7 @@
     "h": 1.3,
     "d": 3.275
    },
-   "buildMs": 0.8,
+   "buildMs": 0.6,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44710,7 +44929,7 @@
    "assetId": "HOM_BED2",
    "category": "DEC",
    "displayName": "家具 公主床",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 372,
@@ -44779,7 +44998,7 @@
    "assetId": "HOM_BED3",
    "category": "DEC",
    "displayName": "家具 和室床墊",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 36,
@@ -44848,7 +45067,7 @@
    "assetId": "HOM_TB1",
    "category": "DEC",
    "displayName": "家具 木頭餐桌",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 616,
@@ -44870,7 +45089,7 @@
     "h": 1.355,
     "d": 2.68
    },
-   "buildMs": 0.4,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44917,7 +45136,7 @@
    "assetId": "HOM_TB2",
    "category": "DEC",
    "displayName": "家具 白色圓桌",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 308,
@@ -44939,7 +45158,7 @@
     "h": 1.36,
     "d": 3.2
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -44986,7 +45205,7 @@
    "assetId": "HOM_TB3",
    "category": "DEC",
    "displayName": "家具 和室矮桌",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 244,
@@ -45008,7 +45227,7 @@
     "h": 0.59,
     "d": 2.8
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45055,7 +45274,7 @@
    "assetId": "HOM_TV1",
    "category": "DEC",
    "displayName": "家具 復古電視",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 116,
@@ -45077,7 +45296,7 @@
     "h": 2.138,
     "d": 1.035
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45124,7 +45343,7 @@
    "assetId": "HOM_TV2",
    "category": "DEC",
    "displayName": "家具 液晶大電視",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 48,
@@ -45193,7 +45412,7 @@
    "assetId": "HOM_SF1",
    "category": "DEC",
    "displayName": "家具 布沙發",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 72,
@@ -45215,7 +45434,7 @@
     "h": 1.1,
     "d": 1.15
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45264,7 +45483,7 @@
    "assetId": "HOM_SF2",
    "category": "DEC",
    "displayName": "家具 皮沙發",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 48,
@@ -45335,7 +45554,7 @@
    "assetId": "HOM_PT1",
    "category": "DEC",
    "displayName": "家具 向日葵",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -45358,7 +45577,7 @@
     "h": 1.45,
     "d": 0.09
    },
-   "buildMs": 0.9,
+   "buildMs": 0.8,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45408,7 +45627,7 @@
    "assetId": "HOM_PT2",
    "category": "DEC",
    "displayName": "家具 山水畫",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -45431,7 +45650,7 @@
     "h": 1.45,
     "d": 0.09
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45481,7 +45700,7 @@
    "assetId": "HOM_PT3",
    "category": "DEC",
    "displayName": "家具 貓咪",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -45504,7 +45723,7 @@
     "h": 1.45,
     "d": 0.09
    },
-   "buildMs": 0.4,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45554,7 +45773,7 @@
    "assetId": "HOM_PT4",
    "category": "DEC",
    "displayName": "家具 農場風景",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -45627,7 +45846,7 @@
    "assetId": "HOM_PT5",
    "category": "DEC",
    "displayName": "家具 夜市燈籠",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -45700,7 +45919,7 @@
    "assetId": "HOM_RG1",
    "category": "DEC",
    "displayName": "家具 圓地毯",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 120,
@@ -45769,7 +45988,7 @@
    "assetId": "HOM_RG2",
    "category": "DEC",
    "displayName": "家具 長地毯",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 36,
@@ -45791,7 +46010,7 @@
     "h": 0.04,
     "d": 2.2
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -45838,7 +46057,7 @@
    "assetId": "HOM_PL1",
    "category": "DEC",
    "displayName": "家具 小盆栽",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 328,
@@ -45907,7 +46126,7 @@
    "assetId": "HOM_PL2",
    "category": "DEC",
    "displayName": "家具 大葉植物",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 120,
@@ -45976,7 +46195,7 @@
    "assetId": "HOM_LP1",
    "category": "DEC",
    "displayName": "家具 立燈",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 244,
@@ -45999,7 +46218,7 @@
     "h": 2.35,
     "d": 0.9
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46048,7 +46267,7 @@
    "assetId": "HOM_BK1",
    "category": "DEC",
    "displayName": "家具 書櫃",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 348,
@@ -46070,7 +46289,7 @@
     "h": 2.62,
     "d": 0.5
    },
-   "buildMs": 0.2,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46117,7 +46336,7 @@
    "assetId": "HOM_BED4",
    "category": "DEC",
    "displayName": "家具 雙層床",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 192,
@@ -46139,7 +46358,7 @@
     "h": 2.6,
     "d": 3.25
    },
-   "buildMs": 0.8,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46186,7 +46405,7 @@
    "assetId": "HOM_BED5",
    "category": "DEC",
    "displayName": "家具 吊床",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 200,
@@ -46208,7 +46427,7 @@
     "h": 1.8,
     "d": 3.752
    },
-   "buildMs": 0.1,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46255,7 +46474,7 @@
    "assetId": "HOM_TB4",
    "category": "DEC",
    "displayName": "家具 吧台",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 384,
@@ -46324,7 +46543,7 @@
    "assetId": "HOM_TB5",
    "category": "DEC",
    "displayName": "家具 書桌椅",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 192,
@@ -46393,7 +46612,7 @@
    "assetId": "HOM_CH1",
    "category": "DEC",
    "displayName": "家具 搖椅",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 176,
@@ -46415,7 +46634,7 @@
     "h": 1.5,
     "d": 1.544
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46462,7 +46681,7 @@
    "assetId": "HOM_CH2",
    "category": "DEC",
    "displayName": "家具 懶骨頭",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 280,
@@ -46531,7 +46750,7 @@
    "assetId": "HOM_CH3",
    "category": "DEC",
    "displayName": "家具 國王寶座",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 424,
@@ -46602,7 +46821,7 @@
    "assetId": "HOM_PT6",
    "category": "DEC",
    "displayName": "家具 星空",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -46625,7 +46844,7 @@
     "h": 1.45,
     "d": 0.09
    },
-   "buildMs": 0.6,
+   "buildMs": 0.5,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46675,7 +46894,7 @@
    "assetId": "HOM_PT7",
    "category": "DEC",
    "displayName": "家具 全家福",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -46698,7 +46917,7 @@
     "h": 1.45,
     "d": 0.09
    },
-   "buildMs": 0.5,
+   "buildMs": 0.3,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46748,7 +46967,7 @@
    "assetId": "HOM_PT8",
    "category": "DEC",
    "displayName": "家具 海邊日落",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 14,
@@ -46821,7 +47040,7 @@
    "assetId": "HOM_RG3",
    "category": "DEC",
    "displayName": "家具 彩虹地毯",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 240,
@@ -46890,7 +47109,7 @@
    "assetId": "HOM_PL3",
    "category": "DEC",
    "displayName": "家具 仙人掌",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 308,
@@ -46912,7 +47131,7 @@
     "h": 1.345,
     "d": 0.6
    },
-   "buildMs": 0,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -46959,7 +47178,7 @@
    "assetId": "HOM_PL4",
    "category": "DEC",
    "displayName": "家具 盆景松",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 332,
@@ -46981,7 +47200,7 @@
     "h": 1.23,
     "d": 0.666
    },
-   "buildMs": 0.1,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47028,7 +47247,7 @@
    "assetId": "HOM_LP2",
    "category": "DEC",
    "displayName": "家具 熔岩燈",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 540,
@@ -47051,7 +47270,7 @@
     "h": 1.1,
     "d": 0.36
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47100,7 +47319,7 @@
    "assetId": "HOM_FP1",
    "category": "DEC",
    "displayName": "家具 壁爐",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 112,
@@ -47173,7 +47392,7 @@
    "assetId": "HOM_CL1",
    "category": "DEC",
    "displayName": "家具 落地鐘",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 116,
@@ -47242,7 +47461,7 @@
    "assetId": "HOM_GL1",
    "category": "DEC",
    "displayName": "家具 地球儀",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 692,
@@ -47311,7 +47530,7 @@
    "assetId": "HOM_XT1",
    "category": "DEC",
    "displayName": "家具 聖誕樹",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1264,
@@ -47333,7 +47552,7 @@
     "h": 2.72,
     "d": 2
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47380,7 +47599,7 @@
    "assetId": "HOM_AQ1",
    "category": "DEC",
    "displayName": "家具 小魚缸",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 492,
@@ -47403,7 +47622,7 @@
     "h": 1.88,
     "d": 0.8
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47452,7 +47671,7 @@
    "assetId": "HOM_PI1",
    "category": "DEC",
    "displayName": "家具 鋼琴",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 316,
@@ -47474,7 +47693,7 @@
     "h": 2.245,
     "d": 1.95
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47521,7 +47740,7 @@
    "assetId": "HOM_AR1",
    "category": "DEC",
    "displayName": "家具 街機",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 320,
@@ -47593,7 +47812,7 @@
    "assetId": "HOM_TD1",
    "category": "DEC",
    "displayName": "家具 大熊娃娃",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1820,
@@ -47615,7 +47834,7 @@
     "h": 1.73,
     "d": 1.185
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47662,7 +47881,7 @@
    "assetId": "HOM_DR1",
    "category": "DEC",
    "displayName": "家具 爵士鼓",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 440,
@@ -47684,7 +47903,7 @@
     "h": 1.66,
     "d": 1.75
    },
-   "buildMs": 0.2,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47733,7 +47952,7 @@
    "assetId": "HOM_FR1",
    "category": "DEC",
    "displayName": "家具 冰箱",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 384,
@@ -47755,7 +47974,7 @@
     "h": 2.2,
     "d": 0.977
    },
-   "buildMs": 0.2,
+   "buildMs": 0,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47802,7 +48021,7 @@
    "assetId": "HOM_KT1",
    "category": "DEC",
    "displayName": "家具 流理台",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 240,
@@ -47824,7 +48043,7 @@
     "h": 1.4,
     "d": 1
    },
-   "buildMs": 0.3,
+   "buildMs": 0.2,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",
@@ -47871,7 +48090,7 @@
    "assetId": "HOM_BT1",
    "category": "DEC",
    "displayName": "家具 浴缸",
-   "modelPath": "index.html#L6696（程序化：homeItemModel()）",
+   "modelPath": "index.html#L6998（程序化：homeItemModel()）",
    "procedural": true,
    "lodPaths": "無（同一個模型）",
    "triangles": 1744,
@@ -47893,7 +48112,7 @@
     "h": 1.28,
     "d": 1.2
    },
-   "buildMs": 0.3,
+   "buildMs": 0.1,
    "sourceLicense": {
     "author": "本專案（程式產生，未使用外部模型）",
     "license": "專案自有",

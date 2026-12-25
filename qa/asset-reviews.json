@@ -6100,5 +6100,32 @@
    "note": "V3.2 第一階段新增：履帶、轉台、駕駛艙、配重、大臂／小臂／挖斗都有，挖土→舉起→轉身→卸土→復位動作正常；但造型還是方塊和圓柱拼成，沒有骨架、沒有 LOD，屬於功能完成、美術未達半寫實（第六階段重做）。",
    "evidence": "qa/screenshots/assets/MC_EXCAVATOR.jpg"
   }
+ },
+ "BLD_FLAG_LV1": {
+  "visual": {
+   "result": "PASS",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-26",
+   "note": "鄉村木造小店：木板外牆（木紋貼圖＋橫向板條）、山牆斜屋頂（屋瓦貼圖）、門框玻璃門、兩扇有窗框和窗台的窗戶、裡面看得到貨架和收銀台、門口花盆和蔬果箱。造型仍簡化但不是積木風。",
+   "evidence": "qa/screenshots/assets/BLD_FLAG_LV1.jpg"
+  }
+ },
+ "BLD_FLAG_LV2": {
+  "visual": {
+   "result": "PASS",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-26",
+   "note": "比第 1 級明顯擴建：主店變寬＋側邊倉庫、門廊木柱、紅白條紋雨棚、四扇窗、戶外蔬果展示、兩支路燈（晚上會亮）、更大的招牌。",
+   "evidence": "qa/screenshots/assets/BLD_FLAG_LV2.jpg"
+  }
+ },
+ "BLD_FLAG_LV3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-26",
+   "note": "兩層樓、紅磚柱、大片玻璃櫥窗、二樓陽台、入口雨遮、屋頂招牌、精品展示台、店內燈光，和前兩級明顯不同；但牆面是大面積單色方塊、細節不夠，還不到高級旗艦店的質感（第六階段補細節）。",
+   "evidence": "qa/screenshots/assets/BLD_FLAG_LV3.jpg"
+  }
  }
 }
