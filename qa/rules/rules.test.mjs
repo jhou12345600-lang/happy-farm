@@ -81,6 +81,14 @@ await ok(assertFails(write('bob', 'alice', f => { f.coins += 99999; })), '訪客
 await ok(assertFails(write('bob', 'alice', f => { f.wh = { wheat: 0 }; })), '訪客：不能動別人的倉庫');
 await ok(assertFails(write('bob', 'alice', f => { f.log = Array.from({ length: 500 }, () => ({ t: 1, m: 'spam' })); })), '訪客：不能用 500 筆留言洗版');
 
+// ===== V3.2 農業園區（建築、旗艦店）=====
+await seed('alice', farm('alice', { park: { v: 1, ops: [], b: [{ id: 'b1', k: 'shop', lv: 1, c: 0, r: 5, rot: 0, sl: [{ id: 'wheat', n: 10, p: 12, s: 0 }], cash: 500, open: true }] } }));
+await ok(assertSucceeds(write('alice', 'alice', f => { f.park.b[0].cash = 0; f.coins += 500; })), '本人：收旗艦店收銀台的錢可以');
+await seed('alice', farm('alice', { park: { v: 1, ops: [], b: [{ id: 'b1', k: 'shop', lv: 1, c: 0, r: 5, rot: 0, sl: [{ id: 'wheat', n: 10, p: 12, s: 0 }], cash: 500, open: true }] } }));   // 重新放回有錢的收銀台
+await ok(assertFails(write('bob', 'alice', f => { f.park.b[0].cash = 0; })), '訪客：不能拿走別人旗艦店收銀台的錢');
+await ok(assertFails(write('bob', 'alice', f => { f.park.b = []; })), '訪客：不能拆掉別人的建築');
+await ok(assertFails(write('bob', 'alice', f => { f.park.b[0].sl[0].p = 1; })), '訪客：不能改別人旗艦店的價錢');
+
 // ===== 舊存檔（18 塊田、8 個魚池、沒有裝飾和小鎮資料）=====
 const old = farm('olduser'); old.plots = old.plots.slice(0, 18); old.plotCount = 18; old.fish.ponds = old.fish.ponds.slice(0, 8); delete old.deco; delete old.town;
 await seed('olduser', old);

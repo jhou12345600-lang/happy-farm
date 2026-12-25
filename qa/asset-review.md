@@ -1,6 +1,6 @@
 # 3D 資產驗收報表（自動產生）
 
-產生時間：2026-12-25T16:56:59.489Z　實測時間：2026-12-25T16:46:51.312Z　Three.js r160
+產生時間：2026-12-25T18:10:59.608Z　實測時間：2026-12-25T18:08:34.328Z　Three.js r160
 
 量測環境：ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)（雲端容器、沒有 GPU）。三角形、材質、尺寸、draw calls 跟裝置無關，可以直接比預算；**FPS、手機表現一律「未驗證」**，要真機量測。
 
@@ -8,9 +8,9 @@
 
 | 項目 | 數量 |
 |---|---|
-| 總資產數 | 678 |
+| 總資產數 | 681 |
 | 通過自動檢查 | 356 |
-| 通過人工畫風檢查 | 8 |
+| 通過人工畫風檢查 | 10 |
 | 通過實機效能驗收 | 0 |
 | **APPROVED** | **0** |
 
@@ -18,7 +18,7 @@
 |---|---|
 | TODO | 0 |
 | IN_PROGRESS | 0 |
-| AUTO_FAILED | 322 |
+| AUTO_FAILED | 325 |
 | VISUAL_REJECTED | 356 |
 | PERFORMANCE_FAILED | 0 |
 | PENDING_REVIEW | 0 |
@@ -29,11 +29,11 @@
 | 原因 | 資產數 |
 |---|---|
 | 三角形 N 超過手機預算 N | 94 |
-| 沒有 LOD | 82 |
+| 沒有 LOD | 85 |
 | 沒有骨架與蒙皮 | 66 |
 | 單株三角形 N 超過手機預算 N | 61 |
+| 材質不是 PBR | 43 |
 | 模型底部在 y=-N | 40 |
-| 材質不是 PBR | 40 |
 | 三角形 N 超過高畫質預算 N | 31 |
 | 模型底部在 y=N | 11 |
 | 高度 N 公尺，不在 N～N 公尺 | 9 |
@@ -49,7 +49,7 @@
 | 牧場與風景動物（ANI） | 16 | 2728／1472 | 24 | MeshStandardMaterial | 9 | 0 | 0 |
 | 農作物（含生長階段、巨大蔬果）（CRP） | 348 | 7616／1960 | 80 | MeshStandardMaterial | 91 | 0 | 0 |
 | 樹木（TRE） | 7 | 1620／740 | 18 | MeshStandardMaterial | 4 | 0 | 0 |
-| 建築（BLD） | 13 | 3280／564 | 56 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 13 | 0 | 0 |
+| 建築（BLD） | 16 | 5206／964 | 144 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 16 | 0 | 0 |
 | 工廠機器（FAC） | 8 | 2384／772 | 27 | MeshStandardMaterial、MeshLambertMaterial、MeshPhongMaterial | 7 | 0 | 0 |
 | 車輛與漁船（VEH） | 31 | 2364／912 | 117 | MeshStandardMaterial、MeshBasicMaterial | 28 | 0 | 0 |
 | 魚蝦貝類（SEA） | 91 | 5180／984 | 37 | MeshStandardMaterial | 44 | 0 | 0 |
@@ -695,6 +695,9 @@
 | BLD_HALL_TUDI | 土地公廟 | 3280 | 5.104×3.762×5.121 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | BLD_HALL_CAISHEN | 財神殿 | 3052 | 6.504×4.262×5.921 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | BLD_HALL_YUELAO | 月老殿 | 3268 | 5.104×3.762×5.121 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
+| BLD_FLAG_LV1 | 農場品牌旗艦店 第 1 級（農產品專賣店） | 2894 | 11.6×4.225×7.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_FLAG_LV2 | 農場品牌旗艦店 第 2 級（大型農場直營店） | 5206 | 13.2×4.681×7.69 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_FLAG_LV3 | 農場品牌旗艦店 第 3 級（高級農業品牌旗艦店） | 2140 | 11.6×8.205×8.4 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
 | BLD_MC_SHED | 農機棚 | 234 | 10.6×3.173×4.491 | AUTO_FAILED | 材質不是 PBR（MeshBasicMaterial、MeshStandardMaterial）；沒有 LOD（遠近同一個模型） |
 
 ### 工廠機器（FAC）
