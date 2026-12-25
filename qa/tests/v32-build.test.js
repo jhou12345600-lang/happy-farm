@@ -29,7 +29,7 @@ const H = require('./h.js');
   ok(await pg.evaluate(() => /<img/.test(document.querySelector('.item .pic').innerHTML)), '建設中心有 3D 預覽圖');
   const allB = await pg.evaluate(() => Object.keys(window.__hf.s2.BLD).length); ok(allB === 12, `12 種建築都列出來了（${allB}）`);
   await pg.evaluate(() => window.__hf.act('bcCat', { c: 'tour' })); await W(400); txt = await pg.evaluate(() => document.getElementById('mb').textContent);
-  ok(/即將開放（第 3 階段）/.test(txt) && !(await pg.evaluate(() => document.querySelector('[data-act=pkStart]'))), '還沒做好的建築顯示「即將開放」，不能蓋（功能開關）');
+  ok(/農場觀光服務中心/.test(txt) && /休閒農莊民宿/.test(txt) && (await pg.evaluate(() => document.querySelectorAll('[data-act=pkStart]').length)) === 2, '觀光休閒類：觀光服務中心、民宿都可以選位置（第三階段開放）');
 
   // ===== 放置規則 =====
   await A('pkStart', { k: 'shop' }); await W(1500); let P = await bld();
@@ -37,7 +37,7 @@ const H = require('./h.js');
   ok(/可以蓋這裡/.test(await barTxt()) && !(await confirmDisabled()), '底下工具列顯示 ✅ 可以蓋、確認按鈕可以按');
   ok(/不能蓋在道路上/.test(await s2('pkCheck', 'shop', 5, 4, 0)), '壓到園區道路：不能蓋');
   ok(/還沒開發/.test(await s2('pkCheck', 'shop', 0, 1, 0)), '最上面 3 排還沒開發：不能蓋');
-  ok(/超出園區範圍/.test(await s2('pkCheck', 'shop', 11, 5, 0)), '超出園區：不能蓋');
+  ok(/超出園區範圍/.test(await s2('pkCheck', 'shop', 15, 5, 0)), '超出園區：不能蓋');
   ok(/沒有接到道路/.test(await s2('pkCheck', 'shop', 0, 3, 0)), '沒有接到道路：不能蓋');
   ok((await s2('pkCheck', 'shop', 0, 5, 0)) === '' && (await s2('pkCheck', 'shop', 7, 5, 0)) === '', '靠大馬路、靠園區道路的空地都可以蓋');
   const f0 = await s2('pkFoot', 'shop', 0, 0, 0), f1 = await s2('pkFoot', 'shop', 0, 0, 1); ok(f0.w === 3 && f0.d === 2 && f1.w === 2 && f1.d === 3, '旋轉 90°：佔地從 3×2 變成 2×3');

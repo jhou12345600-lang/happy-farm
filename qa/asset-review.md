@@ -1,6 +1,6 @@
 # 3D 資產驗收報表（自動產生）
 
-產生時間：2026-12-25T18:10:59.608Z　實測時間：2026-12-25T18:08:34.328Z　Three.js r160
+產生時間：2026-12-25T19:39:13.766Z　實測時間：2026-12-25T19:39:08.100Z　Three.js r160
 
 量測環境：ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)（雲端容器、沒有 GPU）。三角形、材質、尺寸、draw calls 跟裝置無關，可以直接比預算；**FPS、手機表現一律「未驗證」**，要真機量測。
 
@@ -8,7 +8,7 @@
 
 | 項目 | 數量 |
 |---|---|
-| 總資產數 | 681 |
+| 總資產數 | 714 |
 | 通過自動檢查 | 356 |
 | 通過人工畫風檢查 | 10 |
 | 通過實機效能驗收 | 0 |
@@ -18,7 +18,7 @@
 |---|---|
 | TODO | 0 |
 | IN_PROGRESS | 0 |
-| AUTO_FAILED | 325 |
+| AUTO_FAILED | 358 |
 | VISUAL_REJECTED | 356 |
 | PERFORMANCE_FAILED | 0 |
 | PENDING_REVIEW | 0 |
@@ -28,11 +28,11 @@
 
 | 原因 | 資產數 |
 |---|---|
+| 沒有 LOD | 118 |
 | 三角形 N 超過手機預算 N | 94 |
-| 沒有 LOD | 85 |
+| 材質不是 PBR | 76 |
 | 沒有骨架與蒙皮 | 66 |
 | 單株三角形 N 超過手機預算 N | 61 |
-| 材質不是 PBR | 43 |
 | 模型底部在 y=-N | 40 |
 | 三角形 N 超過高畫質預算 N | 31 |
 | 模型底部在 y=N | 11 |
@@ -49,7 +49,7 @@
 | 牧場與風景動物（ANI） | 16 | 2728／1472 | 24 | MeshStandardMaterial | 9 | 0 | 0 |
 | 農作物（含生長階段、巨大蔬果）（CRP） | 348 | 7616／1960 | 80 | MeshStandardMaterial | 91 | 0 | 0 |
 | 樹木（TRE） | 7 | 1620／740 | 18 | MeshStandardMaterial | 4 | 0 | 0 |
-| 建築（BLD） | 16 | 5206／964 | 144 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 16 | 0 | 0 |
+| 建築（BLD） | 49 | 5206／564 | 144 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 49 | 0 | 0 |
 | 工廠機器（FAC） | 8 | 2384／772 | 27 | MeshStandardMaterial、MeshLambertMaterial、MeshPhongMaterial | 7 | 0 | 0 |
 | 車輛與漁船（VEH） | 31 | 2364／912 | 117 | MeshStandardMaterial、MeshBasicMaterial | 28 | 0 | 0 |
 | 魚蝦貝類（SEA） | 91 | 5180／984 | 37 | MeshStandardMaterial | 44 | 0 | 0 |
@@ -695,6 +695,39 @@
 | BLD_HALL_TUDI | 土地公廟 | 3280 | 5.104×3.762×5.121 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | BLD_HALL_CAISHEN | 財神殿 | 3052 | 6.504×4.262×5.921 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | BLD_HALL_YUELAO | 月老殿 | 3268 | 5.104×3.762×5.121 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
+| BLD_PACK_LV1 | 精品包裝工坊 第 1 級（基本包裝坊） | 222 | 7.6×4.735×7.84 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_PACK_LV2 | 精品包裝工坊 第 2 級（自動包裝產線） | 422 | 7.6×5.367×8.19 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_PACK_LV3 | 精品包裝工坊 第 3 級（精品品牌包裝廠） | 674 | 8.32×5.999×9.23 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_TOUR_LV1 | 農場觀光服務中心 第 1 級（觀光入口） | 354 | 11.6×4.635×7.94 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_TOUR_LV2 | 農場觀光服務中心 第 2 級（導覽農場） | 610 | 12.62×5.167×10.04 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_TOUR_LV3 | 農場觀光服務中心 第 3 級（大型觀光農莊） | 1718 | 14.18×5.699×11.08 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_INN_LV1 | 休閒農莊民宿 第 1 級（田園小民宿） | 1026 | 11.6×4.245×11.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_INN_LV2 | 休閒農莊民宿 第 2 級（景觀花園民宿） | 1646 | 13.001×7.289×11.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_INN_LV3 | 休閒農莊民宿 第 3 級（高級休閒農莊） | 2142 | 16.994×7.533×11.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_COLD_LV1 | 智慧冷藏物流倉 第 1 級（小型冷藏庫） | 206 | 11.6×5.245×7.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_COLD_LV2 | 智慧冷藏物流倉 第 2 級（冷鏈物流倉） | 254 | 11.6×5.745×7.9 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_COLD_LV3 | 智慧冷藏物流倉 第 3 級（大型冷鏈物流中心） | 494 | 11.856×6.245×8.94 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_REPAIR_LV1 | 農機維修保養廠 第 1 級（農機保養站） | 182 | 7.6×4.203×7.787 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_REPAIR_LV2 | 農機維修保養廠 第 2 級（高效率維修廠） | 258 | 7.6×4.565×9.283 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_REPAIR_LV3 | 農機維修保養廠 第 3 級（全自動維修中心） | 1174 | 8.12×4.927×10.32 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LAB_LV1 | 農業育種研究院 第 1 級（基礎作物研究室） | 182 | 11.6×4.245×7.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LAB_LV2 | 農業育種研究院 第 2 級（新品種培育中心） | 362 | 11.6×4.845×7.609 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LAB_LV3 | 農業育種研究院 第 3 級（精品作物研究院） | 582 | 11.6×10.6×7.82 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LIVE_LV1 | 畜牧科技中心 第 1 級（自動飼料站） | 190 | 7.6×4.735×7.84 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LIVE_LV2 | 畜牧科技中心 第 2 級（畜牧品質中心） | 434 | 7.62×5.367×7.849 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_LIVE_LV3 | 畜牧科技中心 第 3 級（大型自動畜牧場） | 510 | 7.992×5.999×8.46 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_DEV_LV1 | 土地開發工程所 第 1 級（土地工程隊） | 1038 | 7.6×3.05×7.803 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_DEV_LV2 | 土地開發工程所 第 2 級（道路工程所） | 1098 | 7.6×5.45×7.803 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_DEV_LV3 | 土地開發工程所 第 3 級（農業園區開發公司） | 1390 | 8.6×8.15×7.803 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_GREEN_LV1 | 綠能與灌溉控制站 第 1 級（小型太陽能站） | 390 | 7.65×3.1×7.65 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_GREEN_LV2 | 綠能與灌溉控制站 第 2 級（智慧灌溉控制站） | 546 | 7.65×3.5×7.65 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_GREEN_LV3 | 綠能與灌溉控制站 第 3 級（農場能源管理中心） | 778 | 7.954×8×7.65 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_RAIL_LV1 | 鐵道貨運站 第 1 級（農產品貨運月台） | 282 | 24×4.488×8.104 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_RAIL_LV2 | 鐵道貨運站 第 2 級（大型車廂貨運站） | 414 | 24×5.116×8.078 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_RAIL_LV3 | 鐵道貨運站 第 3 級（全國貨運中心） | 606 | 24×5.744×8.052 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_HQ_LV1 | 農業集團總部 第 1 級（農業公司辦公大樓） | 254 | 11.6×5.75×11.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_HQ_LV2 | 農業集團總部 第 2 級（大型農業企業總部） | 854 | 13.608×10.55×11.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
+| BLD_HQ_LV3 | 農業集團總部 第 3 級（國際農業集團園區） | 1858 | 15.792×17.75×12 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
 | BLD_FLAG_LV1 | 農場品牌旗艦店 第 1 級（農產品專賣店） | 2894 | 11.6×4.225×7.6 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
 | BLD_FLAG_LV2 | 農場品牌旗艦店 第 2 級（大型農場直營店） | 5206 | 13.2×4.681×7.69 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
 | BLD_FLAG_LV3 | 農場品牌旗艦店 第 3 級（高級農業品牌旗艦店） | 2140 | 11.6×8.205×8.4 | AUTO_FAILED | 材質不是 PBR（MeshStandardMaterial、MeshBasicMaterial）；沒有 LOD（遠近同一個模型） |
