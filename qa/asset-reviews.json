@@ -1,0 +1,6032 @@
+{
+ "CHR_BOY_DEFAULT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "低多邊形卡通造型：頭身比約 2～3 頭身（規範要 6～7.5）、大頭短手腳、五官畫在方塊上、衣服和皮膚都是單色材質、沒有骨架動畫。屬於 7.1 禁止的「積木／過大頭部」風格。",
+   "evidence": "qa/screenshots/assets/CHR_BOY_DEFAULT.jpg"
+  }
+ },
+ "CHR_GIRL_DEFAULT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "低多邊形卡通造型：頭身比約 2～3 頭身（規範要 6～7.5）、大頭短手腳、五官畫在方塊上、衣服和皮膚都是單色材質、沒有骨架動畫。屬於 7.1 禁止的「積木／過大頭部」風格。",
+   "evidence": "qa/screenshots/assets/CHR_GIRL_DEFAULT.jpg"
+  }
+ },
+ "NPC_TU": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_TU.jpg"
+  }
+ },
+ "NPC_YU": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_YU.jpg"
+  }
+ },
+ "NPC_DOU": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_DOU.jpg"
+  }
+ },
+ "NPC_DE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_DE.jpg"
+  }
+ },
+ "NPC_HAI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_HAI.jpg"
+  }
+ },
+ "NPC_LI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_LI.jpg"
+  }
+ },
+ "NPC_ZHANG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_ZHANG.jpg"
+  }
+ },
+ "NPC_CHENG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_CHENG.jpg"
+  }
+ },
+ "NPC_POSTMAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_POSTMAN.jpg"
+  }
+ },
+ "NPC_SANTA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/NPC_SANTA.jpg"
+  }
+ },
+ "PET_DOG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_DOG.jpg"
+  }
+ },
+ "PET_CHIHUAHUA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_CHIHUAHUA.jpg"
+  }
+ },
+ "PET_FORMOSAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_FORMOSAN.jpg"
+  }
+ },
+ "PET_POM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_POM.jpg"
+  }
+ },
+ "PET_SHIBA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_SHIBA.jpg"
+  }
+ },
+ "PET_CORGI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_CORGI.jpg"
+  }
+ },
+ "PET_DACHSHUND": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_DACHSHUND.jpg"
+  }
+ },
+ "PET_POODLE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_POODLE.jpg"
+  }
+ },
+ "PET_BICHON": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_BICHON.jpg"
+  }
+ },
+ "PET_FRENCHIE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_FRENCHIE.jpg"
+  }
+ },
+ "PET_SCHNAUZER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_SCHNAUZER.jpg"
+  }
+ },
+ "PET_HUSKY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_HUSKY.jpg"
+  }
+ },
+ "PET_SAMOYED": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_SAMOYED.jpg"
+  }
+ },
+ "PET_GOLDEN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_GOLDEN.jpg"
+  }
+ },
+ "PET_LABRADOR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_LABRADOR.jpg"
+  }
+ },
+ "PET_BORDER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_BORDER.jpg"
+  }
+ },
+ "PET_DALMATIAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_DALMATIAN.jpg"
+  }
+ },
+ "PET_AKITA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_AKITA.jpg"
+  }
+ },
+ "PET_GSD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_GSD.jpg"
+  }
+ },
+ "PET_CAT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_CAT.jpg"
+  }
+ },
+ "PET_TABBY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_TABBY.jpg"
+  }
+ },
+ "PET_BLACK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_BLACK.jpg"
+  }
+ },
+ "PET_WHITE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_WHITE.jpg"
+  }
+ },
+ "PET_CALICO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_CALICO.jpg"
+  }
+ },
+ "PET_TUX": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_TUX.jpg"
+  }
+ },
+ "PET_SIAMESE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_SIAMESE.jpg"
+  }
+ },
+ "PET_BSH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_BSH.jpg"
+  }
+ },
+ "PET_ASH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_ASH.jpg"
+  }
+ },
+ "PET_RAGDOLL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_RAGDOLL.jpg"
+  }
+ },
+ "PET_PERSIAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_PERSIAN.jpg"
+  }
+ },
+ "PET_MAINE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_MAINE.jpg"
+  }
+ },
+ "PET_FOLD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_FOLD.jpg"
+  }
+ },
+ "PET_SPHYNX": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_SPHYNX.jpg"
+  }
+ },
+ "PET_RBLUE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_RBLUE.jpg"
+  }
+ },
+ "PET_BENGAL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通寵物，品種靠顏色和耳朵形狀區分，毛色是單色，四肢是圓柱，沒有骨架。",
+   "evidence": "qa/screenshots/assets/PET_BENGAL.jpg"
+  }
+ },
+ "ANI_CHICKEN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_CHICKEN.jpg"
+  }
+ },
+ "ANI_DUCK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_DUCK.jpg"
+  }
+ },
+ "ANI_GOOSE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_GOOSE.jpg"
+  }
+ },
+ "ANI_TURKEY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_TURKEY.jpg"
+  }
+ },
+ "ANI_OSTRICH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_OSTRICH.jpg"
+  }
+ },
+ "ANI_RABBIT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_RABBIT.jpg"
+  }
+ },
+ "ANI_PIG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_PIG.jpg"
+  }
+ },
+ "ANI_GOAT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_GOAT.jpg"
+  }
+ },
+ "ANI_SHEEP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_SHEEP.jpg"
+  }
+ },
+ "ANI_COW": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_COW.jpg"
+  }
+ },
+ "ANI_HORSE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_HORSE.jpg"
+  }
+ },
+ "ANI_ALPACA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_ALPACA.jpg"
+  }
+ },
+ "ANI_BEE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_BEE.jpg"
+  }
+ },
+ "ANI_BUFFALO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_BUFFALO.jpg"
+  }
+ },
+ "ANI_EGRET": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_EGRET.jpg"
+  }
+ },
+ "ANI_RACEHORSE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "方塊和球體組成的卡通動物，單色材質、沒有毛皮或羽毛細節，四肢是圓柱，沒有骨架動作。",
+   "evidence": "qa/screenshots/assets/ANI_RACEHORSE.jpg"
+  }
+ },
+ "CRP_GRASS_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRASS_STAGE_01.jpg"
+  }
+ },
+ "CRP_GRASS_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRASS_STAGE_02.jpg"
+  }
+ },
+ "CRP_GRASS_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRASS_STAGE_03.jpg"
+  }
+ },
+ "CRP_GRASS_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRASS_STAGE_04.jpg"
+  }
+ },
+ "CRP_DAISY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DAISY_STAGE_01.jpg"
+  }
+ },
+ "CRP_DAISY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DAISY_STAGE_02.jpg"
+  }
+ },
+ "CRP_DAISY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DAISY_STAGE_03.jpg"
+  }
+ },
+ "CRP_DAISY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DAISY_STAGE_04.jpg"
+  }
+ },
+ "CRP_RADISH_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RADISH_STAGE_01.jpg"
+  }
+ },
+ "CRP_RADISH_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RADISH_STAGE_02.jpg"
+  }
+ },
+ "CRP_RADISH_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RADISH_STAGE_03.jpg"
+  }
+ },
+ "CRP_RADISH_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RADISH_STAGE_04.jpg"
+  }
+ },
+ "CRP_CARROT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARROT_STAGE_01.jpg"
+  }
+ },
+ "CRP_CARROT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARROT_STAGE_02.jpg"
+  }
+ },
+ "CRP_CARROT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARROT_STAGE_03.jpg"
+  }
+ },
+ "CRP_CARROT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARROT_STAGE_04.jpg"
+  }
+ },
+ "CRP_LETTUCE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LETTUCE_STAGE_01.jpg"
+  }
+ },
+ "CRP_LETTUCE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LETTUCE_STAGE_02.jpg"
+  }
+ },
+ "CRP_LETTUCE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LETTUCE_STAGE_03.jpg"
+  }
+ },
+ "CRP_LETTUCE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LETTUCE_STAGE_04.jpg"
+  }
+ },
+ "CRP_PAKCHOI_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PAKCHOI_STAGE_01.jpg"
+  }
+ },
+ "CRP_PAKCHOI_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PAKCHOI_STAGE_02.jpg"
+  }
+ },
+ "CRP_PAKCHOI_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PAKCHOI_STAGE_03.jpg"
+  }
+ },
+ "CRP_PAKCHOI_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PAKCHOI_STAGE_04.jpg"
+  }
+ },
+ "CRP_WHEAT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHEAT_STAGE_01.jpg"
+  }
+ },
+ "CRP_WHEAT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHEAT_STAGE_02.jpg"
+  }
+ },
+ "CRP_WHEAT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHEAT_STAGE_03.jpg"
+  }
+ },
+ "CRP_WHEAT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHEAT_STAGE_04.jpg"
+  }
+ },
+ "CRP_TULIP_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TULIP_STAGE_01.jpg"
+  }
+ },
+ "CRP_TULIP_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TULIP_STAGE_02.jpg"
+  }
+ },
+ "CRP_TULIP_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TULIP_STAGE_03.jpg"
+  }
+ },
+ "CRP_TULIP_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TULIP_STAGE_04.jpg"
+  }
+ },
+ "CRP_POTATO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_POTATO_STAGE_01.jpg"
+  }
+ },
+ "CRP_POTATO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_POTATO_STAGE_02.jpg"
+  }
+ },
+ "CRP_POTATO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_POTATO_STAGE_03.jpg"
+  }
+ },
+ "CRP_POTATO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_POTATO_STAGE_04.jpg"
+  }
+ },
+ "CRP_CABBAGE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CABBAGE_STAGE_01.jpg"
+  }
+ },
+ "CRP_CABBAGE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CABBAGE_STAGE_02.jpg"
+  }
+ },
+ "CRP_CABBAGE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CABBAGE_STAGE_03.jpg"
+  }
+ },
+ "CRP_CABBAGE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CABBAGE_STAGE_04.jpg"
+  }
+ },
+ "CRP_CORN_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CORN_STAGE_01.jpg"
+  }
+ },
+ "CRP_CORN_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CORN_STAGE_02.jpg"
+  }
+ },
+ "CRP_CORN_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CORN_STAGE_03.jpg"
+  }
+ },
+ "CRP_CORN_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CORN_STAGE_04.jpg"
+  }
+ },
+ "CRP_SCALLION_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SCALLION_STAGE_01.jpg"
+  }
+ },
+ "CRP_SCALLION_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SCALLION_STAGE_02.jpg"
+  }
+ },
+ "CRP_SCALLION_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SCALLION_STAGE_03.jpg"
+  }
+ },
+ "CRP_SCALLION_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SCALLION_STAGE_04.jpg"
+  }
+ },
+ "CRP_COSMOS_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COSMOS_STAGE_01.jpg"
+  }
+ },
+ "CRP_COSMOS_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COSMOS_STAGE_02.jpg"
+  }
+ },
+ "CRP_COSMOS_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COSMOS_STAGE_03.jpg"
+  }
+ },
+ "CRP_COSMOS_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COSMOS_STAGE_04.jpg"
+  }
+ },
+ "CRP_SUNFLOWER_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SUNFLOWER_STAGE_01.jpg"
+  }
+ },
+ "CRP_SUNFLOWER_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SUNFLOWER_STAGE_02.jpg"
+  }
+ },
+ "CRP_SUNFLOWER_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SUNFLOWER_STAGE_03.jpg"
+  }
+ },
+ "CRP_SUNFLOWER_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SUNFLOWER_STAGE_04.jpg"
+  }
+ },
+ "CRP_TOMATO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TOMATO_STAGE_01.jpg"
+  }
+ },
+ "CRP_TOMATO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TOMATO_STAGE_02.jpg"
+  }
+ },
+ "CRP_TOMATO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TOMATO_STAGE_03.jpg"
+  }
+ },
+ "CRP_TOMATO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TOMATO_STAGE_04.jpg"
+  }
+ },
+ "CRP_SPINACH_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SPINACH_STAGE_01.jpg"
+  }
+ },
+ "CRP_SPINACH_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SPINACH_STAGE_02.jpg"
+  }
+ },
+ "CRP_SPINACH_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SPINACH_STAGE_03.jpg"
+  }
+ },
+ "CRP_SPINACH_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SPINACH_STAGE_04.jpg"
+  }
+ },
+ "CRP_CUCUMBER_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CUCUMBER_STAGE_01.jpg"
+  }
+ },
+ "CRP_CUCUMBER_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CUCUMBER_STAGE_02.jpg"
+  }
+ },
+ "CRP_CUCUMBER_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CUCUMBER_STAGE_03.jpg"
+  }
+ },
+ "CRP_CUCUMBER_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CUCUMBER_STAGE_04.jpg"
+  }
+ },
+ "CRP_BEETROOT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BEETROOT_STAGE_01.jpg"
+  }
+ },
+ "CRP_BEETROOT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BEETROOT_STAGE_02.jpg"
+  }
+ },
+ "CRP_BEETROOT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BEETROOT_STAGE_03.jpg"
+  }
+ },
+ "CRP_BEETROOT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BEETROOT_STAGE_04.jpg"
+  }
+ },
+ "CRP_MARIGOLD_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MARIGOLD_STAGE_01.jpg"
+  }
+ },
+ "CRP_MARIGOLD_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MARIGOLD_STAGE_02.jpg"
+  }
+ },
+ "CRP_MARIGOLD_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MARIGOLD_STAGE_03.jpg"
+  }
+ },
+ "CRP_MARIGOLD_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MARIGOLD_STAGE_04.jpg"
+  }
+ },
+ "CRP_GOLDRICE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDRICE_STAGE_01.jpg"
+  }
+ },
+ "CRP_GOLDRICE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDRICE_STAGE_02.jpg"
+  }
+ },
+ "CRP_GOLDRICE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDRICE_STAGE_03.jpg"
+  }
+ },
+ "CRP_GOLDRICE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDRICE_STAGE_04.jpg"
+  }
+ },
+ "CRP_PURPLECAB_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PURPLECAB_STAGE_01.jpg"
+  }
+ },
+ "CRP_PURPLECAB_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PURPLECAB_STAGE_02.jpg"
+  }
+ },
+ "CRP_PURPLECAB_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PURPLECAB_STAGE_03.jpg"
+  }
+ },
+ "CRP_PURPLECAB_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PURPLECAB_STAGE_04.jpg"
+  }
+ },
+ "CRP_STRAWBERRY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_STRAWBERRY_STAGE_01.jpg"
+  }
+ },
+ "CRP_STRAWBERRY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_STRAWBERRY_STAGE_02.jpg"
+  }
+ },
+ "CRP_STRAWBERRY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_STRAWBERRY_STAGE_03.jpg"
+  }
+ },
+ "CRP_STRAWBERRY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_STRAWBERRY_STAGE_04.jpg"
+  }
+ },
+ "CRP_EGGPLANT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_EGGPLANT_STAGE_01.jpg"
+  }
+ },
+ "CRP_EGGPLANT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_EGGPLANT_STAGE_02.jpg"
+  }
+ },
+ "CRP_EGGPLANT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_EGGPLANT_STAGE_03.jpg"
+  }
+ },
+ "CRP_EGGPLANT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_EGGPLANT_STAGE_04.jpg"
+  }
+ },
+ "CRP_PEPPER_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEPPER_STAGE_01.jpg"
+  }
+ },
+ "CRP_PEPPER_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEPPER_STAGE_02.jpg"
+  }
+ },
+ "CRP_PEPPER_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEPPER_STAGE_03.jpg"
+  }
+ },
+ "CRP_PEPPER_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEPPER_STAGE_04.jpg"
+  }
+ },
+ "CRP_OKRA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_OKRA_STAGE_01.jpg"
+  }
+ },
+ "CRP_OKRA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_OKRA_STAGE_02.jpg"
+  }
+ },
+ "CRP_OKRA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_OKRA_STAGE_03.jpg"
+  }
+ },
+ "CRP_OKRA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_OKRA_STAGE_04.jpg"
+  }
+ },
+ "CRP_PEANUT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEANUT_STAGE_01.jpg"
+  }
+ },
+ "CRP_PEANUT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEANUT_STAGE_02.jpg"
+  }
+ },
+ "CRP_PEANUT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEANUT_STAGE_03.jpg"
+  }
+ },
+ "CRP_PEANUT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEANUT_STAGE_04.jpg"
+  }
+ },
+ "CRP_VIOLET_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VIOLET_STAGE_01.jpg"
+  }
+ },
+ "CRP_VIOLET_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VIOLET_STAGE_02.jpg"
+  }
+ },
+ "CRP_VIOLET_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VIOLET_STAGE_03.jpg"
+  }
+ },
+ "CRP_VIOLET_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VIOLET_STAGE_04.jpg"
+  }
+ },
+ "CRP_RAINBOWCORN_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWCORN_STAGE_01.jpg"
+  }
+ },
+ "CRP_RAINBOWCORN_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWCORN_STAGE_02.jpg"
+  }
+ },
+ "CRP_RAINBOWCORN_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWCORN_STAGE_03.jpg"
+  }
+ },
+ "CRP_RAINBOWCORN_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWCORN_STAGE_04.jpg"
+  }
+ },
+ "CRP_RICE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RICE_STAGE_01.jpg"
+  }
+ },
+ "CRP_RICE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RICE_STAGE_02.jpg"
+  }
+ },
+ "CRP_RICE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RICE_STAGE_03.jpg"
+  }
+ },
+ "CRP_RICE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RICE_STAGE_04.jpg"
+  }
+ },
+ "CRP_ONION_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ONION_STAGE_01.jpg"
+  }
+ },
+ "CRP_ONION_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ONION_STAGE_02.jpg"
+  }
+ },
+ "CRP_ONION_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ONION_STAGE_03.jpg"
+  }
+ },
+ "CRP_ONION_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ONION_STAGE_04.jpg"
+  }
+ },
+ "CRP_CHILI_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHILI_STAGE_01.jpg"
+  }
+ },
+ "CRP_CHILI_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHILI_STAGE_02.jpg"
+  }
+ },
+ "CRP_CHILI_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHILI_STAGE_03.jpg"
+  }
+ },
+ "CRP_CHILI_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHILI_STAGE_04.jpg"
+  }
+ },
+ "CRP_ROSE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ROSE_STAGE_01.jpg"
+  }
+ },
+ "CRP_ROSE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ROSE_STAGE_02.jpg"
+  }
+ },
+ "CRP_ROSE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ROSE_STAGE_03.jpg"
+  }
+ },
+ "CRP_ROSE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ROSE_STAGE_04.jpg"
+  }
+ },
+ "CRP_MORNING_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MORNING_STAGE_01.jpg"
+  }
+ },
+ "CRP_MORNING_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MORNING_STAGE_02.jpg"
+  }
+ },
+ "CRP_MORNING_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MORNING_STAGE_03.jpg"
+  }
+ },
+ "CRP_MORNING_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MORNING_STAGE_04.jpg"
+  }
+ },
+ "CRP_VANILLA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VANILLA_STAGE_01.jpg"
+  }
+ },
+ "CRP_VANILLA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VANILLA_STAGE_02.jpg"
+  }
+ },
+ "CRP_VANILLA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VANILLA_STAGE_03.jpg"
+  }
+ },
+ "CRP_VANILLA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_VANILLA_STAGE_04.jpg"
+  }
+ },
+ "CRP_BLACKTOMATO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLACKTOMATO_STAGE_01.jpg"
+  }
+ },
+ "CRP_BLACKTOMATO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLACKTOMATO_STAGE_02.jpg"
+  }
+ },
+ "CRP_BLACKTOMATO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLACKTOMATO_STAGE_03.jpg"
+  }
+ },
+ "CRP_BLACKTOMATO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLACKTOMATO_STAGE_04.jpg"
+  }
+ },
+ "CRP_GARLIC_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GARLIC_STAGE_01.jpg"
+  }
+ },
+ "CRP_GARLIC_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GARLIC_STAGE_02.jpg"
+  }
+ },
+ "CRP_GARLIC_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GARLIC_STAGE_03.jpg"
+  }
+ },
+ "CRP_GARLIC_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GARLIC_STAGE_04.jpg"
+  }
+ },
+ "CRP_SWEETPOTATO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SWEETPOTATO_STAGE_01.jpg"
+  }
+ },
+ "CRP_SWEETPOTATO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SWEETPOTATO_STAGE_02.jpg"
+  }
+ },
+ "CRP_SWEETPOTATO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SWEETPOTATO_STAGE_03.jpg"
+  }
+ },
+ "CRP_SWEETPOTATO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SWEETPOTATO_STAGE_04.jpg"
+  }
+ },
+ "CRP_LAVENDER_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LAVENDER_STAGE_01.jpg"
+  }
+ },
+ "CRP_LAVENDER_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LAVENDER_STAGE_02.jpg"
+  }
+ },
+ "CRP_LAVENDER_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LAVENDER_STAGE_03.jpg"
+  }
+ },
+ "CRP_LAVENDER_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LAVENDER_STAGE_04.jpg"
+  }
+ },
+ "CRP_GINGER_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GINGER_STAGE_01.jpg"
+  }
+ },
+ "CRP_GINGER_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GINGER_STAGE_02.jpg"
+  }
+ },
+ "CRP_GINGER_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GINGER_STAGE_03.jpg"
+  }
+ },
+ "CRP_GINGER_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GINGER_STAGE_04.jpg"
+  }
+ },
+ "CRP_JASMINE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_JASMINE_STAGE_01.jpg"
+  }
+ },
+ "CRP_JASMINE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_JASMINE_STAGE_02.jpg"
+  }
+ },
+ "CRP_JASMINE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_JASMINE_STAGE_03.jpg"
+  }
+ },
+ "CRP_JASMINE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_JASMINE_STAGE_04.jpg"
+  }
+ },
+ "CRP_KUMQUAT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KUMQUAT_STAGE_01.jpg"
+  }
+ },
+ "CRP_KUMQUAT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KUMQUAT_STAGE_02.jpg"
+  }
+ },
+ "CRP_KUMQUAT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KUMQUAT_STAGE_03.jpg"
+  }
+ },
+ "CRP_KUMQUAT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KUMQUAT_STAGE_04.jpg"
+  }
+ },
+ "CRP_BLUEROSE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEROSE_STAGE_01.jpg"
+  }
+ },
+ "CRP_BLUEROSE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEROSE_STAGE_02.jpg"
+  }
+ },
+ "CRP_BLUEROSE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEROSE_STAGE_03.jpg"
+  }
+ },
+ "CRP_BLUEROSE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEROSE_STAGE_04.jpg"
+  }
+ },
+ "CRP_BROCCOLI_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BROCCOLI_STAGE_01.jpg"
+  }
+ },
+ "CRP_BROCCOLI_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BROCCOLI_STAGE_02.jpg"
+  }
+ },
+ "CRP_BROCCOLI_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BROCCOLI_STAGE_03.jpg"
+  }
+ },
+ "CRP_BROCCOLI_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BROCCOLI_STAGE_04.jpg"
+  }
+ },
+ "CRP_CARNATION_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARNATION_STAGE_01.jpg"
+  }
+ },
+ "CRP_CARNATION_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARNATION_STAGE_02.jpg"
+  }
+ },
+ "CRP_CARNATION_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARNATION_STAGE_03.jpg"
+  }
+ },
+ "CRP_CARNATION_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CARNATION_STAGE_04.jpg"
+  }
+ },
+ "CRP_TARO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TARO_STAGE_01.jpg"
+  }
+ },
+ "CRP_TARO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TARO_STAGE_02.jpg"
+  }
+ },
+ "CRP_TARO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TARO_STAGE_03.jpg"
+  }
+ },
+ "CRP_TARO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TARO_STAGE_04.jpg"
+  }
+ },
+ "CRP_SORGHUM_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SORGHUM_STAGE_01.jpg"
+  }
+ },
+ "CRP_SORGHUM_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SORGHUM_STAGE_02.jpg"
+  }
+ },
+ "CRP_SORGHUM_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SORGHUM_STAGE_03.jpg"
+  }
+ },
+ "CRP_SORGHUM_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_SORGHUM_STAGE_04.jpg"
+  }
+ },
+ "CRP_RAINBOWTULIP_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWTULIP_STAGE_01.jpg"
+  }
+ },
+ "CRP_RAINBOWTULIP_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWTULIP_STAGE_02.jpg"
+  }
+ },
+ "CRP_RAINBOWTULIP_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWTULIP_STAGE_03.jpg"
+  }
+ },
+ "CRP_RAINBOWTULIP_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_RAINBOWTULIP_STAGE_04.jpg"
+  }
+ },
+ "CRP_PUMPKIN_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PUMPKIN_STAGE_01.jpg"
+  }
+ },
+ "CRP_PUMPKIN_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PUMPKIN_STAGE_02.jpg"
+  }
+ },
+ "CRP_PUMPKIN_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PUMPKIN_STAGE_03.jpg"
+  }
+ },
+ "CRP_PUMPKIN_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PUMPKIN_STAGE_04.jpg"
+  }
+ },
+ "CRP_APPLE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_APPLE_STAGE_01.jpg"
+  }
+ },
+ "CRP_APPLE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_APPLE_STAGE_02.jpg"
+  }
+ },
+ "CRP_APPLE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_APPLE_STAGE_03.jpg"
+  }
+ },
+ "CRP_APPLE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_APPLE_STAGE_04.jpg"
+  }
+ },
+ "CRP_LILY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LILY_STAGE_01.jpg"
+  }
+ },
+ "CRP_LILY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LILY_STAGE_02.jpg"
+  }
+ },
+ "CRP_LILY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LILY_STAGE_03.jpg"
+  }
+ },
+ "CRP_LILY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LILY_STAGE_04.jpg"
+  }
+ },
+ "CRP_BITTERMELON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BITTERMELON_STAGE_01.jpg"
+  }
+ },
+ "CRP_BITTERMELON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BITTERMELON_STAGE_02.jpg"
+  }
+ },
+ "CRP_BITTERMELON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BITTERMELON_STAGE_03.jpg"
+  }
+ },
+ "CRP_BITTERMELON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BITTERMELON_STAGE_04.jpg"
+  }
+ },
+ "CRP_WHITESTRAW_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHITESTRAW_STAGE_01.jpg"
+  }
+ },
+ "CRP_WHITESTRAW_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHITESTRAW_STAGE_02.jpg"
+  }
+ },
+ "CRP_WHITESTRAW_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHITESTRAW_STAGE_03.jpg"
+  }
+ },
+ "CRP_WHITESTRAW_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WHITESTRAW_STAGE_04.jpg"
+  }
+ },
+ "CRP_MUSHROOM_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MUSHROOM_STAGE_01.jpg"
+  }
+ },
+ "CRP_MUSHROOM_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MUSHROOM_STAGE_02.jpg"
+  }
+ },
+ "CRP_MUSHROOM_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MUSHROOM_STAGE_03.jpg"
+  }
+ },
+ "CRP_MUSHROOM_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MUSHROOM_STAGE_04.jpg"
+  }
+ },
+ "CRP_BLUEBERRY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEBERRY_STAGE_01.jpg"
+  }
+ },
+ "CRP_BLUEBERRY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEBERRY_STAGE_02.jpg"
+  }
+ },
+ "CRP_BLUEBERRY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEBERRY_STAGE_03.jpg"
+  }
+ },
+ "CRP_BLUEBERRY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BLUEBERRY_STAGE_04.jpg"
+  }
+ },
+ "CRP_BAMBOO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BAMBOO_STAGE_01.jpg"
+  }
+ },
+ "CRP_BAMBOO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BAMBOO_STAGE_02.jpg"
+  }
+ },
+ "CRP_BAMBOO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BAMBOO_STAGE_03.jpg"
+  }
+ },
+ "CRP_BAMBOO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BAMBOO_STAGE_04.jpg"
+  }
+ },
+ "CRP_GUAVA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GUAVA_STAGE_01.jpg"
+  }
+ },
+ "CRP_GUAVA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GUAVA_STAGE_02.jpg"
+  }
+ },
+ "CRP_GUAVA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GUAVA_STAGE_03.jpg"
+  }
+ },
+ "CRP_GUAVA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GUAVA_STAGE_04.jpg"
+  }
+ },
+ "CRP_LOTUS_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LOTUS_STAGE_01.jpg"
+  }
+ },
+ "CRP_LOTUS_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LOTUS_STAGE_02.jpg"
+  }
+ },
+ "CRP_LOTUS_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LOTUS_STAGE_03.jpg"
+  }
+ },
+ "CRP_LOTUS_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LOTUS_STAGE_04.jpg"
+  }
+ },
+ "CRP_GLOWSHROOM_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GLOWSHROOM_STAGE_01.jpg"
+  }
+ },
+ "CRP_GLOWSHROOM_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GLOWSHROOM_STAGE_02.jpg"
+  }
+ },
+ "CRP_GLOWSHROOM_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GLOWSHROOM_STAGE_03.jpg"
+  }
+ },
+ "CRP_GLOWSHROOM_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GLOWSHROOM_STAGE_04.jpg"
+  }
+ },
+ "CRP_WATERMELON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WATERMELON_STAGE_01.jpg"
+  }
+ },
+ "CRP_WATERMELON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WATERMELON_STAGE_02.jpg"
+  }
+ },
+ "CRP_WATERMELON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WATERMELON_STAGE_03.jpg"
+  }
+ },
+ "CRP_WATERMELON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WATERMELON_STAGE_04.jpg"
+  }
+ },
+ "CRP_ORANGE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORANGE_STAGE_01.jpg"
+  }
+ },
+ "CRP_ORANGE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORANGE_STAGE_02.jpg"
+  }
+ },
+ "CRP_ORANGE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORANGE_STAGE_03.jpg"
+  }
+ },
+ "CRP_ORANGE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORANGE_STAGE_04.jpg"
+  }
+ },
+ "CRP_HYDRANGEA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_HYDRANGEA_STAGE_01.jpg"
+  }
+ },
+ "CRP_HYDRANGEA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_HYDRANGEA_STAGE_02.jpg"
+  }
+ },
+ "CRP_HYDRANGEA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_HYDRANGEA_STAGE_03.jpg"
+  }
+ },
+ "CRP_HYDRANGEA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_HYDRANGEA_STAGE_04.jpg"
+  }
+ },
+ "CRP_WINTERMELON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WINTERMELON_STAGE_01.jpg"
+  }
+ },
+ "CRP_WINTERMELON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WINTERMELON_STAGE_02.jpg"
+  }
+ },
+ "CRP_WINTERMELON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WINTERMELON_STAGE_03.jpg"
+  }
+ },
+ "CRP_WINTERMELON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WINTERMELON_STAGE_04.jpg"
+  }
+ },
+ "CRP_TEA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TEA_STAGE_01.jpg"
+  }
+ },
+ "CRP_TEA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TEA_STAGE_02.jpg"
+  }
+ },
+ "CRP_TEA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TEA_STAGE_03.jpg"
+  }
+ },
+ "CRP_TEA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_TEA_STAGE_04.jpg"
+  }
+ },
+ "CRP_GOLDMELON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDMELON_STAGE_01.jpg"
+  }
+ },
+ "CRP_GOLDMELON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDMELON_STAGE_02.jpg"
+  }
+ },
+ "CRP_GOLDMELON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDMELON_STAGE_03.jpg"
+  }
+ },
+ "CRP_GOLDMELON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GOLDMELON_STAGE_04.jpg"
+  }
+ },
+ "CRP_MELON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MELON_STAGE_01.jpg"
+  }
+ },
+ "CRP_MELON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MELON_STAGE_02.jpg"
+  }
+ },
+ "CRP_MELON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MELON_STAGE_03.jpg"
+  }
+ },
+ "CRP_MELON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MELON_STAGE_04.jpg"
+  }
+ },
+ "CRP_LEMON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LEMON_STAGE_01.jpg"
+  }
+ },
+ "CRP_LEMON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LEMON_STAGE_02.jpg"
+  }
+ },
+ "CRP_LEMON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LEMON_STAGE_03.jpg"
+  }
+ },
+ "CRP_LEMON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LEMON_STAGE_04.jpg"
+  }
+ },
+ "CRP_CAMELLIA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CAMELLIA_STAGE_01.jpg"
+  }
+ },
+ "CRP_CAMELLIA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CAMELLIA_STAGE_02.jpg"
+  }
+ },
+ "CRP_CAMELLIA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CAMELLIA_STAGE_03.jpg"
+  }
+ },
+ "CRP_CAMELLIA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CAMELLIA_STAGE_04.jpg"
+  }
+ },
+ "CRP_PLUM_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PLUM_STAGE_01.jpg"
+  }
+ },
+ "CRP_PLUM_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PLUM_STAGE_02.jpg"
+  }
+ },
+ "CRP_PLUM_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PLUM_STAGE_03.jpg"
+  }
+ },
+ "CRP_PLUM_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PLUM_STAGE_04.jpg"
+  }
+ },
+ "CRP_KIWI_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KIWI_STAGE_01.jpg"
+  }
+ },
+ "CRP_KIWI_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KIWI_STAGE_02.jpg"
+  }
+ },
+ "CRP_KIWI_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KIWI_STAGE_03.jpg"
+  }
+ },
+ "CRP_KIWI_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_KIWI_STAGE_04.jpg"
+  }
+ },
+ "CRP_PINEAPPLE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PINEAPPLE_STAGE_01.jpg"
+  }
+ },
+ "CRP_PINEAPPLE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PINEAPPLE_STAGE_02.jpg"
+  }
+ },
+ "CRP_PINEAPPLE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PINEAPPLE_STAGE_03.jpg"
+  }
+ },
+ "CRP_PINEAPPLE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PINEAPPLE_STAGE_04.jpg"
+  }
+ },
+ "CRP_PEACH_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEACH_STAGE_01.jpg"
+  }
+ },
+ "CRP_PEACH_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEACH_STAGE_02.jpg"
+  }
+ },
+ "CRP_PEACH_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEACH_STAGE_03.jpg"
+  }
+ },
+ "CRP_PEACH_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEACH_STAGE_04.jpg"
+  }
+ },
+ "CRP_PEAR_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEAR_STAGE_01.jpg"
+  }
+ },
+ "CRP_PEAR_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEAR_STAGE_02.jpg"
+  }
+ },
+ "CRP_PEAR_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEAR_STAGE_03.jpg"
+  }
+ },
+ "CRP_PEAR_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEAR_STAGE_04.jpg"
+  }
+ },
+ "CRP_PASSION_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PASSION_STAGE_01.jpg"
+  }
+ },
+ "CRP_PASSION_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PASSION_STAGE_02.jpg"
+  }
+ },
+ "CRP_PASSION_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PASSION_STAGE_03.jpg"
+  }
+ },
+ "CRP_PASSION_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PASSION_STAGE_04.jpg"
+  }
+ },
+ "CRP_ORCHID_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORCHID_STAGE_01.jpg"
+  }
+ },
+ "CRP_ORCHID_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORCHID_STAGE_02.jpg"
+  }
+ },
+ "CRP_ORCHID_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORCHID_STAGE_03.jpg"
+  }
+ },
+ "CRP_ORCHID_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_ORCHID_STAGE_04.jpg"
+  }
+ },
+ "CRP_GRAPE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRAPE_STAGE_01.jpg"
+  }
+ },
+ "CRP_GRAPE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRAPE_STAGE_02.jpg"
+  }
+ },
+ "CRP_GRAPE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRAPE_STAGE_03.jpg"
+  }
+ },
+ "CRP_GRAPE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_GRAPE_STAGE_04.jpg"
+  }
+ },
+ "CRP_BANANA_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BANANA_STAGE_01.jpg"
+  }
+ },
+ "CRP_BANANA_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BANANA_STAGE_02.jpg"
+  }
+ },
+ "CRP_BANANA_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BANANA_STAGE_03.jpg"
+  }
+ },
+ "CRP_BANANA_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_BANANA_STAGE_04.jpg"
+  }
+ },
+ "CRP_WAX_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WAX_STAGE_01.jpg"
+  }
+ },
+ "CRP_WAX_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WAX_STAGE_02.jpg"
+  }
+ },
+ "CRP_WAX_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WAX_STAGE_03.jpg"
+  }
+ },
+ "CRP_WAX_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_WAX_STAGE_04.jpg"
+  }
+ },
+ "CRP_PERSIMMON_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PERSIMMON_STAGE_01.jpg"
+  }
+ },
+ "CRP_PERSIMMON_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PERSIMMON_STAGE_02.jpg"
+  }
+ },
+ "CRP_PERSIMMON_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PERSIMMON_STAGE_03.jpg"
+  }
+ },
+ "CRP_PERSIMMON_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PERSIMMON_STAGE_04.jpg"
+  }
+ },
+ "CRP_PEONY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEONY_STAGE_01.jpg"
+  }
+ },
+ "CRP_PEONY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEONY_STAGE_02.jpg"
+  }
+ },
+ "CRP_PEONY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEONY_STAGE_03.jpg"
+  }
+ },
+ "CRP_PEONY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_PEONY_STAGE_04.jpg"
+  }
+ },
+ "CRP_MANGO_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MANGO_STAGE_01.jpg"
+  }
+ },
+ "CRP_MANGO_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MANGO_STAGE_02.jpg"
+  }
+ },
+ "CRP_MANGO_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MANGO_STAGE_03.jpg"
+  }
+ },
+ "CRP_MANGO_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_MANGO_STAGE_04.jpg"
+  }
+ },
+ "CRP_DRAGONFRUIT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DRAGONFRUIT_STAGE_01.jpg"
+  }
+ },
+ "CRP_DRAGONFRUIT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DRAGONFRUIT_STAGE_02.jpg"
+  }
+ },
+ "CRP_DRAGONFRUIT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DRAGONFRUIT_STAGE_03.jpg"
+  }
+ },
+ "CRP_DRAGONFRUIT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_DRAGONFRUIT_STAGE_04.jpg"
+  }
+ },
+ "CRP_LYCHEE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LYCHEE_STAGE_01.jpg"
+  }
+ },
+ "CRP_LYCHEE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LYCHEE_STAGE_02.jpg"
+  }
+ },
+ "CRP_LYCHEE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LYCHEE_STAGE_03.jpg"
+  }
+ },
+ "CRP_LYCHEE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LYCHEE_STAGE_04.jpg"
+  }
+ },
+ "CRP_CHERRY_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHERRY_STAGE_01.jpg"
+  }
+ },
+ "CRP_CHERRY_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHERRY_STAGE_02.jpg"
+  }
+ },
+ "CRP_CHERRY_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHERRY_STAGE_03.jpg"
+  }
+ },
+ "CRP_CHERRY_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_CHERRY_STAGE_04.jpg"
+  }
+ },
+ "CRP_LONGAN_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LONGAN_STAGE_01.jpg"
+  }
+ },
+ "CRP_LONGAN_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LONGAN_STAGE_02.jpg"
+  }
+ },
+ "CRP_LONGAN_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LONGAN_STAGE_03.jpg"
+  }
+ },
+ "CRP_LONGAN_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_LONGAN_STAGE_04.jpg"
+  }
+ },
+ "CRP_COCONUT_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COCONUT_STAGE_01.jpg"
+  }
+ },
+ "CRP_COCONUT_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COCONUT_STAGE_02.jpg"
+  }
+ },
+ "CRP_COCONUT_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COCONUT_STAGE_03.jpg"
+  }
+ },
+ "CRP_COCONUT_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COCONUT_STAGE_04.jpg"
+  }
+ },
+ "CRP_COFFEE_STAGE_01": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COFFEE_STAGE_01.jpg"
+  }
+ },
+ "CRP_COFFEE_STAGE_02": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COFFEE_STAGE_02.jpg"
+  }
+ },
+ "CRP_COFFEE_STAGE_03": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COFFEE_STAGE_03.jpg"
+  }
+ },
+ "CRP_COFFEE_STAGE_04": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/CRP_COFFEE_STAGE_04.jpg"
+  }
+ },
+ "TRE_GENERIC_0": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_GENERIC_0.jpg"
+  }
+ },
+ "TRE_GENERIC_1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_GENERIC_1.jpg"
+  }
+ },
+ "TRE_GENERIC_2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_GENERIC_2.jpg"
+  }
+ },
+ "TRE_BANANA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_BANANA.jpg"
+  }
+ },
+ "TRE_BAMBOO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_BAMBOO.jpg"
+  }
+ },
+ "TRE_BANYAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_BANYAN.jpg"
+  }
+ },
+ "TRE_PALM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "樹冠是幾顆單色球體或圓錐，樹幹是方柱，沒有樹葉結構。",
+   "evidence": "qa/screenshots/assets/TRE_PALM.jpg"
+  }
+ },
+ "BLD_FARMHOUSE_LV0": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_FARMHOUSE_LV0.jpg"
+  }
+ },
+ "BLD_FARMHOUSE_LV1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_FARMHOUSE_LV1.jpg"
+  }
+ },
+ "BLD_FARMHOUSE_LV2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_FARMHOUSE_LV2.jpg"
+  }
+ },
+ "BLD_FARMHOUSE_LV3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_FARMHOUSE_LV3.jpg"
+  }
+ },
+ "BLD_SANHEYUAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_SANHEYUAN.jpg"
+  }
+ },
+ "BLD_FARMHOUSE_FAR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_FARMHOUSE_FAR.jpg"
+  }
+ },
+ "BLD_SHOPHOUSE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_SHOPHOUSE.jpg"
+  }
+ },
+ "BLD_TEMPLE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_TEMPLE.jpg"
+  }
+ },
+ "BLD_STALL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_STALL.jpg"
+  }
+ },
+ "BLD_HALL_TUDI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_HALL_TUDI.jpg"
+  }
+ },
+ "BLD_HALL_CAISHEN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_HALL_CAISHEN.jpg"
+  }
+ },
+ "BLD_HALL_YUELAO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "建築是單色方塊加三角屋頂，沒有牆面材質、屋瓦或磚的細節；窗戶是貼在牆上的淺藍方塊。",
+   "evidence": "qa/screenshots/assets/BLD_HALL_YUELAO.jpg"
+  }
+ },
+ "GOD_TUDI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/GOD_TUDI.jpg"
+  }
+ },
+ "GOD_CAISHEN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/GOD_CAISHEN.jpg"
+  }
+ },
+ "GOD_YUELAO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "跟主角同一套卡通方塊造型，村民之間主要差在顏色和配件，2～3 頭身，沒有骨架動畫。",
+   "evidence": "qa/screenshots/assets/GOD_YUELAO.jpg"
+  }
+ },
+ "FAC_MILL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_MILL.jpg"
+  }
+ },
+ "FAC_POPCORN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_POPCORN.jpg"
+  }
+ },
+ "FAC_JUICER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_JUICER.jpg"
+  }
+ },
+ "FAC_JAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_JAM.jpg"
+  }
+ },
+ "FAC_BAKERY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_BAKERY.jpg"
+  }
+ },
+ "FAC_DAIRY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_DAIRY.jpg"
+  }
+ },
+ "FAC_CANNERY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_CANNERY.jpg"
+  }
+ },
+ "FAC_LOOM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "機器由單色方塊和圓柱組成，沒有金屬或木頭材質細節。",
+   "evidence": "qa/screenshots/assets/FAC_LOOM.jpg"
+  }
+ },
+ "VEH_TRACTOR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_TRACTOR.jpg"
+  }
+ },
+ "VEH_SCOOTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_SCOOTER.jpg"
+  }
+ },
+ "VEH_VESPA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_VESPA.jpg"
+  }
+ },
+ "VEH_VESPA2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_VESPA2.jpg"
+  }
+ },
+ "VEH_SPORT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_SPORT.jpg"
+  }
+ },
+ "VEH_CRUISER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_CRUISER.jpg"
+  }
+ },
+ "VEH_CONVERT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_CONVERT.jpg"
+  }
+ },
+ "VEH_ROADSTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_ROADSTER.jpg"
+  }
+ },
+ "VEH_VINTAGE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_VINTAGE.jpg"
+  }
+ },
+ "VEH_BIKE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_BIKE.jpg"
+  }
+ },
+ "VEH_KICK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_KICK.jpg"
+  }
+ },
+ "VEH_TRUCK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_TRUCK.jpg"
+  }
+ },
+ "VEH_ATV": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_ATV.jpg"
+  }
+ },
+ "VEH_TAXI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_TAXI.jpg"
+  }
+ },
+ "VEH_JEEP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_JEEP.jpg"
+  }
+ },
+ "VEH_ICECREAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_ICECREAM.jpg"
+  }
+ },
+ "VEH_F1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_F1.jpg"
+  }
+ },
+ "VEH_BOAT_HULL0": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_BOAT_HULL0.jpg"
+  }
+ },
+ "VEH_BOAT_HULL1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_BOAT_HULL1.jpg"
+  }
+ },
+ "VEH_BOAT_HULL2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_BOAT_HULL2.jpg"
+  }
+ },
+ "VEH_WBOAT_HULL0": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_WBOAT_HULL0.jpg"
+  }
+ },
+ "VEH_WBOAT_HULL1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_WBOAT_HULL1.jpg"
+  }
+ },
+ "VEH_WBOAT_HULL2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_WBOAT_HULL2.jpg"
+  }
+ },
+ "SEA_TILAPIA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_TILAPIA.jpg"
+  }
+ },
+ "SEA_MILKFISH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_MILKFISH.jpg"
+  }
+ },
+ "SEA_CLAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_CLAM.jpg"
+  }
+ },
+ "SEA_WHITESHRIMP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_WHITESHRIMP.jpg"
+  }
+ },
+ "SEA_CARP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_CARP.jpg"
+  }
+ },
+ "SEA_OYSTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_OYSTER.jpg"
+  }
+ },
+ "SEA_HARDCLAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_HARDCLAM.jpg"
+  }
+ },
+ "SEA_BASS": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_BASS.jpg"
+  }
+ },
+ "SEA_MUSSEL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_MUSSEL.jpg"
+  }
+ },
+ "SEA_TIGERSHRIMP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_TIGERSHRIMP.jpg"
+  }
+ },
+ "SEA_MACKEREL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_MACKEREL.jpg"
+  }
+ },
+ "SEA_SQUID": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_SQUID.jpg"
+  }
+ },
+ "SEA_SAURY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_SAURY.jpg"
+  }
+ },
+ "SEA_CRAYFISH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_CRAYFISH.jpg"
+  }
+ },
+ "SEA_SEABREAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_SEABREAM.jpg"
+  }
+ },
+ "SEA_SCALLOP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_SCALLOP.jpg"
+  }
+ },
+ "SEA_TROUT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_TROUT.jpg"
+  }
+ },
+ "SEA_POMFRET": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_POMFRET.jpg"
+  }
+ },
+ "SEA_CRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_CRAB.jpg"
+  }
+ },
+ "SEA_OCTOPUS": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_OCTOPUS.jpg"
+  }
+ },
+ "SEA_COD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_COD.jpg"
+  }
+ },
+ "SEA_SALMON": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_SALMON.jpg"
+  }
+ },
+ "SEA_ABALONE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_ABALONE.jpg"
+  }
+ },
+ "SEA_EEL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_EEL.jpg"
+  }
+ },
+ "SEA_GROUPER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_GROUPER.jpg"
+  }
+ },
+ "SEA_URCHIN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_URCHIN.jpg"
+  }
+ },
+ "SEA_LOBSTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_LOBSTER.jpg"
+  }
+ },
+ "SEA_TUNA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_TUNA.jpg"
+  }
+ },
+ "SEA_KINGCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_KINGCRAB.jpg"
+  }
+ },
+ "SEA_W_SANMA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SANMA.jpg"
+  }
+ },
+ "SEA_W_BURI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_BURI.jpg"
+  }
+ },
+ "SEA_W_HAIRY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_HAIRY.jpg"
+  }
+ },
+ "SEA_W_BLUEFIN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_BLUEFIN.jpg"
+  }
+ },
+ "SEA_W_CROAKER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_CROAKER.jpg"
+  }
+ },
+ "SEA_W_KRCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_KRCRAB.jpg"
+  }
+ },
+ "SEA_W_SQUIRT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SQUIRT.jpg"
+  }
+ },
+ "SEA_W_JJABALONE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_JJABALONE.jpg"
+  }
+ },
+ "SEA_W_HERRING": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_HERRING.jpg"
+  }
+ },
+ "SEA_W_COD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_COD.jpg"
+  }
+ },
+ "SEA_W_SALMON": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SALMON.jpg"
+  }
+ },
+ "SEA_W_LANGOU": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_LANGOU.jpg"
+  }
+ },
+ "SEA_W_NOKCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_NOKCRAB.jpg"
+  }
+ },
+ "SEA_W_ANCHOVY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_ANCHOVY.jpg"
+  }
+ },
+ "SEA_W_MUSSEL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_MUSSEL.jpg"
+  }
+ },
+ "SEA_W_ESOCTO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_ESOCTO.jpg"
+  }
+ },
+ "SEA_W_REDPRAWN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_REDPRAWN.jpg"
+  }
+ },
+ "SEA_W_PERCEBES": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_PERCEBES.jpg"
+  }
+ },
+ "SEA_W_BARRA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_BARRA.jpg"
+  }
+ },
+ "SEA_W_BUG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_BUG.jpg"
+  }
+ },
+ "SEA_W_AUABALONE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_AUABALONE.jpg"
+  }
+ },
+ "SEA_W_ROCKLOB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_ROCKLOB.jpg"
+  }
+ },
+ "SEA_W_HALIBUT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_HALIBUT.jpg"
+  }
+ },
+ "SEA_W_SOCKEYE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SOCKEYE.jpg"
+  }
+ },
+ "SEA_W_DUNGENESS": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_DUNGENESS.jpg"
+  }
+ },
+ "SEA_W_AKKING": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_AKKING.jpg"
+  }
+ },
+ "SEA_W_SURFCLAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SURFCLAM.jpg"
+  }
+ },
+ "SEA_W_SNOWCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_SNOWCRAB.jpg"
+  }
+ },
+ "SEA_W_ATLOB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_ATLOB.jpg"
+  }
+ },
+ "SEA_W_GEODUCK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_GEODUCK.jpg"
+  }
+ },
+ "SEA_W_LOCO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_LOCO.jpg"
+  }
+ },
+ "SEA_W_CENTOLLA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_CENTOLLA.jpg"
+  }
+ },
+ "SEA_W_TOOTHFISH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_W_TOOTHFISH.jpg"
+  }
+ },
+ "SEA_DS_FILEFISH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_FILEFISH.jpg"
+  }
+ },
+ "SEA_DS_REDBREAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_REDBREAM.jpg"
+  }
+ },
+ "SEA_DS_TSQUID": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_TSQUID.jpg"
+  }
+ },
+ "SEA_DS_BONITO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_BONITO.jpg"
+  }
+ },
+ "SEA_DS_ALFONSINO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ALFONSINO.jpg"
+  }
+ },
+ "SEA_DS_ALBACORE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ALBACORE.jpg"
+  }
+ },
+ "SEA_DS_ANGLER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ANGLER.jpg"
+  }
+ },
+ "SEA_DS_ROSY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ROSY.jpg"
+  }
+ },
+ "SEA_DS_ISOPOD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ISOPOD.jpg"
+  }
+ },
+ "SEA_DS_SWORD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_SWORD.jpg"
+  }
+ },
+ "SEA_DS_GSQUID": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_GSQUID.jpg"
+  }
+ },
+ "SEA_DS_FRILLED": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_FRILLED.jpg"
+  }
+ },
+ "SEA_DS_SAKURA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_SAKURA.jpg"
+  }
+ },
+ "SEA_DS_MANTIS": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_MANTIS.jpg"
+  }
+ },
+ "SEA_DS_FLOWER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_FLOWER.jpg"
+  }
+ },
+ "SEA_DS_HAIRTAIL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_HAIRTAIL.jpg"
+  }
+ },
+ "SEA_DS_LOBSTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_LOBSTER.jpg"
+  }
+ },
+ "SEA_DS_REDCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_REDCRAB.jpg"
+  }
+ },
+ "SEA_DS_SCALLOP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_SCALLOP.jpg"
+  }
+ },
+ "SEA_DS_OCTO": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_OCTO.jpg"
+  }
+ },
+ "SEA_DS_MAHI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_MAHI.jpg"
+  }
+ },
+ "SEA_DS_ABALONE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_ABALONE.jpg"
+  }
+ },
+ "SEA_DS_URCHIN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_URCHIN.jpg"
+  }
+ },
+ "SEA_DS_SNOWCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_SNOWCRAB.jpg"
+  }
+ },
+ "SEA_DS_BIGEYE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_BIGEYE.jpg"
+  }
+ },
+ "SEA_DS_KINGCRAB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_KINGCRAB.jpg"
+  }
+ },
+ "SEA_DS_BLUELOB": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_BLUELOB.jpg"
+  }
+ },
+ "SEA_DS_OYSTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_OYSTER.jpg"
+  }
+ },
+ "SEA_DS_PEARL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "魚蝦貝類是單色幾何體組成，沒有鱗片或殼的紋理。",
+   "evidence": "qa/screenshots/assets/SEA_DS_PEARL.jpg"
+  }
+ },
+ "PRD_EGG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_EGG.jpg"
+  }
+ },
+ "PRD_DUCKEGG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_DUCKEGG.jpg"
+  }
+ },
+ "PRD_FUR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_FUR.jpg"
+  }
+ },
+ "PRD_GOOSEEGG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_GOOSEEGG.jpg"
+  }
+ },
+ "PRD_TRUFFLE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_TRUFFLE.jpg"
+  }
+ },
+ "PRD_HONEY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_HONEY.jpg"
+  }
+ },
+ "PRD_GOATMILK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_GOATMILK.jpg"
+  }
+ },
+ "PRD_WOOL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_WOOL.jpg"
+  }
+ },
+ "PRD_FEATHER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_FEATHER.jpg"
+  }
+ },
+ "PRD_MILK": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_MILK.jpg"
+  }
+ },
+ "PRD_ALPACAWOOL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_ALPACAWOOL.jpg"
+  }
+ },
+ "PRD_OSTRICHEGG": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRD_OSTRICHEGG.jpg"
+  }
+ },
+ "PRC_FLOUR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_FLOUR.jpg"
+  }
+ },
+ "PRC_RICEPOWDER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_RICEPOWDER.jpg"
+  }
+ },
+ "PRC_CORNMEAL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_CORNMEAL.jpg"
+  }
+ },
+ "PRC_POPCORN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_POPCORN.jpg"
+  }
+ },
+ "PRC_CARAMELPOP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_CARAMELPOP.jpg"
+  }
+ },
+ "PRC_VEGJUICE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_VEGJUICE.jpg"
+  }
+ },
+ "PRC_TOMATOJUICE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_TOMATOJUICE.jpg"
+  }
+ },
+ "PRC_ORANGEJUICE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_ORANGEJUICE.jpg"
+  }
+ },
+ "PRC_MANGOJUICE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_MANGOJUICE.jpg"
+  }
+ },
+ "PRC_STRAWJAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_STRAWJAM.jpg"
+  }
+ },
+ "PRC_BLUEJAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_BLUEJAM.jpg"
+  }
+ },
+ "PRC_APPLEJAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_APPLEJAM.jpg"
+  }
+ },
+ "PRC_GRAPEJAM": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_GRAPEJAM.jpg"
+  }
+ },
+ "PRC_TOAST": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_TOAST.jpg"
+  }
+ },
+ "PRC_COOKIE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_COOKIE.jpg"
+  }
+ },
+ "PRC_CORNBREAD": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_CORNBREAD.jpg"
+  }
+ },
+ "PRC_PIZZA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_PIZZA.jpg"
+  }
+ },
+ "PRC_PLAINYOGURT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_PLAINYOGURT.jpg"
+  }
+ },
+ "PRC_BUTTER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_BUTTER.jpg"
+  }
+ },
+ "PRC_CHEESEWHEEL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_CHEESEWHEEL.jpg"
+  }
+ },
+ "PRC_PICKLES": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_PICKLES.jpg"
+  }
+ },
+ "PRC_KIMCHI": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_KIMCHI.jpg"
+  }
+ },
+ "PRC_FISHCAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_FISHCAN.jpg"
+  }
+ },
+ "PRC_TUNACAN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_TUNACAN.jpg"
+  }
+ },
+ "PRC_YARN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_YARN.jpg"
+  }
+ },
+ "PRC_ALPYARN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_ALPYARN.jpg"
+  }
+ },
+ "PRC_SWEATER": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "產品是單色幾何體組成的小圖示模型。",
+   "evidence": "qa/screenshots/assets/PRC_SWEATER.jpg"
+  }
+ },
+ "GNT_PUMPKIN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/GNT_PUMPKIN.jpg"
+  }
+ },
+ "GNT_WATERMELON": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/GNT_WATERMELON.jpg"
+  }
+ },
+ "GNT_WINTERMELON": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/GNT_WINTERMELON.jpg"
+  }
+ },
+ "GNT_LUFFA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "作物由幾個球體和圓錐組成、單色；發芽和幼苗兩個階段所有作物共用同一個模型，看不出是哪種作物。",
+   "evidence": "qa/screenshots/assets/GNT_LUFFA.jpg"
+  }
+ },
+ "DEC_POT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_POT.jpg"
+  }
+ },
+ "DEC_HAY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_HAY.jpg"
+  }
+ },
+ "DEC_SIGN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_SIGN.jpg"
+  }
+ },
+ "DEC_MAILBOX": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_MAILBOX.jpg"
+  }
+ },
+ "DEC_BENCH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_BENCH.jpg"
+  }
+ },
+ "DEC_SCARE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_SCARE.jpg"
+  }
+ },
+ "DEC_FLOWERBED": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_FLOWERBED.jpg"
+  }
+ },
+ "DEC_BIRDHOUSE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_BIRDHOUSE.jpg"
+  }
+ },
+ "DEC_LAMP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_LAMP.jpg"
+  }
+ },
+ "DEC_UMBRELLA": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_UMBRELLA.jpg"
+  }
+ },
+ "DEC_PICNIC": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_PICNIC.jpg"
+  }
+ },
+ "DEC_SWING": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_SWING.jpg"
+  }
+ },
+ "DEC_WELL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_WELL.jpg"
+  }
+ },
+ "DEC_STONELAMP": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_STONELAMP.jpg"
+  }
+ },
+ "DEC_WINDMILL": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_WINDMILL.jpg"
+  }
+ },
+ "DEC_ARCH": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_ARCH.jpg"
+  }
+ },
+ "DEC_MINIPOND": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_MINIPOND.jpg"
+  }
+ },
+ "DEC_CHICKSTATUE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_CHICKSTATUE.jpg"
+  }
+ },
+ "DEC_BUNNYSTATUE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_BUNNYSTATUE.jpg"
+  }
+ },
+ "DEC_FOUNTAIN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_FOUNTAIN.jpg"
+  }
+ },
+ "DEC_GOLDSCARE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_GOLDSCARE.jpg"
+  }
+ },
+ "DEC_CANDYCART": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_CANDYCART.jpg"
+  }
+ },
+ "DEC_SLIDE": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_SLIDE.jpg"
+  }
+ },
+ "DEC_OVEN": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_OVEN.jpg"
+  }
+ },
+ "DEC_BOAT": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_BOAT.jpg"
+  }
+ },
+ "DEC_FLOWERCART": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_FLOWERCART.jpg"
+  }
+ },
+ "DEC_PAVILION": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_PAVILION.jpg"
+  }
+ },
+ "DEC_LION": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/DEC_LION.jpg"
+  }
+ },
+ "HOM_BED1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BED1.jpg"
+  }
+ },
+ "HOM_BED2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BED2.jpg"
+  }
+ },
+ "HOM_BED3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BED3.jpg"
+  }
+ },
+ "HOM_TB1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TB1.jpg"
+  }
+ },
+ "HOM_TB2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TB2.jpg"
+  }
+ },
+ "HOM_TB3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TB3.jpg"
+  }
+ },
+ "HOM_TV1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TV1.jpg"
+  }
+ },
+ "HOM_TV2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TV2.jpg"
+  }
+ },
+ "HOM_SF1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_SF1.jpg"
+  }
+ },
+ "HOM_SF2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_SF2.jpg"
+  }
+ },
+ "HOM_PT1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT1.jpg"
+  }
+ },
+ "HOM_PT2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT2.jpg"
+  }
+ },
+ "HOM_PT3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT3.jpg"
+  }
+ },
+ "HOM_PT4": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT4.jpg"
+  }
+ },
+ "HOM_PT5": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT5.jpg"
+  }
+ },
+ "HOM_RG1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_RG1.jpg"
+  }
+ },
+ "HOM_RG2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_RG2.jpg"
+  }
+ },
+ "HOM_PL1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PL1.jpg"
+  }
+ },
+ "HOM_PL2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PL2.jpg"
+  }
+ },
+ "HOM_LP1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_LP1.jpg"
+  }
+ },
+ "HOM_BK1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BK1.jpg"
+  }
+ },
+ "HOM_BED4": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BED4.jpg"
+  }
+ },
+ "HOM_BED5": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BED5.jpg"
+  }
+ },
+ "HOM_TB4": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TB4.jpg"
+  }
+ },
+ "HOM_TB5": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TB5.jpg"
+  }
+ },
+ "HOM_CH1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_CH1.jpg"
+  }
+ },
+ "HOM_CH2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_CH2.jpg"
+  }
+ },
+ "HOM_CH3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_CH3.jpg"
+  }
+ },
+ "HOM_PT6": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT6.jpg"
+  }
+ },
+ "HOM_PT7": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT7.jpg"
+  }
+ },
+ "HOM_PT8": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PT8.jpg"
+  }
+ },
+ "HOM_RG3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_RG3.jpg"
+  }
+ },
+ "HOM_PL3": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PL3.jpg"
+  }
+ },
+ "HOM_PL4": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PL4.jpg"
+  }
+ },
+ "HOM_LP2": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_LP2.jpg"
+  }
+ },
+ "HOM_FP1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_FP1.jpg"
+  }
+ },
+ "HOM_CL1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_CL1.jpg"
+  }
+ },
+ "HOM_GL1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_GL1.jpg"
+  }
+ },
+ "HOM_XT1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_XT1.jpg"
+  }
+ },
+ "HOM_AQ1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_AQ1.jpg"
+  }
+ },
+ "HOM_PI1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_PI1.jpg"
+  }
+ },
+ "HOM_AR1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_AR1.jpg"
+  }
+ },
+ "HOM_TD1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_TD1.jpg"
+  }
+ },
+ "HOM_DR1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_DR1.jpg"
+  }
+ },
+ "HOM_FR1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_FR1.jpg"
+  }
+ },
+ "HOM_KT1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_KT1.jpg"
+  }
+ },
+ "HOM_BT1": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "裝飾和家具是單色幾何體組成，部分用畫布貼圖畫字。",
+   "evidence": "qa/screenshots/assets/HOM_BT1.jpg"
+  }
+ },
+ "VEH_TRACTOR_SCENERY": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-25",
+   "note": "車輛和漁船是單色方塊組成，輪胎是圓柱，沒有車窗玻璃、金屬材質。",
+   "evidence": "qa/screenshots/assets/VEH_TRACTOR_SCENERY.jpg"
+  }
+ }
+}

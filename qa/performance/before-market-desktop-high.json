@@ -1,0 +1,117 @@
+{
+ "label": "before-market",
+ "profile": "desktop-high",
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "perfMode": "high",
+ "budget": {
+  "calls": 400,
+  "tris": 1500000
+ },
+ "date": "2026-12-25T11:32:15.013Z",
+ "runsPerScene": 3,
+ "secondsPerRun": 5,
+ "environment": {
+  "browser": "Chromium (Playwright, headless)",
+  "gl": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "note": "沒有 GPU 的雲端容器、SwiftShader 軟體繪圖；FPS 與畫格時間只能比較改版前後，不代表任何真機成績。網路為本機伺服器，未模擬 30／10 Mbps。"
+ },
+ "scenes": [
+  {
+   "id": "SCN-MARKET",
+   "runs": [
+    {
+     "run": 1,
+     "loadMs": {
+      "authScreen": 217,
+      "registerToPlayable": 5540
+     },
+     "frames": 12,
+     "avgFps": 2.3,
+     "low1Fps": 1.8,
+     "p95FrameMs": 549.9,
+     "renderCpuMsAvg": 10.7,
+     "renderCpuMsP95": 21.6,
+     "drawCalls": 316,
+     "triangles": 81052,
+     "geometries": 326,
+     "textures": 18,
+     "programs": 17,
+     "meshes": 6437,
+     "visibleMeshes": 6265,
+     "instancedMeshes": 430,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 58.3,
+     "pageErrors": []
+    },
+    {
+     "run": 2,
+     "loadMs": {
+      "authScreen": 170,
+      "registerToPlayable": 5616
+     },
+     "frames": 14,
+     "avgFps": 2.8,
+     "low1Fps": 2,
+     "p95FrameMs": 505.2,
+     "renderCpuMsAvg": 8.9,
+     "renderCpuMsP95": 13.3,
+     "drawCalls": 316,
+     "triangles": 81052,
+     "geometries": 334,
+     "textures": 18,
+     "programs": 17,
+     "meshes": 6437,
+     "visibleMeshes": 6265,
+     "instancedMeshes": 430,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 58.1,
+     "pageErrors": []
+    },
+    {
+     "run": 3,
+     "loadMs": {
+      "authScreen": 187,
+      "registerToPlayable": 5667
+     },
+     "frames": 15,
+     "avgFps": 2.9,
+     "low1Fps": 2.6,
+     "p95FrameMs": 380.8,
+     "renderCpuMsAvg": 12.2,
+     "renderCpuMsP95": 18.2,
+     "drawCalls": 316,
+     "triangles": 81052,
+     "geometries": 326,
+     "textures": 18,
+     "programs": 17,
+     "meshes": 6437,
+     "visibleMeshes": 6265,
+     "instancedMeshes": 430,
+     "pixelRatio": 1,
+     "shadowMap": 2048,
+     "jsHeapMB": 59.2,
+     "pageErrors": []
+    }
+   ],
+   "avgFps": 2.7,
+   "low1Fps": 2.1,
+   "p95FrameMs": 478.6,
+   "drawCalls": 316,
+   "triangles": 81052,
+   "geometries": 334,
+   "textures": 18,
+   "jsHeapMB": 59.2,
+   "registerToPlayableMs": 5608,
+   "budget": {
+    "drawCalls": "PASS",
+    "triangles": "PASS",
+    "fps": "未驗證（無真機／無 GPU）"
+   }
+  }
+ ]
+}
