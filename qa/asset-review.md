@@ -1,6 +1,6 @@
 # 3D 資產驗收報表（自動產生）
 
-產生時間：2026-12-25T14:18:25.469Z　實測時間：2026-12-25T13:52:52.905Z　Three.js r160
+產生時間：2026-12-25T16:56:59.489Z　實測時間：2026-12-25T16:46:51.312Z　Three.js r160
 
 量測環境：ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)（雲端容器、沒有 GPU）。三角形、材質、尺寸、draw calls 跟裝置無關，可以直接比預算；**FPS、手機表現一律「未驗證」**，要真機量測。
 
@@ -8,7 +8,7 @@
 
 | 項目 | 數量 |
 |---|---|
-| 總資產數 | 677 |
+| 總資產數 | 678 |
 | 通過自動檢查 | 356 |
 | 通過人工畫風檢查 | 8 |
 | 通過實機效能驗收 | 0 |
@@ -18,7 +18,7 @@
 |---|---|
 | TODO | 0 |
 | IN_PROGRESS | 0 |
-| AUTO_FAILED | 321 |
+| AUTO_FAILED | 322 |
 | VISUAL_REJECTED | 356 |
 | PERFORMANCE_FAILED | 0 |
 | PENDING_REVIEW | 0 |
@@ -29,7 +29,7 @@
 | 原因 | 資產數 |
 |---|---|
 | 三角形 N 超過手機預算 N | 94 |
-| 沒有 LOD | 81 |
+| 沒有 LOD | 82 |
 | 沒有骨架與蒙皮 | 66 |
 | 單株三角形 N 超過手機預算 N | 61 |
 | 模型底部在 y=-N | 40 |
@@ -51,7 +51,7 @@
 | 樹木（TRE） | 7 | 1620／740 | 18 | MeshStandardMaterial | 4 | 0 | 0 |
 | 建築（BLD） | 13 | 3280／564 | 56 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 13 | 0 | 0 |
 | 工廠機器（FAC） | 8 | 2384／772 | 27 | MeshStandardMaterial、MeshLambertMaterial、MeshPhongMaterial | 7 | 0 | 0 |
-| 車輛與漁船（VEH） | 30 | 2364／912 | 117 | MeshStandardMaterial、MeshBasicMaterial | 27 | 0 | 0 |
+| 車輛與漁船（VEH） | 31 | 2364／912 | 117 | MeshStandardMaterial、MeshBasicMaterial | 28 | 0 | 0 |
 | 魚蝦貝類（SEA） | 91 | 5180／984 | 37 | MeshStandardMaterial | 44 | 0 | 0 |
 | 產品與加工品（PRD） | 39 | 1404／160 | 12 | MeshStandardMaterial、MeshLambertMaterial | 16 | 0 | 0 |
 | 裝飾與家具（DEC） | 75 | 3020／244 | 29 | MeshStandardMaterial、MeshLambertMaterial、MeshBasicMaterial | 60 | 0 | 0 |
@@ -720,6 +720,7 @@
 | MC_IRRIGATION | 農機 灌溉系統 | 132 | 2.05×1.1×0.92 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | MC_FERTILIZER | 農機 自動施肥機 | 792 | 1.82×2.034×3.31 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | MC_TRUCK | 農機 農業運輸車 | 428 | 1.52×1.909×3.4 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
+| MC_EXCAVATOR | 農機 挖掘機 | 916 | 1.62×2.374×3.94 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | VEH_TRACTOR_SCENERY | 拖拉機（風景） | 432 | 2.9×2.22×1.64 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | VEH_SCOOTER | 交通工具 🛵 橘色速克達 | 1232 | 1.615×1.43×0.44 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |
 | VEH_VESPA | 交通工具 🛵 黃色偉士牌 | 1312 | 1.7×1.52×0.555 | AUTO_FAILED | 沒有 LOD（遠近同一個模型） |

@@ -6091,5 +6091,14 @@
    "note": "第三階段：灰泥牆、屋瓦、木紋都有程序化顏色貼圖＋法線貼圖，PBR 粗糙度合理，晴天／雨天／夜晚都看得清楚；比例正常。造型仍偏簡化，但不是積木風。",
    "evidence": "qa/screenshots/assets/BLD_MC_SHED.jpg"
   }
+ },
+ "MC_EXCAVATOR": {
+  "visual": {
+   "result": "FAIL",
+   "by": "Claude（開發者初審，待專案負責人複審）",
+   "date": "2026-12-26",
+   "note": "V3.2 第一階段新增：履帶、轉台、駕駛艙、配重、大臂／小臂／挖斗都有，挖土→舉起→轉身→卸土→復位動作正常；但造型還是方塊和圓柱拼成，沒有骨架、沒有 LOD，屬於功能完成、美術未達半寫實（第六階段重做）。",
+   "evidence": "qa/screenshots/assets/MC_EXCAVATOR.jpg"
+  }
  }
 }
