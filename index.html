@@ -229,6 +229,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .bar{height:8px;background:#eee;border-radius:5px;overflow:hidden;margin-top:4px}
 /* V3 大型訂單：進度條動畫、等級標籤、交貨飛入動畫 */
 .bar.bo{height:11px}.bar.bo i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#43a047);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mcg{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;align-items:center;margin:8px 0}.mcg .mcr{padding:4px 6px;font-size:12px;white-space:nowrap}.mcc{height:38px;min-width:0;border-radius:8px;border:2px solid #d7ccc8;background:#fff8e1;font-size:16px;padding:0;cursor:pointer}.mcc.on{border-color:#2e7d32;background:#c8e6c9}.mcc:disabled{opacity:.5;cursor:default}.mcc.on:disabled{opacity:1;border-color:#f9a825;background:#fff3c4}.mcq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:14px}.mcq input[type=range]{flex:1;min-width:120px}#mcbar{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:15;display:flex;gap:8px;align-items:center;background:#fffdf5;border:2px solid #8d6e63;border-radius:14px;padding:8px 10px;box-shadow:0 4px 14px #0004;font-size:14px;white-space:nowrap}label.mcq{flex-wrap:nowrap;align-items:flex-start}label.mcq input{margin-top:3px;flex:none}.mcq input[type=number]{width:64px;padding:4px;border-radius:8px;border:1px solid #bcaaa4;font-size:15px}.mcpv{background:#f1f8e9;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px}.mcpv>div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.mcpv .tot{border-top:1px dashed #a5d6a7;margin-top:4px;padding-top:4px;font-size:15px}.mcpv .bad{color:#c62828;justify-content:flex-start}
 .ecoch{display:flex;gap:6px;align-items:flex-end;margin:6px 0 2px}.ecoch>div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;min-width:0}.ecoch .eb{height:80px;width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;border-bottom:1px solid #d7ccc8}.ecoch .eb i{width:38%;min-height:2px;display:block;border-radius:3px 3px 0 0}.ecoch .in{background:#66bb6a}.ecoch .out{background:#ef5350}.ecoch b.p{color:#2e7d32}.ecoch b.m{color:#c62828}
 .need small.bowh{white-space:nowrap;color:#8d6e63}.need small.bowh.ok{color:#2e7d32;font-weight:800}
 .botier{display:inline-block;font-size:11px;font-weight:800;padding:0 6px;border-radius:8px;color:#fff;background:#8d6e63}.botier.t1{background:#78909c}.botier.t2{background:#1e88e5}.botier.t3{background:#8e24aa}
@@ -406,6 +407,8 @@ const FIREBASE_CONFIG = {
 };
 const FB_VER = '10.12.2';
 const QS = new URLSearchParams(location.search);
+// V3.2 功能開關：還沒完成的新設施預設關著，不會影響正式玩家；測試時網址加 ?feat=build,shop 打開
+const FEAT_ON = {}, featOn = k => !!FEAT_ON[k] || (QS.get('feat') || '').split(',').includes(k);
 const USE_FB = FIREBASE_CONFIG && !QS.has('local');
 const LAG = USE_FB ? 0 : +QS.get('lag') || 0;   // 測試用：模擬網路很慢
 const SPEED = (() => { const s = +QS.get('speed'); return s > 0 && !USE_FB ? s : 1; })();
@@ -1730,7 +1733,7 @@ function todayTasks(uid) { const pool = Object.keys(TASKS), R = _rng(hashStr('ta
   return out; }
 
 const growMs = c => CROPS[c].t * 1000 / SPEED;
-const totalMs = p => growMs(p.c) - (p.f || 0);
+const totalMs = p => growMs(p.c) - (p.f || 0) - (p.tl || 0);   // tl：拖拉機深耕省下的時間
 const matureAt = p => p.p + totalMs(p);
 const isMature = p => p && p.s === 'grow' && CROPS[p.c] && now() >= matureAt(p);
 const dryNow = p => !!p.d && !isRain();
@@ -3289,7 +3292,7 @@ function assetRegistry() {
   for (const k of Object.keys(HOME_ITEMS)) add('HOM_' + up(k), 'DEC', '家具 ' + HOME_ITEMS[k].n, 'homeItemModel', () => homeItemModel(k));
   return L;
 }
-if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), gfxLite:() => gfxLite(), s2:{mktToday:d => mktToday(d), sellOf:id => sellOf(id), ecoUpkeepTotal:f => ecoUpkeepTotal(f), ecoAssets:f => ecoAssets(f), ecoStage:f => ecoStage(f), lgList:f => lgList(f), mcSpec:(f, k) => mcSpec(f, k), maxQ:f => maxQ(f), get MC() { return MC; }, get FAC_L() { return FAC_L; }, get LG_L() { return LG_L; }, PROC_N, get mcRun() { return W.mcRun; }, get mcHold() { return W.mcHold; }}, bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), gfxLite:() => gfxLite(), levelOf:e => levelOf(e), get SPEED() { return SPEED; }, closeModal:() => closeModal(), s2:{mktToday:d => mktToday(d), sellOf:id => sellOf(id), ecoUpkeepTotal:f => ecoUpkeepTotal(f), ecoAssets:f => ecoAssets(f), ecoStage:f => ecoStage(f), lgList:f => lgList(f), mcSpec:(f, k) => mcSpec(f, k), maxQ:f => maxQ(f), get MC() { return MC; }, get FAC_L() { return FAC_L; }, get LG_L() { return LG_L; }, PROC_N, get mcRun() { return W.mcRun; }, excAnim:(R, t) => excAnim(R, t), get mcJob() { return S.mcJob; }, mcPreview:J => mcPreview(S.my, J), planPreview:E => planPreview(S.my, E), get EXC_FROM() { return EXC_FROM; }, get TILL() { return TILL; }, get mcHold() { return W.mcHold; }}, bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -4384,6 +4387,7 @@ const MC = {
   irrigation:{n:'灌溉系統', em:'💦', lv:6, d:'灑水器自動澆水：裝到灑水器的田不會乾（不用燃料費）', L:[{c:4000, n:7}, {c:8000, n:14}, {c:15000, n:21}]},
   fertilizer:{n:'自動施肥機', em:'🧪', lv:12, d:'播種機播種時自動施肥（用你的化肥或有機肥料），也可以一鍵施肥；等級高會省肥料', L:[{c:6000, save:0, fee:2}, {c:12000, save:.25, fee:2}, {c:24000, save:.5, fee:1}]},
   truck:{n:'農業運輸車', em:'🚚', lv:10, d:'物流中心出貨用的貨車：等級越高一趟載越多、跑越快', L:[{c:10000, cap:100, sp:1}, {c:20000, cap:200, sp:1.25}, {c:40000, cap:400, sp:1.5}]},
+  excavator:{n:'挖掘機', em:'🏗️', lv:8, d:'開墾新土地：第 13 塊地以後要用挖掘機開墾（土地錢照付），等級越高一次開越多塊', L:[{c:4000, n:1, fee:30}, {c:9000, n:3, fee:20}, {c:18000, n:7, fee:10}]},
 };
 const MC_KEYS = Object.keys(MC);
 const mcLv = (f, k) => f?.mc?.own?.[k] || 0;
@@ -4496,7 +4500,7 @@ function stage2Trips(f, msgs) {
 // ----- 農機的動作（每一個都是一次交易；算好哪幾塊田，再讓機器照順序開過去） -----
 const mcBusy = () => !!W.mcRun;
 // 先把這幾塊田「畫面上的樣子」留住，機器開到才換（資料已經存好了）
-function mcHoldPlots(idx) { W.mcHold = {...(W.mcHold || {})}; for (const i of idx) W.mcHold[i] = JSON.parse(JSON.stringify(S.my.plots[i])); }
+function mcHoldPlots(idx) { W.mcHold = {...(W.mcHold || {})}; for (const i of idx) W.mcHold[i] = {...JSON.parse(JSON.stringify(S.my.plots[i])), ...(i >= S.my.plotCount ? {_lock:1} : {})}; }
 function mcRelease(i) { if (!W.mcHold) return; if (i == null) W.mcHold = null; else { delete W.mcHold[i]; if (!Object.keys(W.mcHold).length) W.mcHold = null; } }
 function mcCheck(k) { if (!isOwn()) return '回自己的農場才能用農機'; if (!mcLv(S.my, k)) return `還沒有${MC[k].n}，到「🚜 農機」買一台`; if (mcBusy()) return '農機還在田裡工作，等它回來'; if (S.scene !== 'farm') return '到農場才能用農機'; return ''; }
 async function mcDo(k, plan, apply, done) {
@@ -4510,30 +4514,205 @@ async function mcDo(k, plan, apply, done) {
     return {...out, idx, fee}; });
   if (r.abort) { mcRelease(); renderScene(); return toast(r.msg); }
   for (const i of idx0) if (!r.idx.includes(i)) mcRelease(i);
-  mcStart(k, r.idx, r.fx || {}); toast(done.ok(r)); Music.sfx('pop'); if (r.up) lvToast(r.up);
+  mcStart(k, r.idx, r.fx || {}); toast(done.ok(r)); Music.sfx('pop'); if (r.up) lvToast(r.up); done.after?.(r); return r;
 }
-const mcTractor = () => mcDo('tractor', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'dead' ? i : -1).filter(i => i >= 0),
-  (f, idx) => { let up = 0; for (const i of idx) { f.plots[i] = {s:'empty'}; up = gainExp(f, 1) || up; } return {up, fx:Object.fromEntries(idx.map(i => [i, '⛏️ +1 經驗']))}; },
-  {empty:'沒有要翻的枯地', ok:r => `🚜 拖拉機出發！翻好 ${r.idx.length} 塊地（燃料 💰${r.fee}，+${r.idx.length} 經驗）`});
+const mcTractor = sel => mcDo('tractor', mcPlan('tractor', sel),
+  (f, idx) => { let up = 0, dead = 0; const L = mcLv(f, 'tractor'), fx = {};
+    for (const i of idx) { const wasDead = f.plots[i].s === 'dead'; f.plots[i] = {s:'empty', till:L}; if (wasDead) { dead++; up = gainExp(f, 1) || up; } fx[i] = wasDead ? '⛏️ +1 經驗・深耕' : `〰️ 深耕：下次快 ${Math.round(TILL[L] * 100)}%`; }
+    return {up, dead, fx}; },
+  {empty:'沒有要翻的枯地（空地也都深耕過了）', ok:r => `🚜 拖拉機出發！翻好 ${r.idx.length} 塊地${r.dead ? `（枯地 ${r.dead} 塊，+${r.dead} 經驗）` : ''}，下一次種的作物會長快一點（燃料 💰${r.fee}）${mcLv(S.my, 'seeder') ? '，翻完會打開播種設定' : ''}`,
+   after:r => { if (mcLv(S.my, 'seeder')) W.mcAfter = () => { if ($('#modal').hidden) openMcJob('seeder', r.idx); }; }});   // 翻完地直接跳到播種設定（已經選好剛翻的田）
 function mcSeedPick() { return S.mcSeed || S.my.mc?.seed || S.seed || ''; }
-const mcSeeder = () => { const sel = document.getElementById('mcSeed')?.value; if (sel) S.mcSeed = sel; const id = mcSeedPick(), c = CROPS[id]; if (!c || c.gh || c.vil && !(S.my.seeds[id] > 0)) return toast('先在「🚜 農機」選要播的種子'); return mcDo('seeder', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead' ? i : -1).filter(i => i >= 0),
-  (f, idx) => { if (levelOf(f.exp).L < c.lv) return ab(`Lv.${c.lv} 才能種${c.n}`); const fz = mcSpec(f, 'fertilizer'); let bought = 0, fert = 0, used = 0; const okIdx = [];
-    for (const i of idx) { if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (f.coins >= c.cost) { f.coins -= c.cost; bought++; } else break;
-      const p = f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0}; bump(f, 'plant'); okIdx.push(i);
+const mcSeeder = (pick, J) => { const sel = J?.seed || (J ? document.getElementById('mcJobSeed')?.value : ''); if (sel) S.mcSeed = sel; const id = mcSeedPick(), c = CROPS[id]; if (!c || c.gh || c.vil && !(S.my.seeds[id] > 0)) return toast('先在「🚜 農機」選要播的種子'); const useF = J ? J.fert !== false : true, buyOk = !!J?.buy; return mcDo('seeder', mcPlan('seeder', pick),
+  (f, idx) => { if (levelOf(f.exp).L < c.lv) return ab(`Lv.${c.lv} 才能種${c.n}`); const fz = useF ? mcSpec(f, 'fertilizer') : null; let bought = 0, fert = 0, used = 0; const okIdx = [];
+    for (const i of idx) { if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (buyOk && f.coins >= c.cost) { f.coins -= c.cost; bought++; } else break;   // 沒勾選「自動購買」就只用種子袋
+      const p = f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0, tl:tillMs(f.plots[i], id)}; bump(f, 'plant'); okIdx.push(i);
       if (fz) { const free = Math.random() < fz.save; if (free || f.fert > 0 || f.wh.manure > 0) { if (!free) { if (f.fert > 0) f.fert--; else f.wh.manure--; used++; } p.f = Math.round(growMs(p.c) * .3); fert++; } } }
-    if (!okIdx.length) return ab(`金幣不夠買${c.n}種子`); if (bought) { addTrade(f, `買${c.n}種子 ×${bought}（播種機）`, -bought * c.cost); }
+    if (!okIdx.length) return ab(buyOk ? `金幣不夠買${c.n}種子` : `種子袋沒有${c.n}種子（勾選「自動購買」或先去商店買）`); if (bought) { addTrade(f, `買${c.n}種子 ×${bought}（播種機）`, -bought * c.cost); }
     f.mc ??= {}; f.mc.seed = id; idx.length = 0; idx.push(...okIdx);
     return {bought, fert, used, fx:Object.fromEntries(okIdx.map(i => [i, `🌱${fz && f.plots[i].f ? '🧪' : ''}`]))}; },
   {empty:'沒有空地可以播種', ok:r => `🌱 播種機出發！種了 ${r.idx.length} 塊${c.n}${r.bought ? `（買了 ${r.bought} 包種子）` : ''}${r.fert ? `，自動施肥 ${r.fert} 塊（用掉 ${r.used} 包肥料）` : ''}（燃料 💰${r.fee}）`}); };
-const mcHarvest = () => mcDo('harvester', f => f.plots.slice(0, f.plotCount).map((p, i) => isMature(p) ? i : -1).filter(i => i >= 0),
+const mcHarvest = sel => mcDo('harvester', mcPlan('harvester', sel),
   (f, idx, sp) => { const got = {}, fx = {}; let e = 0, up = 0, extra = 0;
     for (const i of idx) { const h = doHarvest(f, i); const b = sp.bonus || 0; if (b) { f.wh[h.c] = (f.wh[h.c] || 0) + b; dexAdd(f, h.c, b); extra += b; } got[h.c] = (got[h.c] || 0) + h.amt + b; e += h.exp; up = h.up || up; f.plots[i] = {s:'empty'}; fx[i] = `+${h.amt + b} ${CROPS[h.c].n}${b ? `（機器多收 ${b}）` : ''}`; }
     return {got, e, up, extra, fx}; },
   {empty:'田裡沒有成熟的作物', ok:r => `🌾 收割機出發！收了 ${r.idx.length} 塊田：${gotStr(r.got)}${r.extra ? `（機器多收 ${r.extra} 個）` : ''}，收完順便翻好地（燃料 💰${r.fee}，+${r.e} 經驗）`});
-const mcFert = () => mcDo('fertilizer', f => f.plots.slice(0, f.plotCount).map((p, i) => p.s === 'grow' && CROPS[p.c] && !p.f && !isMature(p) ? i : -1).filter(i => i >= 0),
+const mcFert = sel => mcDo('fertilizer', mcPlan('fertilizer', sel),
   (f, idx, sp) => { const ok = [], fx = {}; let used = 0; for (const i of idx) { const p = f.plots[i], free = Math.random() < sp.save; if (!free) { if (f.fert > 0) f.fert--; else if (f.wh.manure > 0) f.wh.manure--; else break; used++; } p.f = Math.round(Math.min(matureAt(p) - now(), growMs(p.c) * .3)); ok.push(i); fx[i] = `🧪 快了 ${fmtDur(p.f)}`; }
     if (!ok.length) return ab('沒有化肥了，去商店買，或去馬場收有機肥料'); idx.length = 0; idx.push(...ok); return {used, fx}; },
   {empty:'沒有需要施肥的田', ok:r => `🧪 施肥機出發！施肥 ${r.idx.length} 塊田（用掉 ${r.used} 包肥料，燃料 💰${r.fee}）`});
+// ----- V3.2 第一階段：智慧農機（自選數量、指定田地、整排、在 3D 農地上點選、費用預覽、工作計畫）＋挖掘機開墾 -----
+const EXC_FROM = 13;   // 第 13 塊地開始要用挖掘機開墾（第 7～12 塊一樣可以直接買）
+const TILL = [0, .05, .08, .12];   // 拖拉機深耕過的空地：下一次種的作物快 5／8／12%（照拖拉機等級）
+const tillMs = (old, id) => old && old.s !== 'grow' && old.till ? Math.round(growMs(id) * (TILL[old.till] || 0)) : 0;
+const MC_JOB = {   // 每種農機可以處理哪些田（交易裡會用最新資料再檢查一次；永遠不會動到還在長的作物）
+  tractor:{ok:(f, p) => p.s === 'dead' || (p.s === 'empty' || !CROPS[p.c]) && p.s !== 'dead' && (p.till || 0) < mcLv(f, 'tractor'), verb:'翻地', what:'可翻的地（枯地、還沒深耕的空地）'},
+  seeder:{ok:(f, p) => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead', verb:'播種', what:'目前空田'},
+  fertilizer:{ok:(f, p) => p.s === 'grow' && !!CROPS[p.c] && !p.f && !isMature(p), verb:'施肥', what:'可以施肥的田'},
+  harvester:{ok:(f, p) => isMature(p), verb:'收成', what:'成熟的田'},
+};
+const mcElig = (f, k) => f.plots.slice(0, f.plotCount).map((p, i) => MC_JOB[k].ok(f, p) ? i : -1).filter(i => i >= 0);
+const mcOrd = idx => idx.slice().sort((a, b) => { const ra = Math.floor(a / 7), rb = Math.floor(b / 7); return rb - ra || (ra % 2 ? b - a : a - b); });   // 從靠大門那一排開始，蛇行
+const mcCap = (f, k) => mcSpec(f, k)?.n ?? MAXP;
+const mcPlan = (k, sel) => f => { const all = mcElig(f, k); return mcOrd(sel ? sel.filter(i => all.includes(i)) : all); };
+// 挖掘機：從下一塊沒開墾的地開始，照順序開 q 塊（每塊照付土地錢＋燃料、要夠等級）；原有的田、房子都不會動到
+function excPlanN(f, q) { const L = levelOf(f.exp).L, fee = mcSpec(f, 'excavator')?.fee || 0; let c = f.coins, n = 0;
+  for (let i = f.plotCount; i < MAXP && n < q; i++) { if (L < plotLv(i + 1) || c < plotPrice(i + 1) + fee) break; c -= plotPrice(i + 1) + fee; n++; } return n; }
+const mcExcavate = q => mcDo('excavator', f => { const out = []; for (let i = f.plotCount; i < MAXP && out.length < q; i++) out.push(i); return out; },
+  (f, idx, sp) => { const L = levelOf(f.exp).L, fee = sp.fee || 0, ok = []; let paid = 0;
+    for (const i of idx) { const n = i + 1; if (n !== f.plotCount + 1 || n > MAXP || L < plotLv(n) || f.coins < plotPrice(n) + fee * (ok.length + 1)) break; f.coins -= plotPrice(n); paid += plotPrice(n); f.plotCount = n; f.plots[i] = {s:'empty'}; ok.push(i); }
+    if (!ok.length) { const n = idx[0] + 1; return ab(L < plotLv(n) ? `要 Lv.${plotLv(n)} 才能開墾第 ${n} 塊地` : `開墾第 ${n} 塊地要 💰${plotPrice(n)}＋燃料 💰${fee}，金幣不夠`); }
+    addTrade(f, `擴建土地 ×${ok.length}（挖掘機開墾）`, -paid); idx.length = 0; idx.push(...ok);
+    return {paid, fx:Object.fromEntries(ok.map(i => [i, `🏗️ 第 ${i + 1} 塊地開墾好了`]))}; },
+  {empty:'土地已經全部開墾完了', ok:r => `🏗️ 挖掘機出發！開墾 ${r.idx.length} 塊新土地（土地 💰${r.paid}＋燃料 💰${r.fee}）`});
+function plotGlyph(f, i) { if (i >= f.plotCount) return '🔒'; const p = f.plots[i]; if (p.s === 'dead') return '🥀'; if (p.s === 'empty' || !CROPS[p.c]) return p.till ? '〰️' : '🟫'; return isMature(p) ? '🌾' : '🌱'; }
+const seedOk = (f, id) => !!CROPS[id] && !CROPS[id].gh && id !== 'grass' && CROPS[id].lv <= levelOf(f.exp).L && (!CROPS[id].vil || f.seeds[id] > 0);
+const seedList = f => Object.keys(CROPS).filter(id => seedOk(f, id));
+function mcSeedDefault(f) { const cur = S.mcSeed || f.mc?.seed; if (seedOk(f, cur)) return cur; return seedList(f).find(id => f.seeds[id] > 0) || seedList(f)[0] || ''; }
+function openMcJob(k, pre) {
+  const bad = mcCheck(k); if (bad) return toast(bad); const f = S.my;
+  if (k === 'seeder') S.mcSeed = mcSeedDefault(f);
+  const el = k === 'excavator' ? [] : mcElig(f, k);
+  S.mcJob = {k, sel:k === 'excavator' ? null : mcOrd(pre ? pre.filter(i => el.includes(i)) : el).slice(0, mcCap(f, k)), q:k === 'excavator' ? Math.max(1, excPlanN(f, mcCap(f, k))) : 0, fert:true, buy:false};
+  S.mcPick = false; S.modal = mcJobView; S.modal(); mcSelSync();
+}
+// 播種要用幾包種子：先用種子袋；不夠的要玩家勾選「自動購買」才會買，沒勾就只播種子夠的那幾塊
+function seedNeed(f, J) { const id = mcSeedPick(), c = CROPS[id], n = J.sel.length, have = f.seeds[id] || 0, bag = Math.min(have, n), miss = n - bag; return {id, c, n, have, bag, miss, eff:J.buy ? n : bag, buyCost:J.buy ? miss * (c?.cost || 0) : 0}; }
+function mcPreview(f, J) {   // 預覽：照現在的資料算會花多少（真的出發時交易裡會再算一次）
+  const k = J.k, sp = mcSpec(f, k), fee = sp?.fee || 0, rows = []; let cost = 0, why = '';
+  if (k === 'excavator') {
+    const n0 = f.plotCount, q = Math.min(J.q, mcCap(f, k), MAXP - n0), L = levelOf(f.exp).L; let land = 0;
+    for (let j = 0; j < q; j++) { const n = n0 + 1 + j; if (L < plotLv(n)) { why = `第 ${n} 塊地要 Lv.${plotLv(n)}`; break; } land += plotPrice(n); }
+    const fu = fee * q; cost = land + fu; rows.push(['還沒開墾', `${MAXP - n0} 塊`], ['機器一次最多', `${mcCap(f, k)} 塊`], ['開墾', q ? `${q} 塊（第 ${n0 + 1}～${n0 + q} 塊）` : '—'], ['土地錢', `💰${land}`], ['燃料', `💰${fee} × ${q} = 💰${fu}`]);
+    if (!q) why = '土地已經全部開墾完了';
+    return {rows, cost, n:q, why:why || (cost > f.coins ? '金幣不夠' : '')};
+  }
+  const el = mcElig(f, k).length; rows.push([MC_JOB[k].what, `${el} 塊`], ['機器一次最多', `${mcCap(f, k)} 塊`]);
+  let n = J.sel.length;
+  if (k === 'seeder') { const N = seedNeed(f, J); if (!N.c) return {rows, cost:0, n:0, why:'先選要播的作物'}; n = N.eff;
+    rows.push(['播種', `${n} 塊${N.c.n}${n < J.sel.length ? `（選了 ${J.sel.length} 塊，種子只夠 ${N.bag} 塊）` : ''}`], ['種子袋', `${N.have} 包（這次用 ${N.bag} 包）`],
+      ['需要購買', N.miss ? `${N.miss} 包 × 💰${N.c.cost} = 💰${N.miss * N.c.cost}${J.buy ? '（已同意購買）' : '（沒勾選，不會買）'}` : '不用買'], ['種子費', `💰${N.buyCost}`]);
+    cost += N.buyCost; const fz = J.fert !== false && mcSpec(f, 'fertilizer');
+    if (fz) { const have = (f.fert || 0) + (f.wh.manure || 0); rows.push(['自動施肥', `${fz.save ? `大約 ${Math.ceil(n * (1 - fz.save))} 包（最多 ${n} 包）` : `${n} 包`}，你有 ${have} 包${have < n ? '（不夠的那幾塊就不施肥）' : ''}`]); }
+    if (levelOf(f.exp).L < N.c.lv) why = `Lv.${N.c.lv} 才能種${N.c.n}`; else if (J.sel.length && !n) why = `種子袋沒有${N.c.n}種子：勾選「自動購買不足的種子」，或先去商店買`; }
+  else if (k === 'tractor') { const dead = J.sel.filter(i => f.plots[i].s === 'dead').length, L = mcLv(f, k); rows.push(['翻地', `${n} 塊（枯地 ${dead}、空地深耕 ${n - dead}）`], ['效果', `下一次種的作物快 ${Math.round(TILL[L] * 100)}%${dead ? `，+${dead} 經驗` : ''}`]); }
+  else if (k === 'fertilizer') { const have = (f.fert || 0) + (f.wh.manure || 0); rows.push(['施肥', `${n} 塊`], ['肥料', `${sp.save ? `大約 ${Math.ceil(n * (1 - sp.save))} 包（最多 ${n} 包）` : `${n} 包`}，你有 ${have} 包`]); if (!have && n) why = '沒有化肥或有機肥料'; }
+  else if (k === 'harvester') rows.push(['收成', `${n} 塊${sp.bonus ? `，每塊多收 ${sp.bonus} 個` : ''}`]);
+  const fu = fee * n; cost += fu; rows.push(['燃料', `💰${fee} × ${n} = 💰${fu}`]);
+  return {rows, cost, n, why:why || (!J.sel.length ? '先選要作業的田' : cost > f.coins ? '金幣不夠' : '')};
+}
+const mcPvHtml = (f, P) => `<div class="mcpv">${P.rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}<div class="tot"><span>總計支出</span><b>💰${P.cost}</b></div><div><span>執行後剩下</span><b>💰${f.coins - P.cost}</b></div>${P.why ? `<div class="bad">⚠️ ${P.why}</div>` : ''}</div>`;
+function mcJobView() {
+  const J = S.mcJob, f = S.my; if (!J || !mcLv(f, J.k)) return closeModal(); const k = J.k, M = MC[k], cap = mcCap(f, k), more = M.L.length > mcLv(f, k);
+  let grid = '', ctl = '';
+  if (k === 'excavator') {
+    const left = MAXP - f.plotCount, mx = Math.min(cap, left); J.q = Math.max(left ? 1 : 0, Math.min(J.q, mx)); const tgt = new Set(Array.from({length:J.q}, (_, j) => f.plotCount + j));
+    for (let r = 0; r < 3; r++) { grid += `<b class="mcr">第${r + 1}排</b>`; for (let c = 0; c < 7; c++) { const i = r * 7 + c; grid += `<button class="mcc ${tgt.has(i) ? 'on' : ''}" disabled>${tgt.has(i) ? '🏗️' : plotGlyph(f, i)}</button>`; } }
+    ctl = left ? `<div class="mcq">開墾數量：${[1, 3, 5, 7].filter(x => x <= mx).map(x => `<button class="b ${J.q === x ? 'o' : ''}" data-act="mcQtyP" data-n="${x}">${x} 塊</button>`).join('')}<input id="mcQtyN" type="number" min="1" max="${mx}" value="${J.q}" inputmode="numeric"> / ${mx} 塊</div><small>這台一次最多 ${cap} 塊${more ? '（升級可以一次開更多）' : ''}；土地照順序開墾，不會動到原本的田和房子。</small>` : '';
+  } else {
+    const el = new Set(mcElig(f, k)); J.sel = J.sel.filter(i => el.has(i)); const on = new Set(J.sel), mx = Math.min(cap, el.size);
+    for (let r = 0; r < 3; r++) { grid += `<button class="b mcr" data-act="mcRow" data-r="${r}">第${r + 1}排</button>`; for (let c = 0; c < 7; c++) { const i = r * 7 + c; grid += el.has(i) ? `<button class="mcc ${on.has(i) ? 'on' : ''}" data-act="mcPick" data-i="${i}" title="第 ${i + 1} 塊">${on.has(i) ? '✅' : plotGlyph(f, i)}</button>` : `<button class="mcc" disabled title="第 ${i + 1} 塊">${plotGlyph(f, i)}</button>`; } }
+    ctl = `<div class="mcq">數量：${[1, 3, 5, 7].filter(x => x <= mx).map(x => `<button class="b ${J.sel.length === x ? 'o' : ''}" data-act="mcQtyP" data-n="${x}">${x} 塊</button>`).join('')}<button class="b ${mx && J.sel.length === mx ? 'o' : ''}" data-act="mcQtyP" data-n="${mx}">全部可${MC_JOB[k].verb}（${mx}）</button></div>
+      <div class="mcq">自訂：<input id="mcQtyN" type="number" min="0" max="${mx}" value="${J.sel.length}" inputmode="numeric"> / ${mx} 塊 <button class="b" data-act="mcAuto">🤖 自動安排</button><button class="b" data-act="mcPick3D">👆 在農場上點選</button><button class="b" data-act="mcNone">清除</button></div>
+      <small>點上面的格子可以一塊一塊選或取消；這台一次最多 ${cap} 塊${cap < MAXP && more ? '（升級可以一次做更多）' : ''}。</small>`;
+    if (k === 'seeder') { const N = seedNeed(f, J);
+      ctl += `<div class="mcq">作物：<select id="mcJobSeed">${seedList(f).map(id => `<option value="${id}" ${id === mcSeedPick() ? 'selected' : ''}>${CROPS[id].n}（種子袋 ${f.seeds[id] || 0}、一包 💰${CROPS[id].cost}）</option>`).join('')}</select></div>
+        <label class="mcq"><input type="checkbox" id="mcBuyOn" ${J.buy ? 'checked' : ''}> 種子不夠時，自動購買不足的種子${N.c && J.sel.length > N.have ? `（還缺 ${J.sel.length - N.have} 包，💰${(J.sel.length - N.have) * N.c.cost}）` : ''}</label>`;
+      if (mcLv(f, 'fertilizer')) ctl += `<label class="mcq"><input type="checkbox" id="mcFertOn" ${J.fert !== false ? 'checked' : ''}> 同時用自動施肥機施肥</label>`; }
+  }
+  const P = mcPreview(f, J);
+  openModal(`${M.em} ${k === 'seeder' ? '智慧播種機' : M.n + '作業'}`, `<div class="popbox"><small>${k === 'excavator' ? `挖掘機會開到要開墾的地旁邊，挖土、舉起、轉身卸土，一塊一塊挖好。第 ${EXC_FROM} 塊地以後一定要用挖掘機開墾。` : `選好數量和要${MC_JOB[k].verb}的田，下面會先算好要花多少錢；按「出發」才會扣錢。`}</small></div>
+    <div class="mcg">${grid}</div>${ctl}${mcPvHtml(f, P)}
+    <div class="acts" style="margin-top:8px"><button class="b" data-act="mcCenter">↩️ 農機中心</button> <button class="b o" data-act="mcGo" ${P.why ? 'disabled' : ''}>${M.em} 確認出發${MC_JOB[k]?.verb || '開墾'}（${P.n} 塊・💰${P.cost}）</button></div>`);
+  mcSelSync();
+}
+function mcJobRefresh() { if (S.mcPick) { mcPickBar(); mcSelSync(); } else rerenderModal(); const e = document.getElementById('mcQtyN'), J = S.mcJob; if (e && J) { const v = String(J.sel ? J.sel.length : J.q); if (e.value !== v && document.activeElement !== e) e.value = v; } }
+function mcJobPick(i) { const J = S.mcJob; if (!J?.sel) return; const f = S.my, cap = mcCap(f, J.k); i = +i; if (!mcElig(f, J.k).includes(i)) return toast(i < f.plotCount ? `這塊田現在不能${MC_JOB[J.k].verb}` : '這塊地還沒開墾');
+  if (J.sel.includes(i)) J.sel = J.sel.filter(x => x !== i); else { if (J.sel.length >= cap) return toast(`這台${MC[J.k].n}一次最多 ${cap} 塊，升級可以一次做更多`); J.sel = mcOrd([...J.sel, i]); }
+  mcJobRefresh(); }
+function mcJobRow(r) { const J = S.mcJob; if (!J?.sel) return; const f = S.my, cap = mcCap(f, J.k), row = mcElig(f, J.k).filter(i => Math.floor(i / 7) === +r); if (!row.length) return toast(`第 ${+r + 1} 排沒有可以${MC_JOB[J.k].verb}的田`);
+  if (row.every(i => J.sel.includes(i))) J.sel = J.sel.filter(i => !row.includes(i));
+  else { const add = row.filter(i => !J.sel.includes(i)), room = cap - J.sel.length; if (room <= 0) return toast(`這台${MC[J.k].n}一次最多 ${cap} 塊`); J.sel = mcOrd([...J.sel, ...add.slice(0, room)]); if (add.length > room) toast(`這台${MC[J.k].n}一次最多 ${cap} 塊，這一排只選了 ${room} 塊`); }
+  mcJobRefresh(); }
+function mcJobQty(v) { const J = S.mcJob; if (!J) return; const f = S.my; v = Math.max(0, Math.floor(+v) || 0);
+  if (J.k === 'excavator') J.q = Math.max(1, Math.min(v, mcCap(f, 'excavator'), MAXP - f.plotCount));
+  else { const cap = mcCap(f, J.k), el = mcOrd(mcElig(f, J.k)); v = Math.min(v, cap, el.length); if (v < J.sel.length) J.sel = mcOrd(J.sel).slice(0, v); else J.sel = mcOrd([...J.sel, ...el.filter(i => !J.sel.includes(i)).slice(0, v - J.sel.length)]); }
+  mcJobRefresh(); }
+function mcJobAuto() { const J = S.mcJob; if (!J?.sel) return; const f = S.my, n = J.sel.length || Math.min(mcCap(f, J.k), mcElig(f, J.k).length); J.sel = mcOrd(mcElig(f, J.k)).slice(0, Math.min(n, mcCap(f, J.k))); mcJobRefresh(); }
+// 在 3D 農地上點選：視窗先收起來，下面出現一條工具列；點田選擇／取消，選好按「完成」回到設定
+function mcPick3D() { if (!S.mcJob?.sel) return; S.mcPick = true; $('#modal').hidden = true; S.modal = null; mcPickBar(); mcSelSync(); toast('點田選擇或取消，選好按「✅ 完成」'); }
+function mcPickBar() { let b = document.getElementById('mcbar'); const J = S.mcJob; if (!S.mcPick || !J || S.scene !== 'farm' || !isOwn()) { b?.remove(); if (S.mcPick && (!J || S.scene !== 'farm' || !isOwn())) S.mcPick = false; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'mcbar'; document.body.appendChild(b); } const P = mcPreview(S.my, J);
+  b.innerHTML = `<b>${MC[J.k].em} 已選 ${J.sel.length} 塊</b><span>總計 💰${P.cost}</span><button class="b" data-act="mcNone">清除</button><button class="b o" data-act="mcPickDone">✅ 完成</button>`; }
+function mcPickDone() { S.mcPick = false; mcPickBar(); if (!S.mcJob) return; S.modal = mcJobView; S.modal(); }
+// 選到的田在 3D 場景裡亮起來（綠色＝要作業、橘色＝挖掘機要開墾）
+function mcSelSync() {
+  if (!W.scene) return; const J = S.mcJob, on = !!J && isOwn() && S.scene === 'farm' && (S.mcPick || (!$('#modal').hidden && S.modal === mcJobView));
+  const set = !on ? [] : J.k === 'excavator' ? Array.from({length:J.q}, (_, j) => S.my.plotCount + j).filter(i => i < MAXP) : J.sel;
+  if (!W.mcSelG) { if (!set.length) return; W.mcSelG = new THREE.Group(); W.mcSelM = []; W.mcSelMat = [['#b2ff59', '#64dd17'], ['#ffd180', '#ff9100']].map(([a, b]) => [new THREE.MeshBasicMaterial({color:a, transparent:true, opacity:.38, depthWrite:false}), new THREE.MeshBasicMaterial({color:b, depthWrite:false})]);
+    W.mcSelGeo = new THREE.PlaneGeometry(2.2, 2.2).rotateX(-Math.PI / 2); W.mcSelRing = new THREE.RingGeometry(1.5, 1.72, 4, 1).rotateZ(Math.PI / 4).rotateX(-Math.PI / 2); }   // 半透明亮色＋一圈外框
+  if (W.mcSelG.parent !== W.scene) W.scene.add(W.mcSelG);
+  for (let i = 0; i < set.length; i++) { let m = W.mcSelM[i]; if (!m) { m = new THREE.Group(); m.add(new THREE.Mesh(W.mcSelGeo), new THREE.Mesh(W.mcSelRing)); m.children.forEach(c => c.renderOrder = 3); W.mcSelM.push(m); W.mcSelG.add(m); }
+    const [x, z] = plotXZ(set[i]), M2 = W.mcSelMat[J.k === 'excavator' ? 1 : 0]; m.position.set(x, .44, z); m.children[0].material = M2[0]; m.children[1].material = M2[1]; m.visible = true; }
+  for (let i = set.length; i < W.mcSelM.length; i++) W.mcSelM[i].visible = false;
+}
+document.addEventListener('input', e => { const id = e.target?.id; if (id === 'mcQtyN' && S.mcJob) mcJobQty(e.target.value); });
+document.addEventListener('change', e => { const id = e.target?.id; if (S.mcJob) { if (id === 'mcJobSeed') { S.mcSeed = e.target.value; rerenderModal(); } if (id === 'mcFertOn') { S.mcJob.fert = e.target.checked; rerenderModal(); } if (id === 'mcBuyOn') { S.mcJob.buy = e.target.checked; rerenderModal(); } }
+  if (S.mcPlanE && /^mcPlan/.test(id || '')) { const E = S.mcPlanE, t = e.target; if (id === 'mcPlanSeed') E.c = t.value; if (id === 'mcPlanQ') E.q = Math.max(1, Math.floor(+t.value) || 1); if (id === 'mcPlanTill') E.till = t.checked; if (id === 'mcPlanFert') E.fert = t.checked; if (id === 'mcPlanBuy') E.buy = t.checked; rerenderModal(); } });
+function mcGo() { const J = S.mcJob; if (!J) return; const f = S.my, P = mcPreview(f, J); if (P.why) return toast(P.why); S.mcJob = null; S.mcPick = false; mcPickBar(); mcSelSync();
+  if (J.k === 'excavator') return mcExcavate(J.q);
+  const sel = [...J.sel]; return {tractor:() => mcTractor(sel), seeder:() => mcSeeder(sel, J), fertilizer:() => mcFert(sel), harvester:() => mcHarvest(sel)}[J.k](); }
+
+// ----- 📋 農機工作計畫：翻地 → 播種（同時施肥）→ 灌溉 → 等成熟 → 收成；可以存常用方案 -----
+const PLAN_MAX = 6;
+function planPlots(f, E) {   // 照順序挑田：要翻地就挑枯地和空地，不翻地只挑空地；數量不超過播種機（和拖拉機）一次的上限
+  const capS = mcCap(f, 'seeder'), capT = E.till && mcLv(f, 'tractor') ? mcCap(f, 'tractor') : MAXP, q = Math.min(E.q, capS, capT);
+  const idx = f.plots.slice(0, f.plotCount).map((p, i) => i), dead = E.till && mcLv(f, 'tractor') ? mcOrd(idx.filter(i => f.plots[i].s === 'dead')) : [], empty = mcOrd(idx.filter(i => MC_JOB.seeder.ok(f, f.plots[i])));
+  return mcOrd([...dead, ...empty].slice(0, q));   // 要翻地時先用收成完的枯地，再用空地
+}
+function planPreview(f, E) {
+  const c = CROPS[E.c], plots = planPlots(f, E), rows = []; let cost = 0, why = '';
+  if (!c) return {rows, cost, plots, why:'先選作物'};
+  const tillOn = E.till && mcLv(f, 'tractor'), tl = tillOn ? plots.filter(i => MC_JOB.tractor.ok(f, f.plots[i])) : [], tf = (mcSpec(f, 'tractor')?.fee || 0) * tl.length;
+  const have = f.seeds[E.c] || 0, n = E.buy ? plots.length : Math.min(plots.length, have), miss = plots.length - Math.min(plots.length, have), sf = (mcSpec(f, 'seeder')?.fee || 0) * n, buy = E.buy ? miss * c.cost : 0;
+  rows.push(['田地', `${plots.length} 塊（要 ${E.q} 塊，播種機一次最多 ${mcCap(f, 'seeder')} 塊）`]);
+  if (E.till) rows.push(['① 翻地', tillOn ? `${tl.length} 塊，燃料 💰${tf}` : '沒有拖拉機，跳過']);
+  rows.push(['② 播種', `${n} 塊${c.n}${n < plots.length ? `（種子只夠 ${n} 塊）` : ''}，燃料 💰${sf}`], ['　種子', `種子袋 ${Math.min(have, plots.length)} 包${miss ? `，缺 ${miss} 包${E.buy ? `，買 💰${buy}` : '（沒勾選，不會買）'}` : ''}`]);
+  const fz = E.fert && mcSpec(f, 'fertilizer'); rows.push(['③ 施肥', fz ? `播種時一起施肥（你有 ${(f.fert || 0) + (f.wh.manure || 0)} 包）` : mcLv(f, 'fertilizer') ? '不施肥' : '沒有自動施肥機，跳過']);
+  const irr = plots.filter(i => i < mcIrr(f)).length; rows.push(['④ 澆水', mcLv(f, 'irrigation') ? `灌溉系統顧好 ${irr} 塊${irr < n ? `，另外 ${n - irr} 塊乾了要自己澆` : ''}（不用錢）` : '沒有灌溉系統，乾了要自己澆水']);
+  rows.push(['⑤ 等成熟', `大約 ${fmtDur(growMs(E.c) * (1 - (tillOn ? TILL[mcLv(f, 'tractor')] : 0)))}`], ['⑥ 收成', mcLv(f, 'harvester') ? `成熟後按「收成」派收割機（到時候燃料約 💰${(mcSpec(f, 'harvester')?.fee || 0) * n}）` : '成熟後自己收，或買收割機']);
+  cost = tf + sf + buy; if (levelOf(f.exp).L < c.lv) why = `Lv.${c.lv} 才能種${c.n}`; else if (!plots.length) why = E.till ? '沒有可以用的空地或枯地' : '沒有空地（可以勾選「先翻地」用枯地）'; else if (!n) why = `種子袋沒有${c.n}種子：勾選「自動購買」或先去商店買`; else if (cost > f.coins) why = '金幣不夠';
+  return {rows, cost, plots, n, why};
+}
+function openMcPlan() {
+  const bad = mcCheck('seeder'); if (bad) return toast(bad);
+  S.mcPlanE ??= {c:mcSeedDefault(S.my), q:5, till:!!mcLv(S.my, 'tractor'), fert:true, buy:false};
+  S.modal = () => { const f = S.my, E = S.mcPlanE; if (!seedOk(f, E.c)) E.c = mcSeedDefault(f); const P = planPreview(f, E), plans = f.mc?.plans || [];
+    const job = f.mc?.job, live = job ? job.plots.filter(i => i < f.plotCount && f.plots[i].s === 'grow' && f.plots[i].c === job.c && f.plots[i].p >= job.t - 2000) : [], ripe = live.filter(i => isMature(f.plots[i]));
+    let body = `<div class="popbox"><small>一次排好：<b>翻地 → 播種 → 施肥 → 澆水 → 等成熟 → 收成</b>。每一台農機還是照它的等級上限、作物還是照原本的成熟時間；按「開始」前會先算好全部費用，種子不夠要你勾選才會買。</small></div>`;
+    if (live.length) body += `<div class="item"><div class="pic" style="font-size:30px">📋</div><div class="info"><div class="t">進行中：${CROPS[job.c].n} ${live.length} 塊</div><div class="d">成熟 ${ripe.length} / ${live.length} 塊${ripe.length < live.length ? `，最快還要 ${fmtDur(Math.max(0, Math.min(...live.map(i => matureAt(f.plots[i]))) - now()))}` : ''}</div></div><div class="acts"><button class="b o" data-act="mcPlanHarvest" ${ripe.length && mcLv(f, 'harvester') ? '' : 'disabled'}>🌾 收成 ${ripe.length} 塊</button></div></div>`;
+    if (plans.length) body += `<div class="popbox"><b>常用方案</b>${plans.map(p => `<div class="mcq">${esc(p.n)}<button class="b" data-act="mcPlanUse" data-id="${p.id}">套用</button><button class="b" data-act="mcPlanDel" data-id="${p.id}">刪除</button></div>`).join('')}</div>`;
+    body += `<div class="mcq">作物：<select id="mcPlanSeed">${seedList(f).map(id => `<option value="${id}" ${id === E.c ? 'selected' : ''}>${CROPS[id].n}（種子袋 ${f.seeds[id] || 0}、一包 💰${CROPS[id].cost}）</option>`).join('')}</select> 數量：<input id="mcPlanQ" type="number" min="1" max="${mcCap(f, 'seeder')}" value="${E.q}" inputmode="numeric"> 塊</div>
+      ${mcLv(f, 'tractor') ? `<label class="mcq"><input type="checkbox" id="mcPlanTill" ${E.till ? 'checked' : ''}> ① 先用拖拉機翻地／深耕</label>` : ''}
+      ${mcLv(f, 'fertilizer') ? `<label class="mcq"><input type="checkbox" id="mcPlanFert" ${E.fert ? 'checked' : ''}> ③ 播種時一起施肥</label>` : ''}
+      <label class="mcq"><input type="checkbox" id="mcPlanBuy" ${E.buy ? 'checked' : ''}> 種子不夠時，自動購買不足的種子</label>${mcPvHtml(f, P)}
+      <div class="acts" style="margin-top:8px"><button class="b" data-act="mcCenter">↩️ 農機中心</button> <button class="b" data-act="mcPlanSave" ${plans.length >= PLAN_MAX ? 'disabled' : ''}>💾 儲存方案</button> <button class="b o" data-act="mcPlanGo" ${P.why ? 'disabled' : ''}>📋 開始（💰${P.cost}）</button></div>`;
+    openModal('📋 農機工作計畫', body); };
+  S.modal();
+}
+async function mcPlanSave() { const E = S.mcPlanE; if (!E || !CROPS[E.c]) return; const n = `${CROPS[E.c].n} ${E.q} 塊${E.till ? '・翻地' : ''}${E.fert ? '・施肥' : ''}`;
+  const r = await txMe(f => { const M = mcOf(f); M.plans ??= []; if (M.plans.length >= PLAN_MAX) return ab(`最多存 ${PLAN_MAX} 個方案`); if (M.plans.some(p => p.n === n)) return ab('已經有一樣的方案了'); M.plans.push({id:now().toString(36) + M.plans.length, n, c:E.c, q:E.q, till:!!E.till, fert:!!E.fert}); return {}; });   // 不存「自動購買」：每次都要重新勾選
+  if (r.abort) return toast(r.msg); toast(`💾 存好方案「${n}」`); rerenderModal(); }
+async function mcPlanDel(id) { const r = await txMe(f => { const M = mcOf(f); const L = (M.plans || []).filter(p => p.id !== id); if (L.length === (M.plans || []).length) return ab('方案已經刪掉了'); M.plans = L; return {}; }); if (r.abort) return toast(r.msg); rerenderModal(); }
+function mcPlanUse(id) { const p = (S.my.mc?.plans || []).find(x => x.id === id); if (!p) return; S.mcPlanE = {c:p.c, q:p.q, till:p.till, fert:p.fert, buy:false}; rerenderModal(); }
+function mcPlanHarvest() { const job = S.my.mc?.job; if (!job) return; const ripe = job.plots.filter(i => i < S.my.plotCount && isMature(S.my.plots[i])); closeModal(); openMcJob('harvester', ripe); }
+async function mcPlanGo() {
+  const E = {...S.mcPlanE}, f = S.my, P = planPreview(f, E); if (P.why) return toast(P.why); const plots = P.plots;
+  const seed = async () => { S.mcSeed = E.c; const r = await mcSeeder(plots, {fert:E.fert, buy:E.buy, seed:E.c}); if (r?.idx?.length) await txMe(f2 => { mcOf(f2).job = {c:E.c, plots:r.idx, t:now()}; return {}; }); return r; };
+  const tl = E.till && mcLv(f, 'tractor') ? plots.filter(i => MC_JOB.tractor.ok(f, f.plots[i])) : [];
+  if (tl.length) { const r = await mcTractor(tl); if (!r) return; W.mcAfter = () => run(seed); toast('📋 工作計畫開始：拖拉機翻完地，播種機會接著出發'); return; }
+  return seed();
+}
 async function mcBuy(k) {
   const L = mcLv(S.my, k), nx = MC[k].L[L]; if (!nx) return toast('已經是最高等級了');
   if (!confirm(`${L ? '升級' : '買'}${MC[k].n}（第 ${L + 1} 級）要 💰${nx.c}，確定嗎？`)) return;
@@ -4544,14 +4723,14 @@ async function mcBuy(k) {
 function openMcCenter() {
   S.modal = () => {
     const f = S.my, L = levelOf(f.exp).L, seeds = Object.keys(CROPS).filter(id => !CROPS[id].gh && CROPS[id].lv <= L && (!CROPS[id].vil || f.seeds[id] > 0) && id !== 'grass'), cur = mcSeedPick();
-    const cnt = {tractor:f.plots.slice(0, f.plotCount).filter(p => p.s === 'dead').length, seeder:f.plots.slice(0, f.plotCount).filter(p => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead').length, harvester:f.plots.slice(0, f.plotCount).filter(isMature).length, fertilizer:f.plots.slice(0, f.plotCount).filter(p => p.s === 'grow' && CROPS[p.c] && !p.f && !isMature(p)).length};
-    let body = `<div class="popbox">🚜 <b>農機中心</b><br><small>買農機以後，翻地、播種、收成、施肥都可以<b>一鍵完成</b>，機器會真的開進田裡做完一塊才換下一塊。每次使用付一點<b>燃料費</b>；每天第一次上線收<b>維護費</b>（設備價值的 0.5%，最多收金幣的 10%，金幣少於 1000 不收）。</small></div>`;
+    const cnt = {tractor:mcLv(f, 'tractor') ? mcElig(f, 'tractor').length : 0, seeder:f.plots.slice(0, f.plotCount).filter(p => p.s === 'empty' || !CROPS[p.c] && p.s !== 'dead').length, harvester:f.plots.slice(0, f.plotCount).filter(isMature).length, fertilizer:f.plots.slice(0, f.plotCount).filter(p => p.s === 'grow' && CROPS[p.c] && !p.f && !isMature(p)).length};
+    let body = `${mcLv(f, 'seeder') ? '<div class="acts" style="margin-bottom:6px"><button class="b o" data-act="mcPlan">📋 農機工作計畫（翻地→播種→施肥→收成）</button></div>' : ''}<div class="popbox">🚜 <b>農機中心</b><br><small>買農機以後，翻地、播種、收成、施肥都可以<b>自己選田、一次完成</b>，機器會真的開進田裡做完一塊才換下一塊。每次使用付一點<b>燃料費</b>；每天第一次上線收<b>維護費</b>（設備價值的 0.5%，最多收金幣的 10%，金幣少於 1000 不收）。</small></div>`;
     body += MC_KEYS.map(k => { const M = MC[k], lv = mcLv(f, k), sp = mcSpec(f, k), nx = M.L[lv], lock = L < M.lv;
-      const spec = s => k === 'irrigation' ? `灑水器 ${s.n} 塊田` : k === 'truck' ? `一趟載 ${s.cap} 件、速度 ×${s.sp}` : k === 'harvester' ? `一次收全部成熟的田${s.bonus ? `、每塊多收 ${s.bonus} 個` : ''}・燃料 💰${s.fee}／塊` : k === 'fertilizer' ? `${s.save ? `${Math.round(s.save * 100)}% 機會不用肥料` : '每塊用 1 包肥料'}・燃料 💰${s.fee}／塊` : `一次最多 ${s.n} 塊・燃料 💰${s.fee}／塊`;
-      const act = !lv ? '' : k === 'tractor' ? `<button class="b o" data-act="mcTractor" ${cnt.tractor ? '' : 'disabled'}>⛏️ 一鍵翻地（${cnt.tractor}）</button>` : k === 'seeder' ? `<button class="b o" data-act="mcSeeder" ${cnt.seeder ? '' : 'disabled'}>🌱 一鍵播種（${cnt.seeder}）</button>` : k === 'harvester' ? `<button class="b o" data-act="mcHarvest" ${cnt.harvester ? '' : 'disabled'}>🌾 機器收成（${cnt.harvester}）</button>` : k === 'fertilizer' ? `<button class="b o" data-act="mcFert" ${cnt.fertilizer ? '' : 'disabled'}>🧪 一鍵施肥（${cnt.fertilizer}）</button>` : k === 'truck' ? '<button class="b" data-act="goLogi">🚚 去物流中心</button>' : '';
+      const spec = s => k === 'excavator' ? `一次最多開墾 ${s.n} 塊・燃料 💰${s.fee}／塊（土地錢另外算）` : k === 'irrigation' ? `灑水器 ${s.n} 塊田` : k === 'truck' ? `一趟載 ${s.cap} 件、速度 ×${s.sp}` : k === 'harvester' ? `一次收全部成熟的田${s.bonus ? `、每塊多收 ${s.bonus} 個` : ''}・燃料 💰${s.fee}／塊` : k === 'fertilizer' ? `${s.save ? `${Math.round(s.save * 100)}% 機會不用肥料` : '每塊用 1 包肥料'}・燃料 💰${s.fee}／塊` : `一次最多 ${s.n} 塊・燃料 💰${s.fee}／塊`;
+      const act = !lv ? '' : k === 'tractor' ? `<button class="b o" data-act="mcJob" data-k="tractor" ${cnt.tractor ? '' : 'disabled'}>⛏️ 翻地／深耕（${cnt.tractor}）</button>` : k === 'seeder' ? `<button class="b o" data-act="mcJob" data-k="seeder" ${cnt.seeder ? '' : 'disabled'}>🌱 選田播種（${cnt.seeder}）</button>` : k === 'harvester' ? `<button class="b o" data-act="mcJob" data-k="harvester" ${cnt.harvester ? '' : 'disabled'}>🌾 機器收成（${cnt.harvester}）</button>` : k === 'fertilizer' ? `<button class="b o" data-act="mcJob" data-k="fertilizer" ${cnt.fertilizer ? '' : 'disabled'}>🧪 選田施肥（${cnt.fertilizer}）</button>` : k === 'excavator' ? `<button class="b o" data-act="mcJob" data-k="excavator" ${f.plotCount < MAXP ? '' : 'disabled'}>🏗️ 開墾土地（還有 ${MAXP - f.plotCount} 塊）</button>` : k === 'truck' ? '<button class="b" data-act="goLogi">🚚 去物流中心</button>' : '';
       return `<div class="item ${lock ? 'dim' : ''}"><div class="pic" style="font-size:32px">${M.em}</div><div class="info"><div class="t">${M.n} ${lv ? `<span class="botier t${Math.min(3, lv)}">第 ${lv} 級</span>` : '<small style="color:#8d6e63">還沒有</small>'}</div><div class="d">${M.d}</div>
         ${sp ? `<div class="d">現在：${spec(sp)}・維護費 💰${mcUpkeep(k, lv)}／天</div>` : ''}${nx ? `<div class="d" style="color:#1565c0">${lv ? '升級' : '買'}第 ${lv + 1} 級：${spec(nx)}（💰${nx.c}）</div>` : '<div class="d">✅ 已經是最高等級</div>'}
-        ${k === 'seeder' && lv ? `<div class="d">要播的種子：<select id="mcSeed">${seeds.map(id => `<option value="${id}" ${id === cur ? 'selected' : ''}>${CROPS[id].n}（種子 ${f.seeds[id] || 0}、買 💰${CROPS[id].cost}）</option>`).join('')}</select></div>` : ''}</div>
+</div>
         <div class="acts">${act}${nx ? (lock ? `<button class="b g" disabled>Lv.${M.lv} 解鎖</button>` : `<button class="b ${lv ? 'g' : 'o'}" data-act="mcBuy" data-k="${k}">${lv ? '⬆️ 升級' : '🛒 買'} 💰${nx.c}</button>`) : ''}</div></div>`; }).join('');
     openModal('🚜 農機中心', body);
   };
@@ -4581,6 +4760,19 @@ function mcModel(k) {
     const reel = new THREE.Group(); reel.position.set(0, .85, 1.75); reel.add(rod('#ef6c00', [.05, 2.3, .05], [0, 0, 0], [0, 0, Math.PI / 2]), ...[0, 1, 2, 3].map(i => { const a = i * Math.PI / 2; return blk('#ffb74d', [2.3, .05, .05], [0, Math.cos(a) * .28, Math.sin(a) * .28]); })); reel.userData.spinX = 6; g.add(reel);
     mcWheel(g, 1.25, .4, -.85, .55); mcWheel(g, 1.25, .4, .85, .55); mcWheel(g, .75, .28, -.7, -1.1, '#eceff1'); mcWheel(g, .75, .28, .7, -1.1, '#eceff1');
   }
+  else if (k === 'excavator') {   // 履帶、轉台、駕駛艙、配重、大臂＋小臂＋挖斗（大臂可以動，挖土時會上下）
+    g = new THREE.Group(); const Y = '#f9a825', Yd = '#f57f17';
+    for (const x of [-.62, .62]) { g.add(blk('#263238', [.36, .4, 2.1], [x, .24, 0]), blk('#37474f', [.38, .07, 2.16], [x, .46, 0]), ...[-1.05, 1.05].map(z => rod('#263238', [.2, .36, .2], [x, .24, z], [0, 0, Math.PI / 2])), ...[-.6, -.2, .2, .6].map(z => rod('#78909c', [.1, .38, .1], [x, .18, z], [0, 0, Math.PI / 2]))); }
+    const up = new THREE.Group(); up.position.y = .5; g.add(up);
+    up.add(rod('#424242', [.55, .12, .55], [0, .04, 0]), blk(Y, [1.4, .5, 1.5], [0, .36, -.2]), blk(Yd, [1.42, .06, 1.52], [0, .62, -.2]), blk('#455a64', [1.44, .42, .42], [0, .42, -1.05]), blk(Y, [.72, .88, .78], [-.32, 1.05, .3]), blk('#263238', [.74, .05, .8], [-.32, 1.5, .3]),
+      blk('#b3e5fc', [.66, .52, .03], [-.32, 1.12, .7]), blk('#b3e5fc', [.03, .48, .62], [-.69, 1.12, .3]), blk('#b3e5fc', [.03, .48, .62], [.05, 1.12, .3]), rod('#37474f', [.04, .42, .04], [.5, .85, -.7]), blk('#212121', [.3, .04, .5], [.38, .63, -.35]));
+    const boom = new THREE.Group(); boom.position.set(.3, .7, .45); up.add(boom);
+    boom.add(blk(Y, [.24, .24, 1.7], [0, .5, .72], [-.6, 0, 0]), rod('#cfd8dc', [.045, 1.1, .045], [0, .2, .55], [-1.0, 0, 0]));
+    const arm = new THREE.Group(); arm.position.set(0, 1.0, 1.42); boom.add(arm);
+    arm.add(blk(Yd, [.2, .2, 1.3], [0, -.42, .3], [1.15, 0, 0]), rod('#cfd8dc', [.04, .8, .04], [.12, -.1, .1], [.8, 0, 0]));
+    const bkt = new THREE.Group(); bkt.position.set(0, -.95, .62); bkt.add(blk('#616161', [.56, .32, .34], [0, 0, 0]), blk('#757575', [.58, .05, .38], [0, .16, 0]), ...[-.2, 0, .2].map(x => cone('#bdbdbd', [.04, .13, .04], [x, -.2, .12], [Math.PI, 0, 0]))); arm.add(bkt);
+    g.userData.arm = boom; g.userData.up = up; g.userData.bkt = bkt;
+  }
   else if (k === 'truck') {
     g = new THREE.Group();
     g.add(blk('#263238', [.9, .15, 3.4], [0, .45, 0]), blk('#1e88e5', [1.2, 1.05, 1.1], [0, 1.1, 1.05]), blk('#b3e5fc', [1.1, .45, .04], [0, 1.35, 1.61]), blk('#1565c0', [1.22, .08, 1.12], [0, 1.66, 1.05]), blk('#fff59d', [.18, .1, .04], [-.4, .8, 1.61]), blk('#fff59d', [.18, .1, .04], [.4, .8, 1.61]),
@@ -4590,7 +4782,7 @@ function mcModel(k) {
   else { g = new THREE.Group(); g.add(blk('#78909c', [.9, .7, .7], [0, .35, 0]), rod('#1e88e5', [.25, .4, .25], [0, .9, 0]), rod('#90a4ae', [.06, 1.4, .06], [.55, .7, 0], [0, 0, Math.PI / 2]), rod('#2e7d32', [.37, .3, .37], [-.65, .45, .2], [0, 0, Math.PI / 2])); }
   g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g;
 }
-const MC_SHED = {x:3.4, z:-8.7}, MC_SLOT = {tractor:-3.2, seeder:-1.6, fertilizer:0, harvester:1.8, truck:3.6}, MC_SC = .72;
+const MC_SHED = {x:3.4, z:-8.7}, MC_SLOT = {tractor:-4.0, seeder:-2.4, fertilizer:-.8, harvester:.9, truck:2.6, excavator:4.1}, MC_SC = .72;
 function buildMcShed(S3) {
   const g = new THREE.Group(), X = MC_SHED.x, Z = MC_SHED.z;
   g.add(blk('#cfd8dc', [10, .08, 3.8], [X, .04, Z]), blk('#b0bec5', [10, 2.6, .2], [X, 1.3, Z - 1.8]), blk('#b0bec5', [.2, 2.6, 3.6], [X - 5, 1.3, Z]), blk('#b0bec5', [.2, 2.6, 3.6], [X + 5, 1.3, Z]),
@@ -4609,6 +4801,7 @@ function syncMcShed(f) {
   if (W.mcParkKey !== key) { W.mcParkKey = key; W.mcParkG.clear();
     for (const k of Object.keys(MC_SLOT)) { if (!mcLv(fv, k) || W.mcRun?.k === k) continue; const m = mcModel(k); m.scale.setScalar(MC_SC); m.position.set(MC_SHED.x + MC_SLOT[k], 0, MC_SHED.z + .1); W.mcParkG.add(m); }
     mergeVC(W.mcParkG); }   // 停在棚子裡的農機烘成一個網格：1 個 draw call
+  mcSelSync(); mcPickBar();
   const n = Math.min(mcIrr(fv), fv.plotCount || 0), Sp = W.mcSpr; if (Sp && Sp.n !== n) { Sp.n = n; const M = new THREE.Matrix4();
     for (let i = 0; i < n; i++) { const [x, z] = plotXZ(i); M.makeTranslation(x + 1.05, .55, z - 1.05); Sp.pole.setMatrixAt(i, M); M.makeTranslation(x + 1.05, 1.12, z - 1.05); Sp.head.setMatrixAt(i, M); M.makeTranslation(x + 1.05, .78, z - 1.05); Sp.spray.setMatrixAt(i, M); }
     Sp.pole.count = Sp.head.count = Sp.spray.count = n; for (const m of [Sp.pole, Sp.head, Sp.spray]) m.instanceMatrix.needsUpdate = true; }
@@ -4616,25 +4809,34 @@ function syncMcShed(f) {
 // 機器開的路線：棚子 → 田的東邊小路 → 南邊大門 → 照順序開過每一塊田 → 原路回棚子
 function mcRoute(k, idx) {
   const sx = MC_SHED.x + (MC_SLOT[k] ?? 0), out = [[sx, MC_SHED.z + .1], [sx, -6.4], [12.2, -6.4], [12.2, 6.4], [0, 6.4], [0, 4.4]];
-  const pts = out.map(([x, z]) => ({x, z})); for (const i of idx) { const [x, z] = plotXZ(i); pts.push({x, z, i}); }
+  const pts = out.map(([x, z]) => ({x, z})); for (const i of idx) { const [x, z] = plotXZ(i); pts.push(k === 'excavator' ? {x, z:z + .9, i} : {x, z, i}); }   // 挖掘機停在那塊地的南半邊，手臂往北挖
   pts.push({x:0, z:4.4}, ...out.slice().reverse().map(([x, z]) => ({x, z, back:1}))); return pts;
 }
 function mcStart(k, idx, fx) {
-  const ord = idx.slice().sort((a, b) => { const ra = Math.floor(a / 7), rb = Math.floor(b / 7); return rb - ra || (ra % 2 ? b - a : a - b); });   // 從靠大門那一排開始，蛇行
+  const ord = k === 'excavator' ? idx.slice().sort((a, b) => a - b) : mcOrd(idx);   // 挖掘機照土地順序開墾；其他從靠大門那一排開始蛇行
   const m = mcModel(k); m.scale.setScalar(MC_SC); const p0 = mcRoute(k, ord)[0]; m.position.set(p0.x, 0, p0.z); W.scene.add(m);
   W.mcRun = {k, m, pts:mcRoute(k, ord), seg:1, fx, wait:0}; W.mcParkKey = null; renderScene();
 }
-function mcFinish() { const R = W.mcRun; if (!R) return; W.scene.remove(R.m); W.mcRun = null; mcRelease(); W.mcParkKey = null; renderScene(); }
+// 挖掘機一個循環：挖土（大臂放下、挖斗收）→ 舉起 → 上車身轉 90° → 卸土（挖斗張開，旁邊多一堆土）→ 轉回來、復位
+const EXC_T = 1.8, lerp1 = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+function excAnim(R, t) {   // 每個關節都直接由時間算出來（不靠上一格），中途切換也不會卡在奇怪的姿勢
+  const U = R.m.userData, up = U.up, bm = U.arm, bk = U.bkt; if (!up || !bm || !bk) return; const k = (t - 1.35) / (EXC_T - 1.35);
+  bm.rotation.x = t < .5 ? lerp1(0, .42, t / .5) : t < .8 ? lerp1(.42, -.4, (t - .5) / .3) : t < 1.35 ? -.4 : lerp1(-.4, 0, k);
+  bk.rotation.x = t < .5 ? lerp1(0, -1.1, t / .5) : t < 1.1 ? -1.1 : t < 1.35 ? lerp1(-1.1, .7, (t - 1.1) / .25) : lerp1(.7, 0, k);
+  up.rotation.y = t < .8 ? 0 : t < 1.1 ? lerp1(0, Math.PI / 2, (t - .8) / .3) : t < 1.35 ? Math.PI / 2 : lerp1(Math.PI / 2, 0, k);
+  if (t >= 1.15 && t < 1.35 && !R.dumped) { R.dumped = 1; R.m.updateMatrixWorld(true); const p = new THREE.Vector3(); bk.getWorldPosition(p); const d = cone('#6d4c2b', [.45, .38, .45], [p.x, .19, p.z]); W.scene.add(d); (R.dirt ??= []).push(d); }   // 卸土：旁邊多一堆土
+}
+function mcFinish() { const R = W.mcRun; if (!R) return; W.scene.remove(R.m); for (const d of R.dirt || []) W.scene.remove(d); W.mcRun = null; mcRelease(); W.mcParkKey = null; renderScene(); const A = W.mcAfter; W.mcAfter = null; if (A && S.scene === 'farm' && isOwn()) setTimeout(A, 400); }
 function mcTick(dt) {
   const R = W.mcRun; if (!R) return;
   if (S.scene !== 'farm' || !isOwn()) return mcFinish();   // 離開農場就直接收工（資料早就存好了）
-  if (R.wait > 0) { R.wait -= dt; return; }
+  if (R.wait > 0) { R.wait -= dt; if (R.k === 'excavator') excAnim(R, R.tFix ?? (EXC_T - Math.max(0, R.wait))); return; }
   const T = R.pts[R.seg]; if (!T) return mcFinish();
   const P = R.m.position, dx = T.x - P.x, dz = T.z - P.z, d = Math.hypot(dx, dz), sp = T.i != null || R.pts[R.seg - 1]?.i != null ? 3.2 : 9, step = Math.min(d, sp * dt);
   if (d > .001) { P.x += dx / d * step; P.z += dz / d * step; const ry = Math.atan2(dx, dz); R.m.rotation.y += Math.atan2(Math.sin(ry - R.m.rotation.y), Math.cos(ry - R.m.rotation.y)) * Math.min(1, dt * 10);
     for (const w of R.m.userData.wheels || []) w.rotation.x += step / (w.userData.wheel * MC_SC); }
   R.m.traverse(o => { if (o.userData.spin) o.rotation.y += o.userData.spin * dt; if (o.userData.spinX) o.rotation.x += o.userData.spinX * dt; });
-  if (step >= d - 1e-4) { if (T.i != null) { mcRelease(T.i); renderScene(); if (R.fx[T.i]) fxPlot(T.i, R.fx[T.i], R.k === 'harvester' ? '#2e7d32' : '#5d4037'); Music.sfx('pop'); R.wait = .18; } R.seg++; }
+  if (step >= d - 1e-4) { if (T.i != null) { mcRelease(T.i); renderScene(); if (R.fx[T.i]) fxPlot(T.i, R.fx[T.i], R.k === 'harvester' ? '#2e7d32' : '#5d4037'); Music.sfx('pop'); R.wait = R.k === 'excavator' ? EXC_T : .18; if (R.k === 'excavator') { R.m.rotation.y = Math.PI; R.dumped = 0; } } R.seg++; }
 }
 
 // ----- 3D：物流中心（出門的新地方） -----
@@ -7363,15 +7565,16 @@ function buildMarker() {
 }
 function plotKey(f, i, own) {
   if (i >= f.plotCount) return own && i === f.plotCount ? 'next' : 'lock';
-  const p = f.plots[i]; if (p.s === 'empty' || !CROPS[p.c]) return 'e'; if (p.s === 'dead') return 'd';
+  const p = f.plots[i]; if (p.s === 'empty' || !CROPS[p.c]) return p.till ? 'et' : 'e'; if (p.s === 'dead') return 'd';
   return `g|${p.c}|${stageOf(p)}|${dryNow(p) ? 1 : 0}|${p.w || 0}|${p.b || 0}`;
 }
 function rebuildPlot(P, i, key, p) {
   P.content.clear(); P.bugs = []; P.drop = null; P.plant = null; P.spark.visible = false;
   const locked = key === 'lock' || key === 'next';
-  P.soil.material = mat(locked ? (key === 'next' ? '#a9dd73' : '#86c55a') : p && p.s === 'grow' && dryNow(p) ? '#d8b98a' : '#8b5a2b');
+  P.soil.material = mat(locked ? (key === 'next' ? '#a9dd73' : '#86c55a') : key === 'et' ? '#6b3f1d' : p && p.s === 'grow' && dryNow(p) ? '#d8b98a' : '#8b5a2b');
   P.soil.scale.y = locked ? .14 : .32; P.soil.position.y = locked ? .07 : .16; P.furrows.visible = !locked; P.content.position.y = locked ? .14 : .32;
   if (key === 'next') P.content.add(buildMarker());
+  if (key === 'et') { for (let k = 0; k < 6; k++) P.content.add(blk('#7b5a3a', [2.05, .09, .14], [0, .03, -.9 + k * .36])); return; }   // 拖拉機深耕過：整齊的土壟
   if (locked || key === 'e') return;
   if (key === 'd') { P.content.add(mergeLocal(deadModel())); return; }
   const st = stageOf(p), plant = mergeLocal(st === 0 ? cropSprout(p.c) : st === 1 ? cropCluster(p.c, false, .45) : st === 2 ? cropCluster(p.c, false, .75) : cropCluster(p.c, true, 1));   // V3：發芽、幼苗也看得出是哪種作物
@@ -7383,7 +7586,8 @@ function rebuildPlot(P, i, key, p) {
     for (let k = 0; k < 4; k++) P.content.add(blk('#a07c4f', [1.6 - k * .2, .015, .035], [0, .005, -.6 + k * .4], [0, .4 + k * .7, 0])); }
 }
 function syncField(f0, own) {
-  const f = own && W.mcHold ? {...f0, plots:f0.plots.map((p, i) => W.mcHold[i] || p)} : f0;   // 農機還沒開到的田，先顯示原本的樣子
+  const lk = own && W.mcHold ? Object.keys(W.mcHold).filter(i => W.mcHold[i]._lock).map(Number) : [];   // 挖掘機還沒挖到的地，先顯示還沒開墾
+  const f = own && W.mcHold ? {...f0, plots:f0.plots.map((p, i) => W.mcHold[i] || p), plotCount:lk.length ? Math.min(f0.plotCount, ...lk) : f0.plotCount} : f0;   // 農機還沒開到的田，先顯示原本的樣子
   for (let i = 0; i < MAXP; i++) {
     const P = W.plots[i], key = plotKey(f, i, own);
     if (P.key !== key) {
@@ -7857,9 +8061,9 @@ function renderAll() { renderTop(); renderTools(); renderScene(); renderStrip();
 /* ----- 提示文字 ----- */
 function plotText(i) {
   const f = S.view; if (!f) return '';
-  if (i >= f.plotCount) return isOwn() && i === f.plotCount ? `<b>擴建土地</b><br>需要 Lv.${plotLv(i + 1)}、💰${plotPrice(i + 1)}` : '尚未開墾';
+  if (i >= f.plotCount) return isOwn() && i === f.plotCount ? `<b>擴建土地</b><br>需要 Lv.${plotLv(i + 1)}、💰${plotPrice(i + 1)}${i + 1 >= EXC_FROM ? '<br>🏗️ 要用挖掘機開墾' : ''}` : '尚未開墾';
   const p = f.plots[i];
-  if (p.s === 'empty' || !CROPS[p.c]) return isOwn() ? '空地 · 點一下播種' : '空地';
+  if (p.s === 'empty' || !CROPS[p.c]) return (isOwn() ? '空地 · 點一下播種' : '空地') + (p.till ? `<br>〰️ 拖拉機深耕過：下一次種的作物快 ${Math.round((TILL[p.till] || 0) * 100)}%` : '');
   if (p.s === 'dead') return `<b>${CROPS[p.c].n}</b>（已收成）<br>${isOwn() ? '用 ⛏️ 翻地後就能再種' : '枯萎了'}`;
   const c = CROPS[p.c]; let t = `<b>${c.n}</b> `;
   if (isMature(p)) { t += '已成熟！'; if (isOwn()) t += `<br>可收成 ${harvestAmt(p)} 個${p.st ? `（被偷了 ${p.st} 個）` : ''}`; else { const si = stealInfo(p, S.uid); t += si.can ? `<br>還能偷 ${si.avail} 個 🥷` : si.mine ? '<br>你已經偷過這塊了' : '<br>剩下的不能再偷了'; } }
@@ -7991,6 +8195,7 @@ function smartTool(p, own) {
 }
 function clickPlot(i) {
   const f = S.view, own = isOwn();
+  if (S.mcPick && own && S.mcJob) { mcJobPick(i); return; }   // 農機選田模式：點田＝選擇／取消
   if (i >= f.plotCount) { if (own && i === f.plotCount) run(buyPlot); return; }
   const p0 = f.plots[i]; let tool = S.tool;
   if (tool === 'plant' && own && p0.s !== 'empty' && CROPS[p0.c]) tool = 'hand';
@@ -8113,7 +8318,7 @@ const ACT_PLOT = {
       if (p.s === 'dead') return ab('先用 ⛏️ 翻地才能播種'); if (p.s !== 'empty' && CROPS[p.c]) return ab('這塊地已經種東西了');
       if (levelOf(f.exp).L < c.lv) return ab(`Lv.${c.lv} 才能種${c.n}`);
       let bought = false; if ((f.seeds[id] || 0) > 0) f.seeds[id]--; else if (f.coins >= c.cost) { f.coins -= c.cost; bought = true; ledger(f, 'seed', -c.cost); } else return ab(`金幣不夠買${c.n}種子`);
-      f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0}; bump(f, 'plant'); return {bought};
+      f.plots[i] = {s:'grow', c:id, p:now(), w:0, b:0, d:false, st:0, th:[], k:0, f:0, tl:tillMs(p, id)}; bump(f, 'plant'); return {bought};
     });
     if (r.abort) return toast(r.msg); fxPlot(i, r.bought ? `🌱 -${c.cost}💰` : '🌱 播種', '#558b2f');
   },
@@ -8423,9 +8628,10 @@ function openWh(cat) {
 }
 async function buyPlot() {
   const f = S.my, n = f.plotCount + 1;
-  if (n > MAXP) return toast('土地已經全部開墾完了'); if (levelOf(f.exp).L < plotLv(n)) return toast(`要 Lv.${plotLv(n)} 才能擴建第 ${n} 塊地`); if (f.coins < plotPrice(n)) return toast(`擴建要 ${plotPrice(n)} 金幣，錢不夠喔`);
+  if (n > MAXP) return toast('土地已經全部開墾完了'); if (levelOf(f.exp).L < plotLv(n)) return toast(`要 Lv.${plotLv(n)} 才能擴建第 ${n} 塊地`);
+  if (n >= EXC_FROM) { if (mcLv(f, 'excavator')) return openMcJob('excavator'); return toast(`第 ${EXC_FROM} 塊地以後要用 🏗️ 挖掘機開墾，到「🚜 農機」買一台（Lv.${MC.excavator.lv}）`); } if (f.coins < plotPrice(n)) return toast(`擴建要 ${plotPrice(n)} 金幣，錢不夠喔`);
   if (!confirm(`花 ${plotPrice(n)} 金幣擴建第 ${n} 塊地？`)) return;
-  const r = await txMe(f => { if (f.plotCount + 1 !== n) return ab('已經擴建過了'); if (f.coins < plotPrice(n)) return ab('金幣不夠'); f.coins -= plotPrice(n); f.plotCount = n; return {}; });
+  const r = await txMe(f => { if (f.plotCount + 1 !== n) return ab('已經擴建過了'); if (n >= EXC_FROM) return ab('要用挖掘機開墾'); if (f.coins < plotPrice(n)) return ab('金幣不夠'); f.coins -= plotPrice(n); f.plotCount = n; return {}; });
   if (r.abort) return toast(r.msg); toast(`🎉 第 ${n} 塊地開墾完成！`);
 }
 
@@ -9652,7 +9858,7 @@ const ACT = {
   fest: openFest, festGift(d) { return run(() => festGift(d.k)); }, mg(d) { openMG(d.k); }, mgPick(d) { return mgPick(+d.i); }, mgAns(d) { return mgAns(d.o); }, santaGo, raceGo: startRace, raceEnd: endRace, festDeliver(d) { return run(() => festDeliver(d.k, d.r)); },
   coop: openCoop, coopNew(d) { return run(() => coopNew(+d.i)); }, coopGive(d) { return run(() => coopGive(d.id)); }, coopClaim(d) { return run(() => coopClaim(d.id)); }, coopDel(d) { return run(() => coopDel(d.id)); },
   buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r, Math.max(1, +d.m || 1))); },
-  mcCenter: openMcCenter, mcTractor() { return run(mcTractor); }, mcSeeder() { return run(mcSeeder); }, mcHarvest() { return run(mcHarvest); }, mcFert() { return run(mcFert); }, mcBuy(d) { return run(() => mcBuy(d.k)); },
+  mcCenter: openMcCenter, mcJob(d) { openMcJob(d.k); }, mcPick(d) { mcJobPick(d.i); }, mcRow(d) { mcJobRow(d.r); }, mcAll() { mcJobQty(MAXP); }, mcNone() { mcJobQty(0); }, mcQtyP(d) { mcJobQty(d.n); }, mcAuto() { mcJobAuto(); }, mcPick3D() { mcPick3D(); }, mcPickDone() { mcPickDone(); }, mcGo() { return run(mcGo); }, mcPlan() { openMcPlan(); }, mcPlanGo() { return run(mcPlanGo); }, mcPlanSave() { return run(mcPlanSave); }, mcPlanDel(d) { return run(() => mcPlanDel(d.id)); }, mcPlanUse(d) { mcPlanUse(d.id); }, mcPlanHarvest() { mcPlanHarvest(); }, mcTractor() { return run(mcTractor); }, mcSeeder() { return run(mcSeeder); }, mcHarvest() { return run(mcHarvest); }, mcFert() { return run(mcFert); }, mcBuy(d) { return run(() => mcBuy(d.k)); },
   goLogi() { goPlace('logi'); }, logi: openLogi, lgShip(d) { return run(() => lgShip(+d.i)); }, lgBuild() { return run(lgBuild); }, lgCancel(d) { return run(() => lgCancel(+d.i)); },
   eco: openEco, facUp() { return run(facUp); }, facAuto(d) { return run(() => facAuto2(d)); }, collectMach(d) { return run(() => collectMach(d.k)); }, helpMach(d) { return run(() => helpMach(d.k)); },
   collectAll() { return run(collectAll); }, machShop() { openShop('mach'); },

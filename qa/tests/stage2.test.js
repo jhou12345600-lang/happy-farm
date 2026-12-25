@@ -28,9 +28,10 @@ const H = require('./h.js');
   await set("f.seeds = {wheat:2}; f.fert = 10; f.wh.manure = 0; f.mc.seed = 'wheat';"); await reload(); await W(1500);
   c0 = (await my()).coins; await A('mcSeeder'); await W(1200); f = await my();
   const cost = await pg.evaluate(() => window.__hf.CROPS.wheat.cost);
-  ok(f.plots.slice(0, 5).every(p => p.s === 'grow' && p.c === 'wheat'), '播種機把 5 塊空地都種了小麥');
-  ok(f.seeds.wheat === 0 && f.coins === c0 - 3 * cost - 5 * 4, `先用 2 包種子、再買 3 包，加燃料 💰4×5（${c0} → ${f.coins}）`);
-  ok(f.plots.slice(0, 5).every(p => p.f > 0) && f.fert === 5, `自動施肥機同時施肥 5 塊、用掉 5 包化肥（剩 ${f.fert}）`);
+  // V3.2：沒有玩家同意不能自動買種子 → 直接呼叫播種機（沒有勾選購買）只用種子袋的 2 包
+  ok(f.plots.slice(0, 5).filter(p => p.s === 'grow' && p.c === 'wheat').length === 2, '播種機只用種子袋的 2 包種了 2 塊（V3.2：沒同意不買種子）');
+  ok(f.seeds.wheat === 0 && f.coins === c0 - 2 * 4, `沒有買種子，只付燃料 💰4×2（${c0} → ${f.coins}）`);
+  ok(f.plots.slice(0, 5).filter(p => p.s === 'grow').every(p => p.f > 0) && f.fert === 8, `自動施肥機同時施肥 2 塊、用掉 2 包化肥（剩 ${f.fert}）`);
   await waitRun();
   // --- 收割機第 2 級：每塊多收 1 個，收完順便翻地
   await A('mcBuy', { k: 'harvester' }); await W(1200); await A('mcBuy', { k: 'harvester' }); await W(1200);
@@ -84,7 +85,7 @@ const H = require('./h.js');
   const M = await pg.evaluate(() => window.__hf.s2.mktToday('2026-11-10')); ok(Object.values(M).every(v => v >= .85 && v <= 1.15), '市場行情在 85%～115%：' + JSON.stringify(M));
   const base = await pg.evaluate(() => window.__hf.CROPS.wheat.sell), sp = await pg.evaluate(() => window.__hf.s2.sellOf('wheat'));
   ok(sp === Math.max(1, Math.round(base * M.crop)), `倉庫賣價跟著行情（小麥 ${base} × ${M.crop} = ${sp}）`);
-  f = await my(); const day = Object.values(f.eco?.d || {})[0]; ok(day && day.o.invest > 0 && day.o.fuel > 0 && day.o.seed > 0, '收支帳有記到投資、燃料、種子');
+  f = await my(); const day = Object.values(f.eco?.d || {})[0]; ok(day && day.o.invest > 0 && day.o.fuel > 0, '收支帳有記到投資、燃料（V3.2 起播種機沒同意不買種子，所以這裡沒有種子支出）');
   // 維護費：每天第一次上線收一次、最多金幣 10%、少於 1000 不收、不會變負數
   const up = await S2('ecoUpkeepTotal'); ok(up > 0, `每天維護費 💰${up}`);
   await set("f.eco.up = '2026-11-09'; f.coins = 500;"); await reload(); await W(2000); f = await my(); ok(f.coins === 500, '金幣少於 1000：今天免收維護費');
