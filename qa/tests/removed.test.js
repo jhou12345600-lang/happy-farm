@@ -2,7 +2,7 @@
 const H = require('./h.js');
 (async () => {
   const T = await H.start('&date=2026-12-24&hour=12'); const { pg, W, A, hide, reg, reload, errs, db, mb } = T; const fails = [], ok = (c, m) => { if (!c) fails.push(m); console.log(c ? 'PASS' : 'FAIL', m); };
-  await reg('移除測試');
+  await reg('移除測試'); await hide(); await pg.evaluate(() => window.__hf.act('setGender', { g: 'boy' })).catch(() => {}); await hide();   // 先選好主角，選主角的視窗才不會蓋掉後面打開的地圖
   const acts = await pg.evaluate(() => ['goDock', 'fishGo', 'fishCast', 'aqShow', 'aqSell', 'fishDex', 'fishCup', 'fcEnter', 'goHill', 'hillGo', 'hillCh', 'goPark', 'pstroll', 'pwalkInfo', 'musF5'].filter(k => { try { window.__hf.act(k); return true; } catch { return false; } }));
   ok(acts.length === 0, '移除的操作都不存在：' + acts.join(','));
   await A('map'); const m = await mb(3000); ok(!/釣魚碼頭|後山|寵物公園/.test(m), '出門地圖沒有釣魚碼頭／後山／寵物公園'); ok(/五層樓/.test(m), '地圖寫五層樓展覽館'); await hide();
