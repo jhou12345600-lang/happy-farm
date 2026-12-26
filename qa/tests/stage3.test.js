@@ -35,7 +35,7 @@ const H = require('./h.js');
   ok(new Set(g.st1).size === 5, '發芽階段 5 種作物 5 種樣子：' + g.st1.join(' '));
   ok(new Set(g.st2).size === 5, '幼苗階段 5 種作物 5 種樣子');
   ok(g.girl >= 1.55 && g.girl <= 2.0 && g.vil >= 1.55 && g.vil <= 2.0, `人物身高（含帽子）：女生 ${g.girl.toFixed(2)}、村民 ${g.vil.toFixed(2)} 公尺`);
-  const head = await pg.evaluate(() => { const A = window.__hf.assets(), T3 = window.__hf.THREE, o = A.find(x => x.id === 'CHR_GIRL_DEFAULT').gen(); o.updateMatrixWorld(true); const face = o.userData.head.children[0], hb = new T3.Box3().setFromObject(face), all = new T3.Box3().setFromObject(o); return (hb.max.y - all.min.y) / (hb.max.y - hb.min.y); });   // 頭＝臉的球（不含帽子和頭髮）
+  const head = await pg.evaluate(() => { window.__hf.s2.skinOff(true); const A = window.__hf.assets(), T3 = window.__hf.THREE, o = A.find(x => x.id === 'CHR_GIRL_DEFAULT').gen(); window.__hf.s2.skinOff(false); /* V3.2 第六階段起人物會烘成蒙皮網格：量頭身比時用烘之前的零件 */ o.updateMatrixWorld(true); const face = o.userData.head.children[0], hb = new T3.Box3().setFromObject(face), all = new T3.Box3().setFromObject(o); return (hb.max.y - all.min.y) / (hb.max.y - hb.min.y); });   // 頭＝臉的球（不含帽子和頭髮）
   ok(head >= 6, `頭身比 ${head.toFixed(1)} 頭身（不含帽子；原本約 2.5）`);
   // 手機太卡的最後一步：拿掉法線貼圖和環境反光（材質、顏色、貼圖保留），之後新建的材質也一樣
   const lite = await pg.evaluate(async () => { const H = window.__hf, W = H.W; H.gfxLite(); await new Promise(r => setTimeout(r, 1200)); let nm = 0, std = 0, map = 0; W.scene.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.isMeshStandardMaterial) { std++; if (m.normalMap) nm++; if (m.map) map++; } }); const fresh = H.mat('#123457'); return { nm, std, map, env: !!W.scene.environment, fresh: !!fresh.normalMap, hemi: W.hemi.intensity }; });
