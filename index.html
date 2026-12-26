@@ -144,6 +144,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 .popbox{background:linear-gradient(#fff8e1,#ffecb3);border:2px solid #ffb300;border-radius:12px;padding:8px 10px;margin-bottom:8px;color:#5d4037;font-size:14px;line-height:1.6}
 .ov.vil{color:#fff3c4}
 #hereBox{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,248,230,.92);padding:5px 10px;border-radius:14px;font-size:12px;font-weight:700;color:#6b3f1d;box-shadow:0 2px 6px rgba(0,0,0,.15);max-width:45%}
+  .pkArr{position:absolute;top:50%;z-index:2;width:46px;height:64px;margin-top:-32px;border:0;border-radius:14px;background:rgba(255,255,255,.82);color:#5d4037;font-size:24px;box-shadow:0 3px 10px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+  .pkArr:active{background:#ffe0b2}
+  #pkL{left:6px} #pkR{right:6px}
+  @media (max-width:600px){.pkArr{width:36px;height:54px;margin-top:-27px;font-size:20px;background:rgba(255,255,255,.7)}}
+  .pkArr[disabled]{opacity:.3}
 #chatBtn{position:absolute;right:10px;bottom:10px;z-index:2;width:52px;height:52px;border-radius:50%;background:linear-gradient(#ffcc80,#ffa726);font-size:24px;box-shadow:0 4px 0 #e68a00,0 4px 12px rgba(0,0,0,.2)}
 #chatBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #e68a00}
 #wx{position:absolute;left:8px;top:50px;z-index:2;display:flex;gap:4px;flex-wrap:wrap;max-width:62%}
@@ -381,6 +386,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div id="race" hidden><div class="rtitle">🐉 端午龍舟賽</div><div id="raceRank"></div><div id="raceCd"></div><div id="raceLbl"></div><div id="raceEnd" hidden></div></div>
     <div id="hint">🖱️ 拖曳旋轉視角、滾輪縮放</div>
     <button id="chatBtn" data-act="chat" title="說話">💬</button>
+    <button id="pkL" class="pkArr" hidden title="往左看">◀</button><button id="pkR" class="pkArr" hidden title="往右看">▶</button>
     <div id="tip"></div>
   </div>
   <div id="friendStrip"></div>
@@ -5943,8 +5949,8 @@ function placesTick(t, dt) { vlTick(t, dt); golfTick(t, dt); lgTick(t, dt); park
 function placesTools() {
   if (S.scene === 'village') return [['hand','✋','走走'], ...(vlPages() > 1 ? [['vlPrev','◀️','前一排', 1], ['vlNext','▶️','後一排', 1]] : []), ['vlList','📋','鄰居名單', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'logi') return [['hand','✋','走走'], ['logi','📋','配送合約', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
-  if (S.scene === 'park' && S.parkGuest) return [['hand','✋','走走'], ['leaveP','🏠','回農場', 1]];
-  if (S.scene === 'park') return [['hand','✋','走走'], ['bldCenter','🏗️','建設中心', 1], ...(pkHas(S.my, 'shop') ? [['pkShop','🏪','旗艦店', 1]] : []), ['ctOpen','🤝','企業契作', 1], ['expoOpen','🏆','博覽會', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'park' && S.parkGuest) return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'park') return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['bldCenter','🏗️','建設中心', 1], ...(pkHas(S.my, 'shop') ? [['pkShop','🏪','旗艦店', 1]] : []), ['ctOpen','🤝','企業契作', 1], ['expoOpen','🏆','博覽會', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'golf') return [['golfPlay','🏌️', S.golf ? (S.golf.off ? '比賽中' : '重新練習') : '練習', 1], ['golfCup','🏆','球賽', 1], ['food','🍳','美食大賽', 1], ['leaveP','🏠','回農場', 1]];
   return null;
 }
@@ -5954,13 +5960,14 @@ const placesBadge = f => (golfClaimable(f) ? 1 : 0) + (foodClaimable(f) ? 1 : 0)
    大型建築不蓋在原本的 21 塊農田上，而是蓋在出門的「農業園區」：16 × 8 格（每格 4 公尺）的地圖，
    最下面一排是園區大道、第 7、13 欄是園區道路；最上面 3 排要等第四階段的「土地開發工程所」才能開發。
    建築要接到道路、不能壓到道路或別的建築、不能超出園區；蓋之前可以移動、旋轉，綠框＝可以蓋、紅框＝不行。 */
-const PARK_X = -1460, PK_TILE = 4, PK_C = 16, PK_R = 8, PK_LOCK_R = 3;   // 16 欄：12 種建築都要有地方蓋、而且都接得到道路
-const PARK_T = new THREE.Vector3(PARK_X, 0, 2);
+const PARK_X = -1460, PK_TILE = 4, PK_C = 16, PK_C0 = -14, PK_R = 8, PK_LOCK_R = 3;   // 欄號 -14～15 共 30 欄：原本 0～15 欄不動，往左加 14 欄，12 棟不用開發土地也放得下
+const PK_W = PK_C - PK_C0, PK_X0 = PARK_X + (PK_C0 - 8) * PK_TILE, PK_MX = PK_X0 + PK_W * PK_TILE / 2;   // 園區左邊界、正中間的 x
+const PARK_T = new THREE.Vector3(PK_MX, 0, 2);
 Object.assign(PLACES, {park:{n:'農業園區', em:'🏗️'}}); SCENE_T.park = PARK_T; PL_HI.park = ['來看看我的農業園區 🏗️', '今天要蓋什麼呢？', '旗艦店生意好嗎？'];
-const pkRoad = (c, r) => r === PK_R - 1 || c === 6 || c === 12;
+const pkRoad = (c, r) => r === PK_R - 1 || c === 6 || c === 12 || c === -1 || c === -8;
 const pkLocked = (c, r, f) => r < PK_LOCK_R - (f && typeof devRows === 'function' ? devRows(f) : 0);   // 土地開發工程所每一級開發一排
-const pkXZ = (c, r) => [PARK_X + (c - PK_C / 2 + .5) * PK_TILE, (r - PK_R / 2 + .5) * PK_TILE];
-const pkTileAt = (x, z) => [Math.floor((x - PARK_X) / PK_TILE + PK_C / 2), Math.floor(z / PK_TILE + PK_R / 2)];
+const pkXZ = (c, r) => [PARK_X + (c - 8 + .5) * PK_TILE, (r - PK_R / 2 + .5) * PK_TILE];
+const pkTileAt = (x, z) => [Math.floor((x - PARK_X) / PK_TILE + 8), Math.floor(z / PK_TILE + PK_R / 2)];
 const BLD_CAT = {farm:'🌾 農業生產', proc:'🏭 商品加工', sell:'🏪 商業販售', tour:'🎡 觀光休閒', store:'📦 倉儲物流', tech:'🔬 農業科技', corp:'🏢 企業建築', deco:'🌳 景觀裝飾'};
 // 12 棟新建築（價格照規格的測試價）；on:true 的才開放，其他照階段陸續開放
 const BLD = {
@@ -5990,12 +5997,13 @@ function pkCenter(k, c, r, rot) { const F = pkFoot(k, c, r, rot), [x0, z0] = pkX
 function pkCheck(f, k, c, r, rot, skipId) {
   const F = pkFoot(k, c, r, rot), used = new Set();
   for (const b of f.park?.b || []) if (b.id !== skipId) for (const [x, y] of pkFoot(b.k, b.c, b.r, b.rot).tiles) used.add(x + ',' + y);
-  for (const [x, y] of F.tiles) { if (x < 0 || y < 0 || x >= PK_C || y >= PK_R) return '超出園區範圍'; if (pkRoad(x, y)) return '不能蓋在道路上'; if (pkLocked(x, y, f)) return '這塊地還沒開發（要蓋或升級土地開發工程所）'; if (used.has(x + ',' + y)) return '和其他建築重疊'; }
-  const near = F.tiles.some(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const a = x + dx, b = y + dy; return a >= 0 && b >= 0 && a < PK_C && b < PK_R && pkRoad(a, b); }));
+  for (const [x, y] of F.tiles) { if (x < PK_C0 || y < 0 || x >= PK_C || y >= PK_R) return '超出園區範圍'; if (pkRoad(x, y)) return '不能蓋在道路上'; if (pkLocked(x, y, f)) return '這塊地還沒開發（要蓋或升級土地開發工程所）'; if (used.has(x + ',' + y)) return '和其他建築重疊'; }
+  const near = F.tiles.some(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const a = x + dx, b = y + dy; return a >= PK_C0 && b >= 0 && a < PK_C && b < PK_R && pkRoad(a, b); }));
   return near ? '' : '沒有接到道路';
 }
-function pkFirstSpot(f, k, skipId) { for (let rot = 0; rot < 4; rot++) for (let r = PK_R - 2; r >= 0; r--) for (let c = 0; c < PK_C; c++) if (!pkCheck(f, k, c, r, rot, skipId)) return {c, r, rot}; return null; }
-const pkFreeTiles = f => { let n = 0; const used = new Set((f.park?.b || []).flatMap(b => pkFoot(b.k, b.c, b.r, b.rot).tiles.map(([x, y]) => x + ',' + y))); for (let c = 0; c < PK_C; c++) for (let r = 0; r < PK_R; r++) if (!pkRoad(c, r) && !pkLocked(c, r, f) && !used.has(c + ',' + r)) n++; return n; };
+const PK_COLS = [...Array(PK_C).keys(), ...Array.from({length:-PK_C0}, (_, i) => -1 - i)];   // 先找原本的 0～15 欄，再找左邊新的
+function pkFirstSpot(f, k, skipId) { for (let rot = 0; rot < 4; rot++) for (let r = PK_R - 2; r >= 0; r--) for (const c of PK_COLS) if (!pkCheck(f, k, c, r, rot, skipId)) return {c, r, rot}; return null; }
+const pkFreeTiles = f => { let n = 0; const used = new Set((f.park?.b || []).flatMap(b => pkFoot(b.k, b.c, b.r, b.rot).tiles.map(([x, y]) => x + ',' + y))); for (let c = PK_C0; c < PK_C; c++) for (let r = 0; r < PK_R; r++) if (!pkRoad(c, r) && !pkLocked(c, r, f) && !used.has(c + ',' + r)) n++; return n; };
 
 // ----- 旗艦店 -----
 const FLAG_L = [{slots:4, cap:50, rate:6, staff:0, maxP:1.6}, {slots:8, cap:100, rate:10, staff:250, maxP:1.6, auto:true}, {slots:12, cap:200, rate:16, staff:500, maxP:1.6, prem:3, premP:2, bulk:true}];
@@ -6059,7 +6067,7 @@ function pkStart(k, moveId) {
   pkBar(); toast('點園區的地面移動位置，用 ⟳ 旋轉；綠框才能蓋');
 }
 function pkMoveTo(c, r) { const P = S.bld; if (!P) return; const F = pkFoot(P.k, 0, 0, P.rot); P.c = c; P.r = r; pkClamp(F); pkBar(); syncPark(); }
-function pkClamp(F) { const P = S.bld; P.c = Math.max(0, Math.min(PK_C - F.w, P.c)); P.r = Math.max(0, Math.min(PK_R - F.d, P.r)); }
+function pkClamp(F) { const P = S.bld; P.c = Math.max(PK_C0, Math.min(PK_C - F.w, P.c)); P.r = Math.max(0, Math.min(PK_R - F.d, P.r)); }
 function pkNudge(dc, dr) { const P = S.bld; if (!P) return; P.c += dc; P.r += dr; pkClamp(pkFoot(P.k, 0, 0, P.rot)); pkBar(); syncPark(); }
 function pkRotate() { const P = S.bld; if (!P) return; P.rot = (P.rot + 1) % 4; pkClamp(pkFoot(P.k, 0, 0, P.rot)); pkBar(); syncPark(); }
 function pkCancel() { S.bld = null; pkBar(); syncPark(); }
@@ -6191,19 +6199,19 @@ function flagModel(lv) {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g;
 }
 function buildPark(S3) {
-  const g = new THREE.Group(), X0 = PARK_X - PK_C * PK_TILE / 2, Z0 = -PK_R * PK_TILE / 2;
-  S3.add(plGround(PARK_X, '#8fbf5a'));
-  for (let c = 0; c < PK_C; c++) for (let r = 0; r < PK_R; r++) { const [x, z] = pkXZ(c, r);
+  const g = new THREE.Group(), X0 = PK_X0, Z0 = -PK_R * PK_TILE / 2;
+  S3.add(plGround(PK_MX, '#8fbf5a', 190, 120));
+  for (let c = PK_C0; c < PK_C; c++) for (let r = 0; r < PK_R; r++) { const [x, z] = pkXZ(c, r);
     if (pkRoad(c, r)) { g.add(blk('#78909c', [PK_TILE, .06, PK_TILE], [x, .03, z])); if (r === PK_R - 1) g.add(blk('#fafafa', [1.6, .02, .14], [x, .07, z])); else g.add(blk('#fafafa', [.14, .02, 1.6], [x, .07, z])); }
     else if (pkLocked(c, r)) { g.add(blk('#6d8f45', [PK_TILE - .1, .05, PK_TILE - .1], [x, .025, z])); if ((c + r) % 3 === 0) g.add(blk('#8d6e63', [.5, .4, .5], [x + .6, .2, z - .4]), ball('#7a8b5c', [.7, .4, .6], [x - .8, .2, z + .6])); }   // 還沒開發：雜草、石頭
     else g.add(blk('#a5c97a', [PK_TILE - .16, .04, PK_TILE - .16], [x, .02, z])); }   // 可以蓋的空地（每格一塊，格線看得出來）
-  g.add(blk('#78909c', [PK_C * PK_TILE + 24, .06, 6], [PARK_X, .03, -Z0 + 3]));   // 園區外大馬路
-  for (let c = 0; c <= PK_C; c += 2) g.add(rod('#8d6e63', [.08, 1, .08], [X0 + c * PK_TILE, .5, Z0 + PK_LOCK_R * PK_TILE]));   // 開發區界線的木樁
-  g.add(blk('#ffcc80', [PK_C * PK_TILE, .06, .08], [PARK_X, .9, Z0 + PK_LOCK_R * PK_TILE]));
-  W.pkLockSign = null; const lk = textPlane('🚧 待開發土地（土地開發工程所）', '#ffffff', '#795548', 7, .8, 80); lk.position.set(PARK_X, 1.8, Z0 + PK_LOCK_R * PK_TILE - .3); g.add(lk);
+  g.add(blk('#78909c', [PK_W * PK_TILE + 24, .06, 6], [PK_MX, .03, -Z0 + 3]));   // 園區外大馬路
+  for (let c = 0; c <= PK_W; c += 2) g.add(rod('#8d6e63', [.08, 1, .08], [X0 + c * PK_TILE, .5, Z0 + PK_LOCK_R * PK_TILE]));   // 開發區界線的木樁
+  g.add(blk('#ffcc80', [PK_W * PK_TILE, .06, .08], [PK_MX, .9, Z0 + PK_LOCK_R * PK_TILE]));
+  W.pkLockSign = null; const lk = textPlane('🚧 待開發土地（土地開發工程所）', '#ffffff', '#795548', 7, .8, 80); lk.position.set(PARK_X, 1.8, Z0 + PK_LOCK_R * PK_TILE - .3); g.add(lk); const lk2 = lk.clone(); lk2.position.x = PARK_X - 18 * PK_TILE; g.add(lk2);
   const gx = PARK_X + 2, gz = -Z0 + .4; g.add(blk('#8d6e63', [.5, 4, .5], [gx - 4.2, 2, gz]), blk('#8d6e63', [.5, 4, .5], [gx + 4.2, 2, gz]), blk('#5d4037', [9.2, .6, .5], [gx, 4.1, gz]));
   const gs = textPlane('🏗️ 歡樂農業園區', '#fff8e1', '#2e7d32', 6, .9, 90); gs.position.set(gx, 4.1, gz + .3); g.add(gs);
-  for (let i = 0; i < 10; i++) { const x = X0 - 3 + (i % 2) * (PK_C * PK_TILE + 6), z = Z0 + 2 + Math.floor(i / 2) * 7; g.add(rod('#6d4c41', [.25, 1.6, .25], [x, .8, z]), ball('#4c8c2b', [1.3, 1.5, 1.3], [x, 2.2, z])); }
+  for (let i = 0; i < 10; i++) { const x = X0 - 3 + (i % 2) * (PK_W * PK_TILE + 6), z = Z0 + 2 + Math.floor(i / 2) * 7; g.add(rod('#6d4c41', [.25, 1.6, .25], [x, .8, z]), ball('#4c8c2b', [1.3, 1.5, 1.3], [x, 2.2, z])); }
   mergeVC(g); g.traverse(o => { if (o.isMesh) o.receiveShadow = true; }); S3.add(plKeep(g));
   W.pkG = plKeep(new THREE.Group()); S3.add(W.pkG); W.pkKey = null; W.pkWalk = [];
 }
@@ -6211,7 +6219,7 @@ function syncPark() {
   if (!W.pkG) return; const on = S.scene === 'park'; W.pkG.visible = on; if (!on) { document.getElementById('pkbar')?.remove(); return; }
   if (S.parkGuest && S.place !== 'park') S.parkGuest = null; const f = S.parkGuest?.farm || S.my, list = f.park?.b || [], P = S.parkGuest ? null : S.bld, key = (S.parkGuest?.uid || '') + '|' + devRows(f) + '|' + brandName(f) + '|' + list.map(b => [b.id, b.k, b.lv, b.c, b.r, b.rot].join(':')).join('|') + '#' + (P ? [P.k, P.c, P.r, P.rot, P.move].join(':') : '');
   if (W.pkKey !== key) { W.pkKey = key; W.pkG.clear(); W.pkWalk = []; W.pkTrain = null;
-    for (let r = PK_LOCK_R - devRows(f); r < PK_LOCK_R; r++) for (let c = 0; c < PK_C; c++) if (!pkRoad(c, r)) { const [x, z] = pkXZ(c, r); W.pkG.add(blk('#a5c97a', [PK_TILE - .16, .05, PK_TILE - .16], [x, .06, z])); }   // 土地開發工程所開發好的排
+    for (let r = PK_LOCK_R - devRows(f); r < PK_LOCK_R; r++) for (let c = PK_C0; c < PK_C; c++) if (!pkRoad(c, r)) { const [x, z] = pkXZ(c, r); W.pkG.add(blk('#a5c97a', [PK_TILE - .16, .05, PK_TILE - .16], [x, .06, z])); }   // 土地開發工程所開發好的排
     const rb = list.find(b => b.k === 'rail'); if (rb) { const tr = railTrain(rb.lv), [x, z] = pkCenter('rail', rb.c, rb.r, rb.rot); tr.rotation.y = rb.rot * Math.PI / 2; W.pkG.add(tr); W.pkTrain = {m:tr, b:rb, x, z}; }
     for (const b of list) { if (P?.move === b.id) continue; const m = bldModel(b.k, b.lv), [x, z] = pkCenter(b.k, b.c, b.r, b.rot); m.position.set(x, 0, z); m.rotation.y = b.rot * Math.PI / 2; mergeVC(m); W.pkG.add(m); /* 每棟建築烘成少數幾個網格（draw call 少很多） */ }
     if (P) { const [x, z] = pkCenter(P.k, P.c, P.r, P.rot), F = pkFoot(P.k, P.c, P.r, P.rot), bad = pkCheck(f, P.k, P.c, P.r, P.rot, P.move), col = bad ? '#e53935' : '#43a047';
@@ -7670,7 +7678,7 @@ async function qianDraw(h) { S.anim = Date.now() + 3500;
   if (lv <= 1) { Music.sfx('coin'); Music.sparkle(); } else if (lv >= 3) Music.sfx('bad'); renderAll();
 }
 // 點地面走過去
-const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], logi:[-16, 16], park:[-34, 34], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
+const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], logi:[-16, 16], park:[-62, 62], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
 function walkTap(cx, cy) {
   if (!W.scene || W.race || S.decoMode || !S.my) return;
   const r = W.renderer.domElement.getBoundingClientRect(); W.ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); W.ray.setFromCamera(W.ndc, W.camera);
@@ -8060,6 +8068,53 @@ function setCam(scene, instant) {
   if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'park' ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : scene === 'logi' ? new THREE.Vector3(0, portrait ? 40 : 20, portrait ? 40 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park'; }
   W.controls.maxDistance = scene === 'logi' ? 64 : 36;   // 物流中心：直式手機要拉遠一點才看得到 3 個車位和大路
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
+  pkCamMode(scene === 'park');
+}
+// 農業園區很大（120 公尺寬）：在園區裡單指／左鍵拖曳＝移動畫面，雙指／右鍵＝旋轉縮放，可以拉得比較遠；離開園區恢復原本的操作
+function pkCamMode(on) {
+  const C = W.controls; if (!C || !THREE.MOUSE) return; W.camDef ??= {mb:{...C.mouseButtons}, tc:{...C.touches}, max:C.maxDistance, ssp:C.screenSpacePanning};
+  if (on === !!W.pkCam) return; W.pkCam = on; W.pkMove = 0; for (const id of ['pkL', 'pkR']) { const b = $('#' + id); if (b) b.hidden = !on; } const hn = $('#hint'); if (hn) { hn.dataset.t0 ??= hn.textContent; hn.textContent = on ? (pkTouch() ? '👆 ◀ ▶ 或單指拖曳左右移動、雙指縮放旋轉' : '🖱️ ◀ ▶／← → 或左鍵拖曳左右移動、右鍵旋轉、滾輪縮放') : hn.dataset.t0; }
+  if (on) { Object.assign(C, {enablePan:true, screenSpacePanning:false, maxDistance:200}); C.mouseButtons = {LEFT:THREE.MOUSE.PAN, MIDDLE:THREE.MOUSE.DOLLY, RIGHT:THREE.MOUSE.ROTATE}; C.touches = {ONE:THREE.TOUCH.PAN, TWO:THREE.TOUCH.DOLLY_ROTATE};
+    if (!S.pkCamTip) { S.pkCamTip = 1; setTimeout(() => S.scene === 'park' && toast(pkTouch() ? '👆 按兩邊的 ◀ ▶ 或單指拖曳，左右移動看整個園區；按「🔭 全景」一次看全部' : '🖱️ 按兩邊的 ◀ ▶、鍵盤 ← →，或左鍵拖曳，左右移動看整個園區；按「🔭 全景」一次看全部'), 1200); } }
+  else { S.pkFull = false; pkFog(false); Object.assign(C, {enablePan:false, screenSpacePanning:W.camDef.ssp, maxDistance:W.camDef.max}); C.mouseButtons = {...W.camDef.mb}; C.touches = {...W.camDef.tc}; }
+}
+const pkFog = on => { const F = W.scene?.fog; if (!F) return; W.fogDef ??= [F.near, F.far]; [F.near, F.far] = on ? [210, 420] : W.fogDef; };
+const pkTouch = () => matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+// ◀ ▶：沿著畫面的左右方向移動鏡頭（鏡頭轉了方向也一樣是畫面的左右）；點一下移一段，按住一直移
+const PK_STEP = 24, PK_SPD = 34;
+// 鏡頭中心左右可以走的範圍：到底時園區邊緣剛好在畫面邊緣（畫面比園區寬就固定在中間）
+function pkXRange() {
+  const lo = PK_X0 - 2, hi = PK_X0 + PK_W * PK_TILE + 2, cm = W.camera; if (!cm) return [lo, hi];
+  const r = pkRightVec(); if (Math.abs(r.x) < .9) return [lo, hi];   // 鏡頭轉到側面：用園區邊界
+  const half = cm.position.distanceTo(W.controls.target) * Math.tan(cm.fov * Math.PI / 360) * cm.aspect * .92;
+  return half * 2 >= hi - lo ? [(lo + hi) / 2, (lo + hi) / 2] : [lo + half, hi - half];
+}
+const pkClampV = v => { const [a, b] = pkXRange(); return v.set(Math.max(a, Math.min(b, v.x)), 0, Math.max(-PK_R * PK_TILE / 2 - 6, Math.min(PK_R * PK_TILE / 2 + 8, v.z))); };
+function pkRightVec() { const v = new THREE.Vector3(); W.camera.getWorldDirection(v); const r = new THREE.Vector3(-v.z, 0, v.x); return r.lengthSq() < 1e-6 ? new THREE.Vector3(1, 0, 0) : r.normalize(); }
+function pkShift(d) { const r = pkRightVec().multiplyScalar(d); W.controls.target.add(r); W.camera.position.add(r); }
+function pkArrowTick() {
+  const t = performance.now(), dt = Math.min(.1, (t - (W.pkMoveT || t)) / 1000); W.pkMoveT = t;
+  if (W.pkMove) { if (W.pkMoveHold || t - W.pkMove0 > 260) { W.pkMoveHold = 1; pkShift(W.pkMove * PK_SPD * dt); } }
+  if ((W.pkArrT = (W.pkArrT || 0) + 1) % 10) return;   // 每 10 格更新一次按鈕狀態
+  const tg = W.controls.target, r = pkRightVec(), [lo, hi] = pkXRange(), zl = -PK_R * PK_TILE / 2 - 6, zh = PK_R * PK_TILE / 2 + 8;
+  const can = s => { const x = tg.x + r.x * s * 2, z = tg.z + r.z * s * 2; return (Math.abs(r.x) > .3 && (s * r.x > 0 ? tg.x < hi - .5 : tg.x > lo + .5)) || (Math.abs(r.z) > .3 && (s * r.z > 0 ? tg.z < zh - .5 : tg.z > zl + .5)); };
+  const L = $('#pkL'), R = $('#pkR'); if (L) L.disabled = !can(-1); if (R) R.disabled = !can(1);
+}
+function pkArrowDown(dir, e) { e.preventDefault(); e.stopPropagation(); if (S.scene !== 'park') return; W.camAnim = null; W.pkMove = dir; W.pkMove0 = performance.now(); W.pkMoveHold = 0; e.currentTarget.setPointerCapture?.(e.pointerId); }
+function pkArrowUp(e) { if (!W.pkMove) return; e.stopPropagation(); if (!W.pkMoveHold) { const dir = W.pkMove, a = {from:W.controls.target.clone(), to:pkClampV(W.controls.target.clone().add(pkRightVec().multiplyScalar(dir * PK_STEP))), t0:performance.now(), dur:450, off:W.camera.position.clone().sub(W.controls.target)}; W.camAnim = a; } W.pkMove = 0; W.pkMoveHold = 0; }
+for (const [id, d] of [['pkL', -1], ['pkR', 1]]) { const b = document.getElementById(id); if (!b) continue; b.addEventListener('pointerdown', e => pkArrowDown(d, e)); for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, pkArrowUp); b.addEventListener('click', e => e.stopPropagation()); }
+addEventListener('keydown', e => { if (S.scene !== 'park' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || !['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(e.key)) return; e.preventDefault(); if (!W.pkMove) { W.camAnim = null; W.pkMove = /Left|a/.test(e.key) ? -1 : 1; W.pkMove0 = performance.now() - 300; W.pkMoveHold = 1; } });
+addEventListener('keyup', e => { if (['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(e.key)) { W.pkMove = 0; W.pkMoveHold = 0; } });
+// 鏡頭中心不能跑出園區
+function pkCamClamp() {
+  const t = W.controls.target, [xa, xb] = pkXRange(), x = Math.max(xa, Math.min(xb, t.x)), z = Math.max(-PK_R * PK_TILE / 2 - 6, Math.min(PK_R * PK_TILE / 2 + 8, t.z)), dx = x - t.x, dz = z - t.z;
+  if (dx || dz || t.y) { const dy = -t.y; t.set(x, 0, z); W.camera.position.x += dx; W.camera.position.y += dy; W.camera.position.z += dz; }
+}
+// 全景：一次看到整個園區（直式手機轉 90 度，讓園區長邊直著放）；再按一次回到原本的距離
+function pkOverview() {
+  if (S.scene !== 'park') return; const st = $('#stage'), asp = st.clientWidth / Math.max(1, st.clientHeight), portrait = asp < 1, tgt = new THREE.Vector3(PK_MX + (portrait ? 9 : 0), 0, 2), fov = W.camera.fov * Math.PI / 360;
+  const off = S.pkFull ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : portrait ? new THREE.Vector3(-.36, .93, .04).normalize().multiplyScalar(Math.min(195, (PK_W * PK_TILE + 10) / 2 / Math.tan(fov) * 1.27)) : new THREE.Vector3(0, 1, .8).normalize().multiplyScalar(Math.min(148, (PK_W * PK_TILE + 12) / 2 / Math.tan(fov) / asp * 1.18));
+  S.pkFull = !S.pkFull; pkFog(S.pkFull); W.camAnim = {from:W.controls.target.clone(), to:S.pkFull ? tgt : W.controls.target.clone(), t0:performance.now(), dur:800, off0:W.camera.position.clone().sub(W.controls.target), off1:off, off}; renderTools();
 }
 // 場景裡其他可以點的東西（信箱、郵差、展覽品、漁船、旅遊攤位、委託板、訪客、派對、鄰居村…）：找出底下有 hit 的最上層群組，快取起來
 function hitRoots() {
@@ -8303,6 +8358,7 @@ function loop() {
   if (W.race) { raceFrame(performance.now() / 1000); return; }
   const t = performance.now() / 1000, w = W.renderer.domElement.clientWidth, h = W.renderer.domElement.clientHeight;
   if (W.camAnim) { const a = W.camAnim, k = a.dur ? Math.min(1, (performance.now() - a.t0) / a.dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const off = a.off1 ? a.off0.clone().lerp(a.off1, e) : W.camera.position.clone().sub(W.controls.target); W.controls.target.lerpVectors(a.from, a.to, e); W.camera.position.copy(W.controls.target).add(off); if (k >= 1) W.camAnim = null; }
+  if (S.scene === 'park' && !W.camAnim) { pkArrowTick(); pkCamClamp(); }
   W.controls.update();
   const dt = Math.min(.1, t - (W.lastT || t)); W.lastT = t;
   const tg = W.controls.target; W.skyX = tg.x; W.sky.position.x = tg.x; if (W.stars) W.stars.position.x = tg.x - 12; { const h = W.envT?.h ?? 12, sa = (h - 6) / 12 * Math.PI, el = Math.sin(sa), up = el > 0 ? el : Math.sin((h - 18) / 12 * Math.PI), az = el > 0 ? sa : (h - 18) / 12 * Math.PI;   // 白天跟太陽、晚上跟月亮
@@ -10433,7 +10489,7 @@ const ACT = {
   coop: openCoop, coopNew(d) { return run(() => coopNew(+d.i)); }, coopGive(d) { return run(() => coopGive(d.id)); }, coopClaim(d) { return run(() => coopClaim(d.id)); }, coopDel(d) { return run(() => coopDel(d.id)); },
   buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r, Math.max(1, +d.m || 1))); },
   mcCenter: openMcCenter, mcJob(d) { openMcJob(d.k); }, mcPick(d) { mcJobPick(d.i); }, mcRow(d) { mcJobRow(d.r); }, mcAll() { mcJobQty(MAXP); }, mcNone() { mcJobQty(0); }, mcQtyP(d) { mcJobQty(d.n); }, mcAuto() { mcJobAuto(); }, mcPick3D() { mcPick3D(); }, mcPickDone() { mcPickDone(); }, mcGo() { return run(mcGo); }, mcPlan() { openMcPlan(); }, mcPlanGo() { return run(mcPlanGo); }, mcPlanSave() { return run(mcPlanSave); }, mcPlanDel(d) { return run(() => mcPlanDel(d.id)); }, mcPlanUse(d) { mcPlanUse(d.id); }, mcPlanHarvest() { mcPlanHarvest(); }, mcTractor() { return run(mcTractor); }, mcSeeder() { return run(mcSeeder); }, mcHarvest() { return run(mcHarvest); }, mcFert() { return run(mcFert); }, mcBuy(d) { return run(() => mcBuy(d.k)); },
-  goLogi() { goPlace('logi'); }, goAgri() { goPlace('park'); }, bldCenter() { openBuild(); }, bcCat(d) { S.bcCat = d.c; rerenderModal(); }, pkStart(d) { pkStart(d.k); }, pkMove(d) { const b = pkB(S.my, d.id); if (b) pkStart(b.k, b.id); }, pkNudge(d) { pkNudge(+d.dc, +d.dr); }, pkRotate() { pkRotate(); }, pkCancel() { pkCancel(); }, pkConfirm() { return run(pkConfirm); }, pkUpgrade(d) { return run(() => pkUpgrade(d.id)); }, pkOpen(d) { pkOpen(d.id); }, pkShop() { const b = pkHas(S.my, 'shop'); if (b) openFlag(b.id); },
+  goLogi() { goPlace('logi'); }, goAgri() { S.pkFull = false; pkFog(false); goPlace('park'); }, pkView() { pkOverview(); }, bldCenter() { openBuild(); }, bcCat(d) { S.bcCat = d.c; rerenderModal(); }, pkStart(d) { pkStart(d.k); }, pkMove(d) { const b = pkB(S.my, d.id); if (b) pkStart(b.k, b.id); }, pkNudge(d) { pkNudge(+d.dc, +d.dr); }, pkRotate() { pkRotate(); }, pkCancel() { pkCancel(); }, pkConfirm() { return run(pkConfirm); }, pkUpgrade(d) { return run(() => pkUpgrade(d.id)); }, pkOpen(d) { pkOpen(d.id); }, pkShop() { const b = pkHas(S.my, 'shop'); if (b) openFlag(b.id); },
   packStart(d) { return run(() => packStart(d.id, d.g, Math.floor(+d.n) || 1)); }, packCollect(d) { return run(() => packCollect(d.id)); }, packDeliver(d) { return run(() => packDeliver(d.id)); },
   bCollect(d) { return run(() => bCollect(d.id)); }, bPrice(d) { return run(() => bPrice(d.id, Math.floor(+document.getElementById('bp_' + d.id)?.value) || 0)); }, bOpenT(d) { return run(() => bOpenT(d.id)); },
   labStart(d) { return run(() => labStart(d.id, d.c)); }, labDone(d) { return run(() => labDone(d.id)); }, railShip(d) { return run(() => railShip(d.id, +d.i)); },

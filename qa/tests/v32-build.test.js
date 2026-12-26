@@ -38,10 +38,10 @@ const H = require('./h.js');
   ok(/不能蓋在道路上/.test(await s2('pkCheck', 'shop', 5, 4, 0)), '壓到園區道路：不能蓋');
   ok(/還沒開發/.test(await s2('pkCheck', 'shop', 0, 1, 0)), '最上面 3 排還沒開發：不能蓋');
   ok(/超出園區範圍/.test(await s2('pkCheck', 'shop', 15, 5, 0)), '超出園區：不能蓋');
-  ok(/沒有接到道路/.test(await s2('pkCheck', 'shop', 0, 3, 0)), '沒有接到道路：不能蓋');
+  ok(/沒有接到道路/.test(await s2('pkCheck', 'shop', 2, 3, 0)), '沒有接到道路：不能蓋');   // 第 0 欄左邊現在有新道路（第 -1 欄），改用第 2 欄
   ok((await s2('pkCheck', 'shop', 0, 5, 0)) === '' && (await s2('pkCheck', 'shop', 7, 5, 0)) === '', '靠大馬路、靠園區道路的空地都可以蓋');
   const f0 = await s2('pkFoot', 'shop', 0, 0, 0), f1 = await s2('pkFoot', 'shop', 0, 0, 1); ok(f0.w === 3 && f0.d === 2 && f1.w === 2 && f1.d === 3, '旋轉 90°：佔地從 3×2 變成 2×3');
-  await A('pkNudge', { dc: 0, dr: -2 }); await W(500); ok(/沒有接到道路/.test(await barTxt()) && await confirmDisabled(), '往上移到沒接道路的地方：紅框、寫出原因、確認按鈕不能按');
+  await A('pkNudge', { dc: 2 - P.c, dr: 3 - P.r }); await W(500); ok(/沒有接到道路/.test(await barTxt()) && await confirmDisabled(), '往上移到沒接道路的地方：紅框、寫出原因、確認按鈕不能按');
   await A('pkRotate'); await W(400); P = await bld(); ok(P.rot === 1, '按旋轉：方向變了');
   await A('pkRotate'); await A('pkRotate'); await A('pkRotate'); await W(400);
   // 點園區地面移動建築
