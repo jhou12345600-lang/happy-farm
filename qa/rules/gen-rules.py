@@ -19,13 +19,28 @@ service cloud.firestore {{
       function n() {{ return request.resource.data; }}
       function same(a, b, k) {{ return a.get(k, null) == b.get(k, null); }}
       function keysOnly(a, b, ks) {{ return b.diff(a).affectedKeys().hasOnly(ks); }}
+      // ---------- ✈️ V3.3 航班（自己的農場 air.p.p0～p2.fl）：一律用伺服器時間 request.time 檢查，改手機時間沒用 ----------
+      function tm() {{ return request.time.toMillis(); }}
+      function oFl(k) {{ return o().get('air', {{}}).get('p', {{}}).get(k, {{}}).get('fl', null); }}
+      function nFl(k) {{ return n().get('air', {{}}).get('p', {{}}).get(k, {{}}).get('fl', null); }}
+      // 新航班：出發時間和伺服器時間差 3 分鐘內、時間順序正確、去程至少 30 分鐘、還沒結算、收入有上限；舊航班要已經結算而且飛機回到停機位
+      function flNew(a, b) {{ return b.id is string && (a == null || (a.id != b.id && a.paid == true && tm() >= a.t.rd)) && b.paid == false
+        && b.t.ld > tm() - 180000 && b.t.ld < tm() + 180000 && b.t.ld <= b.t.tx && b.t.tx <= b.t.to && b.t.to < b.t.dv && b.t.dv <= b.t.rs && b.t.rs < b.t.la && b.t.la <= b.t.rd
+        && b.t.dv - b.t.to >= 1800000 && b.t.la - b.t.rs >= 1800000 && b.n is int && b.n > 0 && b.n <= 600 && b.inc is number && b.inc >= 0 && b.inc <= b.n * 3000; }}
+      // 結算：只能把 paid 從 false 改成 true，而且伺服器時間要過了送達時間；收入、時間都不能改
+      function flPay(a, b) {{ return a != null && b != null && a.id == b.id && a.paid == false && b.paid == true && tm() >= a.t.dv && b.diff(a).affectedKeys().hasOnly(['paid']); }}
+      // 結束航班：已經結算、伺服器時間過了回到停機位的時間
+      function flEnd(a, b) {{ return a != null && b == null && a.paid == true && tm() >= a.t.rd; }}
+      function flOk(k) {{ return oFl(k) == nFl(k) || (nFl(k) != null && flNew(oFl(k), nFl(k))) || flPay(oFl(k), nFl(k)) || flEnd(oFl(k), nFl(k)); }}
+      function airOk() {{ return !('air' in n().diff(o()).affectedKeys()) || (flOk('p0') && flOk('p1') && flOk('p2') && n().air.get('p', {{}}).keys().hasOnly(['p0', 'p1', 'p2'])); }}
       // ---------- 自己的農場（V3.2 收緊）----------
       // 金幣一定是 0 以上的數字；一次存檔最多增加 500 萬（擋掉直接改成天文數字）；帳號名稱不能改；土地最多 21 塊
       function ownerOk() {{
         return n().coins is number && n().coins >= 0
           && (!('coins' in o()) || !(o().coins is number) || n().coins - o().coins <= 5000000)
           && same(o(), n(), 'username')
-          && (!('plotCount' in n()) || (n().plotCount is number && n().plotCount <= 21));
+          && (!('plotCount' in n()) || (n().plotCount is number && n().plotCount <= 21))
+          && airOk();
       }}
       // 新建農場：起始金幣和經驗不能自己填大數字
       function newFarmOk() {{
@@ -84,6 +99,30 @@ service cloud.firestore {{
       allow read, delete: if request.auth != null && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
       allow create: if request.auth != null && request.resource.data.from == request.auth.uid
         && request.resource.data.n is int && request.resource.data.n > 0 && request.resource.data.n <= 999;
+    }}
+    // ✈️ 好友共用機場：只有成員（和被邀請的人）讀得到；成員只能改自己那一格公開資料；被邀請的人只能把自己加入或拒絕
+    match /airports/{{id}} {{
+      function A() {{ return resource.data; }}
+      function N() {{ return request.resource.data; }}
+      function me() {{ return request.auth.uid; }}
+      function onlyMine(f) {{ return N().get(f, {{}}).diff(A().get(f, {{}})).affectedKeys().hasOnly([me()]); }}
+      function memberUpd() {{ return me() in A().members
+        && N().diff(A()).affectedKeys().hasOnly(['pub', 'invites', 'members', 'lv', 'don', 'owner', 'name'])
+        && onlyMine('pub') && onlyMine('don')
+        && (N().members == A().members || (N().members == A().members.removeAll([me()]) && N().members.size() >= 1))
+        && (N().owner == A().owner || (A().owner == me() && N().owner in N().members && !(me() in N().members)))
+        && (N().get('name', '') == A().get('name', '') || A().owner == me()) && N().get('name', '') is string && N().get('name', '').size() <= 24
+        && N().get('invites', []) is list && N().get('invites', []).size() <= 40 && (N().get('invites', []).hasAll(A().get('invites', [])) || A().owner == me() || N().get('invites', []) == A().get('invites', []).removeAll([me()]))
+        && N().lv is int && (N().lv == A().lv || N().lv == A().lv + 1) && N().lv <= 3; }}
+      function joinUpd() {{ return !(me() in A().members) && me() in A().get('invites', []) && A().members.size() < 20
+        && N().diff(A()).affectedKeys().hasOnly(['pub', 'invites', 'members'])
+        && N().members == A().members.concat([me()]) && N().invites == A().invites.removeAll([me()]) && onlyMine('pub'); }}
+      function declineUpd() {{ return !(me() in A().members) && me() in A().get('invites', []) && N().diff(A()).affectedKeys().hasOnly(['invites']) && N().invites == A().invites.removeAll([me()]); }}
+      allow read: if request.auth != null && (me() in resource.data.members || me() in resource.data.get('invites', []));
+      allow create: if request.auth != null && N().owner == me() && N().members == [me()] && N().lv == 1 && N().get('invites', []) is list && N().get('invites', []).size() <= 40
+        && N().get('pub', {{}}).keys().hasOnly([me()]) && N().get('don', {{}}).keys().hasOnly([me()]) && N().name is string && N().name.size() <= 24;
+      allow update: if request.auth != null && (memberUpd() || joinUpd() || declineUpd());
+      allow delete: if request.auth != null && A().owner == me() && A().members == [me()];
     }}
     // 好友合作大訂單：只有成員看得到、能交貨；發起人才能刪除
     match /coops/{{id}} {{
