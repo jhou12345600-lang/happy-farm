@@ -2242,7 +2242,7 @@ function boRefund(f, o) { let n = 0; for (const [id, g] of Object.entries(o.got 
 // 訂單卡片：每樣材料「已交／需要（倉庫有多少）」＋進度條
 function boNeedHtml(f, o) {
   const tot = boTot(o), got = boGot(o);
-  return `<div class="need">${Object.entries(o.need).map(([id, n]) => { const g = Math.min(n, o.got?.[id] || 0), h = f.wh[id] || 0; return `<span class="${g >= n ? 'ok' : 'no'}" title="倉庫有 ${h}">${itemIcon(id)}${itemInfo(id).n} <b>${g}</b>/${n}${g < n ? ` <small class="bowh${h >= n - g ? ' ok' : ''}">倉庫${h}</small>` : ' ✅'}</span>`; }).join('')}</div>
+  return `<div class="need">${Object.entries(o.need).sort(([a], [b]) => a < b ? -1 : 1).map(([id, n]) => { const g = Math.min(n, o.got?.[id] || 0), h = f.wh[id] || 0; return `<span class="${g >= n ? 'ok' : 'no'}" title="倉庫有 ${h}">${itemIcon(id)}${itemInfo(id).n} <b>${g}</b>/${n}${g < n ? ` <small class="bowh${h >= n - g ? ' ok' : ''}">倉庫${h}</small>` : ' ✅'}</span>`; }).join('')}</div>
     <div class="bar bo"><i style="width:${tot ? got / tot * 100 : 0}%"></i></div><div class="d" style="margin-top:3px">${o.tier ? `<span class="botier t${o.tier}">${BO_T[o.tier].em} ${BO_T[o.tier].n}</span> ` : ''}交貨進度 <b>${got}/${tot}</b>（${tot ? Math.floor(got / tot * 100) : 0}%）</div>`;
 }
 // 交貨動畫：材料圖示一個個飛進訂單（只是畫面，資料已經在交易裡寫好了）
@@ -5500,11 +5500,14 @@ function openAirline() {
   S.alDraft = null; S.modal();
 }
 function openAirShip(k) {
-  const f = S.my, p = f.air?.p?.[k]; if (!p) return; if (p.fl && (!p.fl.paid || airNow() < p.fl.t.rd)) return toast(`這架飛機${PH_N[flPhase(p.fl)]}，回到停機位待命以後才能再出貨`); const P = PLANES[p.t], L0 = levelOf(f.exp).L; S.airShipK = k; S.airCargo ??= {}; if (S.airCargoK !== k) { S.airCargo = {}; S.airCargoK = k; S.airDest = null; }
+  const f = S.my, p = f.air?.p?.[k]; if (!p) return; if (p.fl && (!p.fl.paid || airNow() < p.fl.t.rd)) return toast(`這架飛機${PH_N[flPhase(p.fl)]}，回到停機位待命以後才能再出貨`); const P = PLANES[p.t], L0 = levelOf(f.exp).L; S.airShipK = k; S.airCargo ??= {}; if (S.airCargoK !== k) { S.airCargo = {}; S.airCargoK = k; S.airDest = null; } S.airOrd = null;
   S.modal = () => { const f2 = S.my, d = S.airDest ? DEST_BY[S.airDest] : null, pool = airPool(f2), cargo = S.airCargo, n = Object.values(cargo).reduce((a, b) => a + b, 0);
     const routes = DEST.map(x => { const okC = P.cls.includes(x.cls), okL = L0 >= x.lv; return `<button class="btn ${S.airDest === x.id ? '' : 'ghost'}" data-act="airDest" data-id="${x.id}" ${okC && okL ? '' : 'disabled'} style="margin:2px">${x.em} ${x.n}<br><small>單程 ${fmtDur(airMin(x))}${!okC ? '・機型飛不到' : !okL ? `・Lv.${x.lv}` : ''}</small></button>`; }).join('');
     if (!d) { openModal(`📦 航空出貨：${P.n} ${esc(p.reg)}`, `<div class="popbox"><small>選一條航線。航程是<b>壓縮過的遊戲時間</b>。目的地的法規不在遊戲範圍內，這裡只模擬運費和收入。</small></div>${routes}<div style="margin-top:8px"><button class="btn ghost" data-act="airMap">🗺️ 世界航線地圖</button></div>`); return; }
-    const rows = pool.map(id => { const have = f2.wh[id] || 0, c = cargo[id] || 0, w = d.want.includes(AIR_CAT(id)); return `<div class="item"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n}${w ? ' <span class="rare" style="background:#ef6c00">目的地想要 +20%</span>' : ''}</div><div class="d">倉庫 ${have}・每件出口約 💰${Math.round((itemInfo(id).sell || 1) * d.mult * (w ? 1.2 : 1))}</div></div><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="-10">-10</button><b style="min-width:34px;text-align:center">${c}</b><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="10">+10</button></div>`; }).join('');
+    // 順序固定（選好航線時排一次：目的地想要的在前、越值錢越前面），倉庫用完的留一格，下面的不會往上跳
+    if (S.airOrd?.d !== d.id) S.airOrd = {d:d.id, ids:[...pool].sort((a, b) => (d.want.includes(AIR_CAT(b)) - d.want.includes(AIR_CAT(a))) || ((itemInfo(b).sell || 0) - (itemInfo(a).sell || 0)) || (a < b ? -1 : 1))};
+    for (const id of [...pool].sort()) if (!S.airOrd.ids.includes(id)) S.airOrd.ids.push(id);
+    const rows = S.airOrd.ids.map(id => { const have = f2.wh[id] || 0, c = cargo[id] || 0, w = d.want.includes(AIR_CAT(id)); if (!have && !c) return `<div class="item dim"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n}</div><div class="d">倉庫 0・已經用完</div></div><button class="btn ghost" disabled>-10</button><b style="min-width:34px;text-align:center">0</b><button class="btn ghost" disabled>+10</button></div>`; return `<div class="item"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n}${w ? ' <span class="rare" style="background:#ef6c00">目的地想要 +20%</span>' : ''}</div><div class="d">倉庫 ${have}・每件出口約 💰${Math.round((itemInfo(id).sell || 1) * d.mult * (w ? 1.2 : 1))}</div></div><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="-10">-10</button><b style="min-width:34px;text-align:center">${c}</b><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="10">+10</button></div>`; }).join('');
     const q = airQuote(f2, p.t, d, cargo), t = airAp() ? airSchedule(airAp(), p.st, d, airNow()) : null;
     openModal(`📦 航空出貨：${d.em} ${d.n}`, `<div class="popbox"><small>🌏 目的地：${d.n}・✈️ 飛機：${P.n} ${esc(p.reg)}・📦 已裝 ${n}/${P.cap} 件</small></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button class="btn" data-act="airAuto">⚡ 自動裝滿（目的地想要的優先）</button><button class="btn ghost" data-act="airClear">清空</button><button class="btn ghost" data-act="airDest" data-id="">換航線</button></div>
@@ -5623,7 +5626,7 @@ function openLogi() {
     const f = S.my, L = lgLv(f), C = LG_L[L], nx = LG_L[L + 1], tr = mcSpec(f, 'truck'), G = f.lg || {}, list = lgList(f), docks = C?.docks || 0, busy = (G.trips || []).length;
     let body = `<div class="popbox">🚚 <b>${C ? C.n : '物流中心（還沒蓋）'}</b><br><small>接<b>大型配送合約</b>，用 🚚 農業運輸車把貨送到超市、飯店、學校。貨車裝好貨出發，<b>真的開到客戶那裡（約 ${fmtDur(lgTripMs(f))}）才算交貨</b>；可以分好幾趟送。月台越多，同時出去的貨車越多。</small></div>`;
     body += `<div class="item"><div class="pic" style="font-size:30px">🏗️</div><div class="info"><div class="t">出貨月台 ${docks} 個${busy ? `（${busy} 台在路上）` : ''}</div><div class="d">${tr ? `運輸車第 ${mcLv(f, 'truck')} 級：一趟 ${tr.cap} 件、速度 ×${tr.sp}` : '⚠️ 還沒有農業運輸車（到農場「🚜 農機」買）'}${C ? `・維護費 💰${lgUpkeep(L)}／天` : ''}</div>${nx ? `<div class="d" style="color:#1565c0">${L ? '升級' : '蓋'}「${nx.n}」：${nx.docks} 個月台（Lv.${nx.lv}，💰${nx.c}）</div>` : ''}</div><div class="acts">${nx ? (levelOf(f.exp).L < nx.lv ? `<button class="b g" disabled>Lv.${nx.lv} 解鎖</button>` : `<button class="b ${L ? 'g' : 'o'}" data-act="lgBuild">${L ? '⬆️ 升級' : '🏗️ 蓋'} 💰${nx.c}</button>`) : ''}</div></div>`;
-    for (const T of G.trips || []) { const o = list.find(x => x.id === T.cid), k = Math.min(1, (now() - T.t0) / T.dur); body += `<div class="item"><div class="pic" style="font-size:26px">🚚</div><div class="info"><div class="t">送去「${esc(o?.who || '?')}」</div><div class="d">${Object.entries(T.load).map(([id, n]) => `${itemInfo(id).n}×${n}`).join('、')}</div><div class="bar bo"><i style="width:${k * 100}%"></i></div><div class="d">${k >= 1 ? '✅ 到了，正在交貨' : `還要 ${fmtDur(T.t0 + T.dur - now())}`}</div></div></div>`; }
+    for (const T of G.trips || []) { const o = list.find(x => x.id === T.cid), k = Math.min(1, (now() - T.t0) / T.dur); body += `<div class="item"><div class="pic" style="font-size:26px">🚚</div><div class="info"><div class="t">送去「${esc(o?.who || '?')}」</div><div class="d">${Object.entries(T.load).sort(([a], [b]) => a < b ? -1 : 1).map(([id, n]) => `${itemInfo(id).n}×${n}`).join('、')}</div><div class="bar bo"><i style="width:${k * 100}%"></i></div><div class="d">${k >= 1 ? '✅ 到了，正在交貨' : `還要 ${fmtDur(T.t0 + T.dur - now())}`}</div></div></div>`; }
     body += `<div class="sec">📋 配送合約</div>` + (L ? list.map((o, i) => { const tr2 = lgInTransit(f, o.id), ship = Object.values(tr2).reduce((a, b) => a + b, 0), can = !o.done && tr && busy < docks && boLeft(o).some(([id, n]) => (f.wh[id] || 0) > 0 && n - (tr2[id] || 0) > 0);
       return `<div class="item ${o.done ? 'dim' : ''}"><div class="pic" style="font-size:28px">${o.done ? (o.cx ? '✖️' : '✅') : '📦'}</div><div class="info"><div class="t">${esc(o.who)}</div>${o.done ? `<div class="d">${o.cx ? '已取消' : '✅ 全部送到了'}，明天換新的合約</div>` : boNeedHtml(f, o) + (ship ? `<div class="d">🚚 路上還有 ${ship} 件</div>` : '')}<div class="d">完成獎勵 💰${o.rw.c} + ${o.rw.e} 經驗</div></div>
         <div class="acts">${o.done ? '' : `<button class="b o" data-act="lgShip" data-i="${i}" ${can ? '' : 'disabled'}>🚚 裝車出貨</button>${boGot(o) || ship ? '' : `<button class="b g" data-act="lgCancel" data-i="${i}">取消</button>`}`}</div></div>`; }).join('') : '<div class="empty">先蓋物流站才能接配送合約</div>');
@@ -6717,7 +6720,7 @@ const lampM = () => W.lampMat ??= new THREE.MeshBasicMaterial({color:'#6d6d6d'})
 const PK_LAMP = () => W.pkLamp ??= new THREE.MeshBasicMaterial({color:'#fff1b8'});   // 暖色燈泡（不受光影影響，晚上看起來是亮的）
 const flagBase = id => Math.max(1, itemInfo(id).sell || 1);   // 原價＝倉庫收購基本價（不含每日行情）
 const flagMaxP = (B, i) => { const L = FLAG_L[B.lv - 1]; return L.prem && i < L.prem ? L.premP : L.maxP; };
-const flagItems = f => Object.keys(f.wh || {}).filter(id => isItem(id) && (f.wh[id] || 0) > 0 && id !== 'grass' && id !== 'manure');
+const flagItems = f => Object.keys(f.wh || {}).filter(id => isItem(id) && (f.wh[id] || 0) > 0 && id !== 'grass' && id !== 'manure').sort();
 const flagStaffFee = b => b.k === 'shop' && b.open !== false ? FLAG_L[b.lv - 1].staff : 0;
 function bldInit(k) { return k !== 'shop' ? bldInit2(k) : k === 'shop' ? {sl:[], cash:0, sold:0, pop:0, open:true, last:now(), cf:0, d:{}} : {}; }
 // 店員補貨（第 2 級起）：貨架賣完了，照設定從倉庫補
@@ -9863,6 +9866,7 @@ function openModal(title, html) {
   // 重畫同一個視窗時，只改有變的地方（不整個換掉）：下拉選單不會被關掉、圖片不會閃、畫面不會亂跳
   if (S.reMB && !$('#modal').hidden && $('#mt').textContent === title) { const t = document.createElement('div'); t.innerHTML = html; morphKids($('#mb'), t); return; }
   if (S.popOn && S.popOn[0] !== title) { (S.popQ ??= []).unshift(S.popOn); S.popOn = null; }   // 通知被別的視窗蓋掉 → 等一下再出現
+  const bx = $('#modal .box'); bx.style.alignSelf = bx.style.marginTop = '';
   $('#mt').textContent = title; $('#mb').innerHTML = html; $('#modal').hidden = false;
 }
 function morphKids(a, b) {
@@ -9887,7 +9891,8 @@ function popLater(title, html) { (S.popQ ??= []).push([title, html]); if ($('#mo
 function popNext() { if (!$('#modal').hidden || !S.popQ?.length) return; const P = S.popQ.shift(), [t, h] = P; S.popOn = null; S.modal = () => openModal(t, h); S.modal(); S.popOn = P; }
 function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入框、下拉選單、多行文字、簽名板），不會跳掉
   if ($('#modal').hidden || !S.modal) return; if (uiDefer('modal', rerenderModal)) return;
-  const y = $('#mb').scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
+  const mb = $('#mb'), box = $('#modal .box'), bt0 = box.getBoundingClientRect().top, anc = mAnchor();
+  const y = mb.scrollTop, keep = {}, pics = {}, ae = document.activeElement, fid = ae?.id, sel = fid && ae.setSelectionRange && ae.selectionStart != null ? [ae.selectionStart, ae.selectionEnd] : null;
   document.querySelectorAll('#mb input[id], #mb textarea[id], #mb select[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file') keep[i.id] = i.value; });
   document.querySelectorAll('#mb canvas[id]').forEach(c => { try { pics[c.id] = c.toDataURL(); } catch {} });
   const cvs = new Set(document.querySelectorAll('#mb canvas[id]'));
@@ -9896,7 +9901,32 @@ function rerenderModal() {   // 重畫視窗時保留正在填的東西（輸入
   document.querySelectorAll('#mb input.sq[data-p]').forEach(sqTotal);
   for (const [k, u] of Object.entries(pics)) { const c = document.getElementById(k); if (!c || cvs.has(c)) continue; const im = new Image(); im.onload = () => c.getContext('2d').drawImage(im, 0, 0); im.src = u; }
   const el = fid && document.getElementById(fid); if (el && document.activeElement !== el) { el.focus({preventScroll:true}); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} }
-  if ($('#mb').scrollTop !== y) $('#mb').scrollTop = y;
+  if (mb.scrollTop !== y) mb.scrollTop = y;
+  // 視窗不要因為內容變高變矮而重新置中（整個視窗上下跳）：盡量停在原本的高度
+  const h = box.offsetHeight, top = Math.max(12, Math.min(bt0, innerHeight - 12 - h));
+  if (Math.abs(box.getBoundingClientRect().top - top) > 1) { box.style.alignSelf = 'flex-start'; box.style.marginTop = (top - 12) + 'px'; }
+  // 剛剛點的東西（沒有點就用畫面最上面那一項）留在原本的位置：上面多了／少了一列，捲動位置跟著補回來
+  if (anc) { const e2 = mFind(anc); if (e2) { const d = e2.getBoundingClientRect().top - anc.top; if (Math.abs(d) >= 1) mb.scrollTop += d;
+    const r = e2.getBoundingClientRect().top - anc.top, t2 = box.getBoundingClientRect().top;   // 已經捲到底／頂補不回來的，用視窗位置補
+    if (Math.abs(r) >= 1) { const t3 = Math.max(12, Math.min(t2 - r, innerHeight - 12 - h)); if (Math.abs(t3 - t2) >= 1) { box.style.alignSelf = 'flex-start'; box.style.marginTop = (t3 - 12) + 'px'; } } } }
+}
+// 找一個「重畫以後還認得出來」的東西當錨點：id、按鈕（data-act＋data-*），或一列的標題文字
+function mKey(el) {
+  if (el.id) return {sel:'#' + CSS.escape(el.id)};
+  if (el.dataset?.act) return {sel:el.tagName.toLowerCase() + [...el.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')};
+  const t = el.querySelector?.(':scope > .info > .t, :scope .t'); if (t) return {cls:el.className.split(' ')[0], txt:t.textContent.trim()};
+  return null;
+}
+function mFind(a) {
+  if (a.sel) return $('#mb').querySelector(a.sel);
+  return [...$('#mb').querySelectorAll('.' + CSS.escape(a.cls || 'item'))].find(e => e.querySelector(':scope > .info > .t, :scope .t')?.textContent.trim() === a.txt) || null;
+}
+function mAnchor() {
+  const mb = $('#mb'), R = mb.getBoundingClientRect(), vis = e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > R.top + 2 && r.top < R.bottom - 2; };
+  let el = S.tapEl && Date.now() - S.tapT < 4000 && mb.contains(S.tapEl) && vis(S.tapEl) ? S.tapEl : null;
+  for (let e = el; e && e !== mb; e = e.parentElement) { const k = mKey(e); if (k && mFind(k) === e) return {...k, top:e.getBoundingClientRect().top}; }
+  for (const e of mb.querySelectorAll('[data-act], .item, [id]')) { if (!vis(e) || e.getBoundingClientRect().top < R.top - 1) continue; const k = mKey(e); if (k && mFind(k) === e) return {...k, top:e.getBoundingClientRect().top}; }
+  return null;
 }
 const catTabs = (cur, act) => `<div class="cat">${Object.entries(CAT_N).map(([k, n]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-c="${k}">${n}</button>`).join('')}</div>`;
 function seedRows(mode) {
@@ -11296,7 +11326,8 @@ const ACT = {
 S.ptrDown = 0; const UI_DEFER = new Map();
 function uiDefer(key, fn) { if (!S.ptrDown) return false; UI_DEFER.set(key, fn); return true; }
 function uiFlush() { clearTimeout(S.ptrT); S.ptrDown = 0; const L = [...UI_DEFER.values()]; UI_DEFER.clear(); L.forEach(f => { try { f(); } catch (e) { console.warn(e); } }); }
-document.addEventListener('pointerdown', e => { if (e.target.tagName === 'CANVAS' && !e.target.closest('#modal')) return; S.ptrDown = 1; clearTimeout(S.ptrT); S.ptrT = setTimeout(uiFlush, 2500); }, true);
+addEventListener('resize', () => { const b = $('#modal .box'); if (b?.style.marginTop && b.getBoundingClientRect().bottom > innerHeight - 8) b.style.alignSelf = b.style.marginTop = ''; });
+document.addEventListener('pointerdown', e => { if (e.target.closest?.('#mb')) { S.tapEl = e.target; S.tapT = Date.now(); } if (e.target.tagName === 'CANVAS' && !e.target.closest('#modal')) return; S.ptrDown = 1; clearTimeout(S.ptrT); S.ptrT = setTimeout(uiFlush, 2500); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { if (S.ptrDown) { clearTimeout(S.ptrT); S.ptrT = setTimeout(uiFlush, 450); } }, true));
 // 要連線比較久的動作：按鈕顯示「處理中」，畫面上方出現連線中，讓人知道有按到
 let spinN = 0; function netSpin(d) { spinN = Math.max(0, spinN + d); let el = $('#netSpin'); if (!el) { el = document.createElement('div'); el.id = 'netSpin'; el.innerHTML = '<i></i>連線中…'; document.body.appendChild(el); } el.classList.toggle('on', spinN > 0); }
