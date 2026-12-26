@@ -3,7 +3,7 @@ const H = require('./h.js');
 (async () => {
   const T = await H.start('&date=2026-12-24&hour=12'); const { pg, W, A, hide, reg, reload, errs, db, mb } = T; const fails = [], ok = (c, m) => { if (!c) fails.push(m); console.log(c ? 'PASS' : 'FAIL', m); };
   await reg('移除測試'); await hide(); await pg.evaluate(() => window.__hf.act('setGender', { g: 'boy' })).catch(() => {}); await hide();   // 先選好主角，選主角的視窗才不會蓋掉後面打開的地圖
-  const acts = await pg.evaluate(() => ['goDock', 'fishGo', 'fishCast', 'aqShow', 'aqSell', 'fishDex', 'fishCup', 'fcEnter', 'goHill', 'hillGo', 'hillCh', 'goPark', 'pstroll', 'pwalkInfo', 'musF5'].filter(k => { try { window.__hf.act(k); return true; } catch { return false; } }));
+  const acts = await pg.evaluate(() => ['goDock', 'fishGo', 'fishCast', 'aqShow', 'aqSell', 'fishDex', 'fishCup', 'fcEnter', 'goHill', 'hillGo', 'hillCh', 'goPark', 'pstroll', 'pwalkInfo', 'musF5', 'party', 'pjoin', 'partyGo', 'partyEnd', 'pSel'].filter(k => { try { window.__hf.act(k); return true; } catch { return false; } }));
   ok(acts.length === 0, '移除的操作都不存在：' + acts.join(','));
   await A('map'); const m = await mb(3000); ok(!/釣魚碼頭|後山|寵物公園/.test(m), '出門地圖沒有釣魚碼頭／後山／寵物公園'); ok(/五層樓/.test(m), '地圖寫五層樓展覽館'); await hide();
   await A('goMuseum'); await W(2000); await hide();
@@ -24,5 +24,11 @@ const H = require('./h.js');
   ok(f.coins > 1000 + 5000, '金幣：冠軍獎金 + 魚缸的魚 + 報名退費都有進帳（' + f.coins + '）');
   const c1 = f.coins; await reload(); await W(5000); const c2 = await pg.evaluate(() => window.__hf.S().my.coins); ok(c1 === c2, '重新整理後不會再發一次（' + c1 + ' → ' + c2 + '）');
   ok(errs.length === 0, '沒有錯誤 ' + JSON.stringify(errs));
-  console.log('FAILS', fails.length); await T.b.close(); process.exit(fails.length ? 1 : 0);
+  console.log('FAILS', fails.length);   // V3.3：農場派對停辦 → 進行中的派對退還布置費和食材，工具列沒有派對按鈕
+  await db(d => { const f = Object.values(d.farms)[0]; f.coins = 1000; f.wh = { ...(f.wh || {}), tomato: 0, egg: 0 }; f.party = { t0: Date.now() - 1000, end: Date.now() + 864e5, dishes: ['tomato_egg'], guests: {} }; });
+  await reload(); await W(6500); await hide();
+  const pf = await pg.evaluate(() => JSON.parse(JSON.stringify(window.__hf.S().my)));
+  ok(!pf.party && pf.legacy?.party && pf.coins >= 1300 && pf.wh.tomato === 3 && pf.wh.egg === 2, `舊存檔進行中的派對：退還布置費（金幣 ${pf.coins}）、食材放回倉庫（番茄 ${pf.wh.tomato}、蛋 ${pf.wh.egg}）、舊資料搬到 legacy`);
+  ok(!(await pg.evaluate(() => [...document.querySelectorAll('#tools [data-act]')].some(b => /party|pjoin/.test(b.dataset.act)))), '農場工具列沒有「辦派對」按鈕');
+await T.b.close(); process.exit(fails.length ? 1 : 0);
 })();

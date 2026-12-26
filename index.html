@@ -2321,6 +2321,7 @@ function tickOwn(f, msgs) {
   // 一次性修正：asd123 帳號的等級被重置了，恢復到原本的 Lv.28（只會執行一次）
   if (!f.fixLv1 && ['asd123', 'asd 123'].includes(String(f.username || '').trim().toLowerCase())) { f.fixLv1 = 1; if ((f.exp || 0) < 30780) { f.exp = 30780; addLog(f, '🛠️ 等級已經恢復成 Lv.28 了，造成困擾很抱歉！'); msgs?.push('🛠️ 你的等級已經恢復成 Lv.28 了'); } ch = true; }
   if (v3Retire(f, msgs)) ch = true;   // V3：釣魚／後山／寵物公園停辦的舊資料轉換
+  if (partyRetire(f, msgs)) ch = true;   // V3.3：農場派對停辦
   if (giantSellOld(f, msgs)) ch = true;
   if (helperRefund(f, msgs)) ch = true;
   if (f.hs || f.seek) { delete f.hs; delete f.seek; ch = true; }   // 捉迷藏已取消，清掉舊紀錄
@@ -2334,9 +2335,9 @@ function makeLocal() {
   const K = 'hf_local_db', SK = 'hf_local_sess' + (QS.get('tab') || ''), PK = 'hf_local_pres';
   const load = () => { let d; try { d = JSON.parse(store.getItem(K)) || {}; } catch { d = {}; } d.users ??= {}; d.names ??= {}; d.farms ??= {}; d.req ??= {}; d.gifts ??= {}; d.coops ??= {}; return d; };
   const loadP = () => { try { return JSON.parse(store.getItem(PK)) || {}; } catch { return {}; } };
-  let db = load(); const watchers = new Set(), pw = new Set(), rw = new Set(); let authCb = null;
+  let db = load(); const watchers = new Set(), pw = new Set(), rw = new Set(), aw = new Set(); let authCb = null;
   const save = () => { store.setItem(K, JSON.stringify(db)); notify(); };
-  function notify() { for (const w of rw) { const l = Object.entries(db.req).filter(([, r]) => r.to === w.uid).map(([id, r]) => ({id, ...r})), k = JSON.stringify(l); if (k !== w.last) { w.last = k; w.cb(l); } } for (const w of watchers) { const s = JSON.stringify(db.farms[w.uid] ?? null); if (s !== w.last) { w.last = s; w.cb(JSON.parse(s)); } } }
+  function notify() { for (const w of aw) { const a = (db.airports || {})[w.ap] || null, k = JSON.stringify(a); if (k !== w.last) { w.last = k; w.cb(a ? clone(a) : null); } } for (const w of rw) { const l = Object.entries(db.req).filter(([, r]) => r.to === w.uid).map(([id, r]) => ({id, ...r})), k = JSON.stringify(l); if (k !== w.last) { w.last = k; w.cb(l); } } for (const w of watchers) { const s = JSON.stringify(db.farms[w.uid] ?? null); if (s !== w.last) { w.last = s; w.cb(JSON.parse(s)); } } }
   function notifyP() { const p = loadP(); for (const w of pw) w.cb(Object.entries(p).filter(([, v]) => v.at === w.at).map(([uid, v]) => ({uid, ...v}))); }
   addEventListener('storage', e => { if (e.key === K) { db = load(); notify(); } if (e.key === PK) notifyP(); });
   return {
@@ -2372,6 +2373,15 @@ function makeLocal() {
     async createCoop(c) { db = load(); const id = 'c' + Math.random().toString(36).slice(2, 10); db.coops[id] = clone(c); save(); return id; },
     async txCoop(id, fn) { if (LAG) await sleep(LAG); db = load(); const c = db.coops[id]; if (!c) throw new Error('合作訂單不見了'); const d = clone(c); const r = fn(d) || {}; if (r.abort) return r; db.coops[id] = d; save(); return r; },
     async delCoop(id) { db = load(); delete db.coops[id]; save(); },
+    // ✈️ 好友機場（本機測試版：多個分頁共用同一份資料，用 storage 事件同步）
+    newId(c) { return (c === 'airports' ? 'ap' : 'x') + Math.random().toString(36).slice(2, 12); },
+    async clock() { return 0; },
+    async getAirport(id) { db = load(); return db.airports?.[id] ? clone(db.airports[id]) : null; },
+    watchAirport(id, cb) { const w = {ap:id, cb, last:undefined}; aw.add(w); setTimeout(notify, 0); return () => aw.delete(w); },
+    async listAirInv(uid) { db = load(); return Object.entries(db.airports || {}).filter(([, a]) => (a.invites || []).includes(uid)).map(([id, a]) => ({id, ...clone(a)})); },
+    async txAir(apId, uid, fn) { if (LAG) await sleep(LAG); db = load(); db.airports ??= {}; const f = db.farms[uid]; if (!f) throw new Error('找不到農場');
+      const c = normalize(clone(f)), a = apId && db.airports[apId] ? clone(db.airports[apId]) : null; if (apId && a && !(a.members || []).includes(uid) && !(a.invites || []).includes(uid)) throw new Error('沒有權限讀取這座機場');
+      const r = fn(c, a) || {}; if (r.abort) return r; db.farms[uid] = c; if (r.newAp) db.airports[r.newAp.id] = clone(r.newAp.data); else if (apId && a) { if (r.delAp) delete db.airports[apId]; else db.airports[apId] = a; } save(); return r; },
   };
 }
 
@@ -2463,6 +2473,24 @@ async function makeFirebase(cfg) {
       catch (e) { throw e.code ? wrap(e) : e; }
     },
     async delCoop(id) { await F.deleteDoc(F.doc(db, 'coops', id)); },
+    // ✈️ 好友機場：airports/{id}，成員才讀得到；和自己的農場在同一筆交易裡更新
+    newId(c) { return F.doc(F.collection(db, c)).id; },
+    async clock(uid) { const r = F.doc(db, 'presence', uid), t0 = Date.now(); await F.setDoc(r, {ck:F.serverTimestamp()}, {merge:true}); const s2 = await F.getDoc(r), t1 = Date.now(), v = s2.data()?.ck; return v ? v.toMillis() - (t0 + t1) / 2 : 0; },
+    async getAirport(id) { const s2 = await F.getDoc(F.doc(db, 'airports', id)); return s2.exists() ? s2.data() : null; },
+    watchAirport(id, cb) { return F.onSnapshot(F.doc(db, 'airports', id), s2 => cb(s2.exists() ? s2.data() : null), e => { console.warn(e); cb(null); }); },
+    async listAirInv(uid) { const q = await F.getDocs(F.query(F.collection(db, 'airports'), F.where('invites', 'array-contains', uid))); return q.docs.map(d => ({id:d.id, ...d.data()})); },
+    async txAir(apId, uid, fn) {
+      try {
+        return await F.runTransaction(db, async t => {
+          const fr = fref(uid), s2 = await t.get(fr); if (!s2.exists()) throw new Error('找不到農場');
+          const ar = apId ? F.doc(db, 'airports', apId) : null, as = ar ? await t.get(ar) : null, a0 = as && as.exists() ? as.data() : null, a = a0 ? clone(a0) : null;
+          const base = normalize(clone(s2.data())), c = clone(base); const r = fn(c, a) || {}; if (r.abort) return r;
+          const ch = {}; for (const k of Object.keys(c)) if (JSON.stringify(c[k]) !== JSON.stringify(base[k])) ch[k] = c[k];
+          if (r.newAp) t.set(F.doc(db, 'airports', r.newAp.id), r.newAp.data); else if (ar && a) { if (r.delAp) t.delete(ar); else if (JSON.stringify(a) !== JSON.stringify(a0)) t.set(ar, a); }
+          if (Object.keys(ch).length) t.update(fr, ch); return r;
+        });
+      } catch (e) { throw e.code ? wrap(e) : e; }
+    },
   };
 }
 
@@ -3347,7 +3375,7 @@ function assetRegistry() {
   for (const k of Object.keys(HOME_ITEMS)) add('HOM_' + up(k), 'DEC', '家具 ' + HOME_ITEMS[k].n, 'homeItemModel', () => homeItemModel(k));
   return L;
 }
-if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), gfxLite:() => gfxLite(), levelOf:e => levelOf(e), get SPEED() { return SPEED; }, closeModal:() => closeModal(), s2:{mktToday:d => mktToday(d), sellOf:id => sellOf(id), ecoUpkeepTotal:f => ecoUpkeepTotal(f), ecoAssets:f => ecoAssets(f), ecoStage:f => ecoStage(f), lgList:f => lgList(f), mcSpec:(f, k) => mcSpec(f, k), maxQ:f => maxQ(f), get MC() { return MC; }, get BLD() { return BLD; }, get FLAG_L() { return FLAG_L; }, skinOff:v => { SKIN_ON = !v; }, vilModel:id => vilModel(id), charModel:(...a) => charModel(...a), get STYLES() { return STYLES; }, get ACCS() { return ACCS; }, get GIFT() { return GIFT; }, devRows:() => devRows(S.my), repairDisc:() => repairDisc(S.my), mcFuel:(k, n) => mcFuel(S.my, k, n), labY:c => labY(S.my, c), railList:() => railList(S.my), contracts:() => contracts(S.my), expoScore:k => expoScore(S.my, k), brandTier:() => brandTier(S.my), tourAttr:id => tourAttr(S.my, pkB(S.my, id)), coldCap:() => coldCap(S.my), pkCheck:(k, c, r, rot, skip) => pkCheck(S.my, k, c, r, rot, skip), pkFoot:(k, c, r, rot) => pkFoot(k, c, r, rot), get bld() { return S.bld; }, flagSettle:(id, t) => { const b = pkB(S.my, id); return b && flagSettle(S.my, b, t); }, parkTap:(cx, cy) => parkTap(cx, cy), pkXZ:(c, r) => pkXZ(c, r), lgTruckPos:T => lgTruckPos(T), lgDock:i => lgDock(i), get LG_OUT_S() { return LG_OUT_S; }, get LG_IN_S() { return LG_IN_S; }, get LOGI_X() { return LOGI_X; }, get PARK_X() { return PARK_X; }, get FAC_L() { return FAC_L; }, get LG_L() { return LG_L; }, PROC_N, get mcRun() { return W.mcRun; }, excAnim:(R, t) => excAnim(R, t), get mcJob() { return S.mcJob; }, mcPreview:J => mcPreview(S.my, J), planPreview:E => planPreview(S.my, E), get EXC_FROM() { return EXC_FROM; }, get TILL() { return TILL; }, get mcHold() { return W.mcHold; }}, bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
+if (QS.has('debug')) window.__hf = {assets:() => assetRegistry(), gfxLite:() => gfxLite(), levelOf:e => levelOf(e), get SPEED() { return SPEED; }, closeModal:() => closeModal(), s2:{mktToday:d => mktToday(d), sellOf:id => sellOf(id), ecoUpkeepTotal:f => ecoUpkeepTotal(f), ecoAssets:f => ecoAssets(f), ecoStage:f => ecoStage(f), lgList:f => lgList(f), mcSpec:(f, k) => mcSpec(f, k), maxQ:f => maxQ(f), get MC() { return MC; }, get BLD() { return BLD; }, get FLAG_L() { return FLAG_L; }, skinOff:v => { SKIN_ON = !v; }, vilModel:id => vilModel(id), charModel:(...a) => charModel(...a), get STYLES() { return STYLES; }, get ACCS() { return ACCS; }, get GIFT() { return GIFT; }, devRows:() => devRows(S.my), repairDisc:() => repairDisc(S.my), mcFuel:(k, n) => mcFuel(S.my, k, n), labY:c => labY(S.my, c), railList:() => railList(S.my), contracts:() => contracts(S.my), expoScore:k => expoScore(S.my, k), brandTier:() => brandTier(S.my), tourAttr:id => tourAttr(S.my, pkB(S.my, id)), coldCap:() => coldCap(S.my), pkCheck:(k, c, r, rot, skip) => pkCheck(S.my, k, c, r, rot, skip), pkFoot:(k, c, r, rot) => pkFoot(k, c, r, rot), get bld() { return S.bld; }, flagSettle:(id, t) => { const b = pkB(S.my, id); return b && flagSettle(S.my, b, t); }, parkTap:(cx, cy) => parkTap(cx, cy), pkXZ:(c, r) => pkXZ(c, r), lgTruckPos:T => lgTruckPos(T), lgDock:i => lgDock(i), get LG_OUT_S() { return LG_OUT_S; }, planeModel:(t, al, r) => planeModel(t, al, r), get Bk() { return B; }, fkAt:t => fkAt(t), airList:() => airList(), flPhase:(F, t) => flPhase(F, t), airNow:() => airNow(), standXZ:i => standXZ(i), get PLANES() { return PLANES; }, get DEST() { return DEST; }, airQuoteF:(f, t, d, c) => airQuote(f, t, DEST_BY[d], c), get airFollow() { return W.airFollow; }, flPose:(F, st, t) => flPose(F, st, t), airSchedule:(ap, st, d, t) => airSchedule(ap, st, DEST_BY[d], t), get AT() { return AT; }, get AP() { return AP; }, get AIR_X() { return AIR_X; }, airQuote:(t, d, c) => airQuote(S.my, t, DEST_BY[d], c), get LG_IN_S() { return LG_IN_S; }, get LOGI_X() { return LOGI_X; }, get PARK_X() { return PARK_X; }, get FAC_L() { return FAC_L; }, get LG_L() { return LG_L; }, PROC_N, get mcRun() { return W.mcRun; }, excAnim:(R, t) => excAnim(R, t), get mcJob() { return S.mcJob; }, mcPreview:J => mcPreview(S.my, J), planPreview:E => planPreview(S.my, E), get EXC_FROM() { return EXC_FROM; }, get TILL() { return TILL; }, get mcHold() { return W.mcHold; }}, bo:{offoList:f => offoList(f), wofoList:f => wofoList(f), vilToday:(f, u) => vilToday(f, u), coopReward:(c, u) => coopReward(c, u), coopOffers:(u, L) => coopOffers(u, L), coopNeedFor:(o, n) => coopNeedFor(o, n), boTotal:(f, ids, t) => boTotal(f, ids, t, () => .5), capDay:(f, id) => capDay(f, id), festOrd:(f, k, R) => festOrd(f, k, R), BO_T, FEST_R, activeFests:() => activeFests()}, mat:c => mat(c), pick:(x, y) => pick(x, y), clickPlot:i => clickPlot(i), rerender:() => rerenderModal(), CROPS, PROC, PROD, SEA, RECIPES, recipeReward, todayTasks, TASKS, THREE, vehModel:k => vehModel(k), riderModel:(...a) => riderModel(...a), charModel:(...a) => charModel(...a), get pumpKg() { return pumpKg; }, get ghXZ() { return ghXZ; }, EXP, expLoot, stallSim, VIL, DECO, DECO_CELLS, vilToday, festSched, act:(k, d = {}) => ACT[k](d), clickHit:h => clickHit(h), riddleToday, thumbURL, PETS, ANIMALS, CROPS, PROD, SEA, PROC, MACH, activeFests, weather, twNow, scr(kind, i) { let p; if (kind === 'mach') { const [x, z] = facXZ(i); p = new THREE.Vector3(x, 1, z); } else if (kind === 'pet') p = W.pets[i].m.position.clone().setY(.5); else if (kind === 'plot') { const [x, z] = plotXZ(i); p = new THREE.Vector3(x, .4, z); } else if (kind === 'ani') p = W.animals[i].g.position.clone().setY(.5); else if (kind === 'poop') p = new THREE.Vector3(POOP_XZ[i][0], .2, POOP_XZ[i][1]); else if (kind === 'pond') { const [x, z] = pondXZ(i); p = new THREE.Vector3(x, .45, z); } else p = new THREE.Vector3(TROUGH_XZ[0], .5, TROUGH_XZ[1]); p.project(W.camera); const r = W.renderer.domElement.getBoundingClientRect(); return [r.left + (p.x * .5 + .5) * r.width, r.top + (-p.y * .5 + .5) * r.height]; }, S:() => S, get W() { return W; }};
 const icon = (kind, id) => { const u = thumbURL(kind, id); return u ? `<img src="${u}" alt="">` : '🌱'; };
 const itemIcon = id => GIFT[id] ? '<span style="font-size:26px">🎁</span>' : icon(CROPS[id] ? 'crop' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : 'prod', id);
 
@@ -3626,7 +3654,7 @@ function buildEnv(S3) {
   W.stars = new THREE.Points(sg, new THREE.PointsMaterial({color:'#ffffff', size:2, sizeAttenuation:false, transparent:true, opacity:0, fog:false, depthWrite:false})); S3.add(W.stars);
   W.moon = new THREE.Mesh(new THREE.SphereGeometry(6, 18, 12), new THREE.MeshBasicMaterial({color:'#fdf6d8', fog:false, transparent:true})); S3.add(W.moon);
   // 路燈
-  W.lampMat = new THREE.MeshBasicMaterial({color:'#6d6d6d'}); W.lights = [];
+  lampM(); W.lights = [];
   for (const [x, z] of [[-38, -7.4], [-22, -7.4], [-9, -7.6], [9, -7.6], [16, -7.8], [32, -7.8], [42, -7.6], [58, -7.6]]) {
     const bulb = new THREE.Mesh(gS(), W.lampMat); bulb.scale.set(.16, .12, .16); bulb.position.set(0, 3.05, .62);
     const g = grp(rod('#37474f', [.08, 3.3, .08], [0, 1.65, 0]), blk('#37474f', [.08, .07, .75], [0, 3.28, .32]), rod('#263238', [.22, .12, .22], [0, 3.18, .62]), bulb); g.position.set(x, 0, z); S3.add(g);
@@ -4350,7 +4378,7 @@ function startHorseRace(rid) {
 
 /* ================= 共用的地方（夜市、展覽館、漁港…） ================= */
 const PLACES = {market:{n:'夜市', em:'🏮'}, museum:{n:'展覽館', em:'🏛️'}, post:{n:'開心郵局', em:'🏤'}, harbor:{n:'開心漁港', em:'⚓'}};
-const hereAt = () => S.place ? '@' + S.place : (S.viewUid || S.uid);
+const hereAt = () => S.place ? '@' + S.place + (S.place === 'air' && S.my?.air?.ap ? ':' + S.my.air.ap : '') : (S.viewUid || S.uid);
 const DOCK_LIST = [
   ['d_tilapia', '吳郭魚', '🐟', 1, [18, 38], 12, 'any', 'any', {t:'fish', c:'#7d8c74', c2:'#d5dcc4', fin:'#5f6e58', len:.5, h:.22}],
   ['d_jack', '竹筴魚', '🐟', 1, [15, 32], 10, 'any', 'any', {t:'fish', c:'#6f8fa6', c2:'#e8eef2', stripe:'#e0c060', len:.55, h:.17}],
@@ -4902,15 +4930,634 @@ function mcTick(dt) {
 const LG_ROAD = [[-6, 2.2], [6, 2.2], [18, 2.2], [40, 2.2]];   // 出貨路線（相對物流中心）：從月台開上大馬路往東開走
 function buildLogi(S3) {
   const X = LOGI_X, g = new THREE.Group(); S3.add(plGround(X, '#9e9d8c'));
-  g.add(blk('#cfd8dc', [60, .06, 4.2], [X + 10, .03, 2.2]), ...Array.from({length:14}, (_, i) => blk('#fafafa', [1.6, .02, .14], [X - 18 + i * 4, .07, 2.2])),
-    blk('#b0bec5', [22, .1, 9], [X - 4, .05, -5]), blk('#eceff1', [18, 5.5, 7], [X - 4, 2.75, -7.5]), blk('#90a4ae', [18.4, .3, 7.4], [X - 4, 5.6, -7.5]), blk('#607d8b', [18.6, .5, 1.2], [X - 4, 4.4, -3.6]),
-    ...[-10, -5.5, -1, 3.5].map(dx => blk('#455a64', [3, 3, .1], [X + dx + .5, 1.5, -3.95])), blk('#9e9e9e', [18, .9, 1.6], [X - 4, .45, -3.1]),
-    blk('#43a047', [5, .1, 4], [X + 9, .05, -6]), blk('#8d6e63', [3, 2.6, 2.4], [X + 9, 1.3, -6.8]), blk('#fdd835', [3.2, .2, 2.6], [X + 9, 2.7, -6.8]));
+  g.add(blk('#b0bec5', [22, .1, 9], [X - 4, .05, -5]), blk('#eceff1', [18, 5.5, 7], [X - 4, 2.75, -7.5]), blk('#90a4ae', [18.4, .3, 7.4], [X - 4, 5.6, -7.5]), blk('#607d8b', [18.6, .5, 1.2], [X - 4, 4.4, -3.6]),
+    ...[-10, -5.5, -1, 3.5].map(dx => blk('#455a64', [3, 3, .1], [X + dx + .5, 1.5, -3.95])), blk('#9e9e9e', [18, .9, 1.6], [X - 4, .45, -3.1]));
   const sg = textPlane('🚚 歡樂物流中心', '#fff', '#1565c0', 6, 1, 90); sg.position.set(X - 4, 4.4, -3.0); g.add(sg);
-  for (let i = 0; i < 10; i++) g.add(blk(i % 3 ? '#a1887f' : '#8d6e63', [.9, .7, .9], [X + 6.5 + (i % 4) * 1, .35 + Math.floor(i / 4) * .7, -1.9 - (i % 2) * 1]));
+  const SG = logiDecor(g, X);
   mergeVC(g); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(plKeep(g));
   W.lgG = plKeep(new THREE.Group()); S3.add(W.lgG); W.lgTrucks = [];
+  logiSigns(S3, X, SG); logiFx(S3, X);
 }
+// ===== V3.3 AIR-01：歡樂國際農業物流產業園區（物流中心周邊：停車場、分貨中心、堆高機、辦公室、地磅、維修洗車、能源站、大門、司機休息站、景觀）=====
+// 功能區（相對物流中心 X）：A 主倉庫 −13～5｜B 停車維修（南邊 −62～−6）｜C 貨物作業（北邊 9～28）｜D 辦公・休息（北邊 −28～−18、南邊 6～20）｜E 往機場道路（西邊 −66）｜F 大門・地磅（東邊 38～52）
+// 貨車路線（出車位 → 大路右邊車道 z≈3.15 往東 → x+78 畫面外；回程左邊車道 z≈1.25）不變，新設施都在車道外
+const LG_GATE_X = 50, LG_SCALE = [38.5, 44.5];
+const lgHash = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+function lgTree(x, z, s, i) {   // 樹：樹幹＋2～3 團不同綠色的樹冠，大小、角度不規則
+  const G = ['#4c8c2b', '#5d9b3a', '#3f7d24', '#6aa84f'], g = grp(rod('#6d4c41', [.16 * s, 1.5 * s, .16 * s], [0, .75 * s, 0]));
+  const n = 2 + (lgHash(i, 3) > .5 ? 1 : 0); for (let k = 0; k < n; k++) g.add(ball(G[(i + k) % 4], [1.1 * s * (.8 + lgHash(i, k) * .4), .95 * s, 1.1 * s * (.8 + lgHash(i, k + 5) * .4)], [(lgHash(i, k + 1) - .5) * .7 * s, 1.75 * s + k * .45 * s, (lgHash(i, k + 2) - .5) * .7 * s]));
+  g.position.set(x, 0, z); g.rotation.y = lgHash(i, 9) * 6.28; return g;
+}
+function lgSign(t, w, bg = '#1565c0') { return textPlane(t, bg, '#ffffff', w, .55, 80); }
+function lgLamp(x, z, face = 1) {   // 路燈：晚上燈泡會亮（共用夜間燈泡材質）
+  const bulb = new THREE.Mesh(gS(), lampM()); bulb.scale.set(.22, .12, .22); bulb.position.set(0, 4.55, .7 * face);
+  return grp(rod('#455a64', [.09, 4.7, .09], [0, 2.35, 0]), blk('#455a64', [.08, .08, .8], [0, 4.68, .35 * face]), rod('#263238', [.24, .12, .24], [0, 4.62, .7 * face]), bulb).translateX(x).translateZ(z);
+}
+function forkliftModel(col = '#fbc02d') {   // 3D 堆高機：車身、配重、護頂架、座椅、方向盤、門架、可以升降的貨叉；車頭（貨叉）朝 +z
+  const g = new THREE.Group();
+  g.add(blk(col, [1.1, .55, 1.6], [0, .55, -.05]), blk('#37474f', [1.12, .5, .45], [0, .62, -.78]), blk('#263238', [.55, .08, .5], [0, .88, -.15]), blk('#212121', [.5, .45, .1], [0, 1.08, -.38]),
+    rod('#212121', [.03, .35, .03], [0, 1.05, .28], [.6, 0, 0]), rod('#424242', [.16, .03, .16], [0, 1.2, .38], [.6, 0, 0]),
+    ...[[-.48, -.55], [.48, -.55], [-.48, .45], [.48, .45]].map(([x, z]) => blk('#212121', [.06, 1.35, .06], [x, 1.5, z])), blk('#263238', [1.06, .06, 1.1], [0, 2.18, -.05]),
+    blk('#424242', [.08, 2.1, .1], [-.36, 1.15, .78]), blk('#424242', [.08, 2.1, .1], [.36, 1.15, .78]), blk('#424242', [.8, .08, .1], [0, 2.18, .78]));
+  const car = new THREE.Group(); car.add(blk('#616161', [.84, .55, .08], [0, .3, .86]), blk('#9e9e9e', [.12, .05, 1.1], [-.24, .03, 1.4]), blk('#9e9e9e', [.12, .05, 1.1], [.24, .03, 1.4])); car.position.y = .12; g.add(car); g.userData.forks = car;
+  mcWheel(g, .52, .2, -.5, .5, '#9e9e9e'); mcWheel(g, .52, .2, .5, .5, '#9e9e9e'); mcWheel(g, .42, .18, -.48, -.62, '#9e9e9e'); mcWheel(g, .42, .18, .48, -.62, '#9e9e9e');
+  return g;
+}
+function palletModel(i = 0) {   // 棧板＋箱子（農產品紙箱）
+  const C = ['#c8a165', '#d7b47a', '#b8905a'], g = grp(blk('#a1887f', [1.1, .12, 1.1], [0, .06, 0]), blk('#8d6e63', [1.1, .04, .14], [0, .14, -.45]), blk('#8d6e63', [1.1, .04, .14], [0, .14, .45]));
+  for (let k = 0; k < 4 + (i % 3); k++) g.add(blk(C[(i + k) % 3], [.48, .34, .48], [(k % 2) * .52 - .26, .33 + Math.floor(k / 4) * .35, (Math.floor(k / 2) % 2) * .52 - .26]));
+  return g;
+}
+function logiDecor(g, X) {   // 靜態設施（之後整組合併成少數 draw call）
+  const R = (c, s, p, r) => blk(c, s, [X + p[0], p[1], p[2]], r);
+  // 道路：主幹道（西邊往機場、東邊出大門）、標線、人行道、排水溝、綠帶
+  g.add(R('#cfd8dc', [170, .06, 4.2], [5, .03, 2.2]), R('#fafafa', [170, .02, .1], [5, .07, .3]), R('#fafafa', [170, .02, .1], [5, .07, 4.1]), ...Array.from({length:40}, (_, i) => R('#fafafa', [1.6, .02, .14], [-76 + i * 4.2, .07, 2.2])));
+  g.add(R('#e0e0e0', [150, .12, 1.4], [-6, .06, 5.1]), R('#546e7a', [150, .04, .35], [-6, .03, 4.4]), R('#8bc34a', [150, .05, 1.6], [-6, .025, 6.6]));
+  g.add(R('#9ccc65', [40, .04, 6], [-50, .02, -3]), R('#9ccc65', [14, .04, 4], [33, .02, -3]));
+  // A 區：原本倉庫加上側門、屋頂排氣、外牆編號
+  g.add(R('#b0bec5', [.1, 2.6, 2.4], [5.06, 1.3, -6]), R('#78909c', [.8, .5, .8], [-9, 5.95, -8]), R('#78909c', [.8, .5, .8], [1, 5.95, -8]));
+  // C 區：自動化分貨中心（屋頂、窗帶、大門口）＋輸送帶支架＋棧板貨架
+  g.add(R('#e3e7ea', [14, 5.5, 9], [20, 2.75, -11.5]), R('#90a4ae', [14.4, .3, 9.4], [20, 5.65, -11.5]), R('#81d4fa', [12, .7, .06], [20, 4.2, -6.98]), R('#455a64', [3.4, 3, .08], [16, 1.5, -6.98]), R('#ffca28', [14, .25, .06], [20, .12, -6.96]));
+  for (let x = 5.6; x <= 12.6; x += 1.4) g.add(R('#607d8b', [.08, 1.1, .08], [x, .55, -8.9]), R('#607d8b', [.08, 1.1, .08], [x, .55, -8.1]));
+  g.add(R('#455a64', [7.8, .12, 1], [9.1, 1.12, -8.5]), R('#263238', [7.8, .04, .8], [9.1, 1.2, -8.5]));
+  for (const rx of [20.6, 24]) { for (const [a, b] of [[-1.4, 0], [1.4, 0]]) g.add(R('#1565c0', [.1, 3.2, .1], [rx + a, 1.6, -5.4]), R('#1565c0', [.1, 3.2, .1], [rx + a, 1.6, -6.4])); for (const y of [.15, 1.55, 2.95]) g.add(R('#ff7043', [3, .1, 1.1], [rx, y, -5.9])); }
+  for (let i = 0; i < 4; i++) { const p = palletModel(i + 3); p.position.set(X + 20.6 + (i % 2 ? .7 : -.7), 1.65 + (i > 1 ? 1.4 : 0), -5.9); g.add(p); }
+  g.add(R('#ffd54f', [9, .02, .12], [19, .07, -2.2]), R('#ffd54f', [.12, .02, 3], [14.5, .07, -3.6]));   // 堆高機作業區黃線
+  // D 區：物流調度辦公室（兩層、玻璃窗帶、招牌）
+  g.add(R('#eceff1', [8, 6, 7], [-23, 3, -8.5]), R('#546e7a', [8.4, .3, 7.4], [-23, 6.15, -8.5]), R('#81d4fa', [7, .9, .06], [-23, 1.7, -4.97]), R('#81d4fa', [7, .9, .06], [-23, 4.3, -4.97]), R('#5d4037', [1.2, 2, .08], [-21, 1, -4.96]));
+  g.add(R('#bdbdbd', [6, .1, 3], [-23, .05, -3.3]));
+  // B 區：大型貨車停車場（10 格、白色標線、車位編號在動態層）＋維修洗車廠
+  g.add(R('#78909c', [38, .05, 15], [-24, .03, 14.5]));
+  for (let i = 0; i <= 5; i++) g.add(R('#fafafa', [.12, .02, 5.4], [-41 + i * 4.6, .08, 9.8]), R('#fafafa', [.12, .02, 5.4], [-41 + i * 4.6, .08, 19.2]));
+  g.add(R('#fafafa', [23, .02, .12], [-29.5, .08, 7.1]), R('#fafafa', [23, .02, .12], [-29.5, .08, 21.9]), R('#ffd54f', [36, .02, .12], [-24, .08, 14.5]));
+  g.add(R('#cfd8dc', [7, 4.2, 6], [-59, 2.1, 14]), R('#455a64', [7.4, .3, 9.6], [-59, 4.35, 12.2]), R('#37474f', [5, 3.4, .08], [-59, 1.7, 10.96]), R('#90a4ae', [.25, 4.2, .25], [-62.4, 2.1, 7.6]), R('#90a4ae', [.25, 4.2, .25], [-55.6, 2.1, 7.6]));
+  g.add(R('#ffca28', [2.6, .15, 3.4], [-59, .55, 9]), R('#757575', [.2, 1.1, .2], [-60.2, .55, 7.6]), R('#757575', [.2, 1.1, .2], [-57.8, .55, 7.6]), R('#757575', [.2, 1.1, .2], [-60.2, .55, 10.4]), R('#757575', [.2, 1.1, .2], [-57.8, .55, 10.4]), R('#e53935', [1, .8, .5], [-61.6, .4, 10]), R('#424242', [.8, 1.2, .5], [-56.4, .6, 10.2]));
+  g.add(R('#b3e5fc', [5, .04, 5], [-51, .05, 11]), R('#0288d1', [.3, 3, .3], [-53.4, 1.5, 11]), R('#0288d1', [.3, 3, .3], [-48.6, 1.5, 11]), R('#0288d1', [5.1, .3, .3], [-51, 3, 11]), R('#78909c', [4.6, .06, 3.2], [-44, .035, 5.8]));
+  // 能源補給站（加油、電動貨車充電）
+  g.add(R('#fafafa', [11, .3, 6], [29, 4.2, 10.5]), R('#2e7d32', [11.1, .35, .1], [29, 4.1, 7.45]), ...[24.5, 33.5].map(x => R('#eceff1', [.35, 4.1, .35], [x, 2.05, 10.5])), R('#9e9e9e', [11, .1, 6], [29, .05, 10.5]));
+  for (const [x, c] of [[26, '#e53935'], [28.5, '#e53935'], [31, '#00acc1'], [33, '#00acc1']]) g.add(R(c, [.8, 1.7, .55], [x, .85, 10.5]), R('#212121', [.5, .35, .05], [x, 1.3, 10.79]));
+  // 司機休息站：建築、遮陽棚、座椅、販賣機
+  g.add(R('#fff3e0', [6, 3, 4.5], [14, 1.5, 12.5]), R('#ef6c00', [6.6, .25, 5], [14, 3.1, 12.5]), R('#ff8a65', [5, .12, 3.2], [14, 2.6, 8.6]), R('#9e9e9e', [.1, 2.6, .1], [11.6, 1.3, 7.1]), R('#9e9e9e', [.1, 2.6, .1], [16.4, 1.3, 7.1]));
+  for (const x of [12.2, 15.6]) g.add(R('#8d6e63', [1.4, .08, .8], [x, .75, 8.6]), R('#6d4c41', [.1, .75, .1], [x, .37, 8.6]), R('#a1887f', [1.4, .08, .35], [x, .45, 7.8]), R('#a1887f', [1.4, .08, .35], [x, .45, 9.4]));
+  g.add(R('#d32f2f', [.9, 1.9, .7], [17.6, .95, 10.2]), R('#1976d2', [.9, 1.9, .7], [17.6, .95, 11.2]), R('#e3f2fd', [.6, .8, .04], [17.6, 1.3, 9.84]), R('#e3f2fd', [.6, .8, .04], [17.6, 1.3, 10.84]));
+  // F 區：地磅（磅台、遮雨棚、顯示器支架）＋大門（門柱、橫樑）＋警衛亭
+  g.add(R('#78909c', [6, .1, 2.4], [41.5, .06, 3.15]), R('#ffd54f', [6, .02, .12], [41.5, .12, 1.95]), R('#ffd54f', [6, .02, .12], [41.5, .12, 4.35]));
+  g.add(R('#eceff1', [.3, 4.6, .3], [38.6, 2.3, 5.3]), R('#eceff1', [.3, 4.6, .3], [44.4, 2.3, 5.3]), R('#eceff1', [.3, 4.6, .3], [38.6, 2.3, -.6]), R('#eceff1', [.3, 4.6, .3], [44.4, 2.3, -.6]), R('#90a4ae', [6.6, .25, 6.4], [41.5, 4.65, 2.35]));
+  g.add(R('#455a64', [.2, 2.4, .2], [45.4, 1.2, 5.6]));
+  g.add(R('#37474f', [1.2, 6, 1.2], [LG_GATE_X, 3, -1.4]), R('#37474f', [1.2, 6, 1.2], [LG_GATE_X, 3, 5.8]), R('#2e7d32', [1.4, 1.4, 8.8], [LG_GATE_X, 6.4, 2.2]));
+  g.add(R('#eceff1', [2.2, 2.6, 2.2], [LG_GATE_X + 2.6, 1.3, 7.6]), R('#1565c0', [2.5, .25, 2.5], [LG_GATE_X + 2.6, 2.72, 7.6]), R('#81d4fa', [.06, 1, 1.6], [LG_GATE_X + 1.48, 1.6, 7.6]), R('#ffeb3b', [.4, .4, .4], [LG_GATE_X - .4, .2, -.2]));
+  g.add(R('#fafafa', [.2, .02, 4], [LG_GATE_X - 1.2, .08, 2.2]));
+  // 貨櫃堆場（不同顏色的貨櫃，波浪紋）
+  const CC = ['#c62828', '#1565c0', '#2e7d32', '#ef6c00', '#6a1b9a', '#00838f'];
+  for (let i = 0; i < 9; i++) { const c = CC[i % 6], x = 34 + (i % 3) * 3.2, z = -12 - Math.floor(i / 3) * 0, y = 1.3 + Math.floor(i / 3) * 2.6; if (i >= 6 && i % 3 === 2) continue;
+    g.add(R(c, [2.8, 2.5, 7], [x, y, z]), ...[-2.6, -1.3, 0, 1.3, 2.6].map(dz => R(c === '#c62828' ? '#b71c1c' : '#263238', [2.84, 2.3, .06], [x, y, z + dz]))); }
+  // 區域指示牌、限速牌
+  const SG = [[-4, -3.0, 'A 主要物流倉庫'], [-24, 6.4, 'B 貨車停車場・維修'], [16, -2.6, 'C 貨物作業區'], [-23, -2.4, 'D 調度辦公室'], [14, 6.2, 'D 司機休息站'], [41.5, 6.2, 'F 地磅・園區大門']];
+  for (const [x, z] of [[-34, 5.6], [24, 5.6], [-64, 5.6]]) g.add(R('#9e9e9e', [.08, 2.2, .08], [x, 1.1, z]), rod('#e53935', [.45, .06, .45], [X + x, 2.3, z + .05], [Math.PI / 2, 0, 0]), rod('#fafafa', [.36, .07, .36], [X + x, 2.3, z + .07], [Math.PI / 2, 0, 0]));
+  return SG;
+}
+function logiSigns(S3, X, SG) {   // 有字的牌子（有貼圖，不合併）
+  const G = new THREE.Group();
+  for (const [x, z, t] of SG) { const p = lgSign(t, 3.6); p.position.set(X + x, 2.6, z); G.add(p); }
+  const top = textPlane('🏭 歡樂國際農業物流產業園區', '#2e7d32', '#ffffff', 8.6, 1.1, 90); top.position.set(X + LG_GATE_X, 6.4, 6.62); top.rotation.y = 0; G.add(top);
+  const off = textPlane('📊 物流調度辦公室', '#455a64', '#ffffff', 5.6, .8, 90); off.position.set(X - 23, 5.4, -4.9); G.add(off);
+  const so = textPlane('📦 自動化分貨中心', '#00838f', '#ffffff', 6, .8, 90); so.position.set(X + 20, 4.9, -6.9); G.add(so);
+  const mt = textPlane('🔧 貨車維修・洗車', '#455a64', '#ffffff', 5.2, .7, 90); mt.position.set(X - 59, 3.7, 7.4); G.add(mt);
+  const en = textPlane('⛽ 加油・⚡ 電動貨車充電', '#2e7d32', '#ffffff', 6.6, .55, 80); en.position.set(X + 29, 4.6, 7.4); G.add(en);
+  const rs = textPlane('☕ 司機休息站', '#ef6c00', '#ffffff', 3.6, .6, 80); rs.position.set(X + 14, 2.55, 10.22); G.add(rs);
+  const air = textPlane('✈️ 往國際航空貨運機場（E 區）', '#0d47a1', '#ffffff', 6.6, .8, 90); air.position.set(X - 64, 3.4, 5.9); G.add(air, blk('#455a64', [.15, 3.2, .15], [X - 67, 1.6, 5.8]), blk('#455a64', [.15, 3.2, .15], [X - 61, 1.6, 5.8]));
+  air.traverse(o => o.userData.hit = {type:'act', act:'goAir', tip:'<b>✈️ 國際航空貨運機場</b><br>點一下前往'});
+  const hb = new THREE.Mesh(new THREE.BoxGeometry(8.2, 6.2, 7.2), new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false})); hb.position.set(X - 23, 3, -8.5); G.add(hb);   // 調度辦公室：點建築打開
+  for (const o of [hb, off]) o.userData.hit = {type:'act', act:'lgOffice', tip:'<b>📊 物流調度辦公室</b><br>車隊、出貨量、今日收入、航空貨運入口'};
+  for (let i = 0; i < 10; i++) { const p = textPlane('P' + String(i + 1).padStart(2, '0'), 'transparent', '#ffffff', 1.4, .7, 90); p.rotation.x = -Math.PI / 2; p.position.set(X - 38.7 + (i % 5) * 4.6, .1, i < 5 ? 8.2 : 20.8); G.add(p); }
+  W.lgScaleTx = [textPlane('⚖️ 地磅 0.0 噸', '#263238', '#ffffff', 2.4, .55, 80), textPlane('⚖️ 18.6 噸 ✔ 放行', '#2e7d32', '#ffffff', 2.4, .55, 80)];
+  for (const p of W.lgScaleTx) { p.position.set(X + 45.4, 2.6, 5.72); G.add(p); } W.lgScaleTx[1].visible = false;
+  S3.add(plKeep(G)); (W.lgHide ??= []).push(G); return G;
+}
+function logiFx(S3, X) {   // 會動的：輸送帶上的貨箱、2 台堆高機、棧板、大門柵欄、洗車刷、NPC 停車場貨車、工作人員；路燈、樹（合併）
+  const G = new THREE.Group(), hi = GFX_PBR() && !W.gfxLite, F = {G, boxes:[], fk:[], npc:[]};
+  for (let i = 0; i < 9; i++) { const b = blk(['#c8a165', '#d7b47a', '#b8905a'][i % 3], [.5, .38, .5], [0, 1.43, -8.5]); G.add(b); F.boxes.push(b); }
+  for (const [k, col] of [[0, '#fbc02d'], ...(hi ? [[1, '#ef6c00']] : [])]) { const m = forkliftModel(col), pal = palletModel(k); m.userData.forks.add(pal); pal.position.set(0, .05, 1.4); G.add(m);
+    const rack = palletModel(k + 1), st = palletModel(k + 2); G.add(rack, st); F.fk.push({m, pal, rack, st, k}); }
+  const arm = new THREE.Group(); arm.position.set(X + LG_GATE_X - .4, 1, -.2); arm.add(blk('#e53935', [.16, .16, 4.4], [0, 0, 2.2]), ...[.6, 1.6, 2.6, 3.6].map(z => blk('#fafafa', [.17, .17, .4], [0, 0, z]))); G.add(arm); F.arm = arm;
+  const arm2 = new THREE.Group(); arm2.position.set(X - 46.4, 1, 6.6); arm2.add(blk('#e53935', [4.4, .16, .16], [2.2, 0, 0]), ...[.6, 1.6, 2.6, 3.6].map(x => blk('#fafafa', [.4, .17, .17], [x, 0, 0]))); G.add(arm2, blk('#ffeb3b', [.4, .4, .4], [X - 46.6, .2, 6.6])); F.arm2 = arm2;
+  F.brush = [-52.2, -49.8].map(x => { const b = rod('#ab47bc', [.5, 2.4, .5], [X + x, 1.3, 11]); G.add(b); return b; });
+  const lot = [[0, 0], [2, 0], [3, 1], [6, 1], [8, 1]]; for (const [i] of lot) { const t = mcModel('truck'); t.position.set(X - 38.7 + (i % 5) * 4.6, 0, i < 5 ? 10.4 : 18.6); t.rotation.y = i < 5 ? Math.PI : 0; t.traverse(o => { if (o.isMesh && o.material?.color?.getHexString?.() === '1e88e5') o.material = mat(['#c62828', '#2e7d32', '#6d4c41', '#00838f', '#5e35b1'][i % 5]); }); G.add(t); }
+  if (hi) { const t = mcModel('truck'); G.add(t); F.npcTruck = t; }
+  // 工作人員：裝卸工人（2）、保全（1）、司機（2）、技師（1）；省電模式只留保全和 1 個工人
+  const ids = Object.keys(VIL), P = [['load', -1, 9, -3.4], ...(hi ? [['load2', -1, 11, -3.4]] : []), ['guard', 0, LG_GATE_X + 2.6, 9], ...(hi ? [['drv', 0, 12.4, 8.0], ['drv2', 0, 15, 9.6], ['mech', 0, -57.2, 8.2]] : [])];
+  P.forEach(([role, , x, z], i) => { const m = vilModel(ids[(i * 3 + 2) % ids.length]); m.position.set(X + x, 0, z); G.add(m); F.npc.push({m, role, x0:x, z0:z, i}); });
+  // 路燈（道路兩側、停車場）、樹（不規則）
+  const L = new THREE.Group();
+  for (let x = -70; x <= 56; x += 14) L.add(lgLamp(X + x, 5.8, -1)); for (let x = -63; x <= 48; x += 14) if (x < -16 || x > 30) L.add(lgLamp(X + x, -.9, 1));
+  L.add(lgLamp(X - 43, 14.5, 1), lgLamp(X - 5, 14.5, -1));
+  const T = []; for (let i = 0; i < 26; i++) { const side = i % 2, x = -72 + i * 5.2 + (lgHash(i) - .5) * 2.5, z = side ? 24 + lgHash(i, 1) * 3 : -19 - lgHash(i, 2) * 6; if (!side && x > -30 && x < 30) continue; if (side && x > 40) continue; T.push([x, z, .85 + lgHash(i, 4) * .5, i]); }
+  T.push([-46, -2, 1.1, 40], [-40, -4, .9, 41], [-52, -6, 1.2, 42], [-34, -13, 1, 43], [-30, -16, .9, 44], [31, -2.8, .9, 45], [36, -3.5, .8, 46], [-8, 23, 1.1, 47], [-46, 23, 1, 48], [24, 16, 1, 49], [36, 15, .9, 50]);
+  for (const [x, z, s, i] of T) L.add(lgTree(X + x, z, s, i));
+  for (let i = 0; i < 18; i++) L.add(ball(['#7cb342', '#9ccc65', '#689f38'][i % 3], [.7, .45, .7], [X - 60 + i * 3.3 + lgHash(i, 7) * 1.5, .25, 6.3 + lgHash(i, 8) * .6]));
+  mergeVC(L); L.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(plKeep(L)); (W.lgHide ??= []).push(L);
+  G.traverse(o => { if (o.isMesh) o.castShadow = true; }); S3.add(plKeep(G)); W.lgFx = F; W.lgHide.push(G);
+}
+// 每一格：依時間算（不寫資料庫），只在物流園區畫面時跑
+const FK_T = 27.5, FK_K = [[0, 24, -4.2, Math.PI, .12, .5, 1], [2, 24, -4.2, Math.PI, .5, .5, 1], [5, 24, -1, Math.PI, .5, .5, 1], [6, 24, -1, -Math.PI / 2, .5, .5, 1], [11, 15.5, -1, -Math.PI / 2, .5, .5, 1], [12, 15.5, -1, Math.PI, .5, .5, 1], [14, 15.5, -2, Math.PI, .5, .5, 1], [16, 15.5, -2, Math.PI, .12, .12, 0], [18, 15.5, -1, Math.PI, .12, .12, 0], [19, 15.5, -1, Math.PI / 2, .12, .12, 0], [24, 24, -1, Math.PI / 2, .12, .12, 0], [25, 24, -1, Math.PI, .12, .12, 0], [27.5, 24, -4.2, Math.PI, .12, .12, 0]];
+function fkAt(t) {   // 堆高機在循環時間 t 的位置、車頭方向、貨叉高度、有沒有載貨
+  t = ((t % FK_T) + FK_T) % FK_T; let i = 0; while (i < FK_K.length - 2 && FK_K[i + 1][0] <= t) i++;
+  const a = FK_K[i], b = FK_K[i + 1], u = (t - a[0]) / (b[0] - a[0]); let d = b[3] - a[3]; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
+  return {x:a[1] + (b[1] - a[1]) * u, z:a[2] + (b[2] - a[2]) * u, ry:a[3] + d * u, fy:a[4] + (b[4] - a[4]) * u, carry:a[6], t};
+}
+function npcWalk(m, t, ph, moving) { const u = m.userData, s = moving ? Math.sin(t * 7 + ph) * .6 : 0; if (u.legL) u.legL.rotation.z = s; if (u.legR) u.legR.rotation.z = -s; if (u.armL) u.armL.rotation.z = -s * .7; if (u.armR) u.armR.rotation.z = s * .7; }
+function lgFxTick(t, dt) {
+  const F = W.lgFx; if (!F) return; const X = LOGI_X;
+  F.boxes.forEach((b, i) => { const u = ((t * .8 + i * .87) % 7.8); b.position.x = X + 5.3 + u; b.position.y = 1.43; });   // 輸送帶：倉庫 → 分貨中心
+  for (const K of F.fk) { const off = K.k ? 13.75 : 0, dx = K.k ? -3.4 : 0, p = fkAt(t + off);
+    if (K.k) { const w = (t % 16) / 16, ph = w < .5 ? w * 2 : 2 - w * 2; K.m.position.set(X + 20.6, 0, -2.8 - ph * 1.1); K.m.rotation.y = Math.PI; K.m.userData.forks.position.y = .12 + ph * 1.35; K.pal.visible = ph > .35; K.rack.visible = ph <= .35; K.rack.position.set(X + 20.6, 1.5, -5.9); K.st.visible = false; continue; }
+    K.m.position.set(X + p.x + dx, 0, p.z); K.m.rotation.y = p.ry; K.m.userData.forks.position.y = p.fy; K.pal.visible = !!p.carry && p.t >= 2;
+    K.rack.visible = p.t < 2 || p.t > 25; K.rack.position.set(X + 24 + dx, .02, -5.4);
+    K.st.visible = p.t >= 16 && p.t < 24; K.st.position.set(X + 15.5 + dx, .02, -3.2); K.st.scale.setScalar(p.t > 23 ? Math.max(.01, 24 - p.t) : 1);
+  }
+  // 大門柵欄、地磅：玩家的貨車開到附近就升起來、顯示重量
+  let near = false, onScale = false; for (const V of W.lgTrucks || []) if (V.m.visible) { const x = V.m.position.x - X; if (Math.abs(x - LG_GATE_X) < 7 && V.m.position.z > -1) near = true; if (x > LG_SCALE[0] && x < LG_SCALE[1] && V.m.position.z > 1.5) onScale = true; }
+  F.arm2T = F.npcTruck && F.npcTruck.visible && Math.abs(F.npcTruck.position.x - (X - 44)) < 3 && F.npcTruck.position.z > 2.5 && F.npcTruck.position.z < 10 ? 1 : 0;
+  F.armA = (F.armA || 0) + ((near ? 1.35 : 0) - (F.armA || 0)) * Math.min(1, dt * 4); F.arm.rotation.x = -F.armA;
+  F.arm2A = (F.arm2A || 0) + ((F.arm2T ? 1.35 : 0) - (F.arm2A || 0)) * Math.min(1, dt * 4); F.arm2.rotation.z = F.arm2A;
+  if (onScale) F.scaleT = t; const show = t - (F.scaleT ?? -99) < 3;   // 地磅：貨車離開後顯示最後的重量 3 秒
+  if (W.lgScaleTx && W.lgScaleTx[1].visible !== show) { W.lgScaleTx[1].visible = show; W.lgScaleTx[0].visible = !show; }
+  for (const b of F.brush) b.rotation.y += dt * 4;
+  // NPC 停車場貨車：從西邊柵欄進來 → 停進 P05 → 停一下 → 倒出去 → 往西開走（只在停車場和西邊，不上主要車道）
+  if (F.npcTruck) { const c = t % 60, m = F.npcTruck, H = Math.PI / 2, L = [[0, -76, 1.25, H], [9, -46, 1.25, H], [11, -44, 4.5, 0], [13, -44, 12, 0], [15, -41, 14.5, H], [19, -20.3, 14.5, H], [21.5, -20.3, 18.6, 0], [33, -20.3, 18.6, 0], [35.5, -20.3, 14.5, 0], [37, -20.3, 14.5, -H], [41, -41, 14.5, -H], [43, -44, 12, Math.PI], [45, -44, 4.5, Math.PI], [47, -46, 1.25, -H], [55, -76, 1.25, -H], [60, -76, 1.25, -H]];
+    let i = 0; while (i < L.length - 2 && L[i + 1][0] <= c) i++; const a = L[i], b = L[i + 1], u = Math.min(1, (c - a[0]) / (b[0] - a[0])); let d = b[3] - a[3]; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
+    m.position.set(X + a[1] + (b[1] - a[1]) * u, 0, a[2] + (b[2] - a[2]) * u); m.rotation.y = i === 7 ? 0 : a[3] + d * u; m.visible = c < 55; }   // i=7：倒車出車位，車頭不轉
+  // 工作人員
+  for (const N of F.npc) { const m = N.m;
+    if (N.role === 'load' || N.role === 'load2') { const per = 14, c = ((t + N.i * 5) % per) / per, go = c < .5, u = go ? c * 2 : 2 - c * 2, x = N.x0 + u * 4.6; m.position.set(X + x, 0, N.z0); m.rotation.y = go ? 0 : Math.PI; npcWalk(m, t, N.i, true); }
+    else if (N.role === 'guard') { m.rotation.y = Math.PI / 2; const u = m.userData; if (u.armR) u.armR.rotation.x = near ? -2.4 + Math.sin(t * 8) * .3 : 0; npcWalk(m, t, 0, false); }
+    else if (N.role === 'drv2') { const c = (t % 20) / 20, go = c < .5, u = go ? c * 2 : 2 - c * 2; m.position.set(X + 15 + u * 2, 0, 9.6 + u * .6); m.rotation.y = go ? -.3 : Math.PI - .3; npcWalk(m, t, 2, u > .02 && u < .98); }
+    else if (N.role === 'mech') { const u = m.userData; if (u.armR) u.armR.rotation.x = Math.sin(t * 5) * .8; if (u.armL) u.armL.rotation.x = -Math.sin(t * 5 + 1) * .6; m.rotation.y = 0; }
+    else { m.rotation.y = -Math.PI / 2; npcWalk(m, t, 1, false); } }
+}
+// 調度辦公室：車隊、出貨量、今日配送收入、燃料成本、航空貨運入口
+function openLgOffice() {
+  const f = S.my, G = f.lg || {}, L = lgLv(f), docks = (LG_L[L]?.docks || 0) + (L ? coldDock(f) : 0), trips = G.trips || [];
+  const dayOf = t => new Date(t + 8 * 3600e3).toISOString().slice(0, 10), d1 = dayOf(now()), today = (f.trade || []).filter(t => /配送合約/.test(t.m || '') && dayOf(t.t || 0) === d1), inc = today.reduce((a, t) => a + Math.max(0, t.c || 0), 0);
+  const fuel = (f.trade || []).filter(t => /燃料|加油/.test(t.m || '') && dayOf(t.t || 0) === d1).reduce((a, t) => a + Math.abs(Math.min(0, t.c || 0)), 0);
+  const rows = [...Array(docks).keys()].map(i => { const T = trips.find(x => (x.dock || 0) === i), P = T ? lgTruckPos(T) : null, who = T ? esc(f.lgc?.list?.find(o => o.id === T.cid)?.who || '') : '';
+    return `<tr><td>${i + 1} 號車位</td><td>${!mcLv(f, 'truck') ? '還沒有運輸車' : !T ? '🚚 待命中' : P.ph === 'out' ? '🚚 出發送貨' : P.ph === 'in' ? '🚚 回程中' : '🅿️ 送貨中 ' + Math.floor(P.k * 100) + '%'}</td><td>${who || '—'}</td><td>${T ? fmtDur(T.t0 + T.dur - now()) : '—'}</td></tr>`; }).join('');
+  S.modal = () => openModal('📊 物流調度辦公室', `<div class="popbox"><small>${L ? LG_L[L].n : '還沒蓋物流站'}・車位 ${docks} 個・運輸車 ${mcLv(f, 'truck') ? '第 ' + mcLv(f, 'truck') + ' 級' : '還沒有'}</small></div>
+    <table class="tbl" style="width:100%;margin:8px 0"><tr><th>車位</th><th>狀態</th><th>目的地</th><th>還要</th></tr>${rows || '<tr><td colspan=4>還沒有車位</td></tr>'}</table>
+    <div>📦 今天完成配送：${today.length} 筆・💰 收入 ${inc.toLocaleString()}</div>
+    <div>⛽ 今天燃料與物流成本：${fuel ? fuel.toLocaleString() : '0'}（跟農機燃料、維修共用同一套帳，不會重複算）</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="logi">📋 配送合約</button><button class="btn" data-act="goAir">✈️ 航空貨運（國際機場）</button></div>`); S.modal();
+}
+// ================= ✈️ V3.3 歡樂國際航空貨運機場（好友共用）=================
+// 資料：airports/{id}（共用：成員、邀請、等級、每位成員公開的航空公司／飛機／航班 pub[uid]）＋ 自己的 farms/{uid}.air（真正的飛機、航班、金幣、貨物）
+// 兩份在同一筆交易裡更新（B.txAir），金幣和貨物只在自己的農場；航班時間全部在出發時排好（跑道時段不重疊），畫面上的飛機位置完全由時間算出 → 每個人看到的一樣
+const AIR_X = -1950;
+const AIR_LV = [null, {n:'小型航空貨運站', c:120000, stands:6, types:['s']}, {n:'國際航空貨運中心', c:350000, stands:12, types:['s', 'm']}, {n:'國際航空物流機場', c:900000, stands:16, types:['s', 'm', 'l']}];
+const AIR_MEM_MAX = 20, AIR_PL_MAX = 3, AIR_LV_REQ = 18, AIR_SLOTS = ['p0', 'p1', 'p2'];
+const PLANES = {
+  s:{n:'小型貨機', em:'🛩️', c:80000, cap:80, alv:1, cls:['near'], fuel:9, L:11, R:.9, b:6.5, fee:300},
+  m:{n:'中型貨機', em:'✈️', c:250000, cap:250, alv:2, cls:['near', 'asia'], fuel:20, L:15, R:1.12, b:7.3, fee:800},
+  l:{n:'大型貨機', em:'🛫', c:650000, cap:600, alv:3, cls:['near', 'asia', 'long'], fuel:38, L:19, R:1.45, b:8.8, fee:1800},
+};
+// 航線：單程分鐘數是「壓縮過的遊戲時間」；want＝目的地特別想要的商品類別（多 20%）；mult＝出口加價
+const DEST = [
+  {id:'tyo', n:'日本東京', em:'🗾', cls:'near', min:40, lv:18, mult:1.5, want:['crop', 'proc'], lon:139.7, lat:35.7},
+  {id:'sel', n:'韓國首爾', em:'🇰🇷', cls:'near', min:35, lv:18, mult:1.45, want:['crop', 'prod'], lon:127, lat:37.6},
+  {id:'bkk', n:'泰國曼谷', em:'🇹🇭', cls:'asia', min:55, lv:22, mult:1.65, want:['prod', 'proc'], lon:100.5, lat:13.8},
+  {id:'sin', n:'新加坡', em:'🇸🇬', cls:'asia', min:60, lv:22, mult:1.7, want:['sea', 'crop'], lon:103.8, lat:1.35},
+  {id:'dxb', n:'阿聯杜拜', em:'🇦🇪', cls:'long', min:100, lv:26, mult:1.9, want:['proc', 'prod'], lon:55.3, lat:25.2},
+  {id:'syd', n:'澳洲雪梨', em:'🇦🇺', cls:'long', min:120, lv:26, mult:1.95, want:['sea', 'proc'], lon:151.2, lat:-33.9},
+  {id:'lax', n:'美國洛杉磯', em:'🇺🇸', cls:'long', min:150, lv:28, mult:2.05, want:['crop', 'sea'], lon:-118.2, lat:34},
+  {id:'cdg', n:'法國巴黎', em:'🇫🇷', cls:'long', min:160, lv:28, mult:2.1, want:['proc', 'crop'], lon:2.35, lat:48.85},
+];
+const DEST_BY = Object.fromEntries(DEST.map(d => [d.id, d]));
+const AIR_CAT = id => CROPS[id] ? 'crop' : PROD[id] ? 'prod' : SEA[id] ? 'sea' : PROC[id] ? 'proc' : '';
+const AIR_COLS = ['#1565c0', '#c62828', '#2e7d32', '#6a1b9a', '#ef6c00', '#00838f', '#37474f', '#ad1457', '#f9a825'];
+const AIR_LOGOS = ['🌾', '🍓', '🐄', '🐟', '🌻', '🍊', '🥬', '⭐', '🌈', '🐝', '🌸', '🍍'];
+// 航班時間（毫秒）：裝貨 90 秒 → 等候跑道（停機位上）→ 推出＋滑行 → 對正跑道 12 秒 → 起飛 → 去程 → 送達結算 → 卸貨整補 5 分鐘 → 回程 → 進場 45 秒 → 落地滑行 22 秒 → 滑回停機位 → 關發動機 10 秒 → 待命
+const AT = {LOAD:90e3, LINE:12e3, TO_VIS:40e3, TURN:5 * 60e3, APP:45e3, ROLL:22e3, PARK:10e3, TAXI_V:7, TO_WIN:[15e3, 25e3], LD_WIN:[35e3, 20e3], GAP:5e3};
+const airNow = () => Date.now() + (S.skew || 0);
+const airMin = d => Math.round(d.min * 60e3 / SPEED);
+// ----- 機場配置（相對 AIR_X；z 越大越靠近鏡頭）-----
+// 停機位一排 16 個在北邊 z=-14（機頭朝北），機坪車道 z=-1、滑行道 A z=8（出發往西）、滑行道 B z=18（落地後往西回停機位）、跑道中心 z=32（往東起飛、往東降落）
+const AP = {STAND_Z:-14, LANE:-1, TWA:8, TWB:18, RWY:32, HOLD_X:-150, TD_X:-110, EXIT_X:132, DECK_Z:50};   // 落地滑行 22 秒（17→5 m/s）剛好停在 x=132 的出口
+const standXZ = i => i == null ? null : i < 100 ? [(i - 7.5) * 19, AP.STAND_Z] : [-180 - ((i - 100) % 4) * 19, AP.STAND_Z - Math.floor((i - 100) / 4) * 26];
+const standName = i => i == null ? '—' : i < 100 ? 'A' + String(i + 1).padStart(2, '0') : 'R' + String(i - 99).padStart(2, '0');
+const pathLen = P => P.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
+const taxiOutPath = i => { const [x] = standXZ(i); return [[x, AP.TWA], [AP.HOLD_X, AP.TWA], [AP.HOLD_X, AP.RWY]]; };   // 推出到滑行道 A 以後：往西到跑道頭等候點，轉進跑道
+const taxiInPath = i => { const [x, z] = standXZ(i); return [[AP.EXIT_X, AP.RWY], [AP.EXIT_X, AP.TWB], [x, AP.TWB], [x, AP.LANE], [x, z]]; };
+const PUSH_MS = 18e3, PUSH_REV = 14e3;   // 推出：拖車把飛機倒推到滑行道 A（14 秒），再原地轉向（4 秒）
+// 跑道排程：所有成員的航班起降時段都不重疊（起飛占跑道 to-15s～to+25s、降落占 la-35s～la+20s）
+function rwyBusy(ap, skipId) { const L = []; for (const P of Object.values(ap?.pub || {})) for (const p of Object.values(P.p || {})) { const F = p.fl; if (!F || F.id === skipId || !F.t) continue; L.push([F.t.to - AT.TO_WIN[0], F.t.to + AT.TO_WIN[1]], [F.t.la - AT.LD_WIN[0], F.t.la + AT.LD_WIN[1]]); } return L; }
+function rwySlot(busy, tMin, win) { let t = Math.ceil(tMin / 1000) * 1000; for (let k = 0; k < 2000; k++) { const a = t - win[0] - AT.GAP, b = t + win[1] + AT.GAP; const hit = busy.find(([x, y]) => x < b && y > a); if (!hit) return t; t = Math.ceil((hit[1] + win[0] + AT.GAP + 1) / 1000) * 1000; } return t; }
+// 依出發時間排好整趟航班的所有時間（loadingAt ≤ taxiOutAt ≤ takeoffAt < deliveryAt ≤ returnStartAt < landingAt ≤ readyAt）
+function airSchedule(ap, st, d, t0) {
+  const one = airMin(d), busy = rwyBusy(ap), outMs = PUSH_MS + pathLen(taxiOutPath(st)) / AT.TAXI_V * 1000, inMs = pathLen(taxiInPath(st)) / AT.TAXI_V * 1000;
+  const ld = t0, to = rwySlot(busy, ld + AT.LOAD + outMs + AT.LINE, AT.TO_WIN), tx = to - AT.LINE - outMs, dv = to + one, rs = dv + Math.round(AT.TURN / SPEED);
+  busy.push([to - AT.TO_WIN[0], to + AT.TO_WIN[1]]); const la = rwySlot(busy, rs + one, AT.LD_WIN), rd = la + AT.ROLL + inMs + AT.PARK;
+  return {ld, tx, to, dv, rs, la, rd};
+}
+// ----- 航班狀態機（純粹由時間決定；每位玩家、重新整理、斷線重連都算出一樣的階段）-----
+const PH_N = {IDLE:'🅿️ 待命中', LOADING:'📦 裝貨中', WAIT:'⏳ 等候跑道', TAXI_OUT:'🚕 滑行中', TAKEOFF:'🛫 起飛中', OUTBOUND:'✈️ 去程飛行', ARRIVED:'📦 已送達・卸貨', RETURN:'🔄 返航中', LANDING:'🛬 降落中', TAXI_IN:'🚕 滑回停機位', PARKING:'🅿️ 停妥・關發動機'};
+function flPhase(F, t = airNow()) {
+  if (!F || !F.t) return 'IDLE'; const T = F.t;
+  if (t < T.ld) return 'IDLE'; if (t < T.ld + AT.LOAD) return 'LOADING'; if (t < T.tx) return 'WAIT'; if (t < T.to) return 'TAXI_OUT'; if (t < T.to + AT.TO_VIS) return 'TAKEOFF';
+  if (t < T.dv) return 'OUTBOUND'; if (t < T.rs) return 'ARRIVED'; if (t < T.la - AT.APP) return 'RETURN'; if (t < T.la) return 'LANDING'; if (t < T.la + AT.ROLL) return 'LANDING';
+  if (t < T.rd - AT.PARK) return 'TAXI_IN'; if (t < T.rd) return 'PARKING'; return 'IDLE';
+}
+const flBusy = F => !!F && airNow() < (F.t?.rd || 0);
+function along(P, d) { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= L || i === P.length - 1) { const u = L ? Math.min(1, Math.max(0, d / L)) : 1; return {x:a[0] + (b[0] - a[0]) * u, z:a[1] + (b[1] - a[1]) * u, ry:Math.atan2(b[0] - a[0], b[1] - a[1])}; } d -= L; } const p = P[P.length - 1]; return {x:p[0], z:p[1], ry:0}; }
+// 飛機在時間 t 的姿態：位置（相對 AIR_X）、高度、航向、俯仰、起落架、貨艙門、發動機、拖車
+function flPose(F, st, t = airNow()) {
+  const sp = standXZ(st) || [0, AP.STAND_Z], park = {vis:true, x:sp[0], y:0, z:sp[1], ry:Math.PI, pit:0, gear:1, door:0, eng:0, tug:0, load:0};
+  const ph = flPhase(F, t); if (ph === 'IDLE' || !F) return {...park, ph}; const T = F.t;
+  if (ph === 'LOADING') { const e = t - T.ld; return {...park, ph, door:Math.min(1, e / 6e3, (AT.LOAD - e) / 6e3), load:e / AT.LOAD}; }
+  if (ph === 'WAIT') return {...park, ph, eng:t > T.tx - 20e3 ? 1 : 0};
+  if (ph === 'TAXI_OUT') { const e = t - T.tx, outMs = T.to - AT.LINE - T.tx;
+    if (e < PUSH_REV) { const u = e / PUSH_REV, uu = u * u * (3 - 2 * u); return {...park, ph, z:sp[1] + (AP.TWA - sp[1]) * uu, eng:e > 6e3 ? 1 : 0, tug:1}; }   // 推出：倒車，機頭還朝北
+    if (e < PUSH_MS) { const u = (e - PUSH_REV) / (PUSH_MS - PUSH_REV), to = sp[0] > AP.HOLD_X ? -Math.PI / 2 : Math.PI / 2; return {...park, ph, z:AP.TWA, ry:Math.PI + (to - Math.PI + (to < 0 ? 2 * Math.PI : 0)) * u, eng:1, tug:u < .5 ? 1 : 0}; }
+    if (e < outMs) { const P = taxiOutPath(st), p = along(P, (e - PUSH_MS) / 1000 * AT.TAXI_V); return {...park, ph, x:p.x, z:p.z, ry:p.ry, eng:1}; }
+    const u = Math.min(1, (e - outMs) / AT.LINE); return {...park, ph, x:AP.HOLD_X, z:AP.RWY, ry:(Math.PI / 2) * Math.min(1, u * 1.6), eng:1}; }   // 對正跑道：從朝南轉成朝東
+  if (ph === 'TAKEOFF') { const s = (t - T.to) / 1000, a = 1.17, vLo = a * 18, x = s < 18 ? .5 * a * s * s : 189.5 + vLo * (s - 18) + .3 * (s - 18) ** 2, up = Math.max(0, s - 18);
+    return {...park, ph, vis:x < 420, x:AP.HOLD_X + x, z:AP.RWY, y:up * 3.6 + up * up * .08, ry:Math.PI / 2, pit:s < 16 ? 0 : Math.min(.2, (s - 16) * .08), gear:up > 4 ? Math.max(0, 1 - (up - 4) / 4) : 1, eng:1}; }
+  if (ph === 'LANDING') { const s = (t - T.la) / 1000;   // s<0 進場、s≥0 落地滑行
+    if (s < 0) { const v = 17, gs = Math.tan(.1), x = AP.TD_X + v * s, y = -s * v * gs, fl = s > -5 ? (5 + s) / 5 : 0; return {...park, ph, vis:x > -560, x, z:AP.RWY, y:y * (1 - fl * .35), ry:Math.PI / 2, pit:.03 + fl * .1, gear:s > -30 ? 1 : Math.max(0, 1 - (-30 - s) / 4), eng:1}; }
+    const v0 = 17, v1 = 5, r = AT.ROLL / 1000, dec = (v0 - v1) / r, x = AP.TD_X + v0 * s - .5 * dec * s * s; return {...park, ph, x, z:AP.RWY, ry:Math.PI / 2, pit:Math.max(0, .1 - s * .06), eng:1}; }
+  if (ph === 'TAXI_IN') { const P = taxiInPath(st), p = along(P, (t - T.la - AT.ROLL) / 1000 * AT.TAXI_V); return {...park, ph, x:p.x, z:p.z, ry:p.ry, eng:1}; }
+  if (ph === 'PARKING') return {...park, ph, eng:(T.rd - t) / AT.PARK};
+  return {...park, ph, vis:false};   // 去程、送達、返航：不在機場（世界地圖顯示進度）
+}
+// 航程進度（世界地圖、看板用）：去程 0～1、返航 0～1
+function flProg(F, t = airNow()) { if (!F?.t) return null; const T = F.t; if (t < T.to) return {leg:'pre', k:0}; if (t < T.dv) return {leg:'out', k:(t - T.to) / (T.dv - T.to)}; if (t < T.rs) return {leg:'at', k:1}; if (t < T.la) return {leg:'back', k:(t - T.rs) / (T.la - T.rs)}; return {leg:'home', k:1}; }
+// 收入與成本（出發前顯示、出發時一次扣成本、送達時一次發收入）
+function airQuote(f, pt, d, cargo) {
+  const P = PLANES[pt], one = d.min, n = Object.values(cargo).reduce((a, b) => a + b, 0); let gross = 0, cold = 0;
+  for (const [id, q] of Object.entries(cargo)) { if (!q) continue; const base = itemInfo(id).sell || 1, w = d.want.includes(AIR_CAT(id)) ? 1.2 : 1; gross += base * q * d.mult * w; if (AIR_CAT(id) === 'prod' || AIR_CAT(id) === 'sea') cold += q * 2; }
+  const fuel = Math.round(P.fuel * one * 2 * (1 - (typeof repairDisc === 'function' ? repairDisc(f) : 0))), fee = P.fee + (d.cls === 'long' ? 600 : d.cls === 'asia' ? 300 : 0), hand = n, maint = Math.round(P.c * .002);
+  const cost = fuel + fee + hand + cold + maint; gross = Math.round(gross);
+  return {n, gross, fuel, fee, hand, cold, maint, cost, net:gross - cost, xp:Math.round(gross / 250)};
+}
+const airPool = f => { const L0 = levelOf(f.exp || 0).L; return Object.keys(f.wh || {}).filter(id => (f.wh[id] || 0) > 0 && AIR_CAT(id) && itemLv(id) <= L0 && !CROPS[id]?.gh && !CROPS[id]?.vil && id !== 'grass' && id !== 'manure'); };
+const airOf = f => { f.air ??= {}; f.air.p ??= {}; f.air.ops ??= []; f.air.al ??= null; f.air.ach ??= {}; f.air.st ??= {n:0, inc:0}; return f.air; };
+const myPlanes = f => AIR_SLOTS.map(k => [k, f?.air?.p?.[k]]).filter(([, p]) => p);
+// 公開給同機場成員看的資料（不含金幣、倉庫）
+const airPub = (f, name) => ({n:name, al:f.air?.al || null, p:Object.fromEntries(myPlanes(f).map(([k, p]) => [k, {t:p.t, reg:p.reg, st:p.st ?? null, fl:p.fl ? {id:p.fl.id, dest:p.fl.dest, t:p.fl.t, n:p.fl.n || 0, paid:!!p.fl.paid} : null}]))});
+function airStandsUsed(ap, skipUid) { const s = new Set(); for (const [u, P] of Object.entries(ap?.pub || {})) if (u !== skipUid) for (const p of Object.values(P.p || {})) if (p.st != null) s.add(p.st); return s; }
+function airFreeStand(ap, used) { const n = AIR_LV[ap.lv || 1].stands; for (let i = 0; i < n; i++) if (!used.has(i)) return i; for (let i = 100; i < 160; i++) if (!used.has(i)) return i; return null; }
+const alName = s => String(s || '').replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+const AIR_BAD = /幹|靠北|操你|白癡|智障|fuck|shit|bitch/i;
+const AIR_ACH = [
+  {id:'first', n:'第一次國際出貨', c:3000, ok:f => (f.air?.st?.n || 0) >= 1},
+  {id:'ten', n:'完成 10 趟航班', c:8000, ok:f => (f.air?.st?.n || 0) >= 10},
+  {id:'hund', n:'完成 100 趟航班', c:30000, ok:f => (f.air?.st?.n || 0) >= 100},
+  {id:'asia', n:'開通亞洲航線', c:5000, ok:f => !!f.air?.st?.asia},
+  {id:'long', n:'開通歐美長程航線', c:10000, ok:f => !!f.air?.st?.long},
+  {id:'big', n:'一次出口 500 件以上', c:10000, ok:f => (f.air?.st?.max || 0) >= 500},
+];
+// ----- ✈️ 半寫實貨機模型（機頭朝 +z）：小型＝高翼雙渦輪螺旋槳＋T 型尾翼；中型＝低翼後掠雙噴射；大型＝四發動機＋上層艙凸起 -----
+const PL_MAT = {};
+const plMat = (c, o = {}) => { const k = c + JSON.stringify(o); return PL_MAT[k] ??= new THREE.MeshStandardMaterial({color:c, roughness:o.r ?? .7, metalness:o.m ?? .05, envMapIntensity:.35, ...(o.vc ? {vertexColors:true} : {}), ...(o.e ? {emissive:o.e} : {}), side:o.ds ? THREE.DoubleSide : THREE.FrontSide}); };
+// 鏡像幾何：x 反過來，同時把每個三角形的頂點順序反過來（不然正反面顛倒，燈光會從下面照）
+function plMirror(g) { g = g.index ? g.toNonIndexed() : g; g.scale(-1, 1, 1); for (const k of Object.keys(g.attributes)) { const a = g.attributes[k], n = a.itemSize, A = a.array; for (let i = 0; i < a.count; i += 3) for (let j = 0; j < n; j++) { const t = A[(i + 1) * n + j]; A[(i + 1) * n + j] = A[(i + 2) * n + j]; A[(i + 2) * n + j] = t; } a.needsUpdate = true; } g.computeVertexNormals(); return g; }
+function plWing(span, c0, c1, sweep, th, col, mir) {   // 一邊的機翼（x 往外、z 往前；前緣在 z=0）；mir＝另一邊
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(span, -sweep); sh.lineTo(span, -sweep - c1); sh.lineTo(0, -c0); sh.lineTo(0, 0);
+  let g = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:th * .35, bevelSize:Math.min(.12, c1 * .2), bevelSegments:2}); g.rotateX(Math.PI / 2); g.translate(0, th / 2, 0); g.computeVertexNormals(); if (mir) g = plMirror(g);
+  return new THREE.Mesh(g, plMat(col));
+}
+function plFin(h, c0, c1, sweep, th, col) {   // 垂直尾翼（在 yz 平面、往後掠）
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(-sweep, h); sh.lineTo(-sweep - c1, h); sh.lineTo(-c0, 0); sh.lineTo(0, 0);
+  const g = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:th * .3, bevelSize:.06, bevelSegments:2}); g.rotateY(-Math.PI / 2); g.translate(th / 2, 0, 0); g.computeVertexNormals();
+  return new THREE.Mesh(g, plMat(col));
+}
+function plNacelle(r, len, col, jet) {   // 發動機艙：進氣口唇邊、往後收；jet＝噴射發動機（有風扇面），否則是渦輪螺旋槳
+  const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12, rr = jet ? r * (u < .08 ? .86 + u * 1.7 : u > .7 ? 1 - (u - .7) * 1.1 : 1) : r * (u < .15 ? .55 + u * 3 : u > .6 ? 1 - (u - .6) * 1.6 : 1); pts.push(new THREE.Vector2(Math.max(.04, rr), (.5 - u) * len)); }
+  const g = new THREE.LatheGeometry(pts, 16); g.rotateX(Math.PI / 2); const m = new THREE.Mesh(g, plMat(col)); const G = grp(m);
+  if (jet) { const fan = grp(new THREE.Mesh(new THREE.CircleGeometry(r * .8, 16), plMat('#37474f')), cone('#cfd8dc', [r * .28, r * .45, r * .28], [0, 0, .02], [Math.PI / 2, 0, 0])); fan.position.z = len / 2 - .05; G.add(fan); G.userData.spin = fan; }
+  return G;
+}
+function plProp(r) { const p = new THREE.Group(); p.add(cone('#eceff1', [r * .22, r * .5, r * .22], [0, 0, .15], [Math.PI / 2, 0, 0])); for (let i = 0; i < 6; i++) { const b = blk('#263238', [.09, r, .03], [0, r / 2, 0]); const a = new THREE.Group(); a.add(b); a.rotation.z = i * Math.PI / 3; b.rotation.y = .35; p.add(a); } const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 20), new THREE.MeshBasicMaterial({color:'#90a4ae', transparent:true, opacity:0, depthWrite:false})); p.add(disc); p.userData.disc = disc; return p; }
+function plWheel(r, w) { return rod('#212121', [r, w, r], [0, 0, 0], [0, 0, Math.PI / 2]); }
+function planeModel(type, al = {}, reg = '') {
+  const P = PLANES[type], L = P.L, R = P.R, b = P.b, col = al.col || '#1565c0', col2 = al.col2 || '#eceff1';
+  const g = new THREE.Group(); g.rotation.order = 'YXZ'; const body = new THREE.Group(); g.add(body);
+  // 機身（旋轉曲面）：機鼻是橢圓曲線、機尾收窄並往上翹；塗裝用頂點顏色（白色機身、彩色腰線、淺灰機腹）
+  const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; let r = R; if (u < .24) r = R * (.18 + .82 * Math.pow(u / .24, .65)); else if (u > .84) r = R * Math.sqrt(Math.max(0, 1 - ((u - .84) / .16) ** 2)) * (type === 's' ? 1 : 1); pts.push(new THREE.Vector2(Math.max(r, .002), (u - .5) * L)); }
+  const fg = new THREE.LatheGeometry(pts, 22); fg.rotateX(Math.PI / 2); const pa = fg.attributes.position, C = new Float32Array(pa.count * 3), cW = new THREE.Color('#fafafa'), cS = new THREE.Color(col), cB = new THREE.Color('#cfd8dc'), cWin = new THREE.Color('#263238');
+  for (let i = 0; i < pa.count; i++) { const z = pa.getZ(i), y = pa.getY(i), x = pa.getX(i), tail = -L / 2 + .24 * L; if (z < tail) pa.setY(i, y + R * .6 * Math.pow((tail - z) / (.24 * L), 1.3)); const yy = y / R, c = (z > L * .36 && yy > .12 && yy < .42 && Math.abs(x) > R * .55) ? cWin : (yy > -.2 && yy < .08) ? cS : yy < -.55 ? cB : cW; c.toArray(C, i * 3); }
+  fg.setAttribute('color', new THREE.BufferAttribute(C, 3)); fg.computeVertexNormals(); const fus = new THREE.Mesh(fg, plMat('#ffffff', {vc:1, r:.55})); body.add(fus);
+  if (type === 'l') { const hp = []; for (let i = 0; i <= 14; i++) { const u = i / 14, r = R * .62 * Math.sqrt(Math.max(0, 1 - (u * 2 - 1) ** 4)); hp.push(new THREE.Vector2(Math.max(r, .002), (u - .5) * L * .36)); } const hg = new THREE.LatheGeometry(hp, 16); hg.rotateX(Math.PI / 2); const h = new THREE.Mesh(hg, plMat('#fafafa', {r:.35})); h.position.set(0, R * .62, L * .25); body.add(h); }
+  // 機翼
+  const wy = type === 's' ? R * .92 : -R * .42, wz = type === 's' ? L * .1 : L * .12, sw = type === 's' ? .15 : type === 'm' ? b * .42 : b * .62, c0 = type === 's' ? 1.7 : type === 'm' ? 3.2 : 4.4, c1 = type === 's' ? 1.05 : type === 'm' ? 1.1 : 1.4, th = type === 's' ? .14 : .2;
+  for (const s of [1, -1]) { const w = plWing(b, c0, c1, sw, th, '#e3e7ea', s < 0); w.position.set(0, wy, wz); w.rotation.z = s * (type === 's' ? -.02 : .07); body.add(w);
+    const tip = ball(s > 0 ? '#43a047' : '#e53935', U(.12), [s * b, wy + .1 + (type === 's' ? -.03 : b * .07 * 1), wz - sw - c1 * .5]); tip.material = new THREE.MeshBasicMaterial({color:s > 0 ? '#66bb6a' : '#ef5350'}); body.add(tip); }
+  // 尾翼：小型是 T 型尾翼（水平尾翼在垂直尾翼頂端）
+  const fh = type === 's' ? 2.4 : type === 'm' ? 3.1 : 4.2, fin = plFin(fh, type === 's' ? 2.4 : 2.9, type === 's' ? 1.3 : 1.4, type === 's' ? 1 : 2, .12, col); fin.position.set(0, R * .95, -L * .36); body.add(fin);
+  const hs = type === 's' ? 2.1 : type === 'm' ? 2.8 : 3.6, hy = type === 's' ? R * .95 + fh - .1 : R * .7, hz = type === 's' ? -L * .43 : -L * .4;
+  for (const s of [1, -1]) { const h = plWing(hs, 1.4, .7, type === 's' ? .35 : 1.1, .1, col2, s < 0); h.position.set(0, hy, hz); body.add(h); }
+  // 發動機
+  const spins = [], props = [];
+  if (type === 's') for (const s of [1, -1]) { const n = plNacelle(.42, 2.6, col2, false); n.position.set(s * b * .36, wy - .05, wz + .4); body.add(n); const pr = plProp(1.25); pr.position.set(s * b * .36, wy - .05, wz + 1.75); body.add(pr); props.push(pr); }
+  else { const xs = type === 'm' ? [.34] : [.28, .58]; for (const fx of xs) for (const s of [1, -1]) { const ex = s * b * fx, ez = wz - sw * fx + (type === 'm' ? 1.6 : 1.8), rr = type === 'm' ? .62 : .7, n = plNacelle(rr, type === 'm' ? 2.8 : 3.1, col2, true); n.position.set(ex, wy - rr - .1, ez); body.add(n, blk('#cfd8dc', [.12, .5, 1.6], [ex, wy - .25, ez - .3])); spins.push(n.userData.spin); } }
+  // 起落架（可以收起來）
+  const gear = new THREE.Group(); body.add(gear); const gy = -R;
+  const leg = (x, z, h, n, r) => { const G2 = grp(rod('#9e9e9e', [.07, h, .07], [0, -h / 2, 0])); for (let k = 0; k < n; k++) { const w = plWheel(r, .22); w.position.set((k - (n - 1) / 2) * .32, -h, 0); G2.add(w); } G2.position.set(x, gy + .05, z); gear.add(G2); };
+  const gh = type === 's' ? .75 : type === 'm' ? .95 : 1.15, wr = type === 's' ? .32 : type === 'm' ? .38 : .44; leg(0, L * .36, gh, 2, wr * .85);
+  for (const s of [1, -1]) leg(s * (type === 's' ? R * 1.05 : R * .85), L * .02, gh, type === 'l' ? 4 : 2, wr); if (type === 'l') for (const s of [1, -1]) leg(s * R * .4, -L * .04, gh, 4, wr);
+  if (type === 's') for (const s of [1, -1]) body.add(blk('#eceff1', [.5, .55, 2.4], [s * R * .95, -R * .55, L * .02]));
+  // 貨艙門（左側，上方鉸鏈往上掀）
+  const door = new THREE.Group(), dw = type === 's' ? 1.6 : type === 'm' ? 2.4 : 3.2, dh = R * 1.05; door.position.set(-R * .98, R * .48, type === 's' ? L * .22 : -L * .2); const dp = blk(col, [.06, dh, dw], [0, -dh / 2, 0]); door.add(dp); body.add(door);
+  body.add(blk('#90a4ae', [.03, dh + .08, dw + .08], [-R * .99 - .02, R * .48 - dh / 2, door.position.z]));
+  // 標誌、航空公司名稱、機號（有字，不合併）
+  const lg = textPlane(al.logo || '✈️', 'transparent', '#ffffff', 1.4, 1.4, 120); lg.position.set(.08, R * .95 + fh * .5, -L * .36 - 1.3); lg.rotation.y = Math.PI / 2; const lg2 = lg.clone(); lg2.position.x = -.08; lg2.rotation.y = -Math.PI / 2; body.add(lg, lg2);
+  const nm = textPlane(al.n || '', 'transparent', col, L * .42, R * .5, 70); nm.position.set(R * 1.01, R * .5, L * .02); nm.rotation.y = Math.PI / 2; const nm2 = nm.clone(); nm2.position.x = -R * 1.01; nm2.rotation.y = -Math.PI / 2; body.add(nm, nm2);
+  if (reg) { const rg = textPlane(reg, 'transparent', '#37474f', 1.6, .35, 70); rg.position.set(R * 1.0, R * .2, -L * .3); rg.rotation.y = Math.PI / 2; body.add(rg); }
+  // 導航燈、閃光燈、發動機熱氣
+  const strobe = ball('#ffffff', U(.1), [0, R * .95 + fh + .05, -L * .36 - 2]); strobe.material = new THREE.MeshBasicMaterial({color:'#ffffff'}); body.add(strobe);
+  const beacon = ball('#e53935', U(.1), [0, R + .05, 0]); beacon.material = new THREE.MeshBasicMaterial({color:'#ff5252'}); body.add(beacon);
+  const heat = []; if (type !== 's') for (const n of body.children.filter(o => o.userData.spin)) { const h = cone('#ffffff', [.35, 1.4, .35], [n.position.x, n.position.y, n.position.z - 2.2], [-Math.PI / 2, 0, 0]); h.material = new THREE.MeshBasicMaterial({color:'#fff3e0', transparent:true, opacity:0, depthWrite:false}); body.add(h); heat.push(h); }
+  // 合併同材質的靜態零件（起落架、門、螺旋槳、風扇、燈另外留著會動）
+  const keep = new Set([gear, door, ...props, ...spins, strobe, beacon, ...heat]); const st = new THREE.Group(); for (const o of [...body.children]) if (!keep.has(o) && !o.material?.map && !(o.children || []).some(c => c.userData?.spin)) { st.add(o); }
+  body.add(st); mergeLocal(st);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+  Object.assign(g.userData, {gear, door, props, spins, strobe, beacon, heat, body, type});
+  return g;
+}
+// 地勤車輛：拖車（推飛機）、貨盤升降平台、送貨卡車
+function tugModel() { const g = new THREE.Group(); g.add(blk('#fdd835', [1.4, .6, 2.6], [0, .45, 0]), blk('#263238', [1.2, .5, .9], [0, .95, -.7]), blk('#212121', [.6, .1, .6], [0, .2, 1.4])); mcWheel(g, .5, .2, -.62, .8, '#9e9e9e'); mcWheel(g, .5, .2, .62, .8, '#9e9e9e'); mcWheel(g, .5, .2, -.62, -.8, '#9e9e9e'); mcWheel(g, .5, .2, .62, -.8, '#9e9e9e'); return g; }
+function loaderModel() { const g = new THREE.Group(); g.add(blk('#eceff1', [2.2, .5, 3.6], [0, .45, 0]), blk('#fdd835', [1.4, 1.1, 1.2], [0, 1.15, -1.3])); const deck = new THREE.Group(); deck.add(blk('#90a4ae', [2.4, .15, 2.4], [0, 0, .5]), blk('#ffca28', [.05, .5, 2.4], [-1.18, .25, .5]), blk('#ffca28', [.05, .5, 2.4], [1.18, .25, .5])); deck.position.y = .8; g.add(deck); const sc = new THREE.Group(); sc.add(blk('#757575', [.12, 1, .12], [0, .5, 0], [0, 0, .5]), blk('#757575', [.12, 1, .12], [0, .5, 0], [0, 0, -.5])); sc.position.set(0, .7, .5); g.add(sc); g.userData.deck = deck; g.userData.sc = sc; mcWheel(g, .55, .25, -1, 1.2, '#9e9e9e'); mcWheel(g, .55, .25, 1, 1.2, '#9e9e9e'); mcWheel(g, .55, .25, -1, -1.2, '#9e9e9e'); mcWheel(g, .55, .25, 1, -1.2, '#9e9e9e'); return g; }
+// ----- 機場場景（靜態，最後交給 mergeStatic 合併）-----
+function buildAir(S3) {
+  const X = AIR_X, g = new THREE.Group(), R = (c, s, p, r) => blk(c, s, [X + p[0], p[1], p[2]], r);
+  S3.add(plGround(X - 215, '#8fbf5a', 1040, 560));   // 東邊停在 x≈-1645，不會跟農業園區（-1583 起）重疊 g.add(R('#7cb342', [460, .02, 60], [-20, .005, 90]));
+  // 遠方地景（飛機進場、爬升時看得到）：一塊塊田地、矮山丘、樹林
+  const FC = ['#9ccc65', '#c5e1a5', '#aed581', '#dce775', '#8bc34a', '#cddc39'];
+  for (let i = 0; i < 26; i++) { const x = -260 - (i % 6) * 62 - (i % 3) * 7, z = -150 + Math.floor(i / 6) * 70 + (i % 2) * 12; g.add(R(FC[i % 6], [54, .03, 58], [x, .012, z])); }
+  for (let i = 0; i < 9; i++) { const x = -330 - i * 55, z = (i % 2 ? -1 : 1) * (150 + (i % 3) * 25); g.add(cone(['#7cb342', '#689f38', '#8bc34a'][i % 3], [38 + (i % 3) * 10, 16 + (i % 4) * 5, 30], [X + x, 0, z])); }
+  for (let i = 0; i < 40; i++) { const x = -240 - (i * 37) % 420, z = -200 + ((i * 53) % 400); if (Math.abs(z - AP.RWY) < 30) continue; g.add(rod('#6d4c41', [.4, 3, .4], [X + x, 1.5, z]), ball(['#4c8c2b', '#5d9b3a', '#3f7d24'][i % 3], [3, 3.4, 3], [X + x, 4.4, z])); }
+  // 跑道（瀝青、跑道頭斑馬線、中心虛線、邊線、跑道號碼、著陸區標記）
+  g.add(R('#455a64', [330, .06, 16], [0, .03, AP.RWY]), R('#fafafa', [330, .02, .25], [0, .07, AP.RWY - 7.4]), R('#fafafa', [330, .02, .25], [0, .07, AP.RWY + 7.4]));
+  for (let x = -150; x <= 150; x += 9) g.add(R('#fafafa', [4.5, .02, .3], [x, .07, AP.RWY]));
+  for (const e of [-162, 162]) for (let k = -5; k <= 5; k++) if (k) g.add(R('#fafafa', [5, .02, .55], [e + (e < 0 ? 4 : -4), .07, AP.RWY + k * 1.2]));
+  for (const x of [-122, -100, 100, 122]) for (const s of [-1, 1]) g.add(R('#fafafa', [8, .02, .9], [x, .07, AP.RWY + s * 3.2]));
+  // 滑行道（混凝土、黃色中心線、等候線）＋聯絡道
+  g.add(R('#78909c', [330, .05, 9], [-5, .025, AP.TWA]), R('#78909c', [300, .05, 9], [-10, .025, AP.TWB]), R('#78909c', [9, .05, 26], [AP.HOLD_X, .026, 20]), R('#78909c', [9, .05, 16], [AP.EXIT_X, .026, 25]));
+  g.add(R('#fdd835', [330, .02, .2], [-5, .06, AP.TWA]), R('#fdd835', [300, .02, .2], [-10, .06, AP.TWB]), R('#fdd835', [.2, .02, 26], [AP.HOLD_X, .06, 20]), R('#fdd835', [.2, .02, 16], [AP.EXIT_X, .06, 25]));
+  for (let k = 0; k < 4; k++) g.add(R('#fdd835', [8, .02, .18], [AP.HOLD_X, .065, 23.4 + k * .45]));
+  // 停機坪（淺灰混凝土）、停機位導引線、停止線
+  g.add(R('#b0bec5', [340, .04, 30], [-5, .02, -11]));
+  for (let i = 0; i < 16; i++) { const [x] = standXZ(i); g.add(R('#fdd835', [.18, .02, 18], [x, .05, -7]), R('#fdd835', [3, .02, .25], [x, .05, -22]), R('#fafafa', [.1, .02, 22], [x + 9.5, .05, -11]), R('#fafafa', [.1, .02, 22], [x - 9.5, .05, -11])); }
+  g.add(R('#b0bec5', [80, .04, 60], [-210, .02, -26]));   // 遠端機坪
+  // 貨運航廈（玻璃帷幕）、航空公司辦公樓、管制塔、維修機棚、冷鏈轉運、貨櫃區、地勤車輛區
+  g.add(R('#eceff1', [110, 9, 16], [-20, 4.5, -40]), R('#4fc3f7', [106, 5.5, .1], [-20, 4.5, -31.95]), R('#607d8b', [112, .5, 17], [-20, 9.25, -40]), ...Array.from({length:12}, (_, i) => R('#90a4ae', [.25, 9, .25], [-73 + i * 9.6, 4.5, -31.9])));
+  g.add(R('#e3f2fd', [14, 22, 12], [56, 11, -46]), R('#4fc3f7', [14.1, 18, 12.1], [56, 12, -46]), R('#455a64', [14.4, .5, 12.4], [56, 22.2, -46]));
+  g.add(rod('#eceff1', [2.2, 30, 2.2], [X + 82, 15, -38]), rod('#26a69a', [5.2, 4, 5.2], [X + 82, 32, -38]), rod('#80deea', [5.3, 2.4, 5.3], [X + 82, 32.4, -38]), rod('#455a64', [5.6, .5, 5.6], [X + 82, 34.3, -38]), rod('#e53935', [.3, 3, .3], [X + 82, 36, -38]));
+  g.add(R('#cfd8dc', [44, 14, 30], [110, 7, -48]), R('#90a4ae', [46, 1, 32], [110, 14.4, -48]), R('#37474f', [40, 12, .2], [110, 6, -32.9]));
+  g.add(R('#e1f5fe', [26, 7, 14], [-100, 3.5, -42]), R('#0288d1', [26.4, .4, 14.4], [-100, 7.2, -42]), ...[-110, -103, -96, -89].map(x => R('#455a64', [4, 3.6, .1], [x, 1.8, -34.9])));
+  const CC = ['#c62828', '#1565c0', '#2e7d32', '#ef6c00', '#6a1b9a', '#00838f'];
+  for (let i = 0; i < 12; i++) { const c = CC[i % 6]; g.add(R(c, [2.6, 2.4, 6.4], [-150 + (i % 6) * 3, 1.2 + Math.floor(i / 6) * 2.4, -40])); }
+  for (let i = 0; i < 6; i++) g.add(R(['#fdd835', '#eceff1', '#ff7043'][i % 3], [2, 1.2, 3], [140 + (i % 3) * 3, .6, -22 - Math.floor(i / 3) * 4]));
+  // 觀機平台（跑道南邊，跟跑道保持距離）、欄杆、遮陽棚、望遠鏡、機場入口道路與指示牌
+  g.add(R('#d7ccc8', [120, .6, 12], [-30, .3, AP.DECK_Z]), R('#8d6e63', [120, .5, .15], [-30, 1.1, AP.DECK_Z - 5.9]), ...Array.from({length:25}, (_, i) => R('#8d6e63', [.12, 1, .12], [-90 + i * 5, .8, AP.DECK_Z - 5.9])));
+  g.add(R('#fafafa', [24, .25, 6], [-30, 4, AP.DECK_Z + 2]), R('#90a4ae', [.25, 3.7, .25], [-41.5, 2.15, AP.DECK_Z + 4.6]), R('#90a4ae', [.25, 3.7, .25], [-18.5, 2.15, AP.DECK_Z + 4.6]));
+  for (const x of [-70, -50, -10, 10]) g.add(R('#455a64', [.15, 1.2, .15], [x, 1.2, AP.DECK_Z - 4.8]), R('#263238', [.25, .25, .7], [x, 1.85, AP.DECK_Z - 4.9], [.2, 0, 0]));
+  g.add(R('#cfd8dc', [6, .06, 120], [-205, .03, 20]), R('#fafafa', [.12, .02, 120], [-205, .07, 20]));
+  // 跑道邊燈（晚上會亮）、機坪照明燈塔
+  const lit = new THREE.Group(); for (let x = -160; x <= 160; x += 16) for (const s of [-1, 1]) { const b = new THREE.Mesh(gS(), lampM()); b.scale.set(.18, .12, .18); b.position.set(X + x, .15, AP.RWY + s * 8.3); lit.add(b); }
+  for (const x of [-120, -60, 0, 60, 120]) { lit.add(R('#78909c', [.4, 16, .4], [x, 8, -27])); const b = new THREE.Mesh(gS(), lampM()); b.scale.set(1.2, .5, .6); b.position.set(X + x, 16, -26.6); lit.add(b); }
+  S3.add(plKeep(lit)); W.airHide = [lit];
+  g.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = o.position.y > .3; } }); S3.add(g);
+  // 有字的招牌、航班看板（Canvas，每 5 秒更新）
+  const T = new THREE.Group(); const sg = textPlane('✈️ 歡樂國際航空貨運機場', '#0d47a1', '#ffffff', 26, 2.4, 100); sg.position.set(X - 20, 7.4, -31.8); T.add(sg);
+  for (const [x, t] of [[56, '🏢 航空公司辦公樓'], [110, '🔧 航空維修機棚'], [-100, '❄️ 航空冷藏轉運區'], [-150, '📦 貨櫃整理區'], [-30, '🔭 觀機平台']]) { const p = textPlane(t, '#263238', '#ffffff', 8, 1, 90); p.position.set(X + x, x === -30 ? 4.6 : x === 56 ? 23.5 : x === 110 ? 15.6 : x === -100 ? 8 : 6, x === -30 ? AP.DECK_Z - .9 : x === 56 ? -39.8 : x === 110 ? -32.7 : x === -100 ? -34.8 : -36.6); T.add(p); }
+  for (let i = 0; i < 16; i++) { const [x] = standXZ(i), p = textPlane(standName(i), 'transparent', '#fdd835', 3, 1.4, 120); p.rotation.x = -Math.PI / 2; p.position.set(X + x, .08, -2.4); T.add(p); }
+  const bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512; const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+  const bd = new THREE.Mesh(new THREE.PlaneGeometry(22, 11), new THREE.MeshBasicMaterial({map:bt})); bd.position.set(X - 20, 14.8, -31.7); T.add(bd, R('#263238', [22.8, 11.8, .4], [-20, 14.8, -32])); W.airBoard = {c:bc, tx:bt, t:0};
+  bd.userData.hit = {type:'act', act:'airBoard', tip:'<b>📋 航班看板</b><br>點一下看全部航班'};
+  S3.add(plKeep(T)); W.airHide.push(T);
+  W.airG = plKeep(new THREE.Group()); S3.add(W.airG); W.airPl = new Map();
+}
+// ----- 機場 3D：所有成員的飛機（依同一份航班時間擺放）-----
+const airAp = () => S.air?.ap || null;
+const airList = () => { const ap = airAp(); if (!ap) return []; const L = []; for (const uid of ap.members || []) { const P = ap.pub?.[uid]; if (!P) continue; for (const [k, p] of Object.entries(P.p || {})) L.push({key:uid + ':' + k, uid, k, p, al:P.al || {}, n:P.n || '', me:uid === S.uid}); } return L; };
+function airSync() {
+  if (!W.airG) return; const on = S.scene === 'air'; W.airG.visible = on; for (const g of W.airHide || []) g.visible = on; if (!on) return;
+  const L = airList(), seen = new Set();
+  for (const E of L) { const k2 = E.key + '|' + E.p.t + '|' + (E.al.col || '') + (E.al.col2 || '') + (E.al.logo || '') + (E.al.n || '') + '|' + E.p.reg; let V = W.airPl.get(E.key);
+    if (!V || V.k2 !== k2) { if (V) W.airG.remove(V.root); const m = planeModel(E.p.t, E.al, E.p.reg), root = new THREE.Group(); root.add(m); const tug = tugModel(), ld = loaderModel(), tr = mcModel('truck'); root.add(tug, ld, tr);
+      m.traverse(o => o.userData.hit = {type:'act', act:'airPlane', d:{key:E.key}, tip:`<b>${esc(E.al.n || E.n + '的航空公司')}</b><br>${PLANES[E.p.t].n}・點一下看航班`}); W.airG.add(root); V = {k2, root, m, tug, ld, tr}; W.airPl.set(E.key, V); }
+    V.E = E; seen.add(E.key); }
+  for (const [k, V] of W.airPl) if (!seen.has(k)) { W.airG.remove(V.root); W.airPl.delete(k); }
+  for (const [k, V] of W.airPl) { const E = V.E, F = E.p.fl, ph = flPhase(F), d = F ? DEST_BY[F.dest] : null, mine = E.me ? '⭐ ' : '';
+    const line2 = ph === 'IDLE' ? `${standName(E.p.st)} 停機位・待命中，可以再次出貨` : ph === 'OUTBOUND' ? `飛往${d?.n}・送貨中 ${Math.floor(flProg(F).k * 100)}%` : ph === 'RETURN' ? `國際訂單完成・返航中・${fmtDur(F.t.la - airNow())}後降落` : ph === 'TAXI_IN' || ph === 'PARKING' ? `已降落・返回 ${standName(E.p.st)} 停機位` : `${PH_N[ph]}${d ? '・' + d.n : ''}`;
+    if (V.m.visible || ph === 'IDLE') ov('ap' + k, `<b>${mine}${esc(E.al.n || E.n + '農場航空')}</b><br><small>${PLANES[E.p.t].n}・${line2}</small>`, v => v.copy(V.m.position).setY(V.m.position.y + PLANES[E.p.t].R * 2 + 4.2), 'tag'); }
+  if (!L.length) ov('apNone', airAp() ? '機場還沒有飛機。點「✈️ 我的航空公司」買一架貨機！' : '先建立或加入一座好友機場', v => v.set(AIR_X - 20, 3, -14), 'tag');
+}
+function airTick3D(t, dt) {
+  if (S.scene !== 'air' || !W.airPl) return; const now2 = airNow(), blink = Math.floor(t * 1.4) % 2;
+  for (const V of W.airPl.values()) { const E = V.E, st = E.p.st, p = flPose(E.p.fl, st, now2), m = V.m, U2 = m.userData, P = PLANES[E.p.t];
+    m.visible = p.vis; const lift = P.R - .05 + ({s:1.07, m:1.33, l:1.59})[E.p.t];   // 機身中心離地＝半徑＋起落架＋輪子
+    const tx = AIR_X + p.x, tz = p.z, ty = p.y + lift - (1 - p.gear) * .2; if (V.ry == null || !p.vis) V.ry = p.ry; let dr = p.ry - V.ry; while (dr > Math.PI) dr -= Math.PI * 2; while (dr < -Math.PI) dr += Math.PI * 2; V.ry += Math.abs(dr) < .02 ? dr : dr * Math.min(1, dt * 3.5);   // 轉彎平滑
+    m.position.set(tx, ty, tz); m.rotation.y = V.ry; m.rotation.x = -p.pit;
+    U2.gear.scale.y = Math.max(.02, p.gear); U2.gear.visible = p.gear > .03; U2.door.rotation.z = -p.door * 1.25;
+    for (const s of U2.spins) s.rotation.z += dt * (p.eng ? 26 : 0); for (const pr of U2.props) { pr.rotation.z += dt * p.eng * 30; pr.userData.disc.material.opacity = p.eng * .28; pr.children.forEach((c, i) => { if (i && i < 7) c.visible = p.eng < .6; }); }
+    for (const h of U2.heat) h.material.opacity = p.eng ? .12 + (p.ph === 'TAKEOFF' ? .2 : 0) : 0; U2.strobe.visible = p.eng > 0 && blink === 1; U2.beacon.visible = p.eng > 0 && blink === 0;
+    // 地勤：裝貨時升降平台靠在貨艙門、卡車停旁邊；推出時拖車頂在機頭
+    const sp = standXZ(st) || [0, AP.STAND_Z], ldOn = p.ph === 'LOADING', dz = E.p.t === 's' ? P.L * .22 : -P.L * .2;
+    V.ld.visible = ldOn; V.tr.visible = ldOn; if (ldOn) { const u = p.load, rise = Math.min(1, u * 4, (1 - u) * 4); V.ld.position.set(AIR_X + sp[0] - P.R - 2.1, 0, sp[1] - dz); V.ld.rotation.y = -Math.PI / 2; V.ld.userData.deck.position.y = .8 + rise * (P.R * 1.5 + lift - 1.6); V.ld.userData.sc.scale.y = 1 + rise * 2; V.tr.position.set(AIR_X + sp[0] - P.R - 6.5, 0, sp[1] - dz + 2); V.tr.rotation.y = 0; }
+    V.tug.visible = !!p.tug; if (p.tug) { const a = V.ry, f = P.L / 2 + 2.2; V.tug.position.set(m.position.x + Math.sin(a) * f, 0, tz + Math.cos(a) * f); V.tug.rotation.y = a + Math.PI; }
+    if (W.airFollow === E.key && p.vis) { const tg = W.controls.target, d2 = new THREE.Vector3(m.position.x - tg.x, Math.max(0, m.position.y - 3) * .9 - tg.y, m.position.z - tg.z); tg.add(d2); W.camera.position.add(d2); } }   // 鏡頭跟著飛機（包括爬升、進場的高度）
+  // 航班看板（3D）每 5 秒重畫
+  const B2 = W.airBoard; if (B2 && t - B2.t > 5) { B2.t = t; const x = B2.c.getContext('2d'), L = airList(); x.fillStyle = '#0b1726'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#ffd54f'; x.font = '900 44px "Noto Sans TC",sans-serif'; x.fillText('✈️ 航班資訊 FLIGHT BOARD', 28, 60);
+    x.font = '700 30px "Noto Sans TC",sans-serif'; x.fillStyle = '#90caf9'; x.fillText('航空公司', 28, 110); x.fillText('目的地', 420, 110); x.fillText('狀態', 690, 110);
+    L.slice(0, 9).forEach((E, i) => { const F = E.p.fl, ph = flPhase(F), d = F ? DEST_BY[F.dest] : null, y = 160 + i * 40; x.fillStyle = E.me ? '#fff59d' : '#ffffff'; x.fillText((E.al.n || E.n + '航空').slice(0, 11), 28, y); x.fillText(ph === 'IDLE' ? '—' : (d?.n || ''), 420, y); x.fillStyle = ph === 'IDLE' ? '#a5d6a7' : ph === 'RETURN' ? '#ffcc80' : '#81d4fa'; x.fillText(PH_N[ph], 690, y); });
+    if (!L.length) { x.fillStyle = '#ffffff'; x.fillText('目前還沒有航班', 28, 170); } B2.tx.needsUpdate = true; }
+}
+// ----- 跟伺服器對時：航班時間一律用伺服器時間（玩家改手機時間沒用，規則也會用伺服器時間檢查）-----
+async function airClock() { try { if (B.clock) { const k = await B.clock(S.uid); if (Number.isFinite(k)) S.skew = Math.abs(k) < 6 * 3600e3 ? k : 0; } } catch (e) { console.warn(e); } }
+// ----- 監聽自己所在的機場（成員、飛機、航班都在這一份）-----
+function airWatch() {
+  const id = S.my?.air?.ap || null; if (S.air?.id === id) return; S.air?.unsub?.(); S.air = {id, ap:null, unsub:null};
+  if (!id || !B.watchAirport) return; S.air.unsub = B.watchAirport(id, ap => { if (S.air?.id !== id) return; S.air.ap = ap; if (S.scene === 'air') { renderScene(); rerenderModal(); } });
+}
+async function airTx(fn, busyKey = 'air') {
+  if (S.airBusy) return {abort:true, msg:'上一個動作還在處理，請稍等'}; S.airBusy = busyKey;
+  try { const id = S.my?.air?.ap || null; const r = await B.txAir(fn.apId !== undefined ? fn.apId : id, S.uid, (f, ap) => fn(f, ap)); return r || {}; }
+  catch (e) { console.warn(e); return {abort:true, msg:'網路或伺服器出問題，這次沒有成功（沒有扣任何東西），請再試一次：' + (e.message || e)}; }
+  finally { S.airBusy = null; }
+}
+const opNew = () => 'op' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function opUsed(f, op) { const A = airOf(f); if (A.ops.includes(op)) return true; A.ops.push(op); if (A.ops.length > 30) A.ops = A.ops.slice(-30); return false; }
+function myPub(f) { return airPub(f, myName()); }
+// 建立機場
+async function airCreate() {
+  const f = S.my, L0 = levelOf(f.exp).L, c = AIR_LV[1].c; if (L0 < AIR_LV_REQ) return toast(`要 Lv.${AIR_LV_REQ} 才能建立機場`); if ((f.coins || 0) < c) return toast(`建立機場要 💰${c.toLocaleString()}`);
+  if (!confirm(`花 💰${c.toLocaleString()} 建立「歡樂國際航空貨運機場」（你的好友機場）？\n之後可以邀請好友加入，大家的飛機都停在同一座機場。`)) return;
+  const id = B.newId ? B.newId('airports') : 'ap' + Math.random().toString(36).slice(2, 10), op = opNew();
+  const fn = (f2, ap) => { if (f2.air?.ap) return ab('你已經在一座機場了'); if (opUsed(f2, op)) return ab('重複操作'); if (f2.coins < c) return ab('金幣不夠'); f2.coins -= c; addTrade(f2, '✈️ 建立好友機場', -c); const A = airOf(f2); A.ap = id; A.al ??= {n:alName(myName() + '航空'), col:AIR_COLS[0], col2:'#eceff1', logo:'🌾', code:'HF'};
+    const used = new Set(); for (const [, p] of myPlanes(f2)) { p.st = airFreeStand({lv:1}, used); used.add(p.st); }
+    return {newAp:{id, data:{name:alName(myName()) + '的好友機場', owner:S.uid, members:[S.uid], invites:[], lv:1, don:{[S.uid]:c}, pub:{[S.uid]:airPub(f2, myName())}, at:airNow(), v:1}}}; };
+  fn.apId = null; const r = await airTx(fn); if (r.abort) return toast(r.msg); Music.sfx('coin'); toast('🎉 好友機場建好了！邀請好友一起來吧'); setTimeout(() => { airWatch(); goPlace('air'); }, 300);
+}
+async function airJoin(id) {
+  const f = S.my; if (f.air?.ap) return toast('你已經在一座機場了，要先退出才能加入別的機場'); if (levelOf(f.exp).L < AIR_LV_REQ) return toast(`要 Lv.${AIR_LV_REQ} 才能使用機場`);
+  const fn = (f2, ap) => { if (!ap) return ab('這座機場已經不存在了'); if (!(ap.invites || []).includes(S.uid)) return ab('邀請已經失效了'); if ((ap.members || []).length >= AIR_MEM_MAX) return ab(`機場已經滿 ${AIR_MEM_MAX} 人了`); if (f2.air?.ap) return ab('你已經在一座機場了');
+    if (myPlanes(f2).some(([, p]) => flBusy(p.fl))) return ab('你還有飛機在航班中，等它降落後再加入');
+    ap.members = [...ap.members, S.uid]; ap.invites = ap.invites.filter(u => u !== S.uid); const A = airOf(f2); A.ap = id; A.al ??= {n:alName(myName() + '航空'), col:AIR_COLS[(ap.members.length - 1) % AIR_COLS.length], col2:'#eceff1', logo:AIR_LOGOS[ap.members.length % AIR_LOGOS.length], code:'HF'};
+    const used = airStandsUsed(ap, S.uid); for (const [, p] of myPlanes(f2)) { p.st = airFreeStand(ap, used); used.add(p.st); } ap.pub = {...(ap.pub || {}), [S.uid]:airPub(f2, myName())}; return {}; };
+  fn.apId = id; const r = await airTx(fn); if (r.abort) return toast(r.msg); toast('✈️ 加入好友機場了！'); setTimeout(() => { airWatch(); goPlace('air'); }, 300);
+}
+async function airDecline(id) { const fn = (f2, ap) => { if (!ap) return {}; ap.invites = (ap.invites || []).filter(u => u !== S.uid); return {}; }; fn.apId = id; const r = await airTx(fn); if (r.abort) return toast(r.msg); S.airInv = (S.airInv || []).filter(a => a.id !== id); rerenderModal(); }
+async function airLeave() {
+  const f = S.my, ap = airAp(); if (!ap) return; if (myPlanes(f).some(([, p]) => flBusy(p.fl))) return toast('你還有飛機在航班中，等它降落、停好後才能退出');
+  const alone = (ap.members || []).length <= 1; if (!confirm(alone ? '你是機場唯一的成員，退出後這座機場會關閉。你的飛機、金幣、倉庫都會保留。確定？' : '確定要退出這座好友機場？你的飛機、金幣、倉庫、航空公司都會保留，只是不會停在這座機場。')) return;
+  const fn = (f2, a) => { const A = airOf(f2); if (!a) { A.ap = null; return {}; } if (myPlanes(f2).some(([, p]) => flBusy(p.fl))) return ab('還有飛機在航班中'); A.ap = null; for (const [, p] of myPlanes(f2)) p.st = null;
+    if ((a.members || []).length <= 1) return {delAp:1}; a.members = a.members.filter(u => u !== S.uid); const pub = {...(a.pub || {})}; delete pub[S.uid]; a.pub = pub; if (a.owner === S.uid) a.owner = a.members[0]; return {}; };
+  const r = await airTx(fn); if (r.abort) return toast(r.msg); toast('已經退出好友機場'); S.air?.unsub?.(); S.air = null; if (S.scene === 'air') ACT.leaveP?.({}); airWatch(); rerenderModal();
+}
+async function airInvite(uid) { const fn = (f2, ap) => { if (!ap) return ab('你不在機場裡'); if ((ap.members || []).includes(uid)) return ab('已經是成員了'); if ((ap.invites || []).includes(uid)) return ab('已經邀請過了'); if ((ap.invites || []).length >= 40) return ab('邀請太多了'); ap.invites = [...(ap.invites || []), uid]; return {}; };
+  const r = await airTx(fn); if (r.abort) return toast(r.msg); toast('📨 邀請送出了！好友打開「國際機場」就會看到'); rerenderModal(); }
+async function airUpgrade() {
+  const ap = airAp(); if (!ap) return; const nx = AIR_LV[(ap.lv || 1) + 1]; if (!nx) return toast('機場已經是最高等級'); if ((S.my.coins || 0) < nx.c) return toast(`升級要 💰${nx.c.toLocaleString()}`);
+  if (!confirm(`花 💰${nx.c.toLocaleString()} 把機場升級成「${nx.n}」？\n（公共設施由成員一起建設，升級費是你出的，會記在貢獻榜上；飛機還是各自的）`)) return; const op = opNew();
+  const r = await airTx((f2, a) => { if (!a) return ab('你不在機場裡'); if (opUsed(f2, op)) return ab('重複操作'); const L = a.lv || 1, n2 = AIR_LV[L + 1]; if (!n2) return ab('已經是最高等級'); if (f2.coins < n2.c) return ab('金幣不夠'); f2.coins -= n2.c; addTrade(f2, `✈️ 好友機場升級：${n2.n}`, -n2.c); a.lv = L + 1; a.don = {...(a.don || {}), [S.uid]:((a.don || {})[S.uid] || 0) + n2.c}; return {}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🎉 機場升級成「${nx.n}」！`); rerenderModal();
+}
+async function airBuy(t) {
+  const P = PLANES[t], ap = airAp(); if (!ap) return toast('先加入好友機場'); if ((ap.lv || 1) < P.alv) return toast(`機場要升級到「${AIR_LV[P.alv].n}」才能停${P.n}`); if (myPlanes(S.my).length >= AIR_PL_MAX) return toast(`每人最多 ${AIR_PL_MAX} 架貨機`); if ((S.my.coins || 0) < P.c) return toast(`${P.n}要 💰${P.c.toLocaleString()}`);
+  if (!confirm(`買一架${P.n}（💰${P.c.toLocaleString()}，載貨 ${P.cap} 件）？`)) return; const op = opNew();
+  const r = await airTx((f2, a) => { if (!a) return ab('你不在機場裡'); if (opUsed(f2, op)) return ab('重複操作'); if (f2.coins < P.c) return ab('金幣不夠'); if ((a.lv || 1) < P.alv) return ab('機場等級不夠'); const A = airOf(f2), k = AIR_SLOTS.find(s => !A.p[s]); if (!k) return ab(`每人最多 ${AIR_PL_MAX} 架`);
+    const used = airStandsUsed(a, S.uid); for (const [, p] of myPlanes(f2)) if (p.st != null) used.add(p.st); const st = airFreeStand(a, used); if (st == null) return ab('機場的停機位滿了');
+    f2.coins -= P.c; addTrade(f2, `✈️ 買${P.n}`, -P.c); A.p[k] = {t, reg:(A.al?.code || 'HF') + '-' + (100 + Math.floor(Math.random() * 900)), st, fl:null, at:airNow()}; a.pub = {...(a.pub || {}), [S.uid]:airPub(f2, myName())}; return {st}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); toast(`🎉 ${P.n}停在 ${standName(r.st)} 停機位了！`); rerenderModal(); renderScene();
+}
+async function airSaveAl(al) {
+  const n = alName(al.n); if (!n) return toast('請輸入航空公司名稱'); if (AIR_BAD.test(n)) return toast('名稱裡有不適合的字，請換一個');
+  const code = String(al.code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2) || 'HF';
+  const r = await airTx((f2, a) => { const A = airOf(f2); A.al = {n, col:AIR_COLS.includes(al.col) ? al.col : AIR_COLS[0], col2:al.col2 === '#263238' ? '#263238' : '#eceff1', logo:AIR_LOGOS.includes(al.logo) ? al.logo : '🌾', code}; if (a) a.pub = {...(a.pub || {}), [S.uid]:airPub(f2, myName())}; return {}; });
+  if (r.abort) return toast(r.msg); toast('✈️ 航空公司資料更新了'); rerenderModal(); renderScene();
+}
+// 航空出貨：一次交易裡扣貨物＋航空成本、排好航班時間、寫進共用機場；收入送達時才發
+async function airShip(k, did, cargo) {
+  const f = S.my, p = f.air?.p?.[k], d = DEST_BY[did]; if (!p || !d) return; if (flBusy(p.fl) || (p.fl && !p.fl.paid)) return toast('這架飛機還沒回來待命');
+  const q = airQuote(f, p.t, d, cargo); if (!q.n) return toast('還沒有裝任何貨'); if ((f.coins || 0) < q.cost) return toast(`航空成本要 💰${q.cost.toLocaleString()}，金幣不夠`); const op = opNew();
+  const r = await airTx((f2, a) => {
+    if (!a) return ab('你不在機場裡'); if (opUsed(f2, op)) return ab('這趟已經出發了（重複點擊不會重複扣貨）'); const pl = f2.air?.p?.[k]; if (!pl) return ab('找不到這架飛機');
+    if (pl.fl && (!pl.fl.paid || airNow() < pl.fl.t.rd)) return ab('這架飛機還沒回來待命，不能同時飛兩個國家'); if (pl.st == null) return ab('飛機沒有停機位');
+    const P = PLANES[pl.t]; if (!P.cls.includes(d.cls)) return ab(`${P.n}飛不到${d.n}`); if (levelOf(f2.exp).L < d.lv) return ab(`要 Lv.${d.lv} 才能飛${d.n}`);
+    const n = Object.values(cargo).reduce((x, y) => x + y, 0); if (n > P.cap) return ab(`超過載貨量 ${P.cap} 件`);
+    for (const [id, c] of Object.entries(cargo)) if (c > 0 && (f2.wh[id] || 0) < c) return ab(`倉庫的${itemInfo(id).n}不夠了`);
+    const Q = airQuote(f2, pl.t, d, cargo); if (f2.coins < Q.cost) return ab('金幣不夠付航空成本');
+    for (const [id, c] of Object.entries(cargo)) if (c > 0) f2.wh[id] -= c; f2.coins -= Q.cost; addTrade(f2, `✈️ 航空出貨成本（${d.n}）`, -Q.cost); if (typeof ledger === 'function') ledger(f2, 'fuel', 0);
+    const t = airSchedule(a, pl.st, d, airNow()); pl.fl = {id:'fl' + op.slice(2), op, ap:f2.air.ap, dest:d.id, cargo:Object.fromEntries(Object.entries(cargo).filter(([, c]) => c > 0)), n:Q.n, inc:Q.gross, xp:Q.xp, cost:Q.cost, t, paid:false, v:1};
+    a.pub = {...(a.pub || {}), [S.uid]:airPub(f2, myName())}; return {t}; });
+  if (r.abort) return toast(r.msg); Music.sfx('coin'); closeModal(); toast(`✈️ 開始裝貨！${airHM(r.t.to)} 起飛、${airHM(r.t.dv)} 送達${d.n}、${airHM(r.t.rd)} 回到停機位`); W.airFollow = S.uid + ':' + k; if (S.scene !== 'air') goPlace('air'); renderScene();
+}
+// 自己的航班：送達時間到了 → 一次發收入（只發一次）；回到停機位以後 → 結束航班、恢復待命
+async function airSettle() {
+  const f = S.my; if (!f?.air || S.airBusy) return; const t = airNow(), due = myPlanes(f).filter(([, p]) => p.fl && ((!p.fl.paid && t >= p.fl.t.dv) || (p.fl.paid && t >= p.fl.t.rd))); if (!due.length) return;
+  const r = await airTx((f2, a) => { const tt = airNow(), A = airOf(f2), out = []; let ch = 0;
+    for (const [k, p] of myPlanes(f2)) { const F = p.fl; if (!F) continue;
+      if (!F.paid && tt >= F.t.dv) { const d = DEST_BY[F.dest]; F.paid = true; f2.coins += F.inc; addTrade(f2, `✈️ 航空訂單完成（${d?.n || ''}）`, F.inc); gainExp(f2, F.xp || 0); A.st.n = (A.st.n || 0) + 1; A.st.inc = (A.st.inc || 0) + F.inc; A.st.max = Math.max(A.st.max || 0, F.n || 0); if (d?.cls === 'asia') A.st.asia = 1; if (d?.cls === 'long') A.st.long = 1; out.push({k, d, inc:F.inc, back:F.t.la}); ch = 1; }
+      if (F.paid && tt >= F.t.rd) { A.hist = [...(A.hist || []), {dest:F.dest, n:F.n, inc:F.inc, t:F.t.dv}].slice(-10); p.fl = null; ch = 1; } }
+    for (const x of AIR_ACH) if (!A.ach[x.id] && x.ok(f2)) { A.ach[x.id] = tt; f2.coins += x.c; addTrade(f2, `🏆 航空成就：${x.n}`, x.c); out.push({ach:x}); ch = 1; }
+    if (!ch) return {abort:true, msg:''}; if (a && (a.members || []).includes(S.uid)) a.pub = {...(a.pub || {}), [S.uid]:airPub(f2, myName())}; return {out}; });
+  if (r.abort) return; for (const o of r.out || []) { if (o.ach) toast(`🏆 航空公司成就：${o.ach.n}！獎勵 💰${o.ach.c.toLocaleString()}`); else { Music.sfx('coin'); toast(`✈️ 航空訂單已完成！💰 已收到本次出口收入 ${o.inc.toLocaleString()}\n🔄 飛機正在返航，預計 ${airHM(o.back)} 降落`); } }
+}
+const airHM = ms => { const d = new Date(ms + 8 * 3600e3); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+async function goAirport() {
+  const f = S.my; if (!f.air?.ap) return openAirHome(); if (!S.air?.ap) { airWatch(); await sleep(400); }
+  goPlace('air');
+}
+// ----- 介面 -----
+async function openAirHome() {
+  S.airInv = B.listAirInv ? await B.listAirInv(S.uid).catch(() => []) : [];
+  S.modal = () => { const f = S.my, L0 = levelOf(f.exp).L, ap = airAp(), inv = S.airInv || [];
+    if (!f.air?.ap) { openModal('✈️ 歡樂國際航空貨運機場', `<div class="popbox"><small>和好友共用一座大型國際貨運機場：大家的貨機停在同一座機場，看得到彼此的飛機裝貨、滑行、起飛、返航、降落。${L0 < AIR_LV_REQ ? `<br><b>要 Lv.${AIR_LV_REQ} 才能使用</b>（你現在 Lv.${L0}）` : ''}</small></div>
+      ${inv.length ? `<h4>📨 好友機場邀請</h4>${inv.map(a => `<div class="item"><div class="info"><div class="t">${esc(a.name || '好友機場')}</div><div class="d">${(a.members || []).length} 位成員・${AIR_LV[a.lv || 1].n}</div></div><button class="btn" data-act="airJoin" data-id="${a.id}">加入</button><button class="btn ghost" data-act="airDecline" data-id="${a.id}">拒絕</button></div>`).join('')}` : '<div class="muted">目前沒有好友邀請你加入機場。</div>'}
+      <div style="margin-top:10px"><button class="btn" data-act="airCreate" ${L0 < AIR_LV_REQ ? 'disabled' : ''}>🏗️ 建立好友機場（💰${AIR_LV[1].c.toLocaleString()}）</button></div>`); return; }
+    if (!ap) { openModal('✈️ 好友機場', '<div class="muted">讀取機場資料中…</div>'); return; }
+    const fr = (S.friends || []).filter(x => !(ap.members || []).includes(x.uid)), nx = AIR_LV[(ap.lv || 1) + 1];
+    openModal('👥 機場成員', `<div class="popbox"><small><b>${esc(ap.name || '好友機場')}</b>・${AIR_LV[ap.lv || 1].n}・停機位 ${AIR_LV[ap.lv || 1].stands} 個・成員 ${(ap.members || []).length}/${AIR_MEM_MAX}</small></div>
+      ${(ap.members || []).map(u => { const P = ap.pub?.[u] || {}, n = Object.keys(P.p || {}).length; return `<div class="item"><div class="info"><div class="t">${u === ap.owner ? '👑 ' : ''}${esc(P.n || '成員')}${u === S.uid ? '（我）' : ''}</div><div class="d">${esc(P.al?.n || '')}・貨機 ${n} 架・貢獻 💰${((ap.don || {})[u] || 0).toLocaleString()}</div></div>${n ? `<button class="btn ghost" data-act="airLookUid" data-uid="${u}">看飛機</button>` : ''}</div>`; }).join('')}
+      <h4>📨 邀請好友</h4>${fr.length ? fr.map(x => `<div class="item"><div class="info"><div class="t">${esc(dn(x.farm))}</div><div class="d">Lv.${levelOf(x.farm?.exp || 0).L}</div></div>${(ap.invites || []).includes(x.uid) ? '<span class="muted">已邀請</span>' : `<button class="btn" data-act="airInvite" data-uid="${x.uid}">邀請</button>`}</div>`).join('') : '<div class="muted">好友都已經在機場了（或還沒有好友）。</div>'}
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${nx ? `<button class="btn" data-act="airUpgrade">⬆️ 升級成「${nx.n}」💰${nx.c.toLocaleString()}</button>` : ''}<button class="btn ghost" data-act="airLeave">🚪 退出機場</button></div>`); };
+  S.modal();
+}
+function openAirline() {
+  S.modal = () => { const f = S.my, ap = airAp(), A = f.air || {}, al = A.al || {}, L0 = levelOf(f.exp).L;
+    const al2 = {...al, ...(S.alDraft || {})};
+    const planes = myPlanes(f).map(([k, p]) => { const ph = flPhase(p.fl), d = p.fl ? DEST_BY[p.fl.dest] : null, ready = !p.fl || (p.fl.paid && airNow() >= p.fl.t.rd);
+      return `<div class="item"><div class="pic" style="font-size:30px">${PLANES[p.t].em}</div><div class="info"><div class="t">${PLANES[p.t].n}・${esc(p.reg)}・${standName(p.st)} 停機位</div><div class="d">${PH_N[ph]}${d && ph !== 'IDLE' ? '・' + d.n : ''}${p.fl && !ready ? `・待命時間 ${airHM(p.fl.t.rd)}` : ''}</div></div>${ready ? `<button class="btn" data-act="airShipOpen" data-k="${k}">📦 出貨</button>` : `<button class="btn ghost" data-act="airPlane" data-key="${S.uid}:${k}">看航班</button>`}</div>`; }).join('');
+    const buy = Object.entries(PLANES).map(([t, P]) => `<div class="item"><div class="pic" style="font-size:30px">${P.em}</div><div class="info"><div class="t">${P.n}・💰${P.c.toLocaleString()}</div><div class="d">載貨 ${P.cap} 件・航線：${P.cls.map(c => ({near:'近程', asia:'亞洲', long:'長程'})[c]).join('、')}・機場要「${AIR_LV[P.alv].n}」</div></div><button class="btn" data-act="airBuy" data-t="${t}" ${!ap || (ap.lv || 1) < P.alv || myPlanes(f).length >= AIR_PL_MAX ? 'disabled' : ''}>買</button></div>`).join('');
+    const ach = AIR_ACH.map(x => `<span class="rare" style="background:${A.ach?.[x.id] ? '#2e7d32' : '#9e9e9e'}">${A.ach?.[x.id] ? '🏆' : '🔒'} ${x.n}</span>`).join(' ');
+    openModal('✈️ 我的航空公司', `<div class="popbox"><small>${esc(al.n || '還沒取名')}・${al.logo || ''}・代號 ${esc(al.code || 'HF')}・完成 ${A.st?.n || 0} 趟・累計收入 💰${(A.st?.inc || 0).toLocaleString()}</small></div>
+      <h4>🎨 航空公司名稱、塗裝、標誌</h4><div class="row" style="gap:6px;flex-wrap:wrap"><input id="alN" maxlength="12" value="${esc(al2.n || '')}" placeholder="航空公司名稱（最多 12 字）" style="flex:1;min-width:150px"><input id="alC" maxlength="2" value="${esc(al2.code || 'HF')}" style="width:56px" placeholder="代號"></div>
+      <div style="margin:6px 0">${AIR_COLS.map(c => `<button class="btn ghost" data-act="alPick" data-f="col" data-v="${c}" style="background:${c};width:30px;height:30px;${(al2.col || AIR_COLS[0]) === c ? 'outline:3px solid #fdd835' : ''}"></button>`).join('')}</div>
+      <div style="margin:6px 0">${AIR_LOGOS.map(l => `<button class="btn ghost" data-act="alPick" data-f="logo" data-v="${l}" style="${al2.logo === l ? 'outline:3px solid #fdd835' : ''}">${l}</button>`).join('')}</div>
+      <button class="btn" data-act="alSave">💾 儲存航空公司</button>
+      <h4>🛩️ 我的貨機（${myPlanes(f).length}/${AIR_PL_MAX}）</h4>${planes || '<div class="muted">還沒有貨機。</div>'}
+      <h4>🛒 買貨機</h4>${buy}<h4>🏆 航空公司成就</h4><div>${ach}</div>`); };
+  S.alDraft = null; S.modal();
+}
+function openAirShip(k) {
+  const f = S.my, p = f.air?.p?.[k]; if (!p) return; if (p.fl && (!p.fl.paid || airNow() < p.fl.t.rd)) return toast(`這架飛機${PH_N[flPhase(p.fl)]}，回到停機位待命以後才能再出貨`); const P = PLANES[p.t], L0 = levelOf(f.exp).L; S.airShipK = k; S.airCargo ??= {}; if (S.airCargoK !== k) { S.airCargo = {}; S.airCargoK = k; S.airDest = null; }
+  S.modal = () => { const f2 = S.my, d = S.airDest ? DEST_BY[S.airDest] : null, pool = airPool(f2), cargo = S.airCargo, n = Object.values(cargo).reduce((a, b) => a + b, 0);
+    const routes = DEST.map(x => { const okC = P.cls.includes(x.cls), okL = L0 >= x.lv; return `<button class="btn ${S.airDest === x.id ? '' : 'ghost'}" data-act="airDest" data-id="${x.id}" ${okC && okL ? '' : 'disabled'} style="margin:2px">${x.em} ${x.n}<br><small>單程 ${fmtDur(airMin(x))}${!okC ? '・機型飛不到' : !okL ? `・Lv.${x.lv}` : ''}</small></button>`; }).join('');
+    if (!d) { openModal(`📦 航空出貨：${P.n} ${esc(p.reg)}`, `<div class="popbox"><small>選一條航線。航程是<b>壓縮過的遊戲時間</b>。目的地的法規不在遊戲範圍內，這裡只模擬運費和收入。</small></div>${routes}<div style="margin-top:8px"><button class="btn ghost" data-act="airMap">🗺️ 世界航線地圖</button></div>`); return; }
+    const rows = pool.map(id => { const have = f2.wh[id] || 0, c = cargo[id] || 0, w = d.want.includes(AIR_CAT(id)); return `<div class="item"><div class="pic">${itemIcon(id)}</div><div class="info"><div class="t">${itemInfo(id).n}${w ? ' <span class="rare" style="background:#ef6c00">目的地想要 +20%</span>' : ''}</div><div class="d">倉庫 ${have}・每件出口約 💰${Math.round((itemInfo(id).sell || 1) * d.mult * (w ? 1.2 : 1))}</div></div><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="-10">-10</button><b style="min-width:34px;text-align:center">${c}</b><button class="btn ghost" data-act="airQ" data-id="${id}" data-n="10">+10</button></div>`; }).join('');
+    const q = airQuote(f2, p.t, d, cargo), t = airAp() ? airSchedule(airAp(), p.st, d, airNow()) : null;
+    openModal(`📦 航空出貨：${d.em} ${d.n}`, `<div class="popbox"><small>🌏 目的地：${d.n}・✈️ 飛機：${P.n} ${esc(p.reg)}・📦 已裝 ${n}/${P.cap} 件</small></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button class="btn" data-act="airAuto">⚡ 自動裝滿（目的地想要的優先）</button><button class="btn ghost" data-act="airClear">清空</button><button class="btn ghost" data-act="airDest" data-id="">換航線</button></div>
+      ${rows || '<div class="muted">倉庫裡沒有可以出口的農產品、畜產品、海鮮或加工品。</div>'}
+      <div class="popbox" style="margin-top:8px"><small>預估貨運收入：<b>💰${q.gross.toLocaleString()}</b><br>航空成本：燃料 ${q.fuel.toLocaleString()}・機場作業 ${q.fee.toLocaleString()}・裝卸 ${q.hand.toLocaleString()}・冷鏈 ${q.cold.toLocaleString()}・飛機維護 ${q.maint.toLocaleString()}＝<b>💰${q.cost.toLocaleString()}</b>（出發時扣）<br>預估本次收益：<b>💰${q.net.toLocaleString()}</b>・經驗 ${q.xp}<br>${t ? `裝貨 ${airHM(t.ld)}～・起飛 ${airHM(t.to)}・送達 ${airHM(t.dv)}（收入這時發）・返航降落 ${airHM(t.la)}・待命 ${airHM(t.rd)}` : ''}</small></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-act="airGo" ${n ? '' : 'disabled'}>🛫 確認起飛</button><button class="btn ghost" data-act="close">取消</button></div>`); };
+  S.modal();
+}
+function airAutoFill() { const f = S.my, p = f.air?.p?.[S.airShipK], d = DEST_BY[S.airDest]; if (!p || !d) return; const cap = PLANES[p.t].cap, pool = airPool(f).sort((a, b) => (d.want.includes(AIR_CAT(b)) - d.want.includes(AIR_CAT(a))) || (itemInfo(b).sell - itemInfo(a).sell)); const c = {}; let left = cap; for (const id of pool) { const n = Math.min(left, f.wh[id] || 0); if (n > 0) { c[id] = n; left -= n; } if (!left) break; } S.airCargo = c; rerenderModal(); }
+function airQty(id, d) { const f = S.my, p = f.air?.p?.[S.airShipK]; if (!p) return; const cap = PLANES[p.t].cap, c = S.airCargo, tot = Object.values(c).reduce((a, b) => a + b, 0) - (c[id] || 0); c[id] = Math.max(0, Math.min(f.wh[id] || 0, cap - tot, (c[id] || 0) + d)); if (!c[id]) delete c[id]; rerenderModal(); }
+function openAirBoard() {
+  S.modal = () => { const L = airList(), t = airNow();
+    const rows = L.map(E => { const F = E.p.fl, ph = flPhase(F, t), d = F ? DEST_BY[F.dest] : null, pr = F ? flProg(F, t) : null;
+      return `<tr style="${E.me ? 'background:#fff8e1' : ''}"><td>${E.al.logo || ''} ${esc(E.al.n || E.n + '航空')}<br><small>${PLANES[E.p.t].n}・${standName(E.p.st)}</small></td><td>${ph === 'IDLE' ? '—' : d ? d.em + ' ' + d.n : ''}</td><td>${PH_N[ph]}${pr && (pr.leg === 'out' || pr.leg === 'back') ? ' ' + Math.floor(pr.k * 100) + '%' : ''}</td><td><small>${F && ph !== 'IDLE' ? `起飛 ${airHM(F.t.to)}<br>送達 ${airHM(F.t.dv)}<br>降落 ${airHM(F.t.la)}` : '可以出貨'}</small></td><td><button class="btn ghost" data-act="airPlane" data-key="${E.key}">看</button></td></tr>`; }).join('');
+    openModal('📋 航班看板', `<div class="popbox"><small>資料來自機場的共用航班紀錄，所有成員看到的一樣。航程是壓縮的遊戲時間。</small></div><table class="tbl" style="width:100%"><tr><th>航空公司</th><th>目的地</th><th>狀態</th><th>時間</th><th></th></tr>${rows || '<tr><td colspan=5>還沒有飛機</td></tr>'}</table><div style="margin-top:8px"><button class="btn ghost" data-act="airMap">🗺️ 世界航線地圖</button></div>`); };
+  S.modal();
+}
+function openAirPlane(key) {
+  S.modal = () => { const E = airList().find(x => x.key === key); if (!E) { openModal('✈️ 飛機', '<div class="muted">找不到這架飛機（可能已經退出機場）</div>'); return; }
+    const F = E.p.fl, ph = flPhase(F), d = F ? DEST_BY[F.dest] : null, pr = F ? flProg(F) : null, vis = flPose(F, E.p.st).vis;
+    openModal(`${PLANES[E.p.t].em} ${esc(E.al.n || E.n + '航空')}`, `<div class="popbox"><small>${E.me ? '⭐ 我的飛機' : `${esc(E.n)}的飛機`}・${PLANES[E.p.t].n}・機號 ${esc(E.p.reg)}・${standName(E.p.st)} 停機位</small></div>
+      <div>狀態：<b>${PH_N[ph]}</b>${d && ph !== 'IDLE' ? `・${d.em} ${d.n}` : ''}${pr && (pr.leg === 'out' || pr.leg === 'back') ? `・${pr.leg === 'out' ? '送貨中' : '返航中'} ${Math.floor(pr.k * 100)}%` : ''}</div>
+      ${F && ph !== 'IDLE' ? `<div><small>起飛 ${airHM(F.t.to)}・送達 ${airHM(F.t.dv)}${F.paid ? '（✅ 已結算）' : ''}・預計降落 ${airHM(F.t.la)}・回停機位 ${airHM(F.t.rd)}</small></div>` : '<div><small>待命中，可以再次出貨</small></div>'}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${vis ? `<button class="btn" data-act="airCam" data-key="${key}">🎥 鏡頭跟著這架飛機</button>` : ''}${F && (pr?.leg === 'out' || pr?.leg === 'back' || pr?.leg === 'at') ? '<button class="btn ghost" data-act="airMap">🗺️ 看航線進度</button>' : ''}${E.me && ph === 'IDLE' ? `<button class="btn" data-act="airShipOpen" data-k="${E.k}">📦 出貨</button>` : ''}</div>`); };
+  S.modal();
+}
+function openAirMap() {   // 世界航線地圖（示意圖：經緯度投影，不是精確地圖）
+  S.modal = () => { const W2 = 640, H2 = 330, px = (lon, lat) => [((lon + 180) / 360) * W2, ((90 - lat) / 180) * H2 * 1.1 - 10], tw = px(121.2, 25), L = airList(), t = airNow();
+    const land = [[[-168, 66], [-125, 70], [-80, 72], [-55, 52], [-80, 25], [-97, 16], [-118, 32], [-125, 48], [-168, 60]], [[-80, 10], [-35, -5], [-40, -22], [-70, -55], [-80, -5]], [[-10, 36], [10, 37], [32, 31], [51, 12], [40, -15], [20, -35], [12, -5], [-17, 15]], [[-10, 36], [0, 50], [12, 56], [30, 70], [60, 70], [100, 75], [140, 70], [170, 66], [140, 50], [122, 40], [121, 30], [108, 20], [100, 3], [80, 8], [72, 20], [57, 25], [48, 30], [35, 36], [20, 40]], [[114, -22], [130, -12], [146, -18], [153, -28], [146, -38], [116, -35]], [[130, 31], [141, 45], [140, 35]]];
+    const poly = land.map(pts => `<polygon points="${pts.map(([a, b]) => px(a, b).join(',')).join(' ')}" fill="#a5d6a7" stroke="#81c784"/>`).join('');
+    const arcs = DEST.map(d => { const p = px(d.lon, d.lat), mx = (tw[0] + p[0]) / 2, my = Math.min(tw[1], p[1]) - 40; return `<path d="M${tw.join(',')} Q${mx},${my} ${p.join(',')}" fill="none" stroke="#90caf9" stroke-dasharray="4 4"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#1565c0"/><text x="${p[0] + 5}" y="${p[1] - 4}" font-size="11" fill="#0d47a1">${d.n}</text>`; }).join('');
+    const pls = L.map(E => { const F = E.p.fl, pr = F ? flProg(F, t) : null; if (!pr || pr.leg === 'pre' || pr.leg === 'home') return ''; const d = DEST_BY[F.dest], p = px(d.lon, d.lat), k = pr.leg === 'out' ? pr.k : pr.leg === 'at' ? 1 : 1 - pr.k, mx = (tw[0] + p[0]) / 2, my = Math.min(tw[1], p[1]) - 40, q = (a, b, c) => (1 - k) ** 2 * a + 2 * (1 - k) * k * b + k * k * c, x = q(tw[0], mx, p[0]), y = q(tw[1], my, p[1]);
+      return `<text x="${x - 8}" y="${y + 6}" font-size="18">✈️</text><text x="${x + 10}" y="${y + 18}" font-size="10" fill="${E.me ? '#e65100' : '#37474f'}">${esc((E.al.n || E.n).slice(0, 8))} ${pr.leg === 'back' ? '返航' : pr.leg === 'at' ? '卸貨' : '去程'}</text>`; }).join('');
+    openModal('🗺️ 世界航空貨運地圖', `<div class="popbox"><small>示意地圖。航程是壓縮的遊戲時間；飛機離開機場以後，用地圖顯示航線進度。</small></div><svg viewBox="0 0 ${W2} ${H2}" style="width:100%;background:#e3f2fd;border-radius:10px">${poly}${arcs}<circle cx="${tw[0]}" cy="${tw[1]}" r="6" fill="#e53935"/><text x="${tw[0] + 7}" y="${tw[1] + 4}" font-size="12" font-weight="900" fill="#b71c1c">台灣（本機場）</text>${pls}</svg>`); };
+  S.modal();
+}
+function airLook(kind) {   // 鏡頭：我的飛機、好友飛機、全部停機位、正在起飛、正在降落
+  const L = airList(), t = airNow(), pick = f => L.find(f);
+  let E = null; if (kind === 'mine') E = pick(x => x.me && flPose(x.p.fl, x.p.st, t).vis); else if (kind === 'friend') { const fr = L.filter(x => !x.me && flPose(x.p.fl, x.p.st, t).vis); S.airLookI = ((S.airLookI || 0) + 1) % Math.max(1, fr.length); E = fr[S.airLookI]; }
+  else if (kind === 'to') E = pick(x => ['TAXI_OUT', 'TAKEOFF'].includes(flPhase(x.p.fl, t))); else if (kind === 'ld') E = pick(x => ['LANDING', 'TAXI_IN'].includes(flPhase(x.p.fl, t)));
+  else if (kind === 'all') { W.airFollow = null; S.pkFull = false; return pkOverview(); }
+  if (!E) return toast(kind === 'to' ? '現在沒有飛機在滑行或起飛' : kind === 'ld' ? '現在沒有飛機在降落' : kind === 'mine' ? '你的飛機都不在機場（或還沒有飛機）' : '現在機場上沒有好友的飛機');
+  W.airFollow = E.key; closeModal(); toast(`🎥 鏡頭跟著 ${E.al.n || E.n + '的飛機'}（拖曳畫面就會停止跟隨）`);
+}
+function openAirLook() { openModal('👀 看飛機', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="airLook" data-k="mine">⭐ 我的飛機</button><button class="btn" data-act="airLook" data-k="friend">👥 好友的飛機</button><button class="btn" data-act="airLook" data-k="to">🛫 正在起飛</button><button class="btn" data-act="airLook" data-k="ld">🛬 正在降落</button><button class="btn" data-act="airLook" data-k="all">🅿️ 全部停機位（全景）</button></div>`); }
+setInterval(() => { if (!S.uid || !S.my) return; if (S.skewUid !== S.uid) { S.skewUid = S.uid; airClock(); } if (S.my.air) { airSettle(); if ((S.my.air.ap || null) !== (S.air?.id || null)) airWatch(); } }, 5000);
+
+function airCamPan() { return {x0:AIR_X - 215, x1:AIR_X + 175, z0:-45, z1:58, max:260, mid:[AIR_X - 20, 6], w:400, ps:0, nm:'機場', near:p => new THREE.Vector3(0, p ? 74 : 44, p ? 62 : 54), fog:[170, 560]}; }
+function alPick(d) { S.alDraft = {...(S.alDraft || {}), n:$('#alN')?.value, code:$('#alC')?.value, [d.f]:d.v}; rerenderModal(); }
+function alSave() { const f = S.my, al = {...(f.air?.al || {}), ...(S.alDraft || {}), n:$('#alN')?.value, code:$('#alC')?.value}; S.alDraft = null; airSaveAl(al); }
+
+Object.assign(PLACES, {air:{n:'國際機場', em:'✈️'}}); SCENE_T.air = new THREE.Vector3(AIR_X - 20, 0, 22);
+
 const lgDock = i => [LOGI_X - 9.5 + i * 4.5, -1.8];
 // 貨車送貨：出發時倒車出車位、開上大路、開出畫面；送貨途中不在畫面上（車位空著）；快送完時從畫面外開回來、開進原本的車位停好
 // 全部依真正的出發時間和到貨時間算，重新整理、換場景回來位置都對得上
@@ -4938,13 +5585,14 @@ function lgTruckPos(T) {
   return {x:LOGI_X + LG_FAR, z:3.15, ry:Math.PI / 2, k, dist:0, vis:false, ph:'away'};
 }
 function syncLogi() {
-  if (!W.lgG) return; const on = S.scene === 'logi'; W.lgG.visible = on; if (!on) return;
+  if (!W.lgG) return; const on = S.scene === 'logi'; W.lgG.visible = on; for (const g of W.lgHide || []) g.visible = on; if (!on) return;   // 物流園區會動的東西只在物流園區顯示（其他場景不用畫）
   const f = S.my, G = f.lg || {}, docks = (LG_L[lgLv(f)]?.docks || 0) + (lgLv(f) ? coldDock(f) : 0), has = mcLv(f, 'truck'), key = docks + '|' + has + '|' + (G.trips || []).map(T => T.id + ':' + (T.dock || 0)).join();
   if (W.lgKey !== key) { W.lgKey = key; W.lgG.clear(); W.lgTrucks = [];
     for (let i = 0; i < docks; i++) { const T = (G.trips || []).find(x => (x.dock || 0) === i), m = has ? mcModel('truck') : null; if (m) { const [x, z] = lgDock(i); m.position.set(x, 0, z); m.rotation.y = Math.PI; W.lgG.add(m); W.lgTrucks.push({m, T, dist:0}); } } }
   W.lgTrucks.forEach((V, i) => { const [x, z] = lgDock(i); ov('lgt' + i, (() => { if (!V.T) return '🚚 待命中'; const P = lgTruckPos(V.T), who = esc(f.lgc?.list?.find(o => o.id === V.T.cid)?.who || ''); return P.ph === 'out' ? `🚚 出發送貨<br><small>${who}</small>` : P.ph === 'in' ? `🚚 送完貨回來了<br><small>${who}</small>` : P.ph === 'done' ? '🚚 到貨，結算中…' : `🅿️ 送貨中 ${Math.floor(P.k * 100)}%<br><small>${who}・還要 ${fmtDur(V.T.t0 + V.T.dur - now())}</small>`; })(), v => V.T && V.m.visible ? v.copy(V.m.position).setY(2.4) : v.set(x, 2.4, z), 'tag'); });
 }
 function lgTick(t, dt) {
+  if (S.scene === 'logi') lgFxTick(t, dt);
   if (S.scene !== 'logi' || !W.lgTrucks) return; let gone = false;
   for (const V of W.lgTrucks) { if (!V.T) continue; const p = lgTruckPos(V.T); V.m.visible = p.vis; V.m.position.set(p.x, 0, p.z); V.m.rotation.y = p.ry; if (p.k >= 1) { gone = true; continue; } const d = Math.abs(p.dist - V.dist); V.dist = p.dist; if (d > 0 && d < 50 && p.vis) for (const w of V.m.userData.wheels || []) w.rotation.x += (p.rev ? -d : d) / w.userData.wheel; }
   if (gone && now() - (W.lgTickT || 0) > 3000) { W.lgTickT = now(); tickNow().then(() => { W.lgKey = null; renderScene(); rerenderModal(); }); }
@@ -5023,6 +5671,7 @@ function openMap() {
       <div class="item" data-act="goMuseum" style="cursor:pointer"><div class="pic" style="font-size:34px">🏛️</div><div class="info"><div class="t">展覽館</div><div class="d">五層樓的冠軍展覽：1F 賽馬、2F 巨大蔬果、3F 寵物選美、4F 高爾夫球王、5F 米其林大廚，每場比賽一公布就換上最新的冠軍！</div></div></div>
       <div class="item" data-act="goLogi" style="cursor:pointer;background:#e3f2fd"><div class="pic" style="font-size:34px">🚚</div><div class="info"><div class="t">物流中心 ${(S.my.lg?.trips || []).length ? `<span class="rare" style="background:#1e88e5">${S.my.lg.trips.length} 台送貨中</span>` : ''}</div><div class="d">接大型配送合約（超市、飯店、學校），用農業運輸車把貨送過去，貨車真的開到了才算交貨</div></div></div>
       <div class="item" data-act="goAgri" style="cursor:pointer;background:#f1f8e9"><div class="pic" style="font-size:34px">🏗️</div><div class="info"><div class="t">農業園區 ${pkHas(S.my, 'shop')?.cash ? `<span class="rare" style="background:#2e7d32">收銀台 💰${pkHas(S.my, 'shop').cash}</span>` : '<span class="rare" style="background:#ef6c00">NEW</span>'}</div><div class="d">自己選地蓋大型建築！先蓋「農場品牌旗艦店」：把自己的農產品上架、訂價格，顧客會走進店裡買</div></div></div>
+      <div class="item" data-act="goAir" style="cursor:pointer;background:#e3f2fd"><div class="pic" style="font-size:34px">✈️</div><div class="info"><div class="t">國際航空貨運機場 <span class="rare" style="background:#1565c0">NEW</span></div><div class="d">和好友共用一座大型國際機場：買貨機出口農產品，看大家的飛機裝貨、起飛、返航、降落</div></div></div>
       <div class="item" data-act="goVillage" style="cursor:pointer"><div class="pic" style="font-size:34px">🏘️</div><div class="info"><div class="t">好友鄰居村</div><div class="d">所有好友的農場連在一起！看得到隔壁的田、成熟的作物和走來走去的鄰居，點一下就能過去</div></div></div>
       <div class="item" data-act="goGolf" style="cursor:pointer"><div class="pic" style="font-size:34px">⛳</div><div class="info"><div class="t">高爾夫球場 ${golfClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : golfToday() && golfV(S.my).reg?.[golfToday()] && !golfV(S.my).sc?.[golfToday()]?.done ? '<span class="rare" style="background:#e53935">今天比賽</span>' : ''}</div><div class="d">隨時可以練習！每週一高爾夫球賽，比誰桿數最少（週二～日報名）。冠軍上展覽館 4F</div></div></div>
       <div class="item" data-act="food" style="cursor:pointer"><div class="pic" style="font-size:34px">🍳</div><div class="info"><div class="t">美食大賽 ${foodClaimable(S.my) ? '<span class="rare" style="background:#e53935">可以領獎</span>' : ''}</div><div class="d">用自己的產品做一道料理，給 20 位村民評審投票！每週二公布，冠軍上展覽館 5F 米其林大廚樓</div></div></div>
@@ -5585,7 +6234,16 @@ async function handleSysGifts() {   // 派對參加者；舊的捉迷藏通知�
   for (const g of done) toast(`🎉 ${g.fromName} 來參加你的派對了！`);
   renderScene();
 }
-// ---------- 🎉 農場派對 ----------
+// ---------- 🎉 農場派對（V3.3 停辦：好友互動很少）----------
+// 還在進行或還沒打開好禮的派對：退還布置費和做料理用掉的食材，舊資料搬到 legacy（不刪除）
+function partyRetire(f, msgs) {
+  if (!f.party) return false; const P = f.party; let c = 0; const back = {};
+  if (!P.done) { c = PARTY_FEE; for (const r of P.dishes || []) for (const [k, n] of Object.entries(RECIPES[r]?.need || {})) back[k] = (back[k] || 0) + n; }
+  if (c) { f.coins = (f.coins || 0) + c; addTrade(f, '農場派對停辦：退還布置費', c); } for (const [k, n] of Object.entries(back)) f.wh[k] = (f.wh[k] || 0) + n;
+  f.legacy = {...(f.legacy || {}), party:P}; f.party = null;
+  if (c) { const txt = `🎉 農場派對已經停辦。進行中的派對退還布置費 💰${c}${Object.keys(back).length ? '，做料理用的食材也放回倉庫了' : ''}。`; addLog(f, txt); msgs?.push(txt); }
+  return true;
+}
 const PARTY_FEE = 300, PARTY_XZ = [1.8, -10.2];   // 田後面的空地，預設視角看得到
 const partyOf = f => f?.party && !f.party.done ? f.party : null;
 const partyOn = f => { const P = partyOf(f); return P && now() < P.end ? P : null; };
@@ -5636,7 +6294,7 @@ async function partyJoin() {
   fx3(PARTY_XZ[0], 3, PARTY_XZ[1], '🎉 乾杯！', '#e91e63');
 }
 function partySync(f) {
-  const P = S.scene === 'farm' ? partyOn(f) : null, key = P ? (S.viewUid || S.uid) + P.t0 + P.dishes.join() + Object.keys(P.guests || {}).join() : '';
+  const P = null, key = P ? (S.viewUid || S.uid) + P.t0 + P.dishes.join() + Object.keys(P.guests || {}).join() : '';
   if (W.partyKey !== key) { W.partyKey = key; if (W.partyG) { W.scene.remove(W.partyG); W.partyG = null; } W.partyNpc = [];
     if (P) { const g = new THREE.Group(), [X, Z] = PARTY_XZ; g.position.set(X, 0, Z);
       g.add(blk('#fafafa', [5.2, .1, 1.4], [0, .95, 0]), blk('#e57373', [5.3, .05, 1.5], [0, .99, 0]), ...[[-2.4, -.6], [2.4, -.6], [-2.4, .6], [2.4, .6]].map(([a, b]) => rod('#8d6e63', [.07, .95, .07], [a, .47, b])));
@@ -5658,7 +6316,7 @@ function partyTick(t) {
   if (t - (W.partyFx || 0) > 2.2) { W.partyFx = t; fx3(PARTY_XZ[0] + (Math.random() - .5) * 6, 2.8, PARTY_XZ[1] + (Math.random() - .5) * 3, rnd(['🎵', '🎶', '🎉', '😋', '🥂']), '#e91e63'); }
 }
 // ---------- 每一格畫面都會呼叫 ----------
-function farmFunSync(f, own) { if (!S.my || !f) return; visSync(own); partySync(f); if (!W.boardG) { const g = grp(rod('#6d4c41', [.1, 2, .1], [-.9, 1, 0]), rod('#6d4c41', [.1, 2, .1], [.9, 1, 0]), blk('#a1887f', [2.2, 1.3, .12], [0, 1.65, 0]), blk('#6d4c41', [2.4, .15, .3], [0, 2.38, 0]), ...[0, 1, 2].map(i => blk(['#fff9c4', '#ffe0b2', '#e1f5fe'][i], [.55, .7, .02], [-.65 + i * .65, 1.65, .07], [0, 0, (i - 1) * .08])));
+function farmFunSync(f, own) { if (!S.my || !f) return; visSync(own); partySync(null); if (!W.boardG) { const g = grp(rod('#6d4c41', [.1, 2, .1], [-.9, 1, 0]), rod('#6d4c41', [.1, 2, .1], [.9, 1, 0]), blk('#a1887f', [2.2, 1.3, .12], [0, 1.65, 0]), blk('#6d4c41', [2.4, .15, .3], [0, 2.38, 0]), ...[0, 1, 2].map(i => blk(['#fff9c4', '#ffe0b2', '#e1f5fe'][i], [.55, .7, .02], [-.65 + i * .65, 1.65, .07], [0, 0, (i - 1) * .08])));
     g.position.set(BOARD_XZ[0], 0, BOARD_XZ[1]); g.traverse(o => o.userData.hit = {type:'vboard'}); W.scene.add(g); W.boardG = g; }
   W.boardG.visible = S.scene === 'farm' && own; if (W.boardG.visible) { const n = vilPending(S.my); if (n) ov('vbTag', `📌 委託 ${n}`, v => v.set(BOARD_XZ[0], 2.9, BOARD_XZ[1]), 'tag'); } }
 function farmFunTick(t, dt) { vvTick(t, dt); visTick(t); partyTick(t); }
@@ -5990,11 +6648,12 @@ function dishModel(E) {   // 展覽用的料理模型
 }
 
 /* ----- 共用：同步、每幀、工具列 ----- */
-function placesSync() { vlSync(); golfSync(); syncLogi(); syncPark(); }
-function placesTick(t, dt) { vlTick(t, dt); golfTick(t, dt); lgTick(t, dt); parkTick3D(t, dt); }
+function placesSync() { vlSync(); golfSync(); syncLogi(); syncPark(); airSync(); }
+function placesTick(t, dt) { vlTick(t, dt); golfTick(t, dt); lgTick(t, dt); parkTick3D(t, dt); airTick3D(t, dt); }
 function placesTools() {
   if (S.scene === 'village') return [['hand','✋','走走'], ...(vlPages() > 1 ? [['vlPrev','◀️','前一排', 1], ['vlNext','▶️','後一排', 1]] : []), ['vlList','📋','鄰居名單', 1], ['leaveP','🏠','回農場', 1]];
-  if (S.scene === 'logi') return [['hand','✋','走走'], ['logi','📋','配送合約', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'air') return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['airLookMenu','👀','看飛機', 1], ['airBoard','📋','航班看板', 1], ['airMine','✈️','航空公司', 1], ['airHome','👥','機場成員', 1], ['leaveP','🏠','回農場', 1]];
+  if (S.scene === 'logi') return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['logi','📋','配送合約', 1], ['lgOffice','🏢','調度室', 1], ['goAir','✈️','國際機場', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'park' && S.parkGuest) return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'park') return [['hand','✋','走走'], ['pkView','🔭',S.pkFull ? '近看' : '全景', 1], ['bldCenter','🏗️','建設中心', 1], ...(pkHas(S.my, 'shop') ? [['pkShop','🏪','旗艦店', 1]] : []), ['ctOpen','🤝','企業契作', 1], ['expoOpen','🏆','博覽會', 1], ['eco','📊','經營', 1], ['leaveP','🏠','回農場', 1]];
   if (S.scene === 'golf') return [['golfPlay','🏌️', S.golf ? (S.golf.off ? '比賽中' : '重新練習') : '練習', 1], ['golfCup','🏆','球賽', 1], ['food','🍳','美食大賽', 1], ['leaveP','🏠','回農場', 1]];
@@ -6054,6 +6713,7 @@ const pkFreeTiles = f => { let n = 0; const used = new Set((f.park?.b || []).fla
 // ----- 旗艦店 -----
 const FLAG_L = [{slots:4, cap:50, rate:6, staff:0, maxP:1.6}, {slots:8, cap:100, rate:10, staff:250, maxP:1.6, auto:true}, {slots:12, cap:200, rate:16, staff:500, maxP:1.6, prem:3, premP:2, bulk:true}];
 const FLAG_MINP = .8, FLAG_OFF_MAX = 12;   // 價格最低原價 80%；離線最多累積 12 小時的顧客（不會無限累積）
+const lampM = () => W.lampMat ??= new THREE.MeshBasicMaterial({color:'#6d6d6d'});   // 夜間會亮的燈泡材質（先用到的人建立，大家共用）
 const PK_LAMP = () => W.pkLamp ??= new THREE.MeshBasicMaterial({color:'#fff1b8'});   // 暖色燈泡（不受光影影響，晚上看起來是亮的）
 const flagBase = id => Math.max(1, itemInfo(id).sell || 1);   // 原價＝倉庫收購基本價（不含每日行情）
 const flagMaxP = (B, i) => { const L = FLAG_L[B.lv - 1]; return L.prem && i < L.prem ? L.premP : L.maxP; };
@@ -7724,7 +8384,7 @@ async function qianDraw(h) { S.anim = Date.now() + 3500;
   if (lv <= 1) { Music.sfx('coin'); Music.sparkle(); } else if (lv >= 3) Music.sfx('bad'); renderAll();
 }
 // 點地面走過去
-const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], logi:[-16, 16], park:[-62, 62], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
+const WALK_BOX = {farm:[-12, 12], ranch:[-12, 12], fish:[-12, 12], factory:[-12, 12], town:[-11, 11], green:[-8, 8], temple:[-10, 10], stable:[-13, 13], market:[-12, 12], museum:[-13, 13], logi:[-16, 16], park:[-62, 62], air:[-68, 28], post:[-12, 12], harbor:[-12, 12], rest:[-8, 8], village:[-20, 20], golf:[-9, 9]};
 function walkTap(cx, cy) {
   if (!W.scene || W.race || S.decoMode || !S.my) return;
   const r = W.renderer.domElement.getBoundingClientRect(); W.ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); W.ray.setFromCamera(W.ndc, W.camera);
@@ -7733,7 +8393,7 @@ function walkTap(cx, cy) {
   if (S.scene === 'golf' && S.golf) { golfAimAt(x, z); return; }
   if (S.scene === 'home') { S.myPos = {x:+Math.max(HOME_T.x - HW + .6, Math.min(HOME_T.x + HW - .6, x)).toFixed(2), z:+Math.max(-HD + .8, Math.min(HD - .3, z)).toFixed(2), sc:'home'}; S.pray = null; B.setPresence(S.uid, {pos:S.myPos, t:now()}); renderScene(); return; }
   const base = (SCENE_T[S.scene] || FARM_T).x, bx = WALK_BOX[S.scene] || [-12, 12];
-  let tx = Math.max(base + bx[0], Math.min(base + bx[1], x)), tz = Math.max(-6, Math.min(11, z));
+  const bz = S.scene === 'air' ? [AP.DECK_Z - 5, AP.DECK_Z + 4.5] : [-6, 11]; let tx = Math.max(base + bx[0], Math.min(base + bx[1], x)), tz = Math.max(bz[0], Math.min(bz[1], z));
   S.myPos = {x:+tx.toFixed(2), z:+tz.toFixed(2), sc:S.scene}; S.pray = null;
   B.setPresence(S.uid, {pos:S.myPos, t:now()}); fx3(tx, .4, tz, '👣', '#6d4c41'); renderScene();
 }
@@ -7894,7 +8554,7 @@ function syncFest() {
 const VC_MAT = GFX_PBR() ? new THREE.MeshStandardMaterial({vertexColors:true, roughness:.8, metalness:0}) : new THREE.MeshLambertMaterial({vertexColors:true});
 function mergeVC(root) {
   root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), parts = [];
-  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !Array.isArray(o.material) && (!o.material.map || o.material.userData.surf) && !o.material.transparent && !o.material.vertexColors && o.material.color && o.geometry.attributes.position) parts.push(o); });
+  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !Array.isArray(o.material) && (!o.material.map || o.material.userData.surf) && !o.material.transparent && !o.material.vertexColors && o.material !== W.lampMat && o.material.color && o.geometry.attributes.position) parts.push(o); });   // 夜間燈泡材質不合併，晚上才會亮
   if (parts.length < 2) return root;
   let n = 0; const geos = parts.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry; n += g.attributes.position.count; return g; });
   const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), mw = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(); let off = 0, shadow = false;
@@ -8064,7 +8724,7 @@ function buildWorld() {
   // 窗戶晚上會亮
   W.winMat = new THREE.MeshLambertMaterial({color:'#bbdefb', emissive:'#000000'});
   const glass = mat('#bbdefb'); S3.traverse(o => { if (o.isMesh && o.material === glass) o.material = W.winMat; });
-  buildScenery(S3); buildPark(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildVillage(S3); buildMcShed(S3); buildLogi(S3); buildGolf(S3); buildEnv(S3);
+  buildScenery(S3); buildPark(S3); buildFactory(S3); buildTown(S3); buildGreen(S3); buildTemple(S3); buildStable(S3); buildMarket(S3); buildMuseum(S3); buildPost(S3); buildTrips(S3); buildHarbor(S3); buildRest(S3); buildVillage(S3); buildMcShed(S3); buildLogi(S3); buildAir(S3); buildGolf(S3); buildEnv(S3);
   mergeStatic(S3); prepSeason(S3); buildWalkers(S3); buildMuseumPeople(S3); buildHome(S3);
   W.vilG = new THREE.Group(); W.decoG = new THREE.Group(); W.greenG = new THREE.Group(); W.templeG = new THREE.Group(); S3.add(W.vilG, W.decoG, W.greenG, W.templeG);
   W.stallG = stallModel(); W.stallGoods = new THREE.Group(); W.stallG.add(W.stallGoods); W.stallG.position.set(TOWN_T.x - 3.4, 0, -.6); W.stallG.traverse(o => o.userData.hit = {type:'stall'}); S3.add(W.stallG);
@@ -8088,7 +8748,7 @@ function init3D() {
   { const ms = PM === 'high' && !mob ? 2048 : 1024; sun.shadow.mapSize.set(ms, ms); } Object.assign(sun.shadow.camera, {left:-34, right:34, top:26, bottom:-26, near:5, far:110}); sun.shadow.bias = -.0005; sun.shadow.normalBias = .02;
   scene.add(sun, sun.target); W.sun = sun; W.hemi = hemi;
   const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, {enableDamping:true, dampingFactor:.08, enablePan:false, minDistance:8, maxDistance:36, minPolarAngle:.35, maxPolarAngle:1.25, rotateSpeed:.6, zoomSpeed:.8});
+  controls.addEventListener('start', () => { W.airFollow = null; }); Object.assign(controls, {enableDamping:true, dampingFactor:.08, enablePan:false, minDistance:8, maxDistance:36, minPolarAngle:.35, maxPolarAngle:1.25, rotateSpeed:.6, zoomSpeed:.8});
   Object.assign(W, {renderer, scene, camera, controls, clock:new THREE.Clock(), ray:new THREE.Raycaster(), ndc:new THREE.Vector2()});
   buildWorld();
   setCam('farm', true); syncFest();
@@ -8111,55 +8771,64 @@ function setCam(scene, instant) {
   if (instant || off.length() < 1) { off.set(0, portrait ? 24 : 12, portrait ? 28 : 16.2); }
   W.camAnim = {from:W.controls.target.clone(), to:tgt.clone(), t0:performance.now(), dur:instant ? 0 : 900, off};
   // 旅遊景點：鏡頭放低一點，看得到遠方的地標；離開時恢復
-  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'park' ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : scene === 'logi' ? new THREE.Vector3(0, portrait ? 40 : 20, portrait ? 40 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park'; }
+  if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park' || scene === 'air' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'park' ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : scene === 'air' ? airCamPan().near(portrait) : scene === 'logi' ? new THREE.Vector3(0, portrait ? 40 : 20, portrait ? 40 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park'; }
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
-  pkCamMode(scene === 'park');
-  if (scene !== 'park') W.controls.maxDistance = scene === 'logi' ? 64 : 36;   // 物流中心：直式手機要拉遠一點才看得到 3 個車位和大路（園區由 pkCamMode 管）
+  pkCamMode(scene); if (scene !== 'air') W.airFollow = null;
+  if (!camPan(scene)) W.controls.maxDistance = 36;   // 大場景（園區、物流園區、機場）的最遠距離由 pkCamMode 管
 }
-// 農業園區很大（120 公尺寬）：在園區裡單指／左鍵拖曳＝移動畫面，雙指／右鍵＝旋轉縮放，可以拉得比較遠；離開園區恢復原本的操作
-function pkCamMode(on) {
+// 大場景（農業園區、物流園區、國際機場）：比畫面寬，單指／左鍵拖曳＝移動畫面，雙指／右鍵＝旋轉縮放，◀ ▶ 左右移動，「🔭 全景」一次看全部；離開恢復原本的操作
+// 每個場景的範圍：x0～x1、z0～z1（鏡頭中心能走的地方）、max 最遠距離、mid 全景中心、w 全景要看到的寬度、nm 提示用名稱
+function camPan(sc) {
+  if (sc === 'park') return {x0:PK_X0 - 2, x1:PK_X0 + PK_W * PK_TILE + 2, z0:-PK_R * PK_TILE / 2 - 6, z1:PK_R * PK_TILE / 2 + 8, max:200, mid:[PK_MX, 2], w:PK_W * PK_TILE + 10, ps:9, nm:'園區', near:p => new THREE.Vector3(0, p ? 62 : 40, p ? 52 : 40)};
+  if (sc === 'logi') return {x0:LOGI_X - 70, x1:LOGI_X + 58, z0:-20, z1:22, max:120, mid:[LOGI_X - 6, 0], w:132, ps:0, nm:'物流園區', near:p => new THREE.Vector3(0, p ? 40 : 20, p ? 40 : 24)};
+  if (sc === 'air') return airCamPan();
+  return null;
+}
+function pkCamMode(sc) {
   const C = W.controls; if (!C || !THREE.MOUSE) return; W.camDef ??= {mb:{...C.mouseButtons}, tc:{...C.touches}, max:C.maxDistance, ssp:C.screenSpacePanning};
-  if (on === !!W.pkCam) return; W.pkCam = on; W.pkMove = 0; for (const id of ['pkL', 'pkR']) { const b = $('#' + id); if (b) b.hidden = !on; } const hn = $('#hint'); if (hn) { hn.dataset.t0 ??= hn.textContent; hn.textContent = on ? (pkTouch() ? '👆 ◀ ▶ 或單指拖曳左右移動、雙指縮放旋轉' : '🖱️ ◀ ▶／← → 或左鍵拖曳左右移動、右鍵旋轉、滾輪縮放') : hn.dataset.t0; }
-  if (on) { Object.assign(C, {enablePan:true, screenSpacePanning:false, maxDistance:200}); C.mouseButtons = {LEFT:THREE.MOUSE.PAN, MIDDLE:THREE.MOUSE.DOLLY, RIGHT:THREE.MOUSE.ROTATE}; C.touches = {ONE:THREE.TOUCH.PAN, TWO:THREE.TOUCH.DOLLY_ROTATE};
-    if (!S.pkCamTip) { S.pkCamTip = 1; setTimeout(() => S.scene === 'park' && toast(pkTouch() ? '👆 按兩邊的 ◀ ▶ 或單指拖曳，左右移動看整個園區；按「🔭 全景」一次看全部' : '🖱️ 按兩邊的 ◀ ▶、鍵盤 ← →，或左鍵拖曳，左右移動看整個園區；按「🔭 全景」一次看全部'), 1200); } }
+  if (sc === true) sc = 'park'; if (!sc || !camPan(sc)) sc = null; if (sc === (W.pkCam || null)) return;
+  if (W.pkCam && sc) { S.pkFull = false; pkFog(false); }
+  const on = !!sc; W.pkCam = sc; W.pkMove = 0; pkFog(false); for (const id of ['pkL', 'pkR']) { const b = $('#' + id); if (b) b.hidden = !on; } const hn = $('#hint'); if (hn) { hn.dataset.t0 ??= hn.textContent; hn.textContent = on ? (pkTouch() ? '👆 ◀ ▶ 或單指拖曳左右移動、雙指縮放旋轉' : '🖱️ ◀ ▶／← → 或左鍵拖曳左右移動、右鍵旋轉、滾輪縮放') : hn.dataset.t0; }
+  if (on) { const P = camPan(sc); Object.assign(C, {enablePan:true, screenSpacePanning:false, maxDistance:P.max}); C.mouseButtons = {LEFT:THREE.MOUSE.PAN, MIDDLE:THREE.MOUSE.DOLLY, RIGHT:THREE.MOUSE.ROTATE}; C.touches = {ONE:THREE.TOUCH.PAN, TWO:THREE.TOUCH.DOLLY_ROTATE};
+    S.pkCamTips ??= {}; if (!S.pkCamTips[sc]) { S.pkCamTips[sc] = 1; setTimeout(() => S.scene === sc && toast(pkTouch() ? `👆 按兩邊的 ◀ ▶ 或單指拖曳，左右移動看整個${P.nm}；按「🔭 全景」一次看全部` : `🖱️ 按兩邊的 ◀ ▶、鍵盤 ← →，或左鍵拖曳，左右移動看整個${P.nm}；按「🔭 全景」一次看全部`), 1200); } }
   else { S.pkFull = false; pkFog(false); Object.assign(C, {enablePan:false, screenSpacePanning:W.camDef.ssp, maxDistance:W.camDef.max}); C.mouseButtons = {...W.camDef.mb}; C.touches = {...W.camDef.tc}; }
 }
-const pkFog = on => { const F = W.scene?.fog; if (!F) return; W.fogDef ??= [F.near, F.far]; [F.near, F.far] = on ? [210, 420] : W.fogDef; };
+const pkFog = on => { const F = W.scene?.fog; if (!F) return; W.fogDef ??= [F.near, F.far]; const P = W.pkCam && camPan(W.pkCam), b = P?.fog || W.fogDef; [F.near, F.far] = on ? [Math.max(210, b[0]), Math.max(420, b[1] + 150)] : b; };
 const pkTouch = () => matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
 // ◀ ▶：沿著畫面的左右方向移動鏡頭（鏡頭轉了方向也一樣是畫面的左右）；點一下移一段，按住一直移
 const PK_STEP = 24, PK_SPD = 34;
 // 鏡頭中心左右可以走的範圍：到底時園區邊緣剛好在畫面邊緣（畫面比園區寬就固定在中間）
 function pkXRange() {
-  const lo = PK_X0 - 2, hi = PK_X0 + PK_W * PK_TILE + 2, cm = W.camera; if (!cm) return [lo, hi];
+  const P = camPan(S.scene) || camPan('park'), lo = P.x0, hi = P.x1, cm = W.camera; if (!cm) return [lo, hi];
   const r = pkRightVec(); if (Math.abs(r.x) < .9) return [lo, hi];   // 鏡頭轉到側面：用園區邊界
   const half = cm.position.distanceTo(W.controls.target) * Math.tan(cm.fov * Math.PI / 360) * cm.aspect * .92;
   return half * 2 >= hi - lo ? [(lo + hi) / 2, (lo + hi) / 2] : [lo + half, hi - half];
 }
-const pkClampV = v => { const [a, b] = pkXRange(); return v.set(Math.max(a, Math.min(b, v.x)), 0, Math.max(-PK_R * PK_TILE / 2 - 6, Math.min(PK_R * PK_TILE / 2 + 8, v.z))); };
+const pkClampV = v => { const [a, b] = pkXRange(), P = camPan(S.scene) || camPan('park'); return v.set(Math.max(a, Math.min(b, v.x)), 0, Math.max(P.z0, Math.min(P.z1, v.z))); };
 function pkRightVec() { const v = new THREE.Vector3(); W.camera.getWorldDirection(v); const r = new THREE.Vector3(-v.z, 0, v.x); return r.lengthSq() < 1e-6 ? new THREE.Vector3(1, 0, 0) : r.normalize(); }
 function pkShift(d) { const r = pkRightVec().multiplyScalar(d); W.controls.target.add(r); W.camera.position.add(r); }
 function pkArrowTick() {
   const t = performance.now(), dt = Math.min(.1, (t - (W.pkMoveT || t)) / 1000); W.pkMoveT = t;
   if (W.pkMove) { if (W.pkMoveHold || t - W.pkMove0 > 260) { W.pkMoveHold = 1; pkShift(W.pkMove * PK_SPD * dt); } }
   if ((W.pkArrT = (W.pkArrT || 0) + 1) % 10) return;   // 每 10 格更新一次按鈕狀態
-  const tg = W.controls.target, r = pkRightVec(), [lo, hi] = pkXRange(), zl = -PK_R * PK_TILE / 2 - 6, zh = PK_R * PK_TILE / 2 + 8;
+  const tg = W.controls.target, r = pkRightVec(), [lo, hi] = pkXRange(), P = camPan(S.scene) || camPan('park'), zl = P.z0, zh = P.z1;
   const can = s => { const x = tg.x + r.x * s * 2, z = tg.z + r.z * s * 2; return (Math.abs(r.x) > .3 && (s * r.x > 0 ? tg.x < hi - .5 : tg.x > lo + .5)) || (Math.abs(r.z) > .3 && (s * r.z > 0 ? tg.z < zh - .5 : tg.z > zl + .5)); };
   const L = $('#pkL'), R = $('#pkR'); if (L) L.disabled = !can(-1); if (R) R.disabled = !can(1);
 }
-function pkArrowDown(dir, e) { e.preventDefault(); e.stopPropagation(); if (S.scene !== 'park') return; W.camAnim = null; W.pkMove = dir; W.pkMove0 = performance.now(); W.pkMoveHold = 0; e.currentTarget.setPointerCapture?.(e.pointerId); }
+function pkArrowDown(dir, e) { e.preventDefault(); e.stopPropagation(); if (!camPan(S.scene)) return; W.camAnim = null; W.pkMove = dir; W.pkMove0 = performance.now(); W.pkMoveHold = 0; e.currentTarget.setPointerCapture?.(e.pointerId); }
 function pkArrowUp(e) { if (!W.pkMove) return; e.stopPropagation(); if (!W.pkMoveHold) { const dir = W.pkMove, a = {from:W.controls.target.clone(), to:pkClampV(W.controls.target.clone().add(pkRightVec().multiplyScalar(dir * PK_STEP))), t0:performance.now(), dur:450, off:W.camera.position.clone().sub(W.controls.target)}; W.camAnim = a; } W.pkMove = 0; W.pkMoveHold = 0; }
 for (const [id, d] of [['pkL', -1], ['pkR', 1]]) { const b = document.getElementById(id); if (!b) continue; b.addEventListener('pointerdown', e => pkArrowDown(d, e)); for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, pkArrowUp); b.addEventListener('click', e => e.stopPropagation()); }
-addEventListener('keydown', e => { if (S.scene !== 'park' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || !['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(e.key)) return; e.preventDefault(); if (!W.pkMove) { W.camAnim = null; W.pkMove = /Left|a/.test(e.key) ? -1 : 1; W.pkMove0 = performance.now() - 300; W.pkMoveHold = 1; } });
+addEventListener('keydown', e => { if (!W.pkCam || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || !['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(e.key)) return; e.preventDefault(); if (!W.pkMove) { W.camAnim = null; W.pkMove = /Left|a/.test(e.key) ? -1 : 1; W.pkMove0 = performance.now() - 300; W.pkMoveHold = 1; } });
 addEventListener('keyup', e => { if (['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(e.key)) { W.pkMove = 0; W.pkMoveHold = 0; } });
 // 鏡頭中心不能跑出園區
 function pkCamClamp() {
-  const t = W.controls.target, [xa, xb] = pkXRange(), x = Math.max(xa, Math.min(xb, t.x)), z = Math.max(-PK_R * PK_TILE / 2 - 6, Math.min(PK_R * PK_TILE / 2 + 8, t.z)), dx = x - t.x, dz = z - t.z;
+  const t = W.controls.target, [xa, xb] = pkXRange(), P = camPan(S.scene) || camPan('park'), x = Math.max(xa, Math.min(xb, t.x)), z = Math.max(P.z0, Math.min(P.z1, t.z)), dx = x - t.x, dz = z - t.z;
   if (dx || dz || t.y) { const dy = -t.y; t.set(x, 0, z); W.camera.position.x += dx; W.camera.position.y += dy; W.camera.position.z += dz; }
 }
 // 全景：一次看到整個園區（直式手機轉 90 度，讓園區長邊直著放）；再按一次回到原本的距離
 function pkOverview() {
-  if (S.scene !== 'park') return; const st = $('#stage'), asp = st.clientWidth / Math.max(1, st.clientHeight), portrait = asp < 1, tgt = new THREE.Vector3(PK_MX + (portrait ? 9 : 0), 0, 2), fov = W.camera.fov * Math.PI / 360;
-  const off = S.pkFull ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : portrait ? new THREE.Vector3(-.36, .93, .04).normalize().multiplyScalar(Math.min(195, (PK_W * PK_TILE + 10) / 2 / Math.tan(fov) * 1.27)) : new THREE.Vector3(0, 1, .8).normalize().multiplyScalar(Math.min(148, (PK_W * PK_TILE + 12) / 2 / Math.tan(fov) / asp * 1.18));
+  const P = camPan(S.scene); if (!P) return; const st = $('#stage'), asp = st.clientWidth / Math.max(1, st.clientHeight), portrait = asp < 1, tgt = new THREE.Vector3(P.mid[0] + (portrait ? P.ps : 0), 0, P.mid[1]), fov = W.camera.fov * Math.PI / 360;
+  const off = S.pkFull ? P.near(portrait) : portrait ? new THREE.Vector3(-.36, .93, .04).normalize().multiplyScalar(Math.min(P.max - 5, P.w / 2 / Math.tan(fov) * 1.27)) : new THREE.Vector3(0, 1, .8).normalize().multiplyScalar(Math.min(P.max - 2, (P.w + 2) / 2 / Math.tan(fov) / asp * 1.18));
   S.pkFull = !S.pkFull; pkFog(S.pkFull); W.camAnim = {from:W.controls.target.clone(), to:S.pkFull ? tgt : W.controls.target.clone(), t0:performance.now(), dur:800, off0:W.camera.position.clone().sub(W.controls.target), off1:off, off}; renderTools();
 }
 // 場景裡其他可以點的東西（信箱、郵差、展覽品、漁船、旅遊攤位、委託板、訪客、派對、鄰居村…）：找出底下有 hit 的最上層群組，快取起來
@@ -8201,7 +8870,7 @@ function hoverAt(cx, cy) {
   else if (h.type === 'gpump') { ring.position.set(PUMP_XZ[0], .4, PUMP_XZ[1]); ring.scale.setScalar(1.8); }
   else if (h.type === 'stall') { ring.position.set(TOWN_T.x - 3.4, .06, -.6); ring.scale.setScalar(1.6); }
   else if (h.type === 'vboard' || h.type === 'visitor' || h.type === 'party' || h.type === 'vlot') ring.visible = false;
-  else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbWorld' || h.type === 'hbWBoat' || h.type === 'hbBoatOf') ring.visible = false;
+  else if (h.type === 'house' || h.type === 'tcab' || h.type === 'hitem' || h.type === 'mk' || h.type === 'mus' || h.type === 'helper' || h.type === 'mailbox' || h.type === 'postBox' || h.type === 'mailman' || h.type === 'tripSeed' || h.type === 'tripSouv' || h.type === 'tripBox' || h.type === 'hbBoat' || h.type === 'hbOrder' || h.type === 'hbWorld' || h.type === 'hbWBoat' || h.type === 'hbBoatOf' || h.type === 'act') ring.visible = false;
   else if (h.type === 'vil') { const P = W.vils?.find(x => x.id === h.id); if (P) { ring.position.set(P.m.position.x, .06, P.m.position.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'deco') { const d = S.view?.deco?.at?.[h.i]; if (d) { ring.position.set(d.x, .06, d.z); ring.scale.setScalar(.6); } }
   else if (h.type === 'cell') { ring.position.set(h.c[0], .08, h.c[1]); ring.scale.setScalar(.55); }
@@ -8376,7 +9045,7 @@ function syncPeople(list) {
   const base = (SCENE_T[S.scene] || FARM_T).x;
   W.people.forEach((P, k) => {
     const p = list[k], pos = p.uid === S.uid ? S.myPos : p.pos && now() - (p.t || 0) < 180000 ? p.pos : null;
-    if (pos && pos.sc === S.scene) { P.tx = pos.x; P.tz = pos.z; } else if (S.scene === 'home') { P.tx = HOME_T.x + [-1.6, 1.6, -3, 3, 0, -2.4, 2.4, 3.6][k % 8]; P.tz = 2.6 + (k >= 4 ? .9 : 0); } else { P.tx = base + [-3.2, 3.2, -6, 6, -1.6, 1.6, -8, 8][k % 8]; P.tz = 7.6 + (k >= 8 ? 1.2 : 0); }
+    if (pos && pos.sc === S.scene) { P.tx = pos.x; P.tz = pos.z; } else if (S.scene === 'home') { P.tx = HOME_T.x + [-1.6, 1.6, -3, 3, 0, -2.4, 2.4, 3.6][k % 8]; P.tz = 2.6 + (k >= 4 ? .9 : 0); } else { P.tx = base + [-3.2, 3.2, -6, 6, -1.6, 1.6, -8, 8][k % 8]; P.tz = (S.scene === 'air' ? AP.DECK_Z - 2 : 7.6) + (k >= 8 ? 1.2 : 0); }
     if (p.uid !== S.uid && p.pray && p.pray !== P.prayAt && now() - p.pray < 3000) P.prayAt = p.pray; const say = p.say && now() - p.say.t < (p.say.d || 9000) ? p.say.m : '';
     ov('pn' + p.uid, esc(p.n) + (p.uid === S.uid ? '（我）' : p.uid === S.viewUid ? ' 🏠' : ''), v => v.copy(P.m.position).setY(2.25), p.vil ? 'vil' : '');
     if (say) ov('ps' + p.uid, esc(say), v => v.copy(P.m.position).setY(2.9), 'bub');
@@ -8404,7 +9073,7 @@ function loop() {
   if (W.race) { raceFrame(performance.now() / 1000); return; }
   const t = performance.now() / 1000, w = W.renderer.domElement.clientWidth, h = W.renderer.domElement.clientHeight;
   if (W.camAnim) { const a = W.camAnim, k = a.dur ? Math.min(1, (performance.now() - a.t0) / a.dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const off = a.off1 ? a.off0.clone().lerp(a.off1, e) : W.camera.position.clone().sub(W.controls.target); W.controls.target.lerpVectors(a.from, a.to, e); W.camera.position.copy(W.controls.target).add(off); if (k >= 1) W.camAnim = null; }
-  if (S.scene === 'park' && !W.camAnim) { pkArrowTick(); pkCamClamp(); }
+  if (W.pkCam && W.pkCam === S.scene && !W.camAnim && !W.airFollow) { pkArrowTick(); pkCamClamp(); }
   W.controls.update();
   const dt = Math.min(.1, t - (W.lastT || t)); W.lastT = t;
   const tg = W.controls.target; W.skyX = tg.x; W.sky.position.x = tg.x; if (W.stars) W.stars.position.x = tg.x - 12; { const h = W.envT?.h ?? 12, sa = (h - 6) / 12 * Math.PI, el = Math.sin(sa), up = el > 0 ? el : Math.sin((h - 18) / 12 * Math.PI), az = el > 0 ? sa : (h - 18) / 12 * Math.PI;   // 白天跟太陽、晚上跟月亮
@@ -8664,8 +9333,8 @@ function renderTools() { if (uiDefer('tools', renderTools)) return;
   else if (S.scene === 'temple') T = [['hand','✋','手'], ['templeInfo','🏯','廟宇', 1], ['qianShow','📜','今日籤詩', 1], ['toTown','🏘️','回小鎮', 1]];
   else if (S.scene === 'town') T = own ? [['hand','✋','手'], ['vilList','📋','村民委託', 1], ['stall','🏪','我的攤位', 1], ['toTemple','🏯','去廟裡', 1], ['bingo','🎱','賓果', 1], ['petShow','🐶','寵物選美', 1]] : [['hand','✋','逛逛'], ['stall','🏪','逛攤位', 1], ['toTemple','🏯','去廟裡', 1]];
   else if (S.decoMode && own) T = [['decoDone','✅','完成', 1], ['decoTool','🪑','換裝飾', 1]];
-  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['mcCenter','🚜','農機', 1], ['eco','📊','經營', 1], ['vboard','📌','委託板', 1], ...(visNow() && !isStray(visNow()) ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['party','🎉', partyOn(f) ? '派對中' : partyOf(f) ? '派對好禮' : '辦派對', 1], ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
-               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ...(partyOn(S.view) ? [['pjoin','🎉','參加派對', 1]] : []), ['goIn','🏠','進屋', 1], ...(S.view?.park?.b?.length ? [['visitPark','🏗️','參觀園區', 1]] : [])];
+  else T = own ? [['hand','✋','手'], ['plant','🌱', S.seed ? CROPS[S.seed].n : '播種'], ['water','💧','澆水'], ['weed','🌿','除草'], ['bug','🐞','除蟲'], ['fert','🧪','施肥'], ['plow','⛏️','翻地'], ['harvestAll','🧺','一鍵收成', 1], ['mcCenter','🚜','農機', 1], ['eco','📊','經營', 1], ['vboard','📌','委託板', 1], ...(visNow() && !isStray(visNow()) ? [['visitor', VISITORS[visNow().k].em, '訪客', 1]] : []), ['decoTool','🪑','裝飾', 1], ['goIn','🏠','進屋', 1]]
+               : [['hand','✋','偷菜'], ['water','💧','幫澆水'], ['weed','🌿','幫拔草'], ['bug','🐞','幫除蟲'], ['pbug','🐛','放蟲'], ['pweed','🌾','種草'], ['goIn','🏠','進屋', 1], ...(S.view?.park?.b?.length ? [['visitPark','🏗️','參觀園區', 1]] : [])];
   if (!T.some(t => t[0] === S.tool && !t[3])) S.tool = 'hand';
   const html = T.map(([id, ic, tl, instant]) => {
     let em = '';
@@ -8774,11 +9443,11 @@ function tipFor(h) {
   if (h.type === 'vboard') return '<b>📌 委託板</b><br>村民今天的委託';
   if (h.type === 'vlot') { const L = vlList().find(x => x.uid === h.uid); return L ? `<b>🏠 ${esc(L.me ? myName() : dn(L.f))}的農場</b><br>${L.me ? '點一下回家' : '點一下去玩'}` : ''; }
   if (h.type === 'visitor') { const V = visNow(); return V ? `<b>${VISITORS[V.k].em} ${VISITORS[V.k].n}</b><br>${isStray(V) ? (V.done ? '吃飽了' : '點牠餵零食') : '點我看看'}` : ''; }
-  if (h.type === 'party') return '<b>🎉 派對</b><br>點我參加／查看';
   if (h.type === 'mailbox') return `<b>📬 信箱</b><br>${isOwn() ? (toSign().length ? '郵差送信來了！點一下簽收' : mailUnread() ? '有新的信！點一下拆信' : '點一下看信') : ''}`;
   if (h.type === 'postBox') return '<b>📮 郵筒</b><br>點一下寫信給好友';
   if (h.type === 'tripSeed') return '<b>🌱 當地種子攤</b><br>這裡限定的種子';
   if (h.type === 'hbBoat') return '<b>⛽ 加油站</b><br>漁船加油、改裝、出海';
+  if (h.type === 'act') return h.tip || '';
   if (h.type === 'hbOrder') return '<b>📋 外海訂單</b><br>深海魚賣好價錢';
   if (h.type === 'hbWorld') return '<b>🌏 各國海鮮訂單</b><br>世界各國的餐廳要當地海鮮';
   if (h.type === 'hbWBoat') return '<b>🌏 國際漁船中心</b><br>買船、加油、改裝、出海去世界各國';
@@ -8833,11 +9502,11 @@ function clickHit(h) {
   if (h.type === 'vboard') return openVBoard();
   if (h.type === 'vlot') return h.uid === S.uid ? goHome() : visit(h.uid);
   if (h.type === 'visitor') { const V = visNow(); if (!V) return; if (!isStray(V)) return openVisitor(); if (V.done) { fx3(VIS_XZ[0], 1.6, VIS_XZ[1], '😺 吃飽了，在曬太陽', '#8d6e63'); return; } return run(visFeed); }
-  if (h.type === 'party') return isOwn() ? openParty() : partyOn(S.view) ? run(partyJoin) : null;
   if (h.type === 'mailbox') return isOwn() ? (toSign().length ? openSign() : openMailbox()) : toast(`📮 ${dn(S.view)}的信箱`);
   if (h.type === 'postBox') return openPostWrite();
   if (h.type === 'tripSeed') return openTripSeeds();
   if (h.type === 'hbBoat') return openBoat();
+  if (h.type === 'act') return ACT[h.act]?.(h.d || {});
   if (h.type === 'hbOrder') return openOffo();
   if (h.type === 'hbWorld') return openWofo();
   if (h.type === 'hbWBoat') return openBoat('wboat');
@@ -10521,7 +11190,7 @@ const ACT = {
   async hRename(d) { const v = ($('#hnm')?.value || '').trim(); if (!v || [...v].length > 8) return toast('名字要 1～8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { const h = horseOf(f).list.find(x => x.id === +d.id); if (!h) return ab('找不到這匹馬'); h.n = v; return {}; }, () => { toast(`🐎 改名成「${v}」了！`); Music.sfx('pop'); }); },
   async petRename(d) { const v = ($('#pnm_' + d.k)?.value || '').trim(); if ([...v].length > 8) return toast('名字最多 8 個字'); if (!nameOK(v)) return toast('名字不能有特殊符號'); await fast(f => { if (!f.pets.includes(d.k)) return ab('沒有這隻寵物'); const x = px(f, d.k); if (v) x.nm = v; else delete x.nm; return {}; }, () => { toast(v ? `🐾 ${PETS[d.k].n}改名叫「${v}」了！` : `🐾 改回「${PETS[d.k].n}」`); Music.voice(PETS[d.k].kind); }); },
   hEnter(d) { return run(() => hEnter(+d.id)); },
-  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfDraw() { return run(golfDraw); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, party: openParty, pSel(d) { pSel(d.r); }, partyGo() { return run(partyGo); }, partyEnd() { return run(partyEnd); }, pjoin() { return run(partyJoin); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy(d) { return run(() => boatBuy(d.b)); }, wboat() { openBoat('wboat'); }, wofo: openWofo, wofoGive(d) { return run(() => wofoGive(+d.i)); }, hbL() { hbPan(-20); }, hbR() { hbPan(20); }, hbList: openHbList, hbFocus(d) { hbFocus(d.id); }, boatUp(d) { return run(() => boatUp(d.k, d.b)); }, boatHull(d) { return run(() => boatHull(d.b)); }, boatFuel(d) { return run(() => boatFuel(d.n, d.b)); }, boatGo(d) { return run(() => boatGo(d.k, d.b)); }, boatUnload(d) { return run(() => boatUnload(d.b)); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
+  map: openMap, mapGo(d) { closeModal(); ACT.scene(d); }, goMarket() { goPlace('market'); }, goPost() { goPlace('post'); }, goVillage() { goPlace('village'); }, goGolf() { goPlace('golf'); }, vlPrev() { S.vpg = Math.max(0, (S.vpg || 0) - 1); renderScene(); }, vlNext() { S.vpg = Math.min(vlPages() - 1, (S.vpg || 0) + 1); renderScene(); }, vlList: openVlList, vlGo(d) { closeModal(); d.uid === S.uid ? goHome() : visit(d.uid); }, golfPlay() { closeModal(); golfStart(false); }, golfOff() { closeModal(); golfStart(true); }, golfDraw() { return run(golfDraw); }, golfCup: openGolfCup, golfReg() { return run(golfReg); }, golfClaim() { return run(golfClaim); }, golfAim(d) { golfAimBy(+d.d); }, golfSwing(d) { golfSwing(d.p != null ? +d.p : null); }, food: openFood, fdSt(d) { S.fdSt = +d.i; rerenderModal(); }, fdPl(d) { S.fdPl = +d.i; rerenderModal(); }, foodGo() { return run(foodGo); }, foodClaim() { return run(foodClaim); }, musF4() { musGo(4); }, vboard: openVBoard, visitor: openVisitor, visBuy(d) { return run(() => visBuy(d.id)); }, visGive() { return run(visGive); }, visFeed() { return run(visFeed); }, goHarbor() { goPlace('harbor'); }, rest: openRest, restBuy() { return run(restBuy); }, restUp() { return run(restUp); }, restDeco(d) { return run(() => restDeco(d.c, d.id)); }, restDecoM: openRestDeco, restMenu: openRestMenu, restPick(d) { S.restPick = +d.i; rerenderModal(); }, restPickX() { S.restPick = null; rerenderModal(); }, restSet(d) { return run(() => restMenuSet(+d.i, d.r)); }, restCook(d) { return run(() => restCook(+d.i, +d.k, !!d.buy)); }, restPrice(d) { return run(() => restPrice(+d.i, +d.p)); }, restChef: openRestChef, restHire(d) { return run(() => restHire(d.k, +d.d)); }, restCash() { return run(restCash); }, restRev() { openRestRev(S.viewUid || S.uid); }, restRevOf(d) { openRestRev(d.uid); }, restRank: openRestRank, restVisit(d) { restVisit(d.uid); }, boat: openBoat, boatBuy(d) { return run(() => boatBuy(d.b)); }, wboat() { openBoat('wboat'); }, wofo: openWofo, wofoGive(d) { return run(() => wofoGive(+d.i)); }, hbL() { hbPan(-20); }, hbR() { hbPan(20); }, hbList: openHbList, hbFocus(d) { hbFocus(d.id); }, boatUp(d) { return run(() => boatUp(d.k, d.b)); }, boatHull(d) { return run(() => boatHull(d.b)); }, boatFuel(d) { return run(() => boatFuel(d.n, d.b)); }, boatGo(d) { return run(() => boatGo(d.k, d.b)); }, boatUnload(d) { return run(() => boatUnload(d.b)); }, offo: openOffo, offoGive(d) { return run(() => offoGive(+d.i)); }, trip: openTrip, tripGo(d) { return run(() => tripGo(d.k)); }, tripSeed: openTripSeeds, tripSeedBuy(d) { return run(() => tripSeedBuy(d.id, +d.n)); }, tripSouv: openTripSouv, tripSouvBuy(d) { return run(() => tripSouvBuy(d.id)); }, tripCard() { openTripCard(); }, cardSel(d) { S.cardDraft = $('#pcMsg')?.value || S.cardDraft; S.cardTo = $('#pcTo')?.value || S.cardTo; S.cardSel = d.id; rerenderModal(); }, cardSend() { return run(cardSend); }, tripBook: openTripBook, postWrite() { openPostWrite(); }, postReply(d) { openPostWrite(d.uid); }, postPaper(d) { S.postDraft = $('#pwMsg')?.value || S.postDraft; S.postTo = $('#pwTo')?.value || S.postTo; S.postPaper = d.k; rerenderModal(); }, postSend() { return run(postSend); }, mailbox: openMailbox, readMail(d) { return run(() => readMail(+d.i)); }, mailSign() { openSign(); }, mailSignGo() { return run(signMail); }, signClear() { const c = $('#signPad'); c && c.getContext('2d').clearRect(0, 0, c.width, c.height); }, oldMail(d) { openOldMail(+d.i); }, goMuseum(d) { S.musF = +(d?.f || 0); SCENE_T.museum.y = musY(); goPlace('museum'); refreshFriends(); }, musF(d) { closeModal(); musGo(+d.f); }, musF0() { musGo(0); }, musF1() { musGo(1); }, musF2() { musGo(2); }, musF3() { musGo(3); }, musList() { openMuseum(); }, leaveP() { ACT.scene({s:'farm'}); },
   petShow() { S.psv = null; openPetShow(); }, petDress(d) { openPetDress(d.k); }, paccBuy(d) { return run(() => paccBuy(d.k, d.id)); }, paccOn(d) { return run(() => paccOn(d.k, d.id)); }, paccOff(d) { return run(() => paccOff(d.k, d.s)); }, petBath(d) { return run(() => petBath(d.k)); },
   psEnter(d) { return run(() => psEnter(d.k)); }, psVote() { return run(psVote); }, psClaim() { return run(psClaim); },
   goIn() { if (!PLACES[S.scene] && S.place) leavePlace(); W.preHomeOff = W.zoomed ? null : W.camera.position.clone().sub(W.controls.target); goIn(); }, homeDeco: openHomeShop, homeBuy(d) { return run(() => homeBuy(d.id)); }, homePut(d) { homeEditStart(d.id); }, homeArrange() { homeEditStart(''); }, homeDone() { homeEditEnd(); }, hiMove(d) { closeModal(); if (S.homeEdit) { S.homeEdit.mv = +d.i; S.homeEdit.k = ''; } W.homeKey = null; renderScene(); toast('點地板要放的位置'); }, hiRot(d) { return run(() => hiRot(+d.i)); }, hiStore(d) { return run(() => hiStore(+d.i)); }, homeCol(d) { return run(() => homeCol(d.k, +d.i)); }, leaveHome() { S.homeEdit = null; ACT.scene({s:'farm'}); },
@@ -10535,7 +11204,10 @@ const ACT = {
   coop: openCoop, coopNew(d) { return run(() => coopNew(+d.i)); }, coopGive(d) { return run(() => coopGive(d.id)); }, coopClaim(d) { return run(() => coopClaim(d.id)); }, coopDel(d) { return run(() => coopDel(d.id)); },
   buyMach(d) { return run(() => buyMach(d.k)); }, startProc(d) { return run(() => startProc(d.k, d.r, Math.max(1, +d.m || 1))); },
   mcCenter: openMcCenter, mcJob(d) { openMcJob(d.k); }, mcPick(d) { mcJobPick(d.i); }, mcRow(d) { mcJobRow(d.r); }, mcAll() { mcJobQty(MAXP); }, mcNone() { mcJobQty(0); }, mcQtyP(d) { mcJobQty(d.n); }, mcAuto() { mcJobAuto(); }, mcPick3D() { mcPick3D(); }, mcPickDone() { mcPickDone(); }, mcGo() { return run(mcGo); }, mcPlan() { openMcPlan(); }, mcPlanGo() { return run(mcPlanGo); }, mcPlanSave() { return run(mcPlanSave); }, mcPlanDel(d) { return run(() => mcPlanDel(d.id)); }, mcPlanUse(d) { mcPlanUse(d.id); }, mcPlanHarvest() { mcPlanHarvest(); }, mcTractor() { return run(mcTractor); }, mcSeeder() { return run(mcSeeder); }, mcHarvest() { return run(mcHarvest); }, mcFert() { return run(mcFert); }, mcBuy(d) { return run(() => mcBuy(d.k)); },
-  goLogi() { goPlace('logi'); }, goAgri() { S.pkFull = false; pkFog(false); goPlace('park'); }, pkView() { pkOverview(); }, bldCenter() { openBuild(); }, bcCat(d) { S.bcCat = d.c; rerenderModal(); }, pkStart(d) { pkStart(d.k); }, pkMove(d) { const b = pkB(S.my, d.id); if (b) pkStart(b.k, b.id); }, pkNudge(d) { pkNudge(+d.dc, +d.dr); }, pkRotate() { pkRotate(); }, pkCancel() { pkCancel(); }, pkConfirm() { return run(pkConfirm); }, pkUpgrade(d) { return run(() => pkUpgrade(d.id)); }, pkOpen(d) { pkOpen(d.id); }, pkShop() { const b = pkHas(S.my, 'shop'); if (b) openFlag(b.id); },
+  goLogi() { goPlace('logi'); }, goAgri() { S.pkFull = false; pkFog(false); goPlace('park'); }, lgOffice() { openLgOffice(); }, goAir() { return goAirport(); }, airHome() { openAirHome(); }, airMine() { openAirline(); }, airBoard() { openAirBoard(); }, airLookMenu() { openAirLook(); }, airLook(d) { airLook(d.k); }, airMap() { openAirMap(); },
+  airCreate() { return airCreate(); }, airJoin(d) { return airJoin(d.id); }, airDecline(d) { return airDecline(d.id); }, airLeave() { return airLeave(); }, airInvite(d) { return airInvite(d.uid); }, airUpgrade() { return airUpgrade(); }, airBuy(d) { return airBuy(d.t); },
+  alPick(d) { alPick(d); }, alSave() { alSave(); }, airShipOpen(d) { openAirShip(d.k); }, airDest(d) { S.airDest = d.id || null; if (!d.id) S.airCargo = {}; rerenderModal(); }, airQ(d) { airQty(d.id, +d.n); }, airAuto() { airAutoFill(); }, airClear() { S.airCargo = {}; rerenderModal(); },
+  airGo() { return airShip(S.airShipK, S.airDest, {...S.airCargo}); }, airPlane(d) { openAirPlane(d.key); }, airCam(d) { W.airFollow = d.key; closeModal(); }, airLookUid(d) { const E = airList().find(x => x.uid === d.uid); if (E) { W.airFollow = E.key; closeModal(); if (S.scene !== 'air') goAirport(); } }, pkView() { pkOverview(); }, bldCenter() { openBuild(); }, bcCat(d) { S.bcCat = d.c; rerenderModal(); }, pkStart(d) { pkStart(d.k); }, pkMove(d) { const b = pkB(S.my, d.id); if (b) pkStart(b.k, b.id); }, pkNudge(d) { pkNudge(+d.dc, +d.dr); }, pkRotate() { pkRotate(); }, pkCancel() { pkCancel(); }, pkConfirm() { return run(pkConfirm); }, pkUpgrade(d) { return run(() => pkUpgrade(d.id)); }, pkOpen(d) { pkOpen(d.id); }, pkShop() { const b = pkHas(S.my, 'shop'); if (b) openFlag(b.id); },
   packStart(d) { return run(() => packStart(d.id, d.g, Math.floor(+d.n) || 1)); }, packCollect(d) { return run(() => packCollect(d.id)); }, packDeliver(d) { return run(() => packDeliver(d.id)); },
   bCollect(d) { return run(() => bCollect(d.id)); }, bPrice(d) { return run(() => bPrice(d.id, Math.floor(+document.getElementById('bp_' + d.id)?.value) || 0)); }, bOpenT(d) { return run(() => bOpenT(d.id)); },
   labStart(d) { return run(() => labStart(d.id, d.c)); }, labDone(d) { return run(() => labDone(d.id)); }, railShip(d) { return run(() => railShip(d.id, +d.i)); },
