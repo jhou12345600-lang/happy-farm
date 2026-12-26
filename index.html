@@ -8066,9 +8066,9 @@ function setCam(scene, instant) {
   W.camAnim = {from:W.controls.target.clone(), to:tgt.clone(), t0:performance.now(), dur:instant ? 0 : 900, off};
   // 旅遊景點：鏡頭放低一點，看得到遠方的地標；離開時恢復
   if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'park' ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : scene === 'logi' ? new THREE.Vector3(0, portrait ? 40 : 20, portrait ? 40 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park'; }
-  W.controls.maxDistance = scene === 'logi' ? 64 : 36;   // 物流中心：直式手機要拉遠一點才看得到 3 個車位和大路
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
   pkCamMode(scene === 'park');
+  if (scene !== 'park') W.controls.maxDistance = scene === 'logi' ? 64 : 36;   // 物流中心：直式手機要拉遠一點才看得到 3 個車位和大路（園區由 pkCamMode 管）
 }
 // 農業園區很大（120 公尺寬）：在園區裡單指／左鍵拖曳＝移動畫面，雙指／右鍵＝旋轉縮放，可以拉得比較遠；離開園區恢復原本的操作
 function pkCamMode(on) {

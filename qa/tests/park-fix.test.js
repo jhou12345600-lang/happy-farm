@@ -35,6 +35,9 @@ const H = require('./h.js');
     // 鏡頭
     const cam = await pg.evaluate(() => { const C = window.__hf.W.controls, T3 = window.__hf.THREE; return { pan: C.enablePan, max: C.maxDistance, left: C.mouseButtons.LEFT === T3.MOUSE.PAN, one: C.touches.ONE === T3.TOUCH.PAN }; });
     ok(cam.pan && cam.max >= 120 && cam.left && cam.one, `${tag}：園區裡可以拖曳移動畫面（左鍵／單指）、可以拉遠到 ${cam.max} 公尺`);
+    await pg.setViewportSize(tag === '桌機' ? { width: 700, height: 900 } : { width: 844, height: 390 }); await W(1500); await pg.setViewportSize(vw); await W(1500);
+    const cam2 = await pg.evaluate(() => { const C = window.__hf.W.controls, T3 = window.__hf.THREE; return { pan: C.enablePan, max: C.maxDistance, left: C.mouseButtons.LEFT === T3.MOUSE.PAN }; });
+    ok(cam2.pan && cam2.max === cam.max && cam2.left, `${tag}：手機轉方向（畫面重新設定鏡頭）後，園區的拖曳和最遠距離還在（${cam2.max} 公尺）`);
     const inView = () => pg.evaluate(() => { const H = window.__hf, T3 = H.THREE, cm = H.W.camera, f = H.S().my; cm.updateMatrixWorld(); let n = 0; const st = document.getElementById('stage').getBoundingClientRect(), hud = Math.max(...[...document.querySelectorAll('#stage > *')].filter(e => e.id !== 'hint' && e.id !== 'tip' && getComputedStyle(e).position === 'absolute' && e.getBoundingClientRect().top - st.top < 30 && e.getBoundingClientRect().height < st.height * .4).map(e => e.getBoundingClientRect().bottom - st.top), 0), TOP = 1 - 2 * hud / st.height;   // 不能被上方的按鈕列蓋住
       for (const b of f.park.b) { const F = H.s2.pkFoot(b.k, b.c, b.r, b.rot); for (const [c, r] of [[b.c, b.r], [b.c + F.w - 1, b.r + F.d - 1]]) { const [x, z] = H.s2.pkXZ(c, r); const v = new T3.Vector3(x, 0, z).project(cm); if (Math.abs(v.x) <= .97 && v.y <= TOP && v.y >= -.97) n++; } }
       return { n, all: f.park.b.length * 2, d: +cm.position.distanceTo(H.W.controls.target).toFixed(1) }; });
