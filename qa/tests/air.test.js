@@ -140,7 +140,7 @@ const H = require('./h.js');
   ok((await c.my()).air.ap === apId, '飛機還在航班中：不能退出機場');
   // 世界地圖、看板、全景
   await c.A('airLook', { k: 'all' }); await c.W(1500); await c.p.screenshot({ path: `${SHOT}/air-c-overview.jpg`, quality: 72 });
-  const calls = await c.p.evaluate(() => window.__hf.W.renderer.info.render.calls); ok(calls < 420, `機場全景（9 架飛機）draw calls ${calls}`);
+  const calls = await c.p.evaluate(() => window.__hf.W.renderer.info.render.calls); ok(calls < 420, `機場全景（8 架飛機）draw calls ${calls}`);
   for (const [id, E] of Object.entries(errs)) ok(!E.length, `${id} 沒有程式錯誤 ${E.slice(0, 2).join(' | ')}`);
   await T.b.close();
   console.log('FAILS', fails.length, fails); process.exit(fails.length ? 1 : 0);

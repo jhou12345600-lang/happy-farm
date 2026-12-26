@@ -5032,7 +5032,7 @@ function logiSigns(S3, X, SG) {   // 有字的牌子（有貼圖，不合併）
   for (let i = 0; i < 10; i++) { const p = textPlane('P' + String(i + 1).padStart(2, '0'), 'transparent', '#ffffff', 1.4, .7, 90); p.rotation.x = -Math.PI / 2; p.position.set(X - 38.7 + (i % 5) * 4.6, .1, i < 5 ? 8.2 : 20.8); G.add(p); }
   W.lgScaleTx = [textPlane('⚖️ 地磅 0.0 噸', '#263238', '#ffffff', 2.4, .55, 80), textPlane('⚖️ 18.6 噸 ✔ 放行', '#2e7d32', '#ffffff', 2.4, .55, 80)];
   for (const p of W.lgScaleTx) { p.position.set(X + 45.4, 2.6, 5.72); G.add(p); } W.lgScaleTx[1].visible = false;
-  S3.add(plKeep(G)); return G;
+  S3.add(plKeep(G)); (W.lgHide ??= []).push(G); return G;
 }
 function logiFx(S3, X) {   // 會動的：輸送帶上的貨箱、2 台堆高機、棧板、大門柵欄、洗車刷、NPC 停車場貨車、工作人員；路燈、樹（合併）
   const G = new THREE.Group(), hi = GFX_PBR() && !W.gfxLite, F = {G, boxes:[], fk:[], npc:[]};
@@ -5055,8 +5055,8 @@ function logiFx(S3, X) {   // 會動的：輸送帶上的貨箱、2 台堆高機
   T.push([-46, -2, 1.1, 40], [-40, -4, .9, 41], [-52, -6, 1.2, 42], [-34, -13, 1, 43], [-30, -16, .9, 44], [31, -2.8, .9, 45], [36, -3.5, .8, 46], [-8, 23, 1.1, 47], [-46, 23, 1, 48], [24, 16, 1, 49], [36, 15, .9, 50]);
   for (const [x, z, s, i] of T) L.add(lgTree(X + x, z, s, i));
   for (let i = 0; i < 18; i++) L.add(ball(['#7cb342', '#9ccc65', '#689f38'][i % 3], [.7, .45, .7], [X - 60 + i * 3.3 + lgHash(i, 7) * 1.5, .25, 6.3 + lgHash(i, 8) * .6]));
-  mergeVC(L); L.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(plKeep(L));
-  G.traverse(o => { if (o.isMesh) o.castShadow = true; }); S3.add(plKeep(G)); W.lgFx = F;
+  mergeVC(L); L.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S3.add(plKeep(L)); (W.lgHide ??= []).push(L);
+  G.traverse(o => { if (o.isMesh) o.castShadow = true; }); S3.add(plKeep(G)); W.lgFx = F; W.lgHide.push(G);
 }
 // 每一格：依時間算（不寫資料庫），只在物流園區畫面時跑
 const FK_T = 27.5, FK_K = [[0, 24, -4.2, Math.PI, .12, .5, 1], [2, 24, -4.2, Math.PI, .5, .5, 1], [5, 24, -1, Math.PI, .5, .5, 1], [6, 24, -1, -Math.PI / 2, .5, .5, 1], [11, 15.5, -1, -Math.PI / 2, .5, .5, 1], [12, 15.5, -1, Math.PI, .5, .5, 1], [14, 15.5, -2, Math.PI, .5, .5, 1], [16, 15.5, -2, Math.PI, .12, .12, 0], [18, 15.5, -1, Math.PI, .12, .12, 0], [19, 15.5, -1, Math.PI / 2, .12, .12, 0], [24, 24, -1, Math.PI / 2, .12, .12, 0], [25, 24, -1, Math.PI, .12, .12, 0], [27.5, 24, -4.2, Math.PI, .12, .12, 0]];
@@ -5216,10 +5216,12 @@ const AIR_ACH = [
 ];
 // ----- ✈️ 半寫實貨機模型（機頭朝 +z）：小型＝高翼雙渦輪螺旋槳＋T 型尾翼；中型＝低翼後掠雙噴射；大型＝四發動機＋上層艙凸起 -----
 const PL_MAT = {};
-const plMat = (c, o = {}) => { const k = c + JSON.stringify(o); return PL_MAT[k] ??= new THREE.MeshStandardMaterial({color:c, roughness:o.r ?? .45, metalness:o.m ?? .15, ...(o.vc ? {vertexColors:true} : {}), ...(o.e ? {emissive:o.e} : {}), side:o.ds ? THREE.DoubleSide : THREE.FrontSide}); };
-function plWing(span, c0, c1, sweep, th, col) {   // 一邊的機翼（x 往外、z 往前；前緣在 z=0）
+const plMat = (c, o = {}) => { const k = c + JSON.stringify(o); return PL_MAT[k] ??= new THREE.MeshStandardMaterial({color:c, roughness:o.r ?? .7, metalness:o.m ?? .05, envMapIntensity:.35, ...(o.vc ? {vertexColors:true} : {}), ...(o.e ? {emissive:o.e} : {}), side:o.ds ? THREE.DoubleSide : THREE.FrontSide}); };
+// 鏡像幾何：x 反過來，同時把每個三角形的頂點順序反過來（不然正反面顛倒，燈光會從下面照）
+function plMirror(g) { g = g.index ? g.toNonIndexed() : g; g.scale(-1, 1, 1); for (const k of Object.keys(g.attributes)) { const a = g.attributes[k], n = a.itemSize, A = a.array; for (let i = 0; i < a.count; i += 3) for (let j = 0; j < n; j++) { const t = A[(i + 1) * n + j]; A[(i + 1) * n + j] = A[(i + 2) * n + j]; A[(i + 2) * n + j] = t; } a.needsUpdate = true; } g.computeVertexNormals(); return g; }
+function plWing(span, c0, c1, sweep, th, col, mir) {   // 一邊的機翼（x 往外、z 往前；前緣在 z=0）；mir＝另一邊
   const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(span, -sweep); sh.lineTo(span, -sweep - c1); sh.lineTo(0, -c0); sh.lineTo(0, 0);
-  const g = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:th * .35, bevelSize:Math.min(.12, c1 * .2), bevelSegments:2}); g.rotateX(Math.PI / 2); g.translate(0, th / 2, 0); g.computeVertexNormals();
+  let g = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:th * .35, bevelSize:Math.min(.12, c1 * .2), bevelSegments:2}); g.rotateX(Math.PI / 2); g.translate(0, th / 2, 0); g.computeVertexNormals(); if (mir) g = plMirror(g);
   return new THREE.Mesh(g, plMat(col));
 }
 function plFin(h, c0, c1, sweep, th, col) {   // 垂直尾翼（在 yz 平面、往後掠）
@@ -5242,16 +5244,16 @@ function planeModel(type, al = {}, reg = '') {
   const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; let r = R; if (u < .24) r = R * (.18 + .82 * Math.pow(u / .24, .65)); else if (u > .84) r = R * Math.sqrt(Math.max(0, 1 - ((u - .84) / .16) ** 2)) * (type === 's' ? 1 : 1); pts.push(new THREE.Vector2(Math.max(r, .002), (u - .5) * L)); }
   const fg = new THREE.LatheGeometry(pts, 22); fg.rotateX(Math.PI / 2); const pa = fg.attributes.position, C = new Float32Array(pa.count * 3), cW = new THREE.Color('#fafafa'), cS = new THREE.Color(col), cB = new THREE.Color('#cfd8dc'), cWin = new THREE.Color('#263238');
   for (let i = 0; i < pa.count; i++) { const z = pa.getZ(i), y = pa.getY(i), x = pa.getX(i), tail = -L / 2 + .24 * L; if (z < tail) pa.setY(i, y + R * .6 * Math.pow((tail - z) / (.24 * L), 1.3)); const yy = y / R, c = (z > L * .36 && yy > .12 && yy < .42 && Math.abs(x) > R * .55) ? cWin : (yy > -.2 && yy < .08) ? cS : yy < -.55 ? cB : cW; c.toArray(C, i * 3); }
-  fg.setAttribute('color', new THREE.BufferAttribute(C, 3)); fg.computeVertexNormals(); const fus = new THREE.Mesh(fg, plMat('#ffffff', {vc:1, r:.35})); body.add(fus);
+  fg.setAttribute('color', new THREE.BufferAttribute(C, 3)); fg.computeVertexNormals(); const fus = new THREE.Mesh(fg, plMat('#ffffff', {vc:1, r:.55})); body.add(fus);
   if (type === 'l') { const hp = []; for (let i = 0; i <= 14; i++) { const u = i / 14, r = R * .62 * Math.sqrt(Math.max(0, 1 - (u * 2 - 1) ** 4)); hp.push(new THREE.Vector2(Math.max(r, .002), (u - .5) * L * .36)); } const hg = new THREE.LatheGeometry(hp, 16); hg.rotateX(Math.PI / 2); const h = new THREE.Mesh(hg, plMat('#fafafa', {r:.35})); h.position.set(0, R * .62, L * .25); body.add(h); }
   // 機翼
   const wy = type === 's' ? R * .92 : -R * .42, wz = type === 's' ? L * .1 : L * .12, sw = type === 's' ? .15 : type === 'm' ? b * .42 : b * .62, c0 = type === 's' ? 1.7 : type === 'm' ? 3.2 : 4.4, c1 = type === 's' ? 1.05 : type === 'm' ? 1.1 : 1.4, th = type === 's' ? .14 : .2;
-  for (const s of [1, -1]) { const w = plWing(b, c0, c1, sw, th, '#eceff1'); w.scale.x = s; w.position.set(0, wy, wz); w.rotation.z = s * (type === 's' ? -.02 : .07); body.add(w); if (s < 0) w.material = plMat('#eceff1', {ds:1}); else w.material = plMat('#eceff1', {ds:1});
+  for (const s of [1, -1]) { const w = plWing(b, c0, c1, sw, th, '#e3e7ea', s < 0); w.position.set(0, wy, wz); w.rotation.z = s * (type === 's' ? -.02 : .07); body.add(w);
     const tip = ball(s > 0 ? '#43a047' : '#e53935', U(.12), [s * b, wy + .1 + (type === 's' ? -.03 : b * .07 * 1), wz - sw - c1 * .5]); tip.material = new THREE.MeshBasicMaterial({color:s > 0 ? '#66bb6a' : '#ef5350'}); body.add(tip); }
   // 尾翼：小型是 T 型尾翼（水平尾翼在垂直尾翼頂端）
   const fh = type === 's' ? 2.4 : type === 'm' ? 3.1 : 4.2, fin = plFin(fh, type === 's' ? 2.4 : 2.9, type === 's' ? 1.3 : 1.4, type === 's' ? 1 : 2, .12, col); fin.position.set(0, R * .95, -L * .36); body.add(fin);
   const hs = type === 's' ? 2.1 : type === 'm' ? 2.8 : 3.6, hy = type === 's' ? R * .95 + fh - .1 : R * .7, hz = type === 's' ? -L * .43 : -L * .4;
-  for (const s of [1, -1]) { const h = plWing(hs, 1.4, .7, type === 's' ? .35 : 1.1, .1, col2); h.material = plMat(col2, {ds:1}); h.scale.x = s; h.position.set(0, hy, hz); body.add(h); }
+  for (const s of [1, -1]) { const h = plWing(hs, 1.4, .7, type === 's' ? .35 : 1.1, .1, col2, s < 0); h.position.set(0, hy, hz); body.add(h); }
   // 發動機
   const spins = [], props = [];
   if (type === 's') for (const s of [1, -1]) { const n = plNacelle(.42, 2.6, col2, false); n.position.set(s * b * .36, wy - .05, wz + .4); body.add(n); const pr = plProp(1.25); pr.position.set(s * b * .36, wy - .05, wz + 1.75); body.add(pr); props.push(pr); }
@@ -5322,7 +5324,7 @@ function buildAir(S3) {
   // 跑道邊燈（晚上會亮）、機坪照明燈塔
   const lit = new THREE.Group(); for (let x = -160; x <= 160; x += 16) for (const s of [-1, 1]) { const b = new THREE.Mesh(gS(), lampM()); b.scale.set(.18, .12, .18); b.position.set(X + x, .15, AP.RWY + s * 8.3); lit.add(b); }
   for (const x of [-120, -60, 0, 60, 120]) { lit.add(R('#78909c', [.4, 16, .4], [x, 8, -27])); const b = new THREE.Mesh(gS(), lampM()); b.scale.set(1.2, .5, .6); b.position.set(X + x, 16, -26.6); lit.add(b); }
-  S3.add(plKeep(lit));
+  S3.add(plKeep(lit)); W.airHide = [lit];
   g.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = o.position.y > .3; } }); S3.add(g);
   // 有字的招牌、航班看板（Canvas，每 5 秒更新）
   const T = new THREE.Group(); const sg = textPlane('✈️ 歡樂國際航空貨運機場', '#0d47a1', '#ffffff', 26, 2.4, 100); sg.position.set(X - 20, 7.4, -31.8); T.add(sg);
@@ -5331,14 +5333,14 @@ function buildAir(S3) {
   const bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512; const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
   const bd = new THREE.Mesh(new THREE.PlaneGeometry(22, 11), new THREE.MeshBasicMaterial({map:bt})); bd.position.set(X - 20, 14.8, -31.7); T.add(bd, R('#263238', [22.8, 11.8, .4], [-20, 14.8, -32])); W.airBoard = {c:bc, tx:bt, t:0};
   bd.userData.hit = {type:'act', act:'airBoard', tip:'<b>📋 航班看板</b><br>點一下看全部航班'};
-  S3.add(plKeep(T));
+  S3.add(plKeep(T)); W.airHide.push(T);
   W.airG = plKeep(new THREE.Group()); S3.add(W.airG); W.airPl = new Map();
 }
 // ----- 機場 3D：所有成員的飛機（依同一份航班時間擺放）-----
 const airAp = () => S.air?.ap || null;
 const airList = () => { const ap = airAp(); if (!ap) return []; const L = []; for (const uid of ap.members || []) { const P = ap.pub?.[uid]; if (!P) continue; for (const [k, p] of Object.entries(P.p || {})) L.push({key:uid + ':' + k, uid, k, p, al:P.al || {}, n:P.n || '', me:uid === S.uid}); } return L; };
 function airSync() {
-  if (!W.airG) return; const on = S.scene === 'air'; W.airG.visible = on; if (!on) return;
+  if (!W.airG) return; const on = S.scene === 'air'; W.airG.visible = on; for (const g of W.airHide || []) g.visible = on; if (!on) return;
   const L = airList(), seen = new Set();
   for (const E of L) { const k2 = E.key + '|' + E.p.t + '|' + (E.al.col || '') + (E.al.col2 || '') + (E.al.logo || '') + (E.al.n || '') + '|' + E.p.reg; let V = W.airPl.get(E.key);
     if (!V || V.k2 !== k2) { if (V) W.airG.remove(V.root); const m = planeModel(E.p.t, E.al, E.p.reg), root = new THREE.Group(); root.add(m); const tug = tugModel(), ld = loaderModel(), tr = mcModel('truck'); root.add(tug, ld, tr);
@@ -5363,7 +5365,7 @@ function airTick3D(t, dt) {
     const sp = standXZ(st) || [0, AP.STAND_Z], ldOn = p.ph === 'LOADING', dz = E.p.t === 's' ? P.L * .22 : -P.L * .2;
     V.ld.visible = ldOn; V.tr.visible = ldOn; if (ldOn) { const u = p.load, rise = Math.min(1, u * 4, (1 - u) * 4); V.ld.position.set(AIR_X + sp[0] - P.R - 2.1, 0, sp[1] - dz); V.ld.rotation.y = -Math.PI / 2; V.ld.userData.deck.position.y = .8 + rise * (P.R * 1.5 + lift - 1.6); V.ld.userData.sc.scale.y = 1 + rise * 2; V.tr.position.set(AIR_X + sp[0] - P.R - 6.5, 0, sp[1] - dz + 2); V.tr.rotation.y = 0; }
     V.tug.visible = !!p.tug; if (p.tug) { const a = V.ry, f = P.L / 2 + 2.2; V.tug.position.set(m.position.x + Math.sin(a) * f, 0, tz + Math.cos(a) * f); V.tug.rotation.y = a + Math.PI; }
-    if (W.airFollow === E.key && p.vis) { const tg = W.controls.target, d2 = new THREE.Vector3(m.position.x - tg.x, 0, m.position.z - tg.z); tg.add(d2); W.camera.position.add(d2); } }
+    if (W.airFollow === E.key && p.vis) { const tg = W.controls.target, d2 = new THREE.Vector3(m.position.x - tg.x, Math.max(0, m.position.y - 3) * .9 - tg.y, m.position.z - tg.z); tg.add(d2); W.camera.position.add(d2); } }   // 鏡頭跟著飛機（包括爬升、進場的高度）
   // 航班看板（3D）每 5 秒重畫
   const B2 = W.airBoard; if (B2 && t - B2.t > 5) { B2.t = t; const x = B2.c.getContext('2d'), L = airList(); x.fillStyle = '#0b1726'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#ffd54f'; x.font = '900 44px "Noto Sans TC",sans-serif'; x.fillText('✈️ 航班資訊 FLIGHT BOARD', 28, 60);
     x.font = '700 30px "Noto Sans TC",sans-serif'; x.fillStyle = '#90caf9'; x.fillText('航空公司', 28, 110); x.fillText('目的地', 420, 110); x.fillText('狀態', 690, 110);
@@ -5583,7 +5585,7 @@ function lgTruckPos(T) {
   return {x:LOGI_X + LG_FAR, z:3.15, ry:Math.PI / 2, k, dist:0, vis:false, ph:'away'};
 }
 function syncLogi() {
-  if (!W.lgG) return; const on = S.scene === 'logi'; W.lgG.visible = on; if (!on) return;
+  if (!W.lgG) return; const on = S.scene === 'logi'; W.lgG.visible = on; for (const g of W.lgHide || []) g.visible = on; if (!on) return;   // 物流園區會動的東西只在物流園區顯示（其他場景不用畫）
   const f = S.my, G = f.lg || {}, docks = (LG_L[lgLv(f)]?.docks || 0) + (lgLv(f) ? coldDock(f) : 0), has = mcLv(f, 'truck'), key = docks + '|' + has + '|' + (G.trips || []).map(T => T.id + ':' + (T.dock || 0)).join();
   if (W.lgKey !== key) { W.lgKey = key; W.lgG.clear(); W.lgTrucks = [];
     for (let i = 0; i < docks; i++) { const T = (G.trips || []).find(x => (x.dock || 0) === i), m = has ? mcModel('truck') : null; if (m) { const [x, z] = lgDock(i); m.position.set(x, 0, z); m.rotation.y = Math.PI; W.lgG.add(m); W.lgTrucks.push({m, T, dist:0}); } } }
@@ -8552,7 +8554,7 @@ function syncFest() {
 const VC_MAT = GFX_PBR() ? new THREE.MeshStandardMaterial({vertexColors:true, roughness:.8, metalness:0}) : new THREE.MeshLambertMaterial({vertexColors:true});
 function mergeVC(root) {
   root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), parts = [];
-  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !Array.isArray(o.material) && (!o.material.map || o.material.userData.surf) && !o.material.transparent && !o.material.vertexColors && !o.material.isMeshBasicMaterial && o.material.color && o.geometry.attributes.position) parts.push(o); });   // 燈泡（不受光影的材質）不合併，晚上才會亮
+  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !Array.isArray(o.material) && (!o.material.map || o.material.userData.surf) && !o.material.transparent && !o.material.vertexColors && o.material !== W.lampMat && o.material.color && o.geometry.attributes.position) parts.push(o); });   // 夜間燈泡材質不合併，晚上才會亮
   if (parts.length < 2) return root;
   let n = 0; const geos = parts.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry; n += g.attributes.position.count; return g; });
   const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), mw = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(); let off = 0, shadow = false;
@@ -8771,7 +8773,7 @@ function setCam(scene, instant) {
   // 旅遊景點：鏡頭放低一點，看得到遠方的地標；離開時恢復
   if (!instant && (TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park' || scene === 'air' || W.camTrip)) { Object.assign(W.camAnim, {off0:off.clone(), off1:scene === 'park' ? new THREE.Vector3(0, portrait ? 62 : 40, portrait ? 52 : 40) : scene === 'air' ? airCamPan().near(portrait) : scene === 'logi' ? new THREE.Vector3(0, portrait ? 40 : 20, portrait ? 40 : 24) : scene === 'golf' ? new THREE.Vector3(0, portrait ? 33 : 31, portrait ? 15 : 13) : scene === 'rest' ? new THREE.Vector3(0, portrait ? 27 : 27, portrait ? 21 : 15) : scene === 'harbor' ? new THREE.Vector3(0, portrait ? 20 : 15, portrait ? 30 : 23) : TRIPS[scene] || scene === 'harbor' ? new THREE.Vector3(0, portrait ? 15 : 8.5, portrait ? 31 : 19) : new THREE.Vector3(0, portrait ? 24 : 12, portrait ? 28 : 16.2)}); W.camTrip = !!TRIPS[scene] || scene === 'harbor' || scene === 'rest' || scene === 'golf' || scene === 'logi' || scene === 'park'; }
   if (instant) { W.controls.target.copy(tgt); W.camera.position.copy(tgt).add(off); W.controls.update(); W.camAnim = null; }
-  pkCamMode(scene);
+  pkCamMode(scene); if (scene !== 'air') W.airFollow = null;
   if (!camPan(scene)) W.controls.maxDistance = 36;   // 大場景（園區、物流園區、機場）的最遠距離由 pkCamMode 管
 }
 // 大場景（農業園區、物流園區、國際機場）：比畫面寬，單指／左鍵拖曳＝移動畫面，雙指／右鍵＝旋轉縮放，◀ ▶ 左右移動，「🔭 全景」一次看全部；離開恢復原本的操作
@@ -9071,7 +9073,7 @@ function loop() {
   if (W.race) { raceFrame(performance.now() / 1000); return; }
   const t = performance.now() / 1000, w = W.renderer.domElement.clientWidth, h = W.renderer.domElement.clientHeight;
   if (W.camAnim) { const a = W.camAnim, k = a.dur ? Math.min(1, (performance.now() - a.t0) / a.dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const off = a.off1 ? a.off0.clone().lerp(a.off1, e) : W.camera.position.clone().sub(W.controls.target); W.controls.target.lerpVectors(a.from, a.to, e); W.camera.position.copy(W.controls.target).add(off); if (k >= 1) W.camAnim = null; }
-  if (W.pkCam && W.pkCam === S.scene && !W.camAnim) { pkArrowTick(); pkCamClamp(); }
+  if (W.pkCam && W.pkCam === S.scene && !W.camAnim && !W.airFollow) { pkArrowTick(); pkCamClamp(); }
   W.controls.update();
   const dt = Math.min(.1, t - (W.lastT || t)); W.lastT = t;
   const tg = W.controls.target; W.skyX = tg.x; W.sky.position.x = tg.x; if (W.stars) W.stars.position.x = tg.x - 12; { const h = W.envT?.h ?? 12, sa = (h - 6) / 12 * Math.PI, el = Math.sin(sa), up = el > 0 ? el : Math.sin((h - 18) / 12 * Math.PI), az = el > 0 ? sa : (h - 18) / 12 * Math.PI;   // 白天跟太陽、晚上跟月亮
