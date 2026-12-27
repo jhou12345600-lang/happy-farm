@@ -16,7 +16,7 @@ const H = require('./h.js');
     await p.evaluate(() => { const d = JSON.parse(localStorage.hf_local_db); const uid = window.__hf.S().uid, f = d.farms[uid]; let e = 0; while (window.__hf.levelOf(e).L < 30) e += 500; f.exp = e; f.coins = 3e6; f.tut = 'done'; f.eco = { up: '2026-11-10' }; Object.assign(f.wh ??= {}, { wheat: 900, corn: 600, tomato: 300, egg: 300, milk: 200 }); localStorage.hf_local_db = JSON.stringify(d); });
     await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.waitForTimeout(2200); await hide();
     const uid = await p.evaluate(() => window.__hf.S().uid);
-    return U[id] = { id, p, A, hide, uid, name, W: t => p.waitForTimeout(t), my: () => p.evaluate(() => JSON.parse(JSON.stringify(window.__hf.S().my))), ap: () => p.evaluate(() => JSON.parse(JSON.stringify(window.__hf.S().air?.ap || null))), toast: () => p.evaluate(() => document.querySelector('#toast')?.innerText || '') };
+    return U[id] = { id, p, A, hide, uid, name, W: t => p.waitForTimeout(t * (+process.env.SLOW || 1)), my: () => p.evaluate(() => JSON.parse(JSON.stringify(window.__hf.S().my))), ap: () => p.evaluate(() => JSON.parse(JSON.stringify(window.__hf.S().air?.ap || null))), toast: () => p.evaluate(() => document.querySelector('#toast')?.innerText || '') };
   }
   const a = await user('A', '機場主人阿周', 'boy', T.pg); const b = await user('B', '好友小美', 'girl'), c = await user('C', '好友阿德', 'boy'), d = await user('D', '好友美玉', 'girl'), e = await user('E', '好友小豆', 'boy');
   const ALL = [a, b, c, d, e];

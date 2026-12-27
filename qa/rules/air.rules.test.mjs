@@ -72,6 +72,13 @@ await ok(assertFails(txAir('ann', null, f => { f.air.p.p0.fl = null; })), '返�
 const fa2 = await stored('farms', 'ann'); fa2.air.p.p0.fl.t.la = T0() - 120e3; fa2.air.p.p0.fl.t.rd = T0() - 50e3; await seed('farms', 'ann', fa2);
 await ok(assertSucceeds(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl = null; a.pub = { ...a.pub, ann: pubOf(f, 'ann') }; })), '降落、滑回停機位以後：結束航班，恢復待命');
 await ok(assertSucceeds(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl = flight('F4', sched(T0())); a.pub = { ...a.pub, ann: pubOf(f, 'ann') }; })), '待命以後可以再次出貨');
+// 離線期間送達、也回到停機位了（上一趟還沒結算）：要先發收入、再結束航班，分兩次存；遊戲要照這個順序做，飛機才不會卡在待命
+const fa3 = await stored('farms', 'ann'); Object.assign(fa3.air.p.p0.fl.t, { dv: T0() - 900e3, rs: T0() - 600e3, la: T0() - 120e3, rd: T0() - 50e3 }); await seed('farms', 'ann', fa3);
+await ok(assertFails(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl = flight('F5', sched(T0())); })), '上一趟還沒結算：不能直接出下一趟');
+await ok(assertFails(txAir('ann', 'AP1', (f, a) => { f.coins += 9000; f.air.p.p0.fl = null; })), '發收入和結束航班不能在同一次存檔（舊版卡住的原因）');
+await ok(assertSucceeds(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl.paid = true; f.coins += 9000; a.pub = { ...a.pub, ann: pubOf(f, 'ann') }; })), '第一次存檔：發收入');
+await ok(assertSucceeds(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl = null; a.pub = { ...a.pub, ann: pubOf(f, 'ann') }; })), '第二次存檔：結束航班，恢復待命');
+await ok(assertSucceeds(txAir('ann', 'AP1', (f, a) => { f.air.p.p0.fl = flight('F5', sched(T0())); a.pub = { ...a.pub, ann: pubOf(f, 'ann') }; })), '接著就能再出貨');
 // 別人不能動我的航班
 await ok(assertFails(updateDoc(doc(db('ben'), 'farms', 'ann'), { air: { p: {} } })), '好友不能改我的飛機和航班（訪客不能動 air）');
 await ok(assertFails(updateDoc(doc(db('ben'), 'farms', 'ann'), { coins: 0 })), '好友不能改我的金幣');

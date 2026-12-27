@@ -5456,12 +5456,13 @@ async function airShip(k, did, cargo) {
 async function airSettle() {
   const f = S.my; if (!f?.air || S.airBusy) return; const t = airNow(), due = myPlanes(f).filter(([, p]) => p.fl && ((!p.fl.paid && t >= p.fl.t.dv) || (p.fl.paid && t >= p.fl.t.rd))); if (!due.length) return;
   const r = await airTx((f2, a) => { const tt = airNow(), A = airOf(f2), out = []; let ch = 0;
-    for (const [k, p] of myPlanes(f2)) { const F = p.fl; if (!F) continue;
-      if (!F.paid && tt >= F.t.dv) { const d = DEST_BY[F.dest]; F.paid = true; f2.coins += F.inc; addTrade(f2, `✈️ 航空訂單完成（${d?.n || ''}）`, F.inc); gainExp(f2, F.xp || 0); A.st.n = (A.st.n || 0) + 1; A.st.inc = (A.st.inc || 0) + F.inc; A.st.max = Math.max(A.st.max || 0, F.n || 0); if (d?.cls === 'asia') A.st.asia = 1; if (d?.cls === 'long') A.st.long = 1; out.push({k, d, inc:F.inc, back:F.t.la}); ch = 1; }
-      if (F.paid && tt >= F.t.rd) { A.hist = [...(A.hist || []), {dest:F.dest, n:F.n, inc:F.inc, t:F.t.dv}].slice(-10); p.fl = null; ch = 1; } }
+    for (const [k, p] of myPlanes(f2)) { const F = p.fl; if (!F) continue; const was = F.paid;   // 權限規則：結束航班時，存檔裡必須已經是「已結算」→ 發收入和結束航班分兩次存
+      if (!F.paid && tt >= F.t.dv) { const d = DEST_BY[F.dest]; F.paid = true; f2.coins += F.inc; addTrade(f2, `✈️ 航空訂單完成（${d?.n || ''}）`, F.inc); gainExp(f2, F.xp || 0); A.st.n = (A.st.n || 0) + 1; A.st.inc = (A.st.inc || 0) + F.inc; A.st.max = Math.max(A.st.max || 0, F.n || 0); if (d?.cls === 'asia') A.st.asia = 1; if (d?.cls === 'long') A.st.long = 1; out.push({k, d, inc:F.inc, back:F.t.la, rd:F.t.rd}); ch = 1; }
+      if (was && tt >= F.t.rd) { A.hist = [...(A.hist || []), {dest:F.dest, n:F.n, inc:F.inc, t:F.t.dv}].slice(-10); p.fl = null; ch = 1; } }
     for (const x of AIR_ACH) if (!A.ach[x.id] && x.ok(f2)) { A.ach[x.id] = tt; f2.coins += x.c; addTrade(f2, `🏆 航空成就：${x.n}`, x.c); out.push({ach:x}); ch = 1; }
     if (!ch) return {abort:true, msg:''}; if (a && (a.members || []).includes(S.uid)) a.pub = {...(a.pub || {}), [S.uid]:airPub(f2, myName())}; return {out}; });
-  if (r.abort) return; for (const o of r.out || []) { if (o.ach) toast(`🏆 航空公司成就：${o.ach.n}！獎勵 💰${o.ach.c.toLocaleString()}`); else { Music.sfx('coin'); toast(`✈️ 航空訂單已完成！💰 已收到本次出口收入 ${o.inc.toLocaleString()}\n🔄 飛機正在返航，預計 ${airHM(o.back)} 降落`); } }
+  if (r.abort) return; if ((r.out || []).some(o => o.inc && airNow() >= o.rd)) setTimeout(airSettle, 300);   // 已經回到停機位的：接著馬上結束航班，恢復待命
+  for (const o of r.out || []) { if (o.ach) toast(`🏆 航空公司成就：${o.ach.n}！獎勵 💰${o.ach.c.toLocaleString()}`); else { Music.sfx('coin'); toast(airNow() >= o.rd ? `✈️ 航空訂單已完成！💰 已收到本次出口收入 ${o.inc.toLocaleString()}\n🅿️ 飛機已經回到停機位，可以再次出貨` : `✈️ 航空訂單已完成！💰 已收到本次出口收入 ${o.inc.toLocaleString()}\n🔄 飛機正在返航，預計 ${airHM(o.back)} 降落`); } }
 }
 const airHM = ms => { const d = new Date(ms + 8 * 3600e3); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
 async function goAirport() {
@@ -5499,8 +5500,9 @@ function openAirline() {
       <h4>🛒 買貨機</h4>${buy}<h4>🏆 航空公司成就</h4><div>${ach}</div>`); };
   S.alDraft = null; S.modal();
 }
-function openAirShip(k) {
-  const f = S.my, p = f.air?.p?.[k]; if (!p) return; if (p.fl && (!p.fl.paid || airNow() < p.fl.t.rd)) return toast(`這架飛機${PH_N[flPhase(p.fl)]}，回到停機位待命以後才能再出貨`); const P = PLANES[p.t], L0 = levelOf(f.exp).L; S.airShipK = k; S.airCargo ??= {}; if (S.airCargoK !== k) { S.airCargo = {}; S.airCargoK = k; S.airDest = null; } S.airOrd = null;
+async function openAirShip(k) {
+  if (S.my.air?.p?.[k]?.fl && airNow() >= S.my.air.p[k].fl.t.rd) for (let i = 0; i < 2 && S.my.air.p[k].fl && !S.my.air.p[k].fl.paid; i++) { if (S.airBusy) await sleep(600); await airSettle(); }   // 已經回來待命、上一趟還沒結算 → 先結算
+  const f = S.my, p = f.air?.p?.[k]; if (!p) return; if (p.fl && airNow() < p.fl.t.rd) return toast(`這架飛機${PH_N[flPhase(p.fl)]}，回到停機位待命以後才能再出貨`); if (p.fl && !p.fl.paid) return toast('上一趟的收入正在結算，請過幾秒再出貨'); const P = PLANES[p.t], L0 = levelOf(f.exp).L; S.airShipK = k; S.airCargo ??= {}; if (S.airCargoK !== k) { S.airCargo = {}; S.airCargoK = k; S.airDest = null; } S.airOrd = null;
   S.modal = () => { const f2 = S.my, d = S.airDest ? DEST_BY[S.airDest] : null, pool = airPool(f2), cargo = S.airCargo, n = Object.values(cargo).reduce((a, b) => a + b, 0);
     const routes = DEST.map(x => { const okC = P.cls.includes(x.cls), okL = L0 >= x.lv; return `<button class="btn ${S.airDest === x.id ? '' : 'ghost'}" data-act="airDest" data-id="${x.id}" ${okC && okL ? '' : 'disabled'} style="margin:2px">${x.em} ${x.n}<br><small>單程 ${fmtDur(airMin(x))}${!okC ? '・機型飛不到' : !okL ? `・Lv.${x.lv}` : ''}</small></button>`; }).join('');
     if (!d) { openModal(`📦 航空出貨：${P.n} ${esc(p.reg)}`, `<div class="popbox"><small>選一條航線。航程是<b>壓縮過的遊戲時間</b>。目的地的法規不在遊戲範圍內，這裡只模擬運費和收入。</small></div>${routes}<div style="margin-top:8px"><button class="btn ghost" data-act="airMap">🗺️ 世界航線地圖</button></div>`); return; }
