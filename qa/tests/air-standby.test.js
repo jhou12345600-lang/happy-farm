@@ -52,6 +52,26 @@ const H = require('./h.js');
   await A('airShipOpen', { k: 'p1' }); await W(800); const tt = await pg.evaluate(() => document.querySelector('#toast')?.innerText || ''); await hide();
   ok(/還沒|回到停機位/.test(tt) && await pg.evaluate(() => !!window.__hf.S().my.air.p.p1.fl), `返航中按出貨：提示要等回到停機位（${tt.replace(/\n/g, ' ').slice(0, 30)}）`);
   await W(14000); ok(await pg.evaluate(() => window.__hf.S().my.air.p.p1.fl == null), '回到停機位以後：結束航班，恢復待命');
+  // 情況四：💰 結清按鈕（和截圖一樣：飛機停在停機位、顯示待命中，但上一趟還沒結清）
+  await pg.evaluate(() => { window.__hf.S().airBusy = true; });   // 先擋住背景自動結算，確定按鈕看得到
+  await pg.evaluate(() => { const d = JSON.parse(localStorage.hf_local_db); const f = Object.values(d.farms)[0], n = Date.now(); delete f.air.p.p0.fl;
+    f.air.p.p1.fl = { id: 'flBTN' + n, op: 'opBTN' + n, ap: f.air.ap, dest: 'tyo', cargo: { corn: 40 }, n: 40, inc: 6000, xp: 20, cost: 900, paid: false, v: 1, t: { ld: n - 7200e3, tx: n - 7000e3, to: n - 6900e3, dv: n - 3600e3, rs: n - 3300e3, la: n - 400e3, rd: n - 300e3 } };
+    localStorage.hf_local_db = JSON.stringify(d); window.dispatchEvent(new StorageEvent('storage', { key: 'hf_local_db' })); });
+  await W(800); const uid = await pg.evaluate(() => window.__hf.S().uid), cb = await pg.evaluate(() => window.__hf.S().my.coins);
+  await A('airPlane', { key: uid + ':p1' }); await W(600);
+  const det = await pg.evaluate(() => ({ t: document.querySelector('#mb').innerText, btn: !!document.querySelector('#mb [data-act=airPayNow]') }));
+  ok(det.btn && /待命中/.test(det.t) && /還沒結清/.test(det.t) && !/可以再次出貨/.test(det.t), '飛機資訊：待命中但還沒結清 → 看得到「💰 結清」按鈕和說明');
+  await pg.screenshot({ path: require('path').join(__dirname, '../screenshots/air-settle-button.jpg'), quality: 80, type: 'jpeg' });
+  const same = await pg.evaluate(async () => { const b = document.querySelector('#mb [data-act=airPayNow]'); await new Promise(r => setTimeout(r, 2500)); return b.isConnected; });
+  ok(same, '結清按鈕放著 2.5 秒不會被重畫換掉（點得到）');
+  await pg.evaluate(() => { window.__hf.S().airBusy = false; });
+  await pg.click('#mb [data-act=airPayNow]', { timeout: 5000 }).catch(e => ok(false, '按得到結清按鈕 ' + e.message.split('\n')[0])); await W(2500);
+  const af = await pg.evaluate(() => ({ fl: window.__hf.S().my.air.p.p1.fl, coins: window.__hf.S().my.coins, btn: !!document.querySelector('#mb [data-act=airPayNow]'), ship: !!document.querySelector('#mb [data-act=airShipOpen]') }));
+  ok(af.fl == null && af.coins - cb >= 6000, `按「結清」：收入入帳（+${af.coins - cb}）、航班結束`);
+  ok(!af.btn && af.ship, '結清以後按鈕消失，可以按「📦 出貨」');
+  await hide(); await A('airMine'); await W(600);
+  ok(await pg.evaluate(() => !document.querySelector('#mb [data-act=airPayNow]') && document.querySelectorAll('#mb [data-act=airShipOpen]').length >= 1), '我的航空公司：沒有要結清的飛機時不顯示結清按鈕');
+  await hide();
   const sv = await pg.evaluate(() => window.__saves), bad = await pg.evaluate(() => window.__bad);
   console.log('存檔順序', sv.join('、'));
   ok(!bad.length, `每一次存檔都符合正式權限規則（發收入、結束航班分開存）${bad.length ? ' ' + bad.join(' | ') : ''}`);
